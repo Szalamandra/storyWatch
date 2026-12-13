@@ -1,0 +1,56 @@
+/* The only file with colours. Components and the map both read these names. */
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --sw-background: #181d1c;
+  --sw-surface: #252d2b;
+  --sw-text: #f5efe4;
+  --sw-text-secondary: #a9b4b0;
+  --sw-action: #63c7be;
+  --sw-on-action: #181d1c;
+  --sw-selected: #f08b72;
+  --sw-on-selected: #181d1c;
+  --sw-border: #7a8985;
+  --sw-divider: #3a4542; /* decorative only, below 3:1 */
+  --sw-focus: #ffd166;
+  --sw-scrim: rgb(0 0 0 / 55%);
+  --sw-shadow: rgb(0 0 0 / 45%);
+
+  --sw-route: #63c7be;
+  --sw-route-casing: #181d1c;
+
+  --sw-map-background: #181d1c;
+  --sw-map-block: #222a28;
+  --sw-map-park: #22332b;
+  --sw-map-street: #35403d;
+  --sw-map-label: #95a29d;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --sw-background: #f6f1e7;
+  --sw-surface: #fffcf6;
+  --sw-text: #252b2b;
+  --sw-text-secondary: #586463;
+  --sw-action: #185b5a;
+  --sw-on-action: #fffcf6;
+  --sw-selected: #a44531;
+  --sw-on-selected: #fffcf6;
+  --sw-border: #76827e;
+  --sw-divider: #d8d0c0; /* decorative only, below 3:1 */
+  --sw-focus: #1f4fbf;
+  --sw-scrim: rgb(37 43 43 / 45%);
+  --sw-shadow: rgb(37 43 43 / 22%);
+
+  --sw-route: #185b5a;
+  --sw-route-casing: #fffcf6;
+
+  --sw-map-background: #f6f1e7;
+  --sw-map-block: #ece5d6;
+  --sw-map-park: #dde5cf;
+  --sw-map-street: #fffcf6;
+  --sw-map-label: #586463;
+}

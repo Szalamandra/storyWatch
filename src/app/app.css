@@ -1,0 +1,473 @@
+/* Layout and components. Colours come only from theme/tokens.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--sw-background);
+  color: var(--sw-text);
+  font: 400 1rem/1.5 system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* The gap keeps the ring visible on teal and terracotta fills. */
+:focus-visible {
+  outline: 3px solid var(--sw-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--sw-background);
+}
+
+h2[tabindex='-1']:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+a {
+  color: var(--sw-action);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Shell */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: calc(4px + env(safe-area-inset-top)) 8px 4px 20px;
+  background: var(--sw-surface);
+}
+
+.brand {
+  flex: 1;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.language {
+  display: flex;
+}
+
+.language button {
+  min-width: 48px;
+  height: 48px;
+  border: 0;
+  background: none;
+  color: var(--sw-text-secondary);
+}
+
+.language button[aria-pressed='true'] {
+  color: var(--sw-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--sw-action);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.45em;
+}
+
+.icon-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Two classes, so MapLibre's own `position: relative` does not win. */
+.stage .map {
+  position: absolute;
+  inset: 0;
+  font: inherit;
+}
+
+.map-unavailable {
+  height: 100%;
+  padding: 20px;
+  overflow: auto;
+}
+
+.map-unavailable ol {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  padding-left: 1.5em;
+}
+
+/* Sheet */
+
+.dock {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-height: 62%;
+  pointer-events: none;
+}
+
+.dock > * {
+  pointer-events: auto;
+}
+
+.notice {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+  margin: 0 12px 8px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: var(--sw-surface);
+  font-size: 0.8125rem;
+}
+
+.notice button {
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sw-action);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.sheet {
+  width: 100%;
+  min-height: 0;
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 20px 20px 0 0;
+  background: var(--sw-surface);
+  box-shadow: 0 -4px 24px var(--sw-shadow);
+}
+
+.sheet h2,
+.settings h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.subtitle {
+  margin-top: 4px;
+  color: var(--sw-text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.facts {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.facts > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.facts dt {
+  color: var(--sw-text-secondary);
+  font-size: 0.8125rem;
+}
+
+.facts dd {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.button {
+  flex: 1;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--sw-border);
+  border-radius: 10px;
+  background: none;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.button-primary {
+  border-color: var(--sw-action);
+  background: var(--sw-action);
+  color: var(--sw-on-action);
+}
+
+.button-quiet {
+  border-color: transparent;
+  color: var(--sw-action);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.panel-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.panel-top > .icon-button {
+  margin: -8px -8px 0 auto;
+}
+
+.panel-top > .arch {
+  flex: none;
+}
+
+.passage {
+  max-width: 65ch;
+  margin-top: 20px;
+}
+
+.passage h3 {
+  margin-bottom: 4px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.sources {
+  list-style: none;
+}
+
+.sources a {
+  display: inline-block;
+  padding: 12px 0;
+}
+
+/* Pins: a doorway shape, shared by the map and the stop panel */
+
+.pin {
+  display: grid;
+  place-items: end center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 24px 24px 4px 4px;
+  background: none;
+}
+
+.arch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  width: 34px;
+  height: 44px;
+  padding-bottom: 2px;
+  border: 2px solid var(--sw-action);
+  border-radius: 17px 17px 3px 3px;
+  background: var(--sw-surface);
+  color: var(--sw-text);
+}
+
+.pictogram {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.arch-number {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.arch-selected {
+  width: 44px;
+  height: 56px;
+  padding-bottom: 4px;
+  border: 3px solid var(--sw-on-selected);
+  border-radius: 22px 22px 4px 4px;
+  background: var(--sw-selected);
+  color: var(--sw-on-selected);
+}
+
+.arch-selected .pictogram {
+  width: 22px;
+  height: 22px;
+}
+
+.arch-selected .arch-number {
+  font-size: 1.0625rem;
+}
+
+.pin .arch-selected {
+  margin-bottom: 10px;
+  box-shadow: 0 0 0 3px var(--sw-selected);
+}
+
+.pin .arch-selected::after {
+  position: absolute;
+  bottom: -16px;
+  width: 16px;
+  height: 10px;
+  background: var(--sw-selected);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  content: '';
+}
+
+/* Settings */
+
+.settings {
+  width: min(100% - 32px, 400px);
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: var(--sw-surface);
+  color: var(--sw-text);
+}
+
+.settings::backdrop {
+  background: var(--sw-scrim);
+}
+
+.settings-body {
+  padding: 20px;
+}
+
+.choices {
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices legend {
+  padding: 0;
+  color: var(--sw-text-secondary);
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--sw-divider);
+}
+
+.choice:last-child {
+  border-bottom: 0;
+}
+
+.choice input {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--sw-action);
+}
+
+.choice small {
+  display: block;
+  color: var(--sw-text-secondary);
+}
+
+/* MapLibre's attribution, in our colours */
+
+.stage .map .maplibregl-ctrl-attrib {
+  background-color: var(--sw-surface);
+  color: var(--sw-text);
+  font-size: 0.75rem;
+}
+
+.stage .map .maplibregl-ctrl-attrib a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+:root[data-theme='dark'] .stage .map .maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}
+
+/* Wide screens: the sheet becomes a card beside the map. Matches MapView.jsx. */
+
+@media (min-width: 800px) {
+  .dock {
+    right: auto;
+    bottom: 16px;
+    left: 16px;
+    width: 400px;
+    max-height: calc(100% - 32px);
+  }
+
+  .notice {
+    margin-left: 0;
+  }
+
+  .sheet {
+    border-radius: 20px;
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "format": "storywatch.walk",
+  "schemaVersion": 1,
+  "illustrative": true,
+  "walk": {
+    "id": "sample-krisztinavaros-walk",
+    "title": {
+      "en": "Krisztinaváros sample walk",
+      "hu": "Krisztinavárosi mintaséta"
+    },
+    "subtitle": {
+      "en": "Placeholder stops for trying out the app",
+      "hu": "Kitalált megállók az alkalmazás kipróbálásához"
+    },
+    "shape": "point-to-point",
+    "overview": {
+      "origin": "authored",
+      "text": {
+        "en": {
+          "connection": "Sample text. This part will explain what links the stops and why they are walked in this order.",
+          "styles": "Sample text. This part will name the documented architecture styles and where to spot them.",
+          "people": "Sample text. This part will describe the people and changes that shaped the area."
+        },
+        "hu": {
+          "connection": "Mintaszöveg. Ez a rész mutatja be, mi köti össze a megállókat, és miért ebben a sorrendben követik egymást.",
+          "styles": "Mintaszöveg. Ez a rész nevezi meg a dokumentált építészeti stílusokat, és azt, hol láthatók.",
+          "people": "Mintaszöveg. Ez a rész szól azokról az emberekről és változásokról, amelyek a környéket formálták."
+        }
+      },
+      "sources": [
+        {
+          "id": "ov1",
+          "title": "Placeholder source (example.org)",
+          "url": "https://example.org/overview",
+          "language": "en",
+          "accessedOn": "2026-12-13"
+        }
+      ]
+    },
+    "route": {
+      "origin": "authored",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            19.03115,
+            47.49913
+          ],
+          [
+            19.03254,
+            47.49811
+          ],
+          [
+            19.03392,
+            47.49709
+          ],
+          [
+            19.03248,
+            47.49682
+          ],
+          [
+            19.03231,
+            47.49679
+          ],
+          [
+            19.03189,
+            47.49693
+          ],
+          [
+            19.03195,
+            47.49683
+          ],
+          [
+            19.03178,
+            47.49668
+          ],
+          [
+            19.031,
+            47.4965
+          ],
+          [
+            19.03159,
+            47.49597
+          ],
+          [
+            19.0318,
+            47.49584
+          ],
+          [
+            19.03217,
+            47.49565
+          ],
+          [
+            19.03436,
+            47.49444
+          ]
+        ]
+      }
+    },
+    "stops": [
+      {
+        "id": "sample-stop-corner-house",
+        "category": "residential",
+        "location": {
+          "type": "Point",
+          "coordinates": [
+            19.03115,
+            47.49913
+          ]
+        },
+        "visitMinutes": 5,
+        "reviewStatus": "draft",
+        "story": {
+          "en": {
+            "title": "Sample corner house",
+            "whatToLookFor": "Sample text. A reviewed description of a detail you can see from the street will go here, such as a doorway, a cornice or a change in the brickwork.",
+            "whyItMatters": "Sample text. A short, sourced explanation of what this detail says about the building and the people who used it will go here."
+          },
+          "hu": {
+            "title": "Minta sarokház",
+            "whatToLookFor": "Mintaszöveg. Ide kerül egy ellenőrzött leírás egy utcáról is látható részletről, például egy kapuról, párkányról vagy a falazat változásáról.",
+            "whyItMatters": "Mintaszöveg. Ide kerül egy rövid, forrással alátámasztott magyarázat arról, mit árul el ez a részlet az épületről és használóiról."
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "title": "Placeholder source (example.org)",
+            "url": "https://example.org/stop-1",
+            "language": "en",
+            "accessedOn": "2026-12-13",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sample-stop-public-building",
+        "category": "public",
+        "location": {
+          "type": "Point",
+          "coordinates": [
+            19.03254,
+            47.49811
+          ]
+        },
+        "visitMinutes": 6,
+        "reviewStatus": "draft",
+        "story": {
+          "en": {
+            "title": "Sample public building",
+            "whatToLookFor": "Sample text. A reviewed description of a detail you can see from the street will go here, such as a doorway, a cornice or a change in the brickwork.",
+            "whyItMatters": "Sample text. A short, sourced explanation of what this detail says about the building and the people who used it will go here."
+          },
+          "hu": {
+            "title": "Minta középület",
+            "whatToLookFor": "Mintaszöveg. Ide kerül egy ellenőrzött leírás egy utcáról is látható részletről, például egy kapuról, párkányról vagy a falazat változásáról.",
+            "whyItMatters": "Mintaszöveg. Ide kerül egy rövid, forrással alátámasztott magyarázat arról, mit árul el ez a részlet az épületről és használóiról."
+          }
+        },
+        "sources": [
+          {
+            "id": "s2",
+            "title": "Placeholder source (example.org)",
+            "url": "https://example.org/stop-2",
+            "language": "en",
+            "accessedOn": "2026-12-13",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sample-stop-small-park",
+        "category": "square",
+        "location": {
+          "type": "Point",
+          "coordinates": [
+            19.03392,
+            47.49709
+          ]
+        },
+        "visitMinutes": 4,
+        "reviewStatus": "draft",
+        "story": {
+          "en": {
+            "title": "Sample small park",
+            "whatToLookFor": "Sample text. A reviewed description of a detail you can see from the street will go here, such as a doorway, a cornice or a change in the brickwork.",
+            "whyItMatters": "Sample text. A short, sourced explanation of what this detail says about the building and the people who used it will go here."
+          },
+          "hu": {
+            "title": "Minta kis park",
+            "whatToLookFor": "Mintaszöveg. Ide kerül egy ellenőrzött leírás egy utcáról is látható részletről, például egy kapuról, párkányról vagy a falazat változásáról.",
+            "whyItMatters": "Mintaszöveg. Ide kerül egy rövid, forrással alátámasztott magyarázat arról, mit árul el ez a részlet az épületről és használóiról."
+          }
+        },
+        "sources": [
+          {
+            "id": "s3",
+            "title": "Placeholder source (example.org)",
+            "url": "https://example.org/stop-3",
+            "language": "en",
+            "accessedOn": "2026-12-13",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sample-stop-church",
+        "category": "church",
+        "location": {
+          "type": "Point",
+          "coordinates": [
+            19.03189,
+            47.49693
+          ]
+        },
+        "visitMinutes": 8,
+        "reviewStatus": "draft",
+        "story": {
+          "en": {
+            "title": "Sample church",
+            "whatToLookFor": "Sample text. A reviewed description of a detail you can see from the street will go here, such as a doorway, a cornice or a change in the brickwork.",
+            "whyItMatters": "Sample text. A short, sourced explanation of what this detail says about the building and the people who used it will go here."
+          },
+          "hu": {
+            "title": "Minta templom",
+            "whatToLookFor": "Mintaszöveg. Ide kerül egy ellenőrzött leírás egy utcáról is látható részletről, például egy kapuról, párkányról vagy a falazat változásáról.",
+            "whyItMatters": "Mintaszöveg. Ide kerül egy rövid, forrással alátámasztott magyarázat arról, mit árul el ez a részlet az épületről és használóiról."
+          }
+        },
+        "sources": [
+          {
+            "id": "s4",
+            "title": "Placeholder source (example.org)",
+            "url": "https://example.org/stop-4",
+            "language": "en",
+            "accessedOn": "2026-12-13",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sample-stop-monument",
+        "category": "monument",
+        "location": {
+          "type": "Point",
+          "coordinates": [
+            19.03436,
+            47.49444
+          ]
+        },
+        "visitMinutes": 4,
+        "reviewStatus": "draft",
+        "story": {
+          "en": {
+            "title": "Sample monument",
+            "whatToLookFor": "Sample text. A reviewed description of a detail you can see from the street will go here, such as a doorway, a cornice or a change in the brickwork.",
+            "whyItMatters": "Sample text. A short, sourced explanation of what this detail says about the building and the people who used it will go here."
+          },
+          "hu": {
+            "title": "Minta emlékmű",
+            "whatToLookFor": "Mintaszöveg. Ide kerül egy ellenőrzött leírás egy utcáról is látható részletről, például egy kapuról, párkányról vagy a falazat változásáról.",
+            "whyItMatters": "Mintaszöveg. Ide kerül egy rövid, forrással alátámasztott magyarázat arról, mit árul el ez a részlet az épületről és használóiról."
+          }
+        },
+        "sources": [
+          {
+            "id": "s5",
+            "title": "Placeholder source (example.org)",
+            "url": "https://example.org/stop-5",
+            "language": "en",
+            "accessedOn": "2026-12-13",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

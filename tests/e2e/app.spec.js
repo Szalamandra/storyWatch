@@ -1,0 +1,172 @@
+import { expect, test } from '@playwright/test';
+import {
+  blockMapServer,
+  chooseAppearance,
+  mapSettled,
+  mapState,
+  mockMapServer,
+  openApp,
+  theme,
+} from './helpers.js';
+
+const pin = (page, number) => page.locator('.pin').nth(number - 1);
+
+test('first launch on a light device paints dark before the app code runs', async ({ page }) => {
+  await page.route('**/assets/*.js', (route) => route.abort());
+  await page.goto('/');
+  expect(await theme(page)).toBe('dark');
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(24, 29, 28)');
+});
+
+test('Light is kept after a reload, from the first paint', async ({ page }) => {
+  await blockMapServer(page);
+  await openApp(page);
+  await chooseAppearance(page, 'Light');
+  expect(await theme(page)).toBe('light');
+  await page.route('**/assets/*.js', (route) => route.abort());
+  await page.reload();
+  expect(await theme(page)).toBe('light');
+});
+
+test('System follows the device; an explicit choice does not', async ({ page }) => {
+  await blockMapServer(page);
+  await openApp(page);
+  await chooseAppearance(page, /System/);
+  await expect.poll(() => theme(page)).toBe('light');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await expect.poll(() => theme(page)).toBe('dark');
+  expect(await page.evaluate(() => localStorage.getItem('storywatch.appearance'))).toBe('system');
+
+  await chooseAppearance(page, 'Dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.waitForTimeout(200);
+  expect(await theme(page)).toBe('dark');
+});
+
+for (const [name, setUp] of [
+  ['schematic', blockMapServer],
+  ['street map', mockMapServer],
+]) {
+  test(`ten theme switches keep the stop, camera and route (${name})`, async ({ page }) => {
+    await setUp(page);
+    await openApp(page);
+    await chooseAppearance(page, /System/);
+    await pin(page, 3).click();
+    await page.waitForTimeout(100);
+    await mapSettled(page);
+    const before = await mapState(page);
+    expect(before.overlays).toEqual(['sw-route-casing', 'sw-route']);
+
+    for (let i = 0; i < 10; i += 1) {
+      const scheme = i % 2 ? 'light' : 'dark';
+      await page.emulateMedia({ colorScheme: scheme });
+      await expect.poll(() => theme(page)).toBe(scheme);
+      await expect
+        .poll(async () => (await mapState(page)).routeColor)
+        .toBe(scheme === 'dark' ? '#63c7be' : '#185b5a');
+      const after = await mapState(page);
+      expect({ ...after, routeColor: '' }).toEqual({ ...before, routeColor: '' });
+    }
+    await expect(page.getByRole('heading', { name: 'Sample small park' })).toBeVisible();
+    await expect(pin(page, 3)).toHaveAttribute('aria-pressed', 'true');
+  });
+}
+
+test('switching language changes the text and not the appearance', async ({ page }) => {
+  await blockMapServer(page);
+  await openApp(page);
+  await chooseAppearance(page, 'Light');
+  await pin(page, 1).click();
+  await page.getByRole('button', { name: /Magyar/ }).click();
+  await expect(page.getByRole('heading', { name: 'Minta sarokház' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Mit nézz meg?' })).toBeVisible();
+  expect(await theme(page)).toBe('light');
+  expect(await page.evaluate(() => document.documentElement.lang)).toBe('hu');
+});
+
+test('closing a stop restores the view and the focus', async ({ page }) => {
+  await blockMapServer(page);
+  await openApp(page);
+  const before = (await mapState(page)).camera;
+  await pin(page, 5).click();
+  await page.waitForTimeout(100);
+  await mapSettled(page);
+  expect((await mapState(page)).camera).not.toEqual(before);
+
+  // The selected pin stays in the free part of the map.
+  const pinBox = await pin(page, 5).boundingBox();
+  const dockBox = await page.locator('.dock').boundingBox();
+  const headerBox = await page.locator('.header').boundingBox();
+  expect(pinBox.y).toBeGreaterThan(headerBox.y + headerBox.height);
+  expect(pinBox.y + pinBox.height).toBeLessThan(dockBox.y);
+
+  await page.getByRole('button', { name: 'Close' }).click();
+  await page.waitForTimeout(100);
+  await mapSettled(page);
+  expect((await mapState(page)).camera).toEqual(before);
+  await expect(pin(page, 5)).toBeFocused();
+});
+
+test('without the map server the schematic is labelled and can be retried', async ({ page }) => {
+  await blockMapServer(page);
+  await openApp(page);
+  await expect(page.getByText('Schematic map, not for navigation')).toBeVisible();
+  await page.unroute('https://tiles.openfreemap.org/**');
+  await mockMapServer(page);
+  await page.getByRole('button', { name: 'Load street map' }).click();
+  await expect(page.getByText('Demo, not for navigation')).toBeVisible();
+  expect((await mapState(page)).overlays).toEqual(['sw-route-casing', 'sw-route']);
+});
+
+test('a style that loads without any tiles also falls back', async ({ page }) => {
+  await mockMapServer(page, { tiles: false });
+  await openApp(page);
+  await expect(page.getByText('Schematic map, not for navigation')).toBeVisible();
+});
+
+test('without WebGL2 the stops can still be opened', async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Sample church' }).click();
+  await expect(page.getByRole('heading', { name: 'What to look for' })).toBeVisible();
+});
+
+test('overview and walk preview work, and the overview stays reachable', async ({ page }) => {
+  await blockMapServer(page);
+  await openApp(page);
+  await page.getByRole('button', { name: 'Start walk' }).click();
+  await expect(page.getByText('Stop 1 of 5')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Previous' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Next' }).click();
+  await expect(page.getByText('Stop 2 of 5')).toBeVisible();
+  await page.getByRole('button', { name: 'About this walk' }).click();
+  await expect(page.getByRole('heading', { name: 'What connects the route' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByText('Stop 2 of 5')).toBeVisible();
+  await page.getByRole('button', { name: 'End walk' }).click();
+  await expect(page.getByRole('button', { name: 'Start walk' })).toBeVisible();
+});
+
+test('only the map server is contacted and location is never requested', async ({ page }) => {
+  const otherHosts = new Set();
+  page.on('request', (request) => {
+    const { protocol, hostname } = new URL(request.url());
+    if (protocol.startsWith('http') && hostname !== 'localhost') otherHosts.add(hostname);
+  });
+  await page.addInitScript(() => {
+    window.__locationRequests = 0;
+    const count = () => { window.__locationRequests += 1; };
+    Object.defineProperty(navigator, 'geolocation', {
+      value: { getCurrentPosition: count, watchPosition: count },
+    });
+  });
+  await mockMapServer(page);
+  await openApp(page);
+  await pin(page, 2).click();
+  await page.getByRole('button', { name: 'Close' }).click();
+  await page.getByRole('button', { name: 'Start walk' }).click();
+  expect([...otherHosts]).toEqual(['tiles.openfreemap.org']);
+  expect(await page.evaluate(() => window.__locationRequests)).toBe(0);
+});

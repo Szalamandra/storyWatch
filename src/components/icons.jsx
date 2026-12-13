@@ -1,0 +1,33 @@
+const PICTOGRAMS = {
+  residential: 'M4 20V9l8-6 8 6v11h-6v-6h-4v6z',
+  church: 'M11 2h2v2h2v2h-2v3l6 5v7h-5v-4a2 2 0 0 0-4 0v4H5v-7l6-5V6H9V4h2z',
+  public: 'M12 3 3 8v2h18V8zM5 11v7h3v-7zm5.5 0v7h3v-7zM16 11v7h3v-7zM3 19v2h18v-2z',
+  square: 'M12 2a6 6 0 0 0-5.6 8A5 5 0 0 0 8 19h3v3h2v-3h3a5 5 0 0 0 1.6-9A6 6 0 0 0 12 2z',
+  monument: 'M12 2 9.5 5v11h5V5zM7 17v2h10v-2zM5 20v2h14v-2z',
+};
+
+export function Pictogram({ category }) {
+  return (
+    <svg className="pictogram" viewBox="0 0 24 24" aria-hidden="true">
+      <path d={PICTOGRAMS[category]} />
+    </svg>
+  );
+}
+
+export function CloseIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  );
+}
+
+export function SettingsIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 7h9.5M18.5 7H20M4 17h1.5M10.5 17H20" />
+      <circle cx="16" cy="7" r="2.5" />
+      <circle cx="8" cy="17" r="2.5" />
+    </svg>
+  );
+}
