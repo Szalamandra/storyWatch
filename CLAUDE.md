@@ -28,6 +28,8 @@ After a map or theme change, use the `verify-app` skill. The fake map server can
 - Colours live only in `src/theme/tokens.css`. The map reads them through `readMapTokens()`. The launch screen needs two copies of the dark background: `capacitor.config.json` and `android/app/src/main/res/values/colors.xml`.
 - Dark is the default on first launch, even on a light device. Store the preference (`dark`, `light`, `system`), never the resolved theme.
 - The script in `index.html` repeats the rules in `src/theme/appearance.js` so the first paint is right. Change both together.
+- The loading page is in `index.html`, so it shows before the app code runs. `App.jsx` hides it when the map is drawn, or after 5 seconds, and shows it again for `Load street map`. It and the logo stay dark in Light, because the drawings have cream parts.
+- `src/assets/*.png` are the original drawings. The app uses the small copies: `logo.webp` and `loading.webp` there, `public/favicon.png`, and under `android/app/src/main/res/` `mipmap-xxxhdpi/ic_launcher_foreground.webp` and `drawable-nodpi/launch_logo.webp`. If a drawing changes, make them again.
 - Selected states need shape, size or text as well as colour.
 
 **Map**

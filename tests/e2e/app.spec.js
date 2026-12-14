@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import {
   blockMapServer,
   chooseAppearance,
+  loadingPage,
   mapSettled,
   mapState,
   mockMapServer,
@@ -26,6 +27,46 @@ test('Light is kept after a reload, from the first paint', async ({ page }) => {
   await page.route('**/assets/*.js', (route) => route.abort());
   await page.reload();
   expect(await theme(page)).toBe('light');
+});
+
+for (const appearance of ['dark', 'light']) {
+  test(`the loading page is there before the app code, dark in ${appearance}`, async ({ page }) => {
+    await page.addInitScript((value) => localStorage.setItem('storywatch.appearance', value), appearance);
+    await page.route('**/assets/*.js', (route) => route.abort());
+    await page.goto('/');
+    await expect(page.getByRole('img', { name: 'Storywatch' })).toBeVisible();
+    await expect(loadingPage(page)).toHaveCSS('background-color', 'rgb(24, 29, 28)');
+  });
+}
+
+test('the loading page leaves when the map server never answers', async ({ page }) => {
+  await page.route('https://tiles.openfreemap.org/**', () => {});
+  await page.goto('/');
+  await expect(page.locator('.pin')).toHaveCount(5);
+  await expect(loadingPage(page)).toBeVisible();
+  await expect(loadingPage(page)).toBeHidden({ timeout: 7000 });
+  await page.getByRole('button', { name: 'Start walk' }).click();
+  await expect(page.getByText('Stop 1 of 5')).toBeVisible();
+});
+
+test('the loading page returns while the street map is loaded again', async ({ page }) => {
+  await blockMapServer(page);
+  await openApp(page);
+  await page.unroute('https://tiles.openfreemap.org/**');
+  let answer;
+  const asked = new Promise((resolve) => {
+    page.route('https://tiles.openfreemap.org/**', async (route) => {
+      resolve();
+      await new Promise((go) => { answer = go; });
+      await route.abort();
+    });
+  });
+  await page.getByRole('button', { name: 'Load street map' }).click();
+  await asked;
+  await expect(loadingPage(page)).toBeVisible();
+  answer();
+  await expect(loadingPage(page)).toBeHidden({ timeout: 4000 });
+  await expect(page.getByText('Schematic map, not for navigation')).toBeVisible();
 });
 
 test('System follows the device; an explicit choice does not', async ({ page }) => {
@@ -122,6 +163,13 @@ test('a style that loads without any tiles also falls back', async ({ page }) =>
   await mockMapServer(page, { tiles: false });
   await openApp(page);
   await expect(page.getByText('Schematic map, not for navigation')).toBeVisible();
+});
+
+test('the map also opens on a phone held sideways', async ({ page }) => {
+  await page.setViewportSize({ width: 740, height: 360 });
+  await blockMapServer(page);
+  await openApp(page);
+  await expect(page.getByText('The map cannot be shown')).toHaveCount(0);
 });
 
 test('without WebGL2 the stops can still be opened', async ({ page }) => {

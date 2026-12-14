@@ -18,7 +18,7 @@ How Milestone 2 is built. The whole project is in [PLAN.md](PLAN.md); where the 
 
 **Build**
 1. `capacitor.config.json` (ID, name `Storywatch`, `webDir: dist`, dark WebView background). Then `npx cap add android`, which creates `android/`.
-2. **Manifest and resources:** cloud backup and device transfer off; only the internet permission; launcher icon as a vector drawn from `public/favicon.svg`; plain dark launch screen instead of Capacitor's picture.
+2. **Manifest and resources:** cloud backup and device transfer off; only the internet permission; launcher icon and dark launch screen with the Storywatch logo instead of Capacitor's pictures.
    - The launch screen is always dark, even if you chose Light. That needs no extra plugin, and dark users never see a light flash.
 3. **`src/platform/android.js`**, the only file that talks to Capacitor:
    - System bar icons follow the resolved theme. Called from the layout effect in `useAppearance()` (`src/theme/appearance.js`).

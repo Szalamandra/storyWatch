@@ -57,7 +57,7 @@ Cloudflare Worker: M4 only, for research and LLM secrets. D1: not needed. Supaba
 2. A small inline script in `index.html` reads the preference and sets `<html data-theme>` before any CSS or app code. This prevents the wrong-theme flash.
 3. `tokens.css` is the only file with UI colours. Components use semantic names. The map reads the same tokens after `data-theme` is set.
 4. The OS listener only acts when the preference is `system`.
-5. On Android, system bar icons follow the resolved theme. The launch screen is always dark.
+5. On Android, system bar icons follow the resolved theme. The launch screen and the loading page are always dark.
 
 **Tokens, with calculated WCAG contrast (background / surface):**
 

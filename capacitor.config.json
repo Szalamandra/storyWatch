@@ -2,5 +2,11 @@
   "appId": "szalamandra.storywatch",
   "appName": "Storywatch",
   "webDir": "dist",
-  "backgroundColor": "#181D1C"
+  "backgroundColor": "#181D1C",
+  "plugins": {
+    "SystemBars": {
+      "style": "DARK",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
 }

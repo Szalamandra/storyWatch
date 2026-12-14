@@ -29,9 +29,12 @@ export const mockMapServer = (page, { tiles = true } = {}) =>
     return tiles ? route.fulfill({ body: Buffer.alloc(0) }) : route.abort();
   });
 
+export const loadingPage = (page) => page.locator('#loading');
+
 export async function openApp(page) {
   await page.goto('/');
   await expect(page.locator('.pin')).toHaveCount(5);
+  await expect(loadingPage(page)).toBeHidden();
   await mapSettled(page);
 }
 

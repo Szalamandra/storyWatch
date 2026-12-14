@@ -1,7 +1,10 @@
 /* The only file with colours. Components and the map both read these names. */
 
+/* The loading page and the logo are drawn for a dark background, so they keep it in Light. */
 :root,
-:root[data-theme='dark'] {
+:root[data-theme='dark'],
+.loading,
+.logo {
   color-scheme: dark;
 
   --sw-background: #181d1c;

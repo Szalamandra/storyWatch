@@ -5,12 +5,15 @@ import { Overview, StopDetail, WalkProgress, WalkSummary } from '../components/p
 import demo from '../fixtures/demoWalk.json';
 import { loadLanguage, saveLanguage, strings } from '../i18n/strings.js';
 import MapView from '../map/MapView.jsx';
-import { onBack } from '../platform/android.js';
+import { onBack, setSystemBars } from '../platform/android.js';
 import { useAppearance } from '../theme/appearance.js';
 import { initialWalkState, walkReducer } from './walkState.js';
 
 const { walk } = demo;
 const stopIds = walk.stops.map((stop) => stop.id);
+
+/** A slow map server must not keep anyone from the stops. The map then appears when it is ready. */
+const LOADING_LIMIT_MS = 5000;
 
 export default function App() {
   const { preference, choosePreference, theme } = useAppearance();
@@ -20,6 +23,7 @@ export default function App() {
   const [basemap, setBasemap] = useState('loading');
   const [basemapAttempt, setBasemapAttempt] = useState(0);
   const [mapAvailable, setMapAvailable] = useState(true);
+  const [loading, setLoading] = useState(true);
   const sheetRef = useRef(null);
 
   const text = strings[language];
@@ -30,6 +34,17 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
+
+  // The loading page is in index.html. It shows at the start and when the map is loaded again.
+  useEffect(() => {
+    document.getElementById('loading').classList.toggle('is-done', !loading);
+    if (!loading) return undefined;
+    const limit = setTimeout(() => setLoading(false), LOADING_LIMIT_MS);
+    return () => clearTimeout(limit);
+  }, [loading]);
+
+  // The loading page is dark in both themes.
+  useEffect(() => setSystemBars(loading ? 'dark' : theme), [loading, theme]);
 
   // Focus moves into a panel when it opens and back to what opened it when it closes.
   const lastView = useRef({ panel, stopId });
@@ -67,8 +82,14 @@ export default function App() {
   );
 
   const openStop = useCallback((id) => dispatch({ type: 'openStop', stopId: id, stopIds }), []);
+  const finishLoading = useCallback(() => setLoading(false), []);
   const openOverview = () => dispatch({ type: 'openOverview' });
   const closePanel = () => dispatch({ type: 'closePanel' });
+
+  const loadStreetMap = () => {
+    setLoading(true);
+    setBasemapAttempt((n) => n + 1);
+  };
 
   const chooseLanguage = (next) => {
     saveLanguage(localStorage, next);
@@ -95,7 +116,11 @@ export default function App() {
             basemapAttempt={basemapAttempt}
             onSelectStop={openStop}
             onBasemapChange={setBasemap}
-            onUnavailable={() => setMapAvailable(false)}
+            onReady={finishLoading}
+            onUnavailable={() => {
+              setMapAvailable(false);
+              finishLoading();
+            }}
           />
         ) : (
           <MapUnavailable text={text} language={language} onSelectStop={openStop} />
@@ -104,7 +129,7 @@ export default function App() {
           <div className="notice">
             <span>{schematic ? text.schematicNotice : text.demoNotice}</span>
             {schematic && (
-              <button type="button" onClick={() => setBasemapAttempt((n) => n + 1)}>
+              <button type="button" onClick={loadStreetMap}>
                 {text.retry}
               </button>
             )}

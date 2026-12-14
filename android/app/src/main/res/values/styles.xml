@@ -15,7 +15,7 @@
     <!-- The launch screen is always dark, whatever the saved appearance is. -->
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/storywatch_background</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/doorway</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/launch_logo</item>
         <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
     </style>
 </resources>

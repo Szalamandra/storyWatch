@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { chooseAppearance, mapSettled, mapState, theme } from '../e2e/helpers.js';
+import { chooseAppearance, loadingPage, mapSettled, mapState, theme } from '../e2e/helpers.js';
 import { APP_ID } from '../../scripts/android.js';
 import * as device from './device.js';
 
@@ -30,6 +30,7 @@ async function showStreetMap(page) {
 
 async function ready(page) {
   await expect(page.locator('.pin')).toHaveCount(5);
+  await expect(loadingPage(page)).toBeHidden();
   await page.getByRole('button', { name: 'EN, English' }).click();
   await mapSettled(page);
   return page;

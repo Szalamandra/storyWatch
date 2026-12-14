@@ -29,6 +29,7 @@ export default function MapView({
   basemapAttempt,
   onSelectStop,
   onBasemapChange,
+  onReady,
   onUnavailable,
 }) {
   const containerRef = useRef(null);
@@ -92,6 +93,7 @@ export default function MapView({
 
   useEffect(() => {
     let current = true;
+    setBasemap('loading');
     loadBasemapStyles().then((styles) => {
       if (current) setBasemap(styles ?? 'schematic');
     });
@@ -105,12 +107,17 @@ export default function MapView({
   }, [basemap, onBasemapChange]);
 
   useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return undefined;
     const tokens = readMapTokens();
     let base = basemap[theme];
     if (basemap === 'loading') base = emptyStyle(tokens);
     if (basemap === 'schematic') base = schematicStyle(tokens);
-    mapRef.current?.setStyle(composeStyle(base, walk.route.geometry, tokens));
-  }, [basemap, theme, walk]);
+    map.setStyle(composeStyle(base, walk.route.geometry, tokens));
+    if (basemap === 'loading') return undefined;
+    map.once('idle', onReady); // everything in view is drawn
+    return () => map.off('idle', onReady);
+  }, [basemap, theme, walk, onReady]);
 
   // Opening a stop remembers the view; closing it brings the view back.
   useEffect(() => {
@@ -166,7 +173,9 @@ function overviewPadding(container, sheet) {
   const padding = { top: PIN_HEIGHT + 40, right: 40, bottom: 56, left: 40 };
   if (matchMedia(WIDE_LAYOUT).matches) padding.left += sheet.offsetWidth;
   else padding.bottom += Math.min(sheet.offsetHeight, container.offsetHeight / 2);
-  return padding;
+  // On a phone held sideways the padding can be as high as the map, and MapLibre then fails.
+  const shrink = Math.min(1, (container.offsetHeight * 0.7) / (padding.top + padding.bottom));
+  return { ...padding, top: padding.top * shrink, bottom: padding.bottom * shrink };
 }
 
 /** Moves the stop to the middle of the part of the map the sheet leaves free. */

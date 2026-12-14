@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
     <title>Storywatch</title>
     <script>
       // Runs before any CSS or app code so the first paint already has the right theme.
@@ -25,6 +25,11 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Here and not in React, so it is on screen before the app code runs. App.jsx hides it. -->
+    <div id="loading" class="loading">
+      <img src="/src/assets/loading.webp" width="840" height="727" alt="Storywatch" />
+      <div class="loading-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

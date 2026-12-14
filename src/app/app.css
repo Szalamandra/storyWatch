@@ -58,6 +58,79 @@ a {
   text-underline-offset: 0.2em;
 }
 
+/* Loading page: above everything, also before the app code has run */
+
+.loading {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: var(--sw-background);
+}
+
+.loading img {
+  width: min(88vw, 460px);
+  height: auto;
+  max-height: 72vh;
+  object-fit: contain;
+}
+
+.loading.is-done {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 300ms,
+    visibility 0s 300ms;
+}
+
+/* Three stops of a walk, lit one after the other */
+.loading-dots {
+  display: flex;
+  gap: 14px;
+}
+
+.loading-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--sw-action);
+  animation: next-stop 1.2s infinite;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loading-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes next-stop {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+  }
+
+  30% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading.is-done {
+    transition: none;
+  }
+
+  .loading-dots span {
+    animation: none;
+  }
+}
+
 /* Shell */
 
 .app {
@@ -70,15 +143,39 @@ a {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: calc(4px + env(safe-area-inset-top)) 8px 4px 20px;
+  padding: calc(4px + env(safe-area-inset-top)) 8px 4px 12px;
   background: var(--sw-surface);
 }
 
 .brand {
+  display: flex;
   flex: 1;
+  align-items: center;
+  gap: 10px;
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+}
+
+.logo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 48px;
+  border-radius: 10px;
+  background: var(--sw-background);
+}
+
+.logo img {
+  height: 42px;
+}
+
+/* No room for both on the narrowest screens. */
+@media (max-width: 345px) {
+  .logo {
+    display: none;
+  }
 }
 
 .language {
