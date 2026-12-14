@@ -4,7 +4,7 @@ import { readBackup, writeBackup } from '../formats/backup.js';
 import { androidFiles } from '../platform/android.js';
 import { loadPreferences } from './preferences.js';
 
-/** A failure only costs the second copy, so it must not disturb what the person was doing. */
+/** Nobody needs to wait for this. A failure only costs the second copy, so it is not shown either. */
 export async function updateSafetyCopy(data) {
   try {
     await androidFiles?.writeSafetyCopy({ text: writeBackup(data, loadPreferences()) });

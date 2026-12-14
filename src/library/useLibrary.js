@@ -22,7 +22,7 @@ export async function openLibrary() {
     if (data.newPreferences) {
       savePreferences(data.newPreferences);
       await store.preferencesApplied();
-      await updateSafetyCopy(data);
+      updateSafetyCopy(data);
     }
     const lost = data.walks.length === 0 ? await findSafetyCopy() : null;
     return { store, data, lost };
@@ -56,11 +56,11 @@ export function useLibrary({ store, data: initial, lost }) {
     async saveImport(plan) {
       await store.saveImport(plan);
       navigator.storage?.persist?.(); // Asks the device not to clear the library when space is low.
-      await updateSafetyCopy(await refresh());
+      updateSafetyCopy(await refresh());
     },
     async deleteWalk(id) {
       await store.deleteWalk(planDelete(data, id));
-      await updateSafetyCopy(await refresh());
+      updateSafetyCopy(await refresh());
     },
     /** Replaces everything and starts the app again, which shows the loading page meanwhile. */
     async restore(backup) {

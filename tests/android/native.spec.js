@@ -147,9 +147,10 @@ test('files: Save as writes a large file that the file picker can open again', a
     document.body.append(input);
   });
   await page.locator('#trial-input').click();
-  await device.tapOnScreen(new RegExp(name.replace('.json', '')));
+  await device.tapOnScreen(new RegExp(`^${name}$`)); // exactly, because an icon beside it previews the file
   await expect.poll(() => page.evaluate(() => window.opened === window.bigText)).toBe(true);
   await page.evaluate(() => document.getElementById('trial-input').remove());
+  device.shell(`rm -f /sdcard/Download/${name}`);
 });
 
 test('files: cancelling Save as saves nothing', async () => {

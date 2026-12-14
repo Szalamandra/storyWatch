@@ -6,6 +6,16 @@ import { splitSentences } from './sentences.js';
 
 const speech = androidSpeech ?? browserSpeech;
 
+/** A phone short of memory may fail to start its speech engine once, so ask twice before giving up. */
+async function findVoices() {
+  for (const wait of [0, 2000]) {
+    await new Promise((resolve) => setTimeout(resolve, wait));
+    const voices = await speech?.voices().catch(() => []);
+    if (voices?.length) return voices;
+  }
+  return [];
+}
+
 /**
  * Reads one text aloud at a time.
  *
@@ -22,10 +32,7 @@ export function useReader(needed) {
   useEffect(() => {
     if (!needed) return undefined;
     let current = true;
-    const load = () => {
-      const found = speech ? speech.voices() : Promise.resolve([]);
-      found.catch(() => []).then((list) => current && setVoices(list));
-    };
+    const load = () => findVoices().then((list) => current && setVoices(list));
     // Someone may come back from installing a voice, and reading may have ended meanwhile.
     const onVisible = async () => {
       if (document.hidden) return;

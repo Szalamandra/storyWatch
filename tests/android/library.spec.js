@@ -56,6 +56,7 @@ test('a broken file is explained, a good one is saved and opens without internet
   await expect(page.getByText('New walk')).toBeVisible();
   device.screenshot('import-preview');
   await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.locator('dialog')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Test walk' })).toBeVisible();
   await page.waitForTimeout(1000);
 
