@@ -1,31 +1,59 @@
+import { pickText } from '../i18n/story.js';
+import { strings } from '../i18n/strings.js';
 import { walkTotals } from '../map/walkMath.js';
 import { CloseIcon, Pictogram } from './icons.jsx';
+import Listen from './Listen.jsx';
+import WalkTag from './WalkTag.jsx';
 
-export function WalkSummary({ walk, text, language, onAbout, onStart }) {
+// `language` is the language of the app, `storyLanguage` the wanted one for the stories.
+
+export function WalkSummary({ walk, text, language, storyLanguage, onAbout, onStart, onStops, onLibrary }) {
   const totals = walkTotals(walk);
+  const title = pickText(walk.title, storyLanguage);
+  const subtitle = walk.subtitle && pickText(walk.subtitle, storyLanguage);
   const distance = new Intl.NumberFormat(language, {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
-  }).format(totals.kilometers);
+  });
 
   return (
     <>
-      <h2 id="panel-title" tabIndex={-1}>
-        {walk.title[language]}
-      </h2>
-      <p className="subtitle">{walk.subtitle[language]}</p>
+      <div className="title-line">
+        <h2 id="panel-title" tabIndex={-1} lang={title.language}>
+          {title.text}
+        </h2>
+        <WalkTag walk={walk} text={text} />
+      </div>
+      {subtitle && (
+        <p className="subtitle" lang={subtitle.language}>
+          {subtitle.text}
+        </p>
+      )}
       <dl className="facts">
-        <Fact label={text.distance} value={`${distance} km`} />
-        <Fact label={text.walking} value={`${totals.walkingMinutes} ${text.minutes}`} />
+        {walk.route && (
+          <>
+            <Fact label={text.distance} value={`${distance.format(totals.kilometers)} km`} />
+            <Fact label={text.walking} value={`${totals.walkingMinutes} ${text.minutes}`} />
+          </>
+        )}
         <Fact label={text.atStops} value={`${totals.visitMinutes} ${text.minutes}`} />
         <Fact label={text.stops} value={totals.stopCount} />
       </dl>
+      {!walk.route && <p className="subtitle">{text.noRoute}</p>}
       <div className="actions">
         <button type="button" className="button" id="about-walk" onClick={onAbout}>
           {text.aboutWalk}
         </button>
         <button type="button" className="button button-primary" onClick={onStart}>
           {text.startWalk}
+        </button>
+      </div>
+      <div className="actions">
+        <button type="button" className="button button-quiet" id="show-stops" onClick={onStops}>
+          {text.showStops}
+        </button>
+        <button type="button" className="button button-quiet" onClick={onLibrary}>
+          {text.myWalks}
         </button>
       </div>
     </>
@@ -42,14 +70,15 @@ function Fact({ label, value }) {
 }
 
 /** A simple preview of being on the walk. It does not navigate. */
-export function WalkProgress({ walk, stopIndex, text, language, onStep, onRead, onAbout, onEnd }) {
+export function WalkProgress({ walk, stopIndex, text, storyLanguage, onStep, onRead, onAbout, onStops, onEnd }) {
   const stop = walk.stops[stopIndex];
+  const story = pickText(stop.story, storyLanguage);
   return (
     <>
       <div aria-live="polite">
         <p className="subtitle">{text.stopOf(stopIndex + 1, walk.stops.length)}</p>
-        <h2 id="panel-title" tabIndex={-1}>
-          {stop.story[language].title}
+        <h2 id="panel-title" tabIndex={-1} lang={story.language}>
+          {story.text.title}
         </h2>
       </div>
       <div className="actions">
@@ -79,6 +108,9 @@ export function WalkProgress({ walk, stopIndex, text, language, onStep, onRead, 
         <button type="button" className="button button-quiet" id="about-walk" onClick={onAbout}>
           {text.aboutWalk}
         </button>
+        <button type="button" className="button button-quiet" id="show-stops" onClick={onStops}>
+          {text.showStops}
+        </button>
         <button type="button" className="button button-quiet" onClick={onEnd}>
           {text.endWalk}
         </button>
@@ -87,8 +119,9 @@ export function WalkProgress({ walk, stopIndex, text, language, onStep, onRead, 
   );
 }
 
-export function StopDetail({ stop, number, text, language, onClose }) {
-  const story = stop.story[language];
+export function StopDetail({ stop, number, illustrative, text, language, storyLanguage, reader, onClose }) {
+  const story = pickText(stop.story, storyLanguage);
+  const spoken = strings[story.language]; // headings in the language of the story, for its voice
   return (
     <>
       <div className="panel-top">
@@ -97,8 +130,8 @@ export function StopDetail({ stop, number, text, language, onClose }) {
           <span className="arch-number">{number}</span>
         </span>
         <div className="panel-heading">
-          <h2 id="panel-title" tabIndex={-1}>
-            {story.title}
+          <h2 id="panel-title" tabIndex={-1} lang={story.language}>
+            {story.text.title}
           </h2>
           <p className="subtitle">
             {text.stop(number)}, {text.category[stop.category].toLocaleLowerCase(language)}
@@ -106,31 +139,107 @@ export function StopDetail({ stop, number, text, language, onClose }) {
         </div>
         <CloseButton text={text} onClose={onClose} />
       </div>
-      <Passage heading={text.whatToLookFor} body={story.whatToLookFor} />
-      <Passage heading={text.whyItMatters} body={story.whyItMatters} />
+      {!illustrative && stop.reviewStatus === 'draft' && <p className="message">{text.draftNotice}</p>}
+      <OnlyIn story={story} wanted={storyLanguage} text={text} />
+      <Listen
+        key={`${stop.id}-${story.language}`}
+        reader={reader}
+        title={story.text.title}
+        language={story.language}
+        parts={[
+          story.text.title,
+          spoken.whatToLookFor,
+          story.text.whatToLookFor,
+          spoken.whyItMatters,
+          story.text.whyItMatters,
+        ]}
+        text={text}
+      />
+      <Passage heading={text.whatToLookFor} body={story.text.whatToLookFor} language={story.language} />
+      <Passage heading={text.whyItMatters} body={story.text.whyItMatters} language={story.language} />
       <Sources sources={stop.sources} text={text} />
     </>
   );
 }
 
-export function Overview({ walk, text, language, onClose }) {
-  const story = walk.overview.text[language];
+export function Overview({ walk, text, storyLanguage, reader, onClose }) {
+  const story = pickText(walk.overview.text, storyLanguage);
+  const spoken = strings[story.language];
+  const title = pickText(walk.title, storyLanguage);
   return (
     <>
-      <div className="panel-top">
-        <div className="panel-heading">
-          <h2 id="panel-title" tabIndex={-1}>
-            {text.aboutWalk}
-          </h2>
-          <p className="subtitle">{walk.title[language]}</p>
-        </div>
-        <CloseButton text={text} onClose={onClose} />
-      </div>
-      <Passage heading={text.connection} body={story.connection} />
-      <Passage heading={text.styles} body={story.styles} />
-      <Passage heading={text.people} body={story.people} />
+      <PanelTop title={text.aboutWalk} text={text} onClose={onClose}>
+        <p className="subtitle" lang={title.language}>
+          {title.text}
+        </p>
+      </PanelTop>
+      <OnlyIn story={story} wanted={storyLanguage} text={text} />
+      <Listen
+        key={`${walk.id}-${story.language}`}
+        reader={reader}
+        title={title.text}
+        language={story.language}
+        parts={[
+          spoken.connection,
+          story.text.connection,
+          spoken.styles,
+          story.text.styles,
+          spoken.people,
+          story.text.people,
+        ]}
+        text={text}
+      />
+      <Passage heading={text.connection} body={story.text.connection} language={story.language} />
+      <Passage heading={text.styles} body={story.text.styles} language={story.language} />
+      <Passage heading={text.people} body={story.text.people} language={story.language} />
       <Sources sources={walk.overview.sources} text={text} />
     </>
+  );
+}
+
+/** The same stops as on the map, for anyone who prefers a list. */
+export function StopList({ walk, text, storyLanguage, onSelect, onClose }) {
+  return (
+    <>
+      <PanelTop title={text.stopsTitle} text={text} onClose={onClose} />
+      <ol className="rows">
+        {walk.stops.map((stop, index) => {
+          const story = pickText(stop.story, storyLanguage);
+          return (
+            <li key={stop.id}>
+              <button type="button" className="row-main row-stop" onClick={() => onSelect(stop.id)}>
+                <span className="arch" aria-hidden="true">
+                  <Pictogram category={stop.category} />
+                  <span className="arch-number">{index + 1}</span>
+                </span>
+                <span>
+                  <span className="row-title" lang={story.language}>
+                    {story.text.title}
+                  </span>
+                  <span className="row-detail">
+                    {text.category[stop.category]}, {stop.visitMinutes} {text.minutes}
+                  </span>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </>
+  );
+}
+
+function PanelTop({ title, text, onClose, children }) {
+  return (
+    <div className="panel-top">
+      <div className="panel-heading">
+        <h2 id="panel-title" tabIndex={-1}>
+          {title}
+        </h2>
+        {children}
+      </div>
+      <CloseButton text={text} onClose={onClose} />
+    </div>
   );
 }
 
@@ -142,23 +251,29 @@ function CloseButton({ text, onClose }) {
   );
 }
 
-function Passage({ heading, body }) {
+/** Says so when the text is not in the language that was asked for. */
+function OnlyIn({ story, wanted, text }) {
+  return story.language === wanted ? null : <p className="message">{text.onlyIn[story.language]}</p>;
+}
+
+function Passage({ heading, body, language }) {
   return (
     <section className="passage">
       <h3>{heading}</h3>
-      <p>{body}</p>
+      <p lang={language}>{body}</p>
     </section>
   );
 }
 
 function Sources({ sources, text }) {
+  if (!sources.length) return null;
   return (
     <section className="passage">
       <h3>{text.sources}</h3>
       <ul className="sources">
         {sources.map((source) => (
           <li key={source.id}>
-            <a href={source.url} target="_blank" rel="noreferrer" hrefLang={source.language}>
+            <a href={source.url} target="_blank" rel="noreferrer" hrefLang={source.language} lang={source.language}>
               {source.title}
             </a>
           </li>

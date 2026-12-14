@@ -6,28 +6,34 @@ import StopPin from '../components/StopPin.jsx';
 import { readMapTokens } from '../theme/appearance.js';
 import { loadBasemapStyles, TILE_SOURCE } from './basemap.js';
 import { composeStyle } from './composeStyle.js';
+import { addLocationMarker } from './locationMarker.js';
 import { emptyStyle, schematicStyle } from './schematicStyle.js';
 import { walkBounds } from './walkMath.js';
 
 setWorkerUrl(workerUrl);
 
 const STOP_ZOOM = 16.5;
+const FOLLOW_ZOOM = 15.5;
+const CLOSEST_OVERVIEW = 17; // for a walk with one stop, or stops side by side
 const PIN_HEIGHT = 56;
 const WIDE_LAYOUT = '(min-width: 800px)'; // matches app.css
 
 /**
- * Owns the single MapLibre instance. It is created once and stays mounted; theme, stop and
- * panel changes are applied to it and never recreate it.
+ * Owns the single MapLibre instance. It is created once and stays mounted; changes of theme,
+ * walk, stop and panel are applied to it and never recreate it.
  */
 export default function MapView({
   walk,
   theme,
   text,
-  language,
+  storyLanguage,
   highlightedStopId,
+  position,
+  follow,
   sheetRef,
   basemapAttempt,
   onSelectStop,
+  onUserMove,
   onBasemapChange,
   onReady,
   onUnavailable,
@@ -35,7 +41,9 @@ export default function MapView({
   const containerRef = useRef(null);
   const mapRef = useRef(null);
   const cameraBeforeStop = useRef(null);
-  const [pinHosts, setPinHosts] = useState([]);
+  const walkInView = useRef(null);
+  const showLocation = useRef(null);
+  const [pins, setPins] = useState([]); // { stop, host }
   // 'loading', 'schematic', or { dark, light } street map styles
   const [basemap, setBasemap] = useState('loading');
 
@@ -45,9 +53,12 @@ export default function MapView({
       const tokens = readMapTokens();
       map = new MapLibreMap({
         container: containerRef.current,
-        style: composeStyle(emptyStyle(tokens), walk.route.geometry, tokens),
+        style: composeStyle(emptyStyle(tokens), walk.route?.geometry, tokens),
         bounds: walkBounds(walk),
-        fitBoundsOptions: { padding: overviewPadding(containerRef.current, sheetRef.current) },
+        fitBoundsOptions: {
+          padding: overviewPadding(containerRef.current, sheetRef.current),
+          maxZoom: CLOSEST_OVERVIEW,
+        },
         maxZoom: 19,
         dragRotate: false,
         touchPitch: false,
@@ -62,16 +73,10 @@ export default function MapView({
     // Top right, because the sheet covers the usual bottom corner.
     map.addControl(new AttributionControl({ compact: true }), 'top-right');
     mapRef.current = map;
+    walkInView.current = walk;
+    showLocation.current = addLocationMarker(map);
+    map.on('dragstart', onUserMove);
     if (import.meta.env.DEV || import.meta.env.VITE_EXPOSE_MAP) window.__storywatchMap = map;
-
-    setPinHosts(
-      walk.stops.map((stop) => {
-        const element = document.createElement('div');
-        element.setAttribute('role', 'none'); // the button inside carries the meaning
-        new Marker({ element, anchor: 'bottom' }).setLngLat(stop.location.coordinates).addTo(map);
-        return element;
-      }),
-    );
 
     // The style can load while its tiles do not. Without a single tile there is no street map.
     let hasTiles = false;
@@ -86,10 +91,37 @@ export default function MapView({
     return () => {
       map.remove();
       mapRef.current = null;
-      setPinHosts([]);
     };
-    // Created once on purpose: the walk does not change while the map is mounted.
+    // Created once on purpose. The effects below apply every later change.
   }, []);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return undefined;
+    const placed = walk.stops.map((stop) => {
+      const host = document.createElement('div');
+      host.setAttribute('role', 'none'); // the button inside carries the meaning
+      const marker = new Marker({ element: host, anchor: 'bottom' });
+      marker.setLngLat(stop.location.coordinates).addTo(map);
+      return { stop, host, marker };
+    });
+    setPins(placed);
+    return () => placed.forEach(({ marker }) => marker.remove());
+  }, [walk]);
+
+  // Another walk: show all of it, and forget the view that belonged to the last one.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || walkInView.current === walk) return;
+    walkInView.current = walk;
+    cameraBeforeStop.current = null;
+    map.fitBounds(walkBounds(walk), {
+      padding: overviewPadding(containerRef.current, sheetRef.current),
+      maxZoom: CLOSEST_OVERVIEW,
+      linear: true,
+      animate: motionAllowed(),
+    });
+  }, [walk, sheetRef]);
 
   useEffect(() => {
     let current = true;
@@ -113,7 +145,7 @@ export default function MapView({
     let base = basemap[theme];
     if (basemap === 'loading') base = emptyStyle(tokens);
     if (basemap === 'schematic') base = schematicStyle(tokens);
-    map.setStyle(composeStyle(base, walk.route.geometry, tokens));
+    map.setStyle(composeStyle(base, walk.route?.geometry, tokens));
     if (basemap === 'loading') return undefined;
     map.once('idle', onReady); // everything in view is drawn
     return () => map.off('idle', onReady);
@@ -123,7 +155,7 @@ export default function MapView({
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
-    const animate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const animate = motionAllowed();
 
     if (!highlightedStopId) {
       if (cameraBeforeStop.current) map.easeTo({ ...cameraBeforeStop.current, animate });
@@ -142,35 +174,48 @@ export default function MapView({
 
   // The selected pin is drawn above its neighbours.
   useEffect(() => {
-    pinHosts.forEach((host, index) => {
-      host.style.zIndex = walk.stops[index].id === highlightedStopId ? '1' : '';
+    for (const { stop, host } of pins) host.style.zIndex = stop.id === highlightedStopId ? '1' : '';
+  }, [highlightedStopId, pins]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    showLocation.current(position);
+    if (!position || !follow) return;
+    map.easeTo({
+      center: [position.lng, position.lat],
+      zoom: Math.max(map.getZoom(), FOLLOW_ZOOM),
+      offset: clearAreaOffset(sheetRef.current),
+      animate: motionAllowed(),
     });
-  }, [highlightedStopId, pinHosts, walk]);
+  }, [position, follow, sheetRef]);
 
   return (
     <>
       <div ref={containerRef} className="map" />
-      {pinHosts.map((host, index) =>
+      {pins.map(({ stop, host }, index) =>
         createPortal(
           <StopPin
-            stop={walk.stops[index]}
+            stop={stop}
             number={index + 1}
-            selected={walk.stops[index].id === highlightedStopId}
+            selected={stop.id === highlightedStopId}
             text={text}
-            language={language}
+            storyLanguage={storyLanguage}
             onSelect={onSelectStop}
           />,
           host,
-          walk.stops[index].id,
+          stop.id,
         ),
       )}
     </>
   );
 }
 
+const motionAllowed = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 function overviewPadding(container, sheet) {
-  // Pins stand above their point, so the top needs extra room.
-  const padding = { top: PIN_HEIGHT + 40, right: 40, bottom: 56, left: 40 };
+  // Pins stand above their point, and the map credit can take two lines, so the top needs extra room.
+  const padding = { top: PIN_HEIGHT + 60, right: 40, bottom: 72, left: 40 };
   if (matchMedia(WIDE_LAYOUT).matches) padding.left += sheet.offsetWidth;
   else padding.bottom += Math.min(sheet.offsetHeight, container.offsetHeight / 2);
   // On a phone held sideways the padding can be as high as the map, and MapLibre then fails.

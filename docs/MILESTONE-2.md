@@ -2,7 +2,7 @@
 
 How Milestone 2 is built. The whole project is in [PLAN.md](PLAN.md); where the two differ, this file is newer.
 
-> **Status, 2026-12-14:** M2a is done and checked on the emulator (Android 17, WebView 145): all 13 device tests pass, and the screenshots were looked at. It waits for the user to try it. M2b, M2c and M2d have not started. Nothing has been checked on a real phone.
+> **Status, 2026-12-14:** All four parts are built and checked in a desktop browser and on the emulator (Android 17). Nothing has been checked on a real phone yet: see [Phone checklist](#phone-checklist). The first real walk is a draft and waits for the user's review.
 
 **Learned on the emulator**
 - The WebView follows the phone's dark and light setting by itself. No native code is needed for it.
@@ -10,7 +10,10 @@ How Milestone 2 is built. The whole project is in [PLAN.md](PLAN.md); where the 
 - A setting changed within seconds of a power cut can be lost. A normal restart, or a power cut a minute later, keeps it.
 - On this PC the emulator's WebView rejects some connections to the map server because of the certificate, most likely Avast's HTTPS scanning. The app then shows the schematic map, and `Load street map` works.
 
-**Decisions:** app ID `szalamandra.storywatch`; tests on the emulator only for now; a pause after M2a.
+- The same certificate problem blocks the online Hungarian voice and voice downloads there. **Hungarian has never been heard from this app**; it needs a real phone.
+- Sound in the background works on Android 17 with a foreground service, also in its strictest test mode (`cmd audio set-enable-hardening throw`), although the voice belongs to another app.
+
+**Decisions:** app ID `szalamandra.storywatch`; tests on the emulator, the user checks on a phone later; reading goes on with the screen off and in other apps until another app makes sound.
 
 ## M2a: Android app
 
@@ -50,52 +53,88 @@ How Milestone 2 is built. The whole project is in [PLAN.md](PLAN.md); where the 
 
 ## M2b: Import and library
 
-**Packages:** `zod`, `idb`, dev `fake-indexeddb`. Location uses the browser's own API; Capacitor already connects it to Android's permission, so no plugin.
+**Packages:** `zod`, `idb`, dev `fake-indexeddb`.
 
-| Area | Work |
+| Where | What |
 |---|---|
-| `src/formats/walk.js` | Zod schema for the contract in `docs/PLAN.md` section 4. Errors name the stop, language and field in both languages. Detects swapped coordinates. Unknown fields warn; newer versions are rejected |
-| `scripts/check-walk.js` | `npm run check-walk file.json`, also used by the `draft-walk` skill. Writes the JSON Schema to `docs/` |
-| `src/library/` | `libraryStore`: IndexedDB stores `stops`, `walks`, `meta`. Shared stops stored once, imported text (`base`) apart from local edits (`overrides`) |
-| Import | Choose file → errors or preview (stops, languages, sources, new/update/identical, possible duplicates) → Save or Save as copy. Nothing is stored before Save |
-| Library | Panel with your walks and the sample walk (always labelled as sample). Open and delete |
-| Stops and stories | Stop list panel; story language setting (same as app, English, Hungarian); labelled fallback for a missing translation |
-| Location | Button asks for permission on first tap; dot with accuracy ring; recenter; stops when the app is in the background. Position is never stored or sent by the app |
+| `src/formats/walk.js` | The walk format. Errors name the stop, language and field; swapped coordinates have their own message. Unknown fields warn, newer versions are refused |
+| `npm run check-walk <file>` | The same check without the app. With `-- --schema` it writes `docs/walk.schema.json` |
+| `src/library/libraryStore.js` | IndexedDB: `stops`, `walks`, `meta`. A shared stop is stored once. Imported text (`base`) is apart from local edits (`overrides`) |
+| `src/library/importPlan.js` | Works out what an import would change. The preview shows this plan and `Save` stores it, so they cannot differ |
+| `src/components/Library.jsx`, `Import.jsx` | My walks; errors or preview; `Save`, `Update` or `Save as copy`. Nothing is stored before that |
+| `src/i18n/story.js` | Language of the stories, apart from the app's. A missing translation shows the other language and says so |
+| `src/map/useLocation.js`, `locationMarker.js` | Asks on the first tap. The position is never stored or sent by the app, and GPS rests while the app is in the background |
 
-**Existing code to change**
-- `src/map/MapView.jsx` assumes one fixed walk. Pins, route and view must change with the walk while the single map stays mounted.
-- `composeStyle()` (`src/map/composeStyle.js`), `walkTotals()` and `walkBounds()` (`src/map/walkMath.js`) must accept a walk without route geometry: no line, no distance.
-- `walkReducer` (`src/app/walkState.js`) gains the new panels. `App.jsx` takes the walk from the library instead of importing the sample.
-- The location dot is a marker like the pins, not a map layer, so theme switches cannot drop it.
+**Worth knowing**
+- The map moves when it gets another walk object, so an unchanged walk must stay the same object (`withOpenWalk` in `useLibrary.js`).
+- MapLibre's own location button switches itself off after one refusal and has no Hungarian, so the app has a small one. The dot is a marker, not a layer, so theme switches cannot drop it.
+- Deleting a walk also deletes the stops no other walk uses.
 
-**Moved later, because nothing would use it yet**
-- The `Add to my suggestions` tick goes to M3 with the planner. The field is stored now so backups do not change.
-- The screen for conflicting local edits waits for an editor. The rule itself (a reimport keeps your edits) is built and tested now.
+**Left for M3:** the `Add to my suggestions` tick (the field is already stored), merging possible duplicates, and the screen for conflicting local edits. The rule that a reimport keeps your edits is built and tested.
 
-**Done when:** a broken file lists its errors and saves nothing; two walks share one stop; a local edit survives reimport; denied location leaves the walk usable; the library survives an app restart and works in airplane mode.
+**First real walk:** `content/drafts/kv-tunnel-to-vermezo.json`, from the Tunnel to Vérmező, 4 stops, all `draft`. It is not built into the app; import it.
 
 ---
 
 ## M2c: Listen
 
-- `src/speech/`: split text into sentences, choose a voice, play and stop. In the desktop browser it uses the browser's own speech.
-- Voice choice: language of the **text shown**, installed offline voice first, online voice second and labelled. Never an English voice for Hungarian text.
-- No suitable voice: Listen is disabled, says why, and offers to install voices.
-- Button on stops and on `About this walk`. Stops on closing, changing stop or language, and leaving the app. Continues through a theme change.
+| Where | What |
+|---|---|
+| `src/speech/` | Splits text into sentences, chooses the voice, starts and stops. `browserSpeech.js` is the desktop version |
+| `SpeechPlugin.java` | Voices, reading, audio focus. Another app's sound or a call ends reading; a short notification sound does not |
+| `ReadingService.java` | The foreground service that Android requires for sound in the background, and its notification with `Stop`. Runs only while reading |
 
-**Done when:** unit tests cover voice choice and splitting; on the emulator both languages speak, also in airplane mode once the Hungarian voice is downloaded; without that voice the explanation appears.
+- The voice matches the language of the **text shown**: installed first, then online and labelled. Never an English voice for Hungarian. Without a voice, Listen is off and says why. `Install voices` appears whenever no installed voice fits.
+- All sentences go to Android at once, so reading does not need the web page.
+- Reading ends on Stop, on closing the card, and on changing stop, walk or story language. A theme change does not end it.
 
 ---
 
 ## M2d: Backup and restore
 
-- `src/formats/backup.js`: the format in `docs/PLAN.md` section 5, reusing the walk schema, with migrations by version and a saved example file for each version.
-- Settings gets **Data and backups**: export (Save as) and restore (choose → check → preview with date and counts → confirm → replace).
-- Restore replaces everything in one database transaction. Restored preferences are stored in that transaction and applied after it, so a crash in between cannot lose them.
-- After each library change the app updates its private safety copy. If the library is unexpectedly empty at start, it offers to recover from it.
-- The share-sheet fallback is dropped: Android always has the Save as dialog. iOS will need it later.
+| Where | What |
+|---|---|
+| `src/formats/backup.js` | The format in `docs/PLAN.md` section 5. Also checks that every stop of a walk is there and that the counts match |
+| `libraryStore.restore()` | Replaces everything in one transaction. Then the app starts again, behind the loading page |
+| `src/library/safetyCopy.js` | A private second copy, updated after every change. If the library is empty at start but the copy has walks, the app offers them |
+| `src/components/Backup.jsx` | `Data and backups` in Settings |
 
-**Done when:** export → uninstall → install → restore → restart in airplane mode brings back shared stops, edits, route, both languages and preferences; a corrupt, newer or inconsistent file, or a failure midway, changes nothing; overwriting a longer backup with a shorter one gives a valid file.
+- Preferences live in `localStorage`, outside the transaction. So they are stored with the library as `newPreferences` and applied at the next start. A crash in between cannot lose them.
+- Deleting all walks yourself empties the safety copy too, so the app does not offer them then.
+- The safety copy goes when the app is uninstalled. Only an exported backup survives that.
+- Before changing the format, read the skill `change-backup-format`. `tests/fixtures/backup-v1.json` must always restore.
+
+---
+
+## Phone checklist
+
+**Put the app on the phone**
+1. On the phone: Settings → About phone → tap `Build number` seven times. Then Settings → Developer options → switch on `USB debugging`. Names differ a little between makers.
+2. Close the emulator. Connect the phone by USB and accept the question on its screen.
+3. In a VS Code terminal run `npm run android`. Running it again later updates the app and keeps your walks. Uninstalling deletes them.
+4. Copy `content/drafts/kv-tunnel-to-vermezo.json` to the phone's `Download` folder. In the app: `My walks` → `Import a walk`.
+
+`npm run test:android` erases the app's data. It refuses to run while a real phone is connected.
+
+**At home**
+- [ ] The map appears, and text and buttons are a good size
+- [ ] English is read aloud, also in airplane mode
+- [ ] Hungarian is read aloud. If Listen mentions an online voice, use `Install voices` and try again in airplane mode
+- [ ] Reading goes on with the screen off and in another app. It stops for a video and a phone call, but not for a short message sound
+- [ ] Export a backup to a USB drive or a cloud folder. Uninstall, install, restore, disconnect the drive, restart
+
+**Outside**
+- [ ] Map, pins and route are readable in sunlight and after dark
+- [ ] Buttons are easy to tap while walking
+- [ ] The location dot is in the right place, and battery use is acceptable
+- [ ] Reading goes on for several minutes with the phone in a pocket
+
+**Facts to check along the draft walk**
+- [ ] Stop 1: where to stand safely to see the tunnel's west gate
+- [ ] Stop 2: the Déryné statue stands in Horváth-kert
+- [ ] Stop 3: the church and its tower look as described
+- [ ] Stop 4: the place to stop at Vérmező, and what can be seen from there
+- [ ] Sources disagree on: the church's enlargement (1940, 1943 or 1944), the tunnel's opening year (1856 or 1857), the start of the Budai Színkör (1842 or 1843)
 
 ---
 
@@ -103,11 +142,7 @@ How Milestone 2 is built. The whole project is in [PLAN.md](PLAN.md); where the 
 
 Each part ends with `npm test`, `npm run test:e2e`, `npm run build`, the `verify-app` skill, `npm run test:android`, and a look at the screenshots. Location is faked with `adb emu geo fix`, offline with airplane mode.
 
-**The emulator cannot prove these. They stay open until a real phone is used:**
-- Legibility in daylight and after dark, and touch feel
-- The voices installed on your phone, and GPS while walking
-- Backup to a USB drive (the emulator's SD card stands in)
-- Older Android versions; this emulator runs only the newest
+**The emulator cannot prove** daylight legibility, touch feel, the voices on your phone, GPS while walking, USB drives, or older Android versions. They are on the phone checklist.
 
 **Risks**
 
@@ -115,6 +150,7 @@ Each part ends with `npm test`, `npm run test:e2e`, `npm run build`, the `verify
 |---|---|
 | Emulator too slow with 8 GB | Free memory first; otherwise phone over USB |
 | Map fails in the emulator's WebView | Try the emulator's other graphics modes, then judge on a phone before changing code |
-| Google Play may require its new location button for apps targeting Android 17 | Check before a store release, not now |
+| Some phone makers stop apps in the background | Only the phone can show it; on the checklist |
+| Google Play asks for reasons for location and background sound, and may require its new location button for apps targeting Android 17 | Check before a store release, not now |
 
 **Sources:** [Emulator acceleration](https://developer.android.com/studio/run/emulator-acceleration) · [Capacitor 9](https://capacitorjs.com/docs/updating/9-0) · [System bars](https://capacitorjs.com/docs/apis/system-bars) · [App plugin](https://capacitorjs.com/docs/apis/app) · [Android speech](https://developer.android.com/reference/android/speech/tts/TextToSpeech) · [Community speech plugin issues](https://github.com/capacitor-community/text-to-speech/issues) · [Capgo speech](https://github.com/Cap-go/capacitor-speech-synthesis) · [Capacitor storage](https://capacitorjs.com/docs/guides/storage)

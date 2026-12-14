@@ -1,0 +1,578 @@
+{
+  "format": "storywatch.walk",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "walk": {
+    "id": "kv-tunnel-to-vermezo",
+    "title": {
+      "en": "From the Tunnel to Vérmező",
+      "hu": "Az Alagúttól a Vérmezőig"
+    },
+    "subtitle": {
+      "en": "A short walk through Krisztinaváros",
+      "hu": "Rövid séta a Krisztinavárosban"
+    },
+    "shape": "point-to-point",
+    "overview": {
+      "origin": "authored",
+      "text": {
+        "en": {
+          "connection": "Krisztinaváros lies just west of Castle Hill. It was founded in 1769 and named after Archduchess Maria Christina. This walk begins at the tunnel that joined it to the Chain Bridge in the 1850s, crosses a park that once had a theatre, stops at the parish church and ends at Vérmező.",
+          "styles": "The parish church is late Baroque, in the restrained variety called Zopfstil. The western gate of the tunnel was once Romantic in style. It was destroyed in the war, and the stone gate you see today dates from 1949.",
+          "people": "István Széchenyi proposed the tunnel and was married in the parish church in 1836. The physician Ignác Semmelweis was married there in 1857, and the physicist Loránd Eötvös was baptised there in 1848."
+        },
+        "hu": {
+          "connection": "A Krisztinaváros közvetlenül a Várhegy nyugati oldalán fekszik. 1769-ben alapították, és Mária Krisztina főhercegnőről kapta a nevét. A séta az Alagútnál indul, amely az 1850-es években kötötte össze a városrészt a Lánchíddal. Innen egy parkon át, ahol egykor színház állt, a plébániatemplomhoz, majd a Vérmezőhöz vezet.",
+          "styles": "A plébániatemplom a késő barokk visszafogott változatában, copf stílusban épült. Az Alagút nyugati kapuja eredetileg romantikus stílusú volt. A háborúban elpusztult, a ma látható kőkapu 1949-ből való.",
+          "people": "Az Alagút megépítését Széchenyi István vetette fel, aki 1836-ban a plébániatemplomban kötött házasságot. Itt esküdött 1857-ben Semmelweis Ignác, és itt keresztelték meg 1848-ban Eötvös Lorándot."
+        }
+      },
+      "sources": [
+        {
+          "id": "o1",
+          "title": "Krisztinaváros (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/Krisztinav%C3%A1ros",
+          "language": "hu",
+          "accessedOn": "2026-12-14",
+          "supports": [
+            "connection"
+          ]
+        },
+        {
+          "id": "o2",
+          "title": "Krisztinaváros (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Krisztinav%C3%A1ros",
+          "language": "en",
+          "accessedOn": "2026-12-14",
+          "supports": [
+            "connection"
+          ]
+        },
+        {
+          "id": "o3",
+          "title": "Budai Váralagút (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/Budai_V%C3%A1ralag%C3%BAt",
+          "language": "hu",
+          "accessedOn": "2026-12-14",
+          "supports": [
+            "connection",
+            "styles",
+            "people"
+          ]
+        },
+        {
+          "id": "o4",
+          "title": "Krisztinavárosi Havas Boldogasszony-plébániatemplom (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/Krisztinav%C3%A1rosi_Havas_Boldogasszony-pl%C3%A9b%C3%A1niatemplom",
+          "language": "hu",
+          "accessedOn": "2026-12-14",
+          "supports": [
+            "styles",
+            "people"
+          ]
+        },
+        {
+          "id": "o5",
+          "title": "Church of Our Lady of the Snows (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Church_of_Our_Lady_of_the_Snows_(Krisztinav%C3%A1ros)",
+          "language": "en",
+          "accessedOn": "2026-12-14",
+          "supports": [
+            "styles",
+            "people"
+          ]
+        }
+      ]
+    },
+    "route": {
+      "origin": "authored",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            19.03506,
+            47.497314
+          ],
+          [
+            19.034848,
+            47.497272
+          ],
+          [
+            19.034365,
+            47.497176
+          ],
+          [
+            19.034171,
+            47.497137
+          ],
+          [
+            19.034075,
+            47.497118
+          ],
+          [
+            19.034107,
+            47.497082
+          ],
+          [
+            19.034151,
+            47.497032
+          ],
+          [
+            19.034038,
+            47.497003
+          ],
+          [
+            19.033919,
+            47.496975
+          ],
+          [
+            19.033974,
+            47.496923
+          ],
+          [
+            19.033974,
+            47.496758
+          ],
+          [
+            19.034068,
+            47.496714
+          ],
+          [
+            19.034438,
+            47.496442
+          ],
+          [
+            19.034357,
+            47.496393
+          ],
+          [
+            19.034261,
+            47.496312
+          ],
+          [
+            19.034189,
+            47.496227
+          ],
+          [
+            19.033942,
+            47.496341
+          ],
+          [
+            19.033861,
+            47.496404
+          ],
+          [
+            19.033774,
+            47.496432
+          ],
+          [
+            19.033743,
+            47.496466
+          ],
+          [
+            19.03375,
+            47.496529
+          ],
+          [
+            19.033729,
+            47.496546
+          ],
+          [
+            19.033696,
+            47.496556
+          ],
+          [
+            19.03348,
+            47.496573
+          ],
+          [
+            19.033435,
+            47.496577
+          ],
+          [
+            19.033304,
+            47.496559
+          ],
+          [
+            19.033285,
+            47.496531
+          ],
+          [
+            19.033223,
+            47.496495
+          ],
+          [
+            19.033105,
+            47.496561
+          ],
+          [
+            19.032929,
+            47.496658
+          ],
+          [
+            19.032861,
+            47.496695
+          ],
+          [
+            19.032831,
+            47.49667
+          ],
+          [
+            19.032807,
+            47.496651
+          ],
+          [
+            19.032789,
+            47.496635
+          ],
+          [
+            19.032762,
+            47.496614
+          ],
+          [
+            19.032742,
+            47.496597
+          ],
+          [
+            19.032702,
+            47.496564
+          ],
+          [
+            19.032389,
+            47.496724
+          ],
+          [
+            19.032329,
+            47.496741
+          ],
+          [
+            19.032266,
+            47.496733
+          ],
+          [
+            19.032194,
+            47.496768
+          ],
+          [
+            19.032118,
+            47.496808
+          ],
+          [
+            19.031949,
+            47.49683
+          ],
+          [
+            19.031884,
+            47.496838
+          ],
+          [
+            19.031883,
+            47.496864
+          ],
+          [
+            19.03187,
+            47.496883
+          ],
+          [
+            19.03185,
+            47.4969
+          ],
+          [
+            19.03175,
+            47.496939
+          ],
+          [
+            19.031663,
+            47.496866
+          ],
+          [
+            19.03175,
+            47.496939
+          ],
+          [
+            19.03185,
+            47.4969
+          ],
+          [
+            19.03187,
+            47.496883
+          ],
+          [
+            19.031883,
+            47.496864
+          ],
+          [
+            19.031884,
+            47.496838
+          ],
+          [
+            19.031949,
+            47.49683
+          ],
+          [
+            19.032118,
+            47.496808
+          ],
+          [
+            19.032145,
+            47.496841
+          ],
+          [
+            19.032165,
+            47.496867
+          ],
+          [
+            19.032172,
+            47.496877
+          ],
+          [
+            19.032192,
+            47.496902
+          ],
+          [
+            19.032209,
+            47.496923
+          ],
+          [
+            19.031747,
+            47.497103
+          ],
+          [
+            19.032011,
+            47.497315
+          ],
+          [
+            19.032236,
+            47.497496
+          ],
+          [
+            19.032277,
+            47.497528
+          ],
+          [
+            19.032712,
+            47.497876
+          ],
+          [
+            19.032621,
+            47.497953
+          ],
+          [
+            19.032689,
+            47.497995
+          ],
+          [
+            19.032772,
+            47.498048
+          ],
+          [
+            19.032739,
+            47.498073
+          ],
+          [
+            19.031345,
+            47.499094
+          ],
+          [
+            19.031283,
+            47.499141
+          ],
+          [
+            19.031201,
+            47.499205
+          ],
+          [
+            19.031148,
+            47.499247
+          ],
+          [
+            19.031067,
+            47.499299
+          ],
+          [
+            19.030072,
+            47.500018
+          ],
+          [
+            19.029703,
+            47.500302
+          ]
+        ]
+      }
+    },
+    "stops": [
+      {
+        "id": "kv-tunnel-west-gate",
+        "category": "public",
+        "location": {
+          "type": "Point",
+          "coordinates": [
+            19.03506,
+            47.497314
+          ]
+        },
+        "visitMinutes": 5,
+        "reviewStatus": "draft",
+        "story": {
+          "en": {
+            "title": "The western gate of the Tunnel",
+            "whatToLookFor": "Look at the gate at the Krisztinaváros end of the tunnel. It is built of cut stone blocks, and there is a terrace on top of it.",
+            "whyItMatters": "István Széchenyi proposed a tunnel under Castle Hill. Work began in 1853 to plans by Adam Clark. People on foot could pass from March 1856, and vehicles from 30 April 1857. The first gate on this side, designed by Lajos Frey in the Romantic style, was destroyed in the war. This one was built in 1949 to plans by Ágost Benkhard."
+          },
+          "hu": {
+            "title": "Az Alagút nyugati kapuja",
+            "whatToLookFor": "Nézd meg a kaput az Alagút krisztinavárosi végén. Faragott kőtömbökből, kváderkövekből épült, a tetején terasz van.",
+            "whyItMatters": "A Várhegy alatti alagút ötletét Széchenyi István vetette fel. Az építkezés 1853-ban kezdődött, Clark Ádám tervei szerint. Gyalogosok 1856 márciusától, kocsik 1857. április 30-tól használhatták. Az első, romantikus stílusú nyugati kaput Frey Lajos tervezte, és a háborúban elpusztult. A mostani 1949-ben épült, Benkhard Ágost tervei alapján."
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "title": "Budai Váralagút (Wikipédia)",
+            "url": "https://hu.wikipedia.org/wiki/Budai_V%C3%A1ralag%C3%BAt",
+            "language": "hu",
+            "accessedOn": "2026-12-14",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kv-horvath-kert",
+        "category": "square",
+        "location": {
+          "type": "Point",
+          "coordinates": [
+            19.034261,
+            47.496312
+          ]
+        },
+        "visitMinutes": 6,
+        "reviewStatus": "draft",
+        "story": {
+          "en": {
+            "title": "Horváth-kert and the lost theatre",
+            "whatToLookFor": "Find the statue of Déryné. It is a copy from 2010 by Botond Polgár. Miklós Ligeti made the original in 1935, and it was destroyed during the siege.",
+            "whyItMatters": "The statue recalls the summer theatre that stood in the north-western corner of this park, the Budai Színkör. German touring companies played there from 1843. The building was pulled down in 1937. The town of Buda had bought the garden in 1862 and turned it into a public park."
+          },
+          "hu": {
+            "title": "A Horváth-kert és az eltűnt színház",
+            "whatToLookFor": "Keresd meg Déryné szobrát. Ez egy 2010-es másolat, Polgár Botond műve. Az eredetit Ligeti Miklós készítette 1935-ben, és az ostrom idején pusztult el.",
+            "whyItMatters": "A szobor a park északnyugati sarkán álló egykori nyári színházra, a Budai Színkörre emlékeztet. Német társulatok játszottak itt 1843-tól. Az épületet 1937-ben bontották le. Magát a kertet Buda városa 1862-ben vásárolta meg, és közparkká alakította."
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "title": "Horváth-kert (Wikipédia)",
+            "url": "https://hu.wikipedia.org/wiki/Horv%C3%A1th-kert",
+            "language": "hu",
+            "accessedOn": "2026-12-14",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kv-krisztina-church",
+        "category": "church",
+        "location": {
+          "type": "Point",
+          "coordinates": [
+            19.031389,
+            47.496944
+          ]
+        },
+        "visitMinutes": 8,
+        "reviewStatus": "draft",
+        "story": {
+          "en": {
+            "title": "Our Lady of the Snows, the Krisztinaváros parish church",
+            "whatToLookFor": "Compare the calm, flat main front with the square tower above it. The dome and lantern on the tower were added in 1883.",
+            "whyItMatters": "The foundation stone was laid on 13 September 1795. The architect, Kristóf Hikisch, had planned a boldly curving front, but there was not enough money, so a plain flat one was built. In the 1940s the church was made longer: the chancel was put on rollers and moved. Sources disagree about the year and give 1940, 1943 or 1944."
+          },
+          "hu": {
+            "title": "Havas Boldogasszony, a krisztinavárosi plébániatemplom",
+            "whatToLookFor": "Hasonlítsd össze a nyugodt, sík főhomlokzatot a fölötte álló, négyzetes toronnyal. A torony kupolája és laternája 1883-ban készült.",
+            "whyItMatters": "A templom alapkövét 1795. szeptember 13-án tették le. Hikisch Kristóf lendületesen hullámzó homlokzatot tervezett, de erre nem volt elég pénz, ezért egyszerű, sík homlokzat épült. Az 1940-es években a templomot megnagyobbították: a szentélyt görgőkre helyezték és eltolták. A források nem egyeznek az évben, 1940-et, 1943-at és 1944-et is említenek."
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "title": "Krisztinavárosi Havas Boldogasszony-plébániatemplom (Wikipédia)",
+            "url": "https://hu.wikipedia.org/wiki/Krisztinav%C3%A1rosi_Havas_Boldogasszony-pl%C3%A9b%C3%A1niatemplom",
+            "language": "hu",
+            "accessedOn": "2026-12-14",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s2",
+            "title": "Church of Our Lady of the Snows (Wikipedia)",
+            "url": "https://en.wikipedia.org/wiki/Church_of_Our_Lady_of_the_Snows_(Krisztinav%C3%A1ros)",
+            "language": "en",
+            "accessedOn": "2026-12-14",
+            "supports": [
+              "whatToLookFor"
+            ]
+          },
+          {
+            "id": "s3",
+            "title": "Krisztinaváros (Wikipédia)",
+            "url": "https://hu.wikipedia.org/wiki/Krisztinav%C3%A1ros",
+            "language": "hu",
+            "accessedOn": "2026-12-14",
+            "supports": [
+              "whyItMatters"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kv-vermezo",
+        "category": "square",
+        "location": {
+          "type": "Point",
+          "coordinates": [
+            19.029703,
+            47.500302
+          ]
+        },
+        "visitMinutes": 6,
+        "reviewStatus": "draft",
+        "story": {
+          "en": {
+            "title": "Vérmező",
+            "whatToLookFor": "From Attila út, look across the open park towards Krisztina körút. The park got its present look after the Second World War.",
+            "whyItMatters": "On 20 May 1795 Ignác Martinovics and his companions were beheaded here. During the siege in the Second World War this was the last place where light courier planes could land. When the fighting ended, dozens of wrecked aircraft lay scattered over the field."
+          },
+          "hu": {
+            "title": "Vérmező",
+            "whatToLookFor": "Nézz végig az Attila út felől a nyílt parkon, a Krisztina körút irányába. A park mai arculata a második világháború után alakult ki.",
+            "whyItMatters": "Itt fejezték le 1795. május 20-án Martinovics Ignácot és társait. A második világháborús ostrom idején ez volt az utolsó hely, ahol könnyű futárgépek le tudtak szállni. A harcok végén szétlőtt repülőgépek tucatjai hevertek a területen."
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "title": "Vérmező (Wikipédia)",
+            "url": "https://hu.wikipedia.org/wiki/V%C3%A9rmez%C5%91",
+            "language": "hu",
+            "accessedOn": "2026-12-14",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

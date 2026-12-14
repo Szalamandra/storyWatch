@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [react()],
   // MapLibre is most of the bundle and is needed on the first screen.
   build: { chunkSizeWarningLimit: 1500 },
-  // Watching android/ keeps its folders open, and on some drives Capacitor then cannot replace them.
-  server: { watch: { ignored: ['**/android/**'] } },
+  // Watching these keeps their folders open, and Capacitor and the browser tests then cannot replace them.
+  server: { watch: { ignored: ['**/android/**', '**/dist-e2e/**', '**/test-results/**'] } },
   test: { include: ['tests/unit/**/*.test.js'] },
 });

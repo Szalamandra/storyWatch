@@ -21,6 +21,11 @@
   --sw-scrim: rgb(0 0 0 / 55%);
   --sw-shadow: rgb(0 0 0 / 45%);
 
+  --sw-danger: #ff9c8f;
+  --sw-location: #8ab4ff;
+  --sw-location-edge: #ffffff;
+  --sw-location-halo: rgb(138 180 255 / 20%);
+
   --sw-route: #63c7be;
   --sw-route-casing: #181d1c;
 
@@ -47,6 +52,11 @@
   --sw-focus: #1f4fbf;
   --sw-scrim: rgb(37 43 43 / 45%);
   --sw-shadow: rgb(37 43 43 / 22%);
+
+  --sw-danger: #9d2b1d;
+  --sw-location: #1a66d9;
+  --sw-location-edge: #ffffff;
+  --sw-location-halo: rgb(26 102 217 / 16%);
 
   --sw-route: #185b5a;
   --sw-route-casing: #fffcf6;

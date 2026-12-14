@@ -24,6 +24,12 @@
 
         </activity>
 
+        <!-- Keeps reading aloud audible while the app is not on the screen. -->
+        <service
+            android:name=".ReadingService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -36,6 +42,13 @@
     </application>
 
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Asked for only when the location button is tapped. Capacitor shows Android's question. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
 
     <!-- Without this, Android 11 and newer hide the speech engine and its voices. -->
     <queries>

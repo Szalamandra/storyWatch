@@ -1,6 +1,6 @@
 # Storywatch: project plan, and first milestone
 
-> **Status, 2026-12-13:** Milestone 1 is built and checked in a desktop browser. Milestone 2 is in progress; its details and changes to this plan are in [MILESTONE-2.md](MILESTONE-2.md).
+> **Status, 2026-12-13:** Milestone 1 is built and checked in a desktop browser. Milestone 2 is built and checked on the emulator, not yet on a real phone; its details and changes to this plan are in [MILESTONE-2.md](MILESTONE-2.md).
 
 ## Context
 
@@ -254,7 +254,7 @@ Separate format: one walk is for sharing, a backup is for moving the whole libra
 | **M3 Reusable stops and planning** | Suggestions, real pedestrian legs, time/distance budget, loop or point-to-point | Research, LLM |
 | **M4 Discover** | Wikipedia search, Wikidata matching, drafts with sources | Automatic publishing, shared catalogue |
 
-**M2c notes.** Split long text into sentences (Android limits input length). Choose the voice from the language shown. Stop speech on closing the card, changing stop or story language, or leaving the app, but not on theme change. The plugin's `localService` flag hints that a voice is offline; only an airplane-mode test proves it.
+**M2c notes.** Split long text into sentences (Android limits input length). Choose the voice from the language shown. Stop speech on closing the card, changing stop, walk or story language, but not on theme change. Reading goes on when the app is left (changed in M2). The plugin's `localService` flag hints that a voice is offline; only an airplane-mode test proves it.
 
 **M3 routing.** Recommended first trial: a small walking network for Krisztinaváros extracted from OpenStreetMap and bundled in the app. It works offline, needs no key or Worker, sends no location anywhere, and lets us penalise or avoid steps. Use an online provider only for other areas. The planner includes visit time and the loop's return leg. If the budget is too small it says so, e.g. "3 of 5 stops fit in 60 minutes", and does not add filler.
 
@@ -346,10 +346,10 @@ Written after the M1 code works, so every command and path in them has been run.
 
 | Skill | Use | Why now |
 |---|---|---|
-| `draft-walk` | Draft or review a bilingual walk JSON: the section 4 contract, sources actually opened and supporting each claim, Hungarian and English checked against each other, always saved as `draft` | You can start researching Krisztinaváros while the app is being built. Until the M2b validator exists, it checks against the written contract |
+| `draft-walk` | Draft or review a bilingual walk JSON: the section 4 contract, sources actually opened and supporting each claim, Hungarian and English checked against each other, always saved as `draft` | You can start researching Krisztinaváros while the app is being built. It checks the file with `npm run check-walk` |
 | `verify-app` | Run tests and build, start the app, switch themes with a stop open, take screenshots in both themes, report only what was actually checked | Needed after every map or theme change |
 
-**Later, when there is something real to describe:** an Android build skill (M2a) and a backup-version-change skill (M2d).
+Added since: `verify-android` (M2a) and `change-backup-format` (M2d).
 
 ---
 

@@ -1,0 +1,101 @@
+// The backup of a whole library, version 1. docs/PLAN.md section 5 describes it for people.
+// Before changing anything here, read the skill `change-backup-format`: files people already
+// have must stay readable.
+import { z } from 'zod';
+import { version as appVersion } from '../../package.json';
+import { STORY_LANGUAGES } from '../i18n/story.js';
+import { LANGUAGES } from '../i18n/strings.js';
+import { PREFERENCES } from '../theme/appearance.js';
+import { check, failed, itemId, noRepeatedIds, readJson, stopContent, STOP_TEXTS, storyText, walkContent } from './walk.js';
+
+export const BACKUP_FORMAT = 'storywatch.library-backup';
+export const BACKUP_VERSION = 1;
+export const MAX_BACKUP_BYTES = 100 * 1024 * 1024;
+
+/** UPGRADES[1] turns a version 1 backup into version 2, and so on. */
+const UPGRADES = {};
+
+const editedTexts = z.object(Object.fromEntries(STOP_TEXTS.map((name) => [name, storyText(name).optional()])));
+
+const library = z
+  .object({
+    stops: z
+      .array(
+        z.object({
+          id: itemId,
+          base: stopContent,
+          overrides: z.object({ story: z.object({ en: editedTexts.optional(), hu: editedTexts.optional() }).optional() }),
+          suggested: z.boolean(),
+        }),
+      )
+      .superRefine(noRepeatedIds),
+    walks: z
+      .array(
+        z.object({
+          id: itemId,
+          illustrative: z.boolean(),
+          ...walkContent.shape,
+          stopIds: z.array(itemId).min(1).max(100),
+          savedAt: z.iso.datetime({ error: 'badDate' }),
+        }),
+      )
+      .superRefine(noRepeatedIds),
+  })
+  .superRefine(({ stops, walks }, context) => {
+    const known = new Set(stops.map(({ id }) => id));
+    walks.forEach(({ stopIds }, walk) => {
+      stopIds.forEach((id, index) => {
+        const path = ['walks', walk, 'stopIds', index];
+        if (!known.has(id)) context.addIssue({ code: 'custom', message: 'missingStop', path });
+        if (stopIds.indexOf(id) !== index) context.addIssue({ code: 'custom', message: 'duplicateId', path });
+      });
+    });
+  });
+
+const backupFile = z
+  .object({
+    format: z.literal(BACKUP_FORMAT),
+    backupVersion: z.literal(BACKUP_VERSION),
+    exportedAt: z.iso.datetime({ error: 'badDate' }),
+    appVersion: z.string(),
+    counts: z.object({ walks: z.number(), stops: z.number() }),
+    library,
+    preferences: z.object({
+      appearance: z.enum(PREFERENCES),
+      uiLanguage: z.enum(LANGUAGES),
+      storyLanguage: z.enum(STORY_LANGUAGES),
+    }),
+  })
+  .superRefine(({ counts, library: { walks, stops } }, context) => {
+    if (counts.walks !== walks.length || counts.stops !== stops.length) {
+      context.addIssue({ code: 'custom', message: 'countsDiffer' });
+    }
+  });
+
+/** The text of a backup file. */
+export function writeBackup({ walks, stops }, preferences, now = new Date()) {
+  const backup = {
+    format: BACKUP_FORMAT,
+    backupVersion: BACKUP_VERSION,
+    exportedAt: now.toISOString(),
+    appVersion,
+    counts: { walks: walks.length, stops: stops.length },
+    library: { stops, walks },
+    preferences,
+  };
+  return JSON.stringify(backup, null, 2);
+}
+
+/** Reads a backup. Returns { file, problems } like readWalk(). With any problem `file` is null. */
+export function readBackup(text) {
+  const { data, problem } = readJson(text);
+  if (problem) return failed(problem);
+  if (data?.format === 'storywatch.walk') return failed('isWalk');
+  if (data?.format !== BACKUP_FORMAT || !(data.backupVersion >= 1)) return failed('notABackup');
+  if (data.backupVersion > BACKUP_VERSION) return failed('newerVersion');
+
+  let current = data;
+  for (let version = data.backupVersion; version < BACKUP_VERSION; version += 1) current = UPGRADES[version](current);
+  const { value, problems } = check(backupFile, current);
+  return { file: value, problems };
+}

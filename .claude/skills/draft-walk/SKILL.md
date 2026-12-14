@@ -9,7 +9,7 @@ description: Draft or review a bilingual (English and Hungarian) Storywatch walk
 
 The result is one JSON file in the format of section 4 of `docs/PLAN.md`. Read that section first. `src/fixtures/demoWalk.json` is a complete example of the structure, but its content is filler.
 
-Save drafts as `content/drafts/<walk-id>.json`. The app cannot import files until Milestone 2b.
+Save drafts as `content/drafts/<walk-id>.json`. Drafts are not built into the app; the user imports them with My walks → Import a walk.
 
 ## Facts and sources
 
@@ -38,6 +38,6 @@ Keep each field to two to four short sentences. They will be read on a phone in 
 
 ## Before handing over
 
-1. Parse the file as JSON and check the required fields, unique IDs and coordinate order.
+1. Run `npm run check-walk content/drafts/<walk-id>.json`. It uses the same check as the app. Fix every error and look at every warning.
 2. Open every link again.
 3. Give the user the file path, the claims left out or uncertain, what to check on site, and any sources that disagree.

@@ -13,6 +13,11 @@ export const pressBack = () => shell('input keyevent KEYCODE_BACK');
 export const stopApp = () => shell(`am force-stop ${APP_ID}`);
 export const eraseAppData = () => shell(`pm clear ${APP_ID}`);
 
+export const readingServiceRuns = () => shell(`dumpsys activity services ${APP_ID}`).includes('ReadingService');
+
+/** Whether any app's sound is running right now, according to Android. */
+export const soundIsPlaying = () => /AudioPlaybackConfiguration.*state:started/.test(shell('dumpsys audio'));
+
 export const forgetCrashes = () => shell('logcat -b crash -c');
 /** What Android recorded about crashes of the app, or an empty text. */
 export const crashes = () => {
@@ -50,7 +55,7 @@ export function screenshot(name) {
   writeFileSync(`screenshots/android-${name}.png`, adb('exec-out screencap -p'));
 }
 
-/** Waits for a text on the device's screen, inside or outside the app, and returns its middle. */
+/** Waits for a text or a labelled icon on the device's screen, also outside the app, and returns its middle. */
 export async function findOnScreen(pattern) {
   let spot;
   await expect
@@ -59,7 +64,8 @@ export async function findOnScreen(pattern) {
         // Writes no file while the screen is still moving, so this may take a few tries.
         shell('uiautomator dump /sdcard/window_dump.xml');
         const nodes = shell('"cat /sdcard/window_dump.xml 2>/dev/null; rm -f /sdcard/window_dump.xml"').match(/<node [^>]*>/g) ?? [];
-        const node = nodes.find((one) => pattern.test(/ text="([^"]*)"/.exec(one)?.[1] ?? ''));
+        const says = (node, name) => pattern.test(new RegExp(` ${name}="([^"]*)"`).exec(node)?.[1] ?? '');
+        const node = nodes.find((one) => says(one, 'text') || says(one, 'content-desc'));
         spot = node && /bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(node);
         return Boolean(spot);
       },

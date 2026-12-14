@@ -9,7 +9,7 @@ export function lineLengthMeters(coordinates) {
   return total;
 }
 
-function distanceMeters([lng1, lat1], [lng2, lat2]) {
+export function distanceMeters([lng1, lat1], [lng2, lat2]) {
   const rad = Math.PI / 180;
   const a =
     Math.sin(((lat2 - lat1) * rad) / 2) ** 2 +
@@ -17,20 +17,26 @@ function distanceMeters([lng1, lat1], [lng2, lat2]) {
   return 2 * EARTH_RADIUS_M * Math.asin(Math.sqrt(a));
 }
 
+/** Without a route there is no honest distance, so both walking figures are null. */
 export function walkTotals(walk) {
-  const meters = lineLengthMeters(walk.route.geometry.coordinates);
+  const meters = walk.route ? lineLengthMeters(walk.route.geometry.coordinates) : null;
   return {
-    kilometers: meters / 1000,
-    walkingMinutes: Math.round(meters / WALKING_M_PER_MINUTE),
+    kilometers: meters && meters / 1000,
+    walkingMinutes: meters && Math.round(meters / WALKING_M_PER_MINUTE),
     visitMinutes: walk.stops.reduce((sum, stop) => sum + stop.visitMinutes, 0),
     stopCount: walk.stops.length,
   };
 }
 
+/** Metres from a position to the nearest stop. */
+export function distanceToWalk(walk, { lng, lat }) {
+  return Math.min(...walk.stops.map((stop) => distanceMeters([lng, lat], stop.location.coordinates)));
+}
+
 /** [[west, south], [east, north]] around the route and every stop. */
 export function walkBounds(walk) {
   const points = [
-    ...walk.route.geometry.coordinates,
+    ...(walk.route?.geometry.coordinates ?? []),
     ...walk.stops.map((stop) => stop.location.coordinates),
   ];
   const lngs = points.map(([lng]) => lng);

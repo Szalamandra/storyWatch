@@ -1,51 +1,109 @@
-import { useEffect, useRef } from 'react';
+import { useRef, useState } from 'react';
+import { STORY_LANGUAGES } from '../i18n/story.js';
 import { PREFERENCES } from '../theme/appearance.js';
-import { CloseIcon } from './icons.jsx';
+import { BackupSection, readBackupFile, RestorePreview } from './Backup.jsx';
+import Dialog from './Dialog.jsx';
+import { ImportProblems } from './Import.jsx';
 
-/** A native modal dialog: it traps focus, closes on Escape and leaves the map mounted. */
-export default function Settings({ text, preference, onPreference, onClose }) {
-  const dialogRef = useRef(null);
+export default function Settings({ text, language, library, storyLanguage, onRestore, onClose, ...choices }) {
+  const [chosenFile, setChosenFile] = useState(null); // what readBackup() returned
+  const fileInput = useRef(null);
 
-  useEffect(() => {
-    if (!dialogRef.current.open) dialogRef.current.showModal();
-  }, []);
+  const chooseFile = () => fileInput.current.click();
+  const readChosen = async (event) => {
+    const [file] = event.target.files;
+    event.target.value = '';
+    if (file) setChosenFile(await readBackupFile(file));
+  };
 
-  const close = () => dialogRef.current.close();
+  let title = text.settings;
+  if (chosenFile) title = chosenFile.file ? text.restoreBackup : text.restoreRefused;
 
   return (
-    <dialog
-      ref={dialogRef}
-      className="settings"
-      aria-labelledby="settings-title"
-      onClose={onClose}
-      onClick={(event) => event.target === dialogRef.current && close()}
-    >
-      <div className="settings-body">
-        <div className="panel-top">
-          <h2 id="settings-title">{text.settings}</h2>
-          <button type="button" className="icon-button" aria-label={text.close} onClick={close}>
-            <CloseIcon />
-          </button>
-        </div>
-        <fieldset className="choices">
-          <legend>{text.appearance}</legend>
-          {PREFERENCES.map((value) => (
-            <label key={value} className="choice">
-              <input
-                type="radio"
-                name="appearance"
-                value={value}
-                checked={value === preference}
-                onChange={() => onPreference(value)}
-              />
-              <span>
-                {text[value]}
-                {value === 'system' && <small>{text.systemHint}</small>}
-              </span>
-            </label>
-          ))}
-        </fieldset>
-      </div>
-    </dialog>
+    <Dialog title={title} text={text} onClose={onClose}>
+      {/* As in Library.jsx: some apps save .json files as plain text or unknown data. */}
+      <input
+        ref={fileInput}
+        type="file"
+        accept=".json,application/json,text/plain,application/octet-stream"
+        hidden
+        onChange={readChosen}
+      />
+      {!chosenFile && (
+        <>
+          <Preferences text={text} {...choices} />
+          <BackupSection library={library} text={text} onRestore={chooseFile} />
+        </>
+      )}
+      {chosenFile && !chosenFile.file && (
+        <ImportProblems
+          problems={chosenFile.problems}
+          hint={text.restoreRefusedHint}
+          text={text}
+          onChooseAnother={chooseFile}
+          onCancel={() => setChosenFile(null)}
+        />
+      )}
+      {chosenFile?.file && (
+        <RestorePreview
+          backup={chosenFile.file}
+          library={library}
+          text={text}
+          language={language}
+          storyLanguage={storyLanguage}
+          replaceLabel={text.replace}
+          onReplace={onRestore}
+          cancelLabel={text.cancel}
+          onCancel={() => setChosenFile(null)}
+        />
+      )}
+    </Dialog>
+  );
+}
+
+function Preferences({ text, preference, onPreference, storyChoice, onStoryChoice }) {
+  return (
+    <>
+      <Choices
+        name="appearance"
+        legend={text.appearance}
+        values={PREFERENCES}
+        labels={text}
+        hints={{ system: text.systemHint }}
+        chosen={preference}
+        onChoose={onPreference}
+      />
+      <Choices
+        name="story-language"
+        legend={text.storyLanguage}
+        values={STORY_LANGUAGES}
+        labels={text.storyLanguageChoice}
+        chosen={storyChoice}
+        onChoose={onStoryChoice}
+      />
+    </>
+  );
+}
+
+function Choices({ name, legend, values, labels, hints = {}, chosen, onChoose }) {
+  return (
+    <fieldset className="choices">
+      <legend>{legend}</legend>
+      {values.map((value) => (
+        <label key={value} className="choice">
+          <input
+            type="radio"
+            name={name}
+            value={value}
+            checked={value === chosen}
+            onChange={() => onChoose(value)}
+          />
+          <span>
+            {labels[value]}
+            {hints[value] && <small>{hints[value]}</small>}
+          </span>
+        </label>
+      ))}
+    </fieldset>
   );
 }

@@ -1,6 +1,6 @@
 // The only file that talks to Capacitor. In a browser every function does nothing.
 import { App } from '@capacitor/app';
-import { Capacitor, SystemBars, SystemBarsStyle } from '@capacitor/core';
+import { Capacitor, registerPlugin, SystemBars, SystemBarsStyle } from '@capacitor/core';
 
 const onAndroid = Capacitor.getPlatform() === 'android';
 
@@ -21,3 +21,23 @@ export function onBack(closeTopLayer) {
   });
   return () => listener.then((handle) => handle.remove());
 }
+
+/** "Save as" and the private safety copy (FilesPlugin.java), or null in a browser. */
+export const androidFiles = onAndroid ? registerPlugin('Files') : null;
+
+const Speech = onAndroid ? registerPlugin('Speech') : null;
+
+/** Reading aloud with the phone's voices (SpeechPlugin.java), or null in a browser. */
+export const androidSpeech = Speech && {
+  voices: async () => (await Speech.voices()).voices,
+  /** { id, title, stopLabel, voice, sentences } */
+  read: (request) => Speech.read(request),
+  stop: () => Speech.stop(),
+  /** The id of the text being read, also after the app was in the background. */
+  current: async () => (await Speech.current()).id,
+  openVoiceSetup: () => Speech.openVoiceSetup(),
+  onEnded(listener) {
+    const handle = Speech.addListener('ended', listener);
+    return () => handle.then((one) => one.remove());
+  },
+};

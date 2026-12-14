@@ -25,8 +25,10 @@ export function checkSetup() {
       throw new Error(`${name} is not set to an existing folder. If you just set it, restart VS Code.`);
     }
   }
-  if (!/^\S+\s+device$/m.test(adb('devices').toString())) {
-    throw new Error('No running emulator or connected phone. Start one and try again.');
+  const devices = adb('devices').toString().match(/^\S+\s+device$/gm) ?? [];
+  if (!devices.length) throw new Error('No running emulator or connected phone. Start one and try again.');
+  if (devices.length > 1) {
+    throw new Error('Both a phone and an emulator are connected. Unplug the phone, or stop the emulator: adb emu kill');
   }
 }
 

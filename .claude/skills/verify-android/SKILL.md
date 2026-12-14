@@ -7,7 +7,7 @@ description: Build Storywatch for Android, install it on the emulator or a conne
 
 **Source control is the user's job.** Do not run any git command, not even `git status` or `git diff`, and do not use GitHub. Work only from the files in the repo.
 
-The tests erase the app's data on the device. If a real phone is connected, ask first.
+The tests erase the app's data on the device. They refuse to run while a real phone is connected; do not work around that.
 
 1. Free memory. This PC has 8 GB. Ask the user to close Chrome and Android Studio; do not close their programs yourself.
 2. If `adb devices` is empty, run `npm run emulator` and wait for `Ready`, then another minute. Do not start the emulator in its automatic graphics mode: it crashed here as soon as the app opened.
@@ -20,10 +20,10 @@ The tests erase the app's data on the device. If a real phone is connected, ask 
 
 - **`JAVA_HOME` or `ANDROID_HOME` not set:** they are user variables. Programs that were already open do not see them. Restart VS Code, or set them for the one command.
 - **Certificate error from Gradle:** see `trustStoreForScannedHttps()` in `scripts/android.js`. Never turn certificate checks off.
-- **`ENOTEMPTY` or `EPERM` from Capacitor:** a program is holding folders in `android/`. The project is on an exFAT drive, where that blocks deleting. The dev server already ignores `android/`.
-
+- **`ENOTEMPTY` or `EPERM` from Capacitor:** a program is holding folders in `android/`. The project is on an exFAT drive, where that blocks deleting. The dev server already ignores `android/` and `dist-e2e/`.
 - **Emulator stops or does nothing:** read `storywatch-emulator.log` in the temp folder. After a crash it can also wait for an answer in a crash report window.
 - **Schematic map although online:** look for `net_error -202` in `adb logcat`. The PC's antivirus is re-signing the connection. The tests press `Load street map` for this reason.
+- **An online voice does not speak:** the same antivirus problem. The emulator cannot test Hungarian speech.
 - **The page seems always light:** Playwright pretends light mode by default. `openPage()` in `tests/android/device.js` switches that off.
 - **Text not found in another app:** Playwright cannot follow a link into another app. Use `findOnScreen()`.
 

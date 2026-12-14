@@ -1,5 +1,4 @@
-// The app has no buttons for these yet. They prove that the Android side works before
-// Listen and Backup are built on it.
+// The Android side of reading aloud and of files, without the buttons of the app.
 import { expect, test } from '@playwright/test';
 import * as device from './device.js';
 
@@ -13,34 +12,108 @@ const native = (page, plugin, method, options = {}) =>
 test.beforeAll(device.forgetCrashes);
 test.afterAll(() => expect(device.crashes()).toBe(''));
 
-test('speech: lists voices, speaks to the end, and can be stopped', async () => {
+const LONG = Array.from({ length: 40 }, (_, i) => `This is sentence number ${i + 1}, and it takes a few seconds to say.`);
+
+/** Opens the app with an English voice and a list of everything that ended. */
+async function openForReading() {
+  device.stopApp(); // a page from the test before would report everything twice
   const page = await device.openPage();
   const { voices } = await native(page, 'Speech', 'voices');
-  const languages = [...new Set(voices.map((voice) => voice.language.slice(0, 2)))];
-  const hungarian = voices.filter((voice) => voice.language.startsWith('hu'));
-  console.log(`${voices.length} voices, ${languages.length} languages. Hungarian:`, hungarian);
-
   const english = voices.find((voice) => voice.language.startsWith('en') && voice.installed && voice.offline);
   expect(english).toBeTruthy();
-
   await page.evaluate(() => {
     window.ended = [];
     window.Capacitor.nativeCallback('Speech', 'addListener', { eventName: 'ended' }, (event) =>
       window.ended.push(event),
     );
   });
-  const ended = () => page.evaluate(() => window.ended);
+  return {
+    page,
+    voices,
+    read: (id, sentences = LONG) =>
+      native(page, 'Speech', 'read', { id, title: 'A test text', stopLabel: 'Stop', voice: english.id, sentences }),
+    ended: () => page.evaluate(() => window.ended),
+    current: async () => (await native(page, 'Speech', 'current')).id,
+  };
+}
 
-  await native(page, 'Speech', 'speak', { id: 'one', text: 'Hello.', voice: english.id });
+test('speech: lists voices, reads to the end, and can be stopped', async () => {
+  const { page, voices, read, ended, current } = await openForReading();
+  const languages = [...new Set(voices.map((voice) => voice.language.slice(0, 2)))];
+  console.log(`${voices.length} voices, ${languages.length} languages. Hungarian:`, voices.filter((voice) => voice.language.startsWith('hu')));
+
+  await read('one', ['Hello.', 'This is the end.']);
   await expect.poll(ended, { timeout: 30_000 }).toEqual([{ id: 'one', reason: 'done' }]);
+  expect(device.readingServiceRuns()).toBe(false);
 
-  const long = 'This sentence is long enough to be interrupted. '.repeat(10);
-  await native(page, 'Speech', 'speak', { id: 'two', text: long, voice: english.id });
+  await read('two');
+  expect(await current()).toBe('two');
   await page.waitForTimeout(1500);
   await native(page, 'Speech', 'stop');
-  await expect.poll(ended).toContainEqual({ id: 'two', reason: 'stopped' });
+  // Stopping in the same moment must not crash or leave the notification behind.
+  await read('three');
+  await native(page, 'Speech', 'stop');
+  await expect.poll(ended).toEqual([
+    { id: 'one', reason: 'done' },
+    { id: 'two', reason: 'stopped' },
+    { id: 'three', reason: 'stopped' },
+  ]);
+  await expect.poll(device.readingServiceRuns).toBe(false);
 
-  await expect(native(page, 'Speech', 'speak', { id: 'x', text: 'x', voice: 'no-such-voice' })).rejects.toThrow();
+  await expect(
+    native(page, 'Speech', 'read', { id: 'x', title: 'x', stopLabel: 'x', voice: 'no-such-voice', sentences: ['x'] }),
+  ).rejects.toThrow();
+});
+
+test('speech: Stop in the notification ends reading', async () => {
+  const { read, ended } = await openForReading();
+  await read('long');
+  device.shell('input keyevent KEYCODE_HOME');
+  device.shell('cmd statusbar expand-notifications');
+  try {
+    await device.tapOnScreen(/^Stop$/);
+    await expect.poll(ended).toEqual([{ id: 'long', reason: 'stopped' }]);
+    await expect.poll(device.readingServiceRuns).toBe(false);
+  } finally {
+    device.shell('cmd statusbar collapse');
+  }
+});
+
+test('speech: goes on in another app and with the screen off, until another app makes sound', async () => {
+  test.setTimeout(240_000);
+  // Android 17's strictest rules about sound in the background, with loud failures.
+  device.shell('cmd audio set-enable-hardening throw');
+  device.shell('logcat -c');
+  try {
+    const { page, read, ended, current } = await openForReading();
+    await read('long');
+    await page.waitForTimeout(3000);
+
+    device.shell('input keyevent KEYCODE_HOME');
+    await page.waitForTimeout(15_000);
+    expect(device.soundIsPlaying()).toBe(true);
+    device.shell('cmd statusbar expand-notifications');
+    await device.findOnScreen(/^A test text$/);
+    device.screenshot('reading-notification');
+    device.shell('cmd statusbar collapse');
+
+    device.shell('input keyevent KEYCODE_SLEEP');
+    await page.waitForTimeout(20_000);
+    expect(device.soundIsPlaying()).toBe(true);
+    device.screenshot('reading-screen-off');
+    device.shell('input keyevent KEYCODE_WAKEUP');
+    device.shell('wm dismiss-keyguard');
+    expect(await current()).toBe('long');
+    expect(device.shell('logcat -d').match(/AudioHardening.*/g) ?? []).toEqual([]);
+
+    // A timer that rings in the clock app is another app making sound.
+    device.shell('am start -a android.intent.action.SET_TIMER --ei android.intent.extra.alarm.LENGTH 2 --ez android.intent.extra.alarm.SKIP_UI true');
+    await expect.poll(ended, { timeout: 30_000 }).toEqual([{ id: 'long', reason: 'interrupted' }]);
+    await expect.poll(device.readingServiceRuns).toBe(false);
+  } finally {
+    device.shell('cmd audio set-enable-hardening enable');
+    device.shell('am force-stop com.google.android.deskclock');
+  }
 });
 
 test('files: the safety copy is replaced and read back', async () => {

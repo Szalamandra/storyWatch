@@ -1,5 +1,5 @@
 export const initialWalkState = {
-  panel: 'summary', // 'summary', 'stop' or 'overview'
+  panel: 'summary', // 'summary', 'stop', 'stops' or 'overview'
   stopId: null,
   walking: false,
   stopIndex: 0,
@@ -17,11 +17,14 @@ export function walkReducer(state, action) {
       };
     case 'openOverview':
       return { ...state, panel: 'overview', stopId: null };
+    case 'openStops':
+      return { ...state, panel: 'stops', stopId: null };
     case 'closePanel':
       return { ...state, panel: 'summary', stopId: null };
     case 'startWalk':
       return { panel: 'summary', stopId: null, walking: true, stopIndex: 0 };
     case 'endWalk':
+    case 'changeWalk':
       return initialWalkState;
     case 'step':
       return { ...state, stopIndex: state.stopIndex + action.by };

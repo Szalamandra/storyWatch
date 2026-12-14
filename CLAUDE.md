@@ -4,7 +4,7 @@ Bilingual (English and Hungarian) app for self-guided architecture and history w
 
 React, Vite, plain JavaScript, npm, MapLibre GL JS 6, Capacitor 9 for Android. The full plan, the JSON formats and the milestones are in [docs/PLAN.md](docs/PLAN.md). Milestone 2 has its own file, [docs/MILESTONE-2.md](docs/MILESTONE-2.md), which is newer where they differ. Read the relevant section before starting a milestone, and do not build ahead of it.
 
-**Status:** Milestone 1 is done. M2a (Android app) is done on the emulator. Next is M2b (import and library), after the user has tried M2a. See the status in `docs/MILESTONE-2.md`.
+**Status:** Milestones 1 and 2 are built. Milestone 2 is checked on the emulator only; the user goes through the phone checklist in `docs/MILESTONE-2.md`. Milestone 3 has not been planned in detail.
 
 ## Commands
 
@@ -16,9 +16,10 @@ React, Vite, plain JavaScript, npm, MapLibre GL JS 6, Capacitor 9 for Android. T
 | `npm run build` | Production build in `dist/` |
 | `npm run emulator` | Starts the virtual phone in the only graphics mode that works on this PC |
 | `npm run android` | Builds, installs and starts the app on the running emulator or phone. Needs `JAVA_HOME` and `ANDROID_HOME` |
-| `npm run test:android` | Device tests. **Erases the app's data on that device** |
+| `npm run test:android` | Device tests. **Erases the app's data**, so it refuses to run with a real phone connected. Keep it that way |
+| `npm run check-walk <file>` | Checks a walk file with the same code as the import |
 
-After a map or theme change, use the `verify-app` skill. The fake map server cannot show everything the real one does. After an Android change, use `verify-android`.
+After a map or theme change, use the `verify-app` skill. The fake map server cannot show everything the real one does. After an Android change, use `verify-android`. Before changing what is stored or backed up, use `change-backup-format`.
 
 ## Rules that are easy to break
 
@@ -38,8 +39,19 @@ After a map or theme change, use the `verify-app` skill. The fake map server can
 - The route goes just below the street names. OpenFreeMap's dark style has labels below its roads, so "before the first label" hides the route.
 - Keep the map attribution visible.
 
+**Library**
+- Only `src/library/libraryStore.js` touches IndexedDB, and each change is one transaction.
+- The import preview and `Save` use the same plan from `planImport()`. Do not work out the changes a second time.
+- Stories may lack a language. Read them only through `pickText()`, and set `lang` to the language it returns.
+- The position stays in memory. Never store or send it, and never ask for it before the location button is tapped.
+
+**Listen**
+- The voice follows the language of the text shown. Never an English voice for Hungarian.
+- Reading goes on in the background and ends when another app makes sound. That needs `ReadingService`, started while the app is visible.
+
 **Content**
 - Never invent facts about Budapest. Sample content stays marked as sample and links to `example.org`.
+- Real walks are files in `content/drafts/`, not part of the app. Only the user marks a stop as reviewed.
 - A source link must have been opened and must support the text it is attached to.
 - Every interface text exists in both languages in `src/i18n/strings.js`.
 
@@ -47,7 +59,7 @@ After a map or theme change, use the `verify-app` skill. The fake map server can
 - The app ID is `szalamandra.storywatch` and never changes.
 - Only `src/platform/android.js` talks to Capacitor. In a browser its functions do nothing.
 - Back closes the top layer and never ends a walk.
-- Native code is two small classes next to `MainActivity.java`. Read the comments before changing `FilesPlugin`: both the `"wt"` mode and keeping the text out of the call prevent data loss.
+- Native code is three small classes next to `MainActivity.java`. Read the comments before changing `FilesPlugin`: both the `"wt"` mode and keeping the text out of the call prevent data loss.
 - Do not edit generated files: `capacitor.build.gradle`, `capacitor.settings.gradle`, `assets/public`.
 
 **Not in this project:** Supabase, API keys in the frontend, paid providers added without asking, audio files, a separate authoring app.
