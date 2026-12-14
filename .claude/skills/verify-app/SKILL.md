@@ -5,6 +5,8 @@ description: Check that Storywatch really works after a change to the map, theme
 
 # Verify Storywatch
 
+**Source control is the user's job.** Do not run any git command, not even `git status` or `git diff`, and do not use GitHub. Work only from the files in the repo.
+
 1. Run `npm test`, `npm run test:e2e` and `npm run build`.
 2. Run the check against the real OpenFreeMap server. It opens a stop, switches theme five times, compares the camera and route, and writes to `screenshots/`.
    - Bash: `LIVE_BASEMAP=1 npx playwright test live`

@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
+import { setSystemBars } from '../platform/android.js';
 
 // index.html repeats this key and these rules so the first paint is right.
 export const APPEARANCE_KEY = 'storywatch.appearance';
@@ -48,6 +49,7 @@ export function useAppearance() {
     document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute('content', readToken('--sw-surface'));
+    setSystemBars(theme);
   }, [theme]);
 
   const choosePreference = (next) => {

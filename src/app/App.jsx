@@ -5,6 +5,7 @@ import { Overview, StopDetail, WalkProgress, WalkSummary } from '../components/p
 import demo from '../fixtures/demoWalk.json';
 import { loadLanguage, saveLanguage, strings } from '../i18n/strings.js';
 import MapView from '../map/MapView.jsx';
+import { onBack } from '../platform/android.js';
 import { useAppearance } from '../theme/appearance.js';
 import { initialWalkState, walkReducer } from './walkState.js';
 
@@ -51,6 +52,19 @@ export default function App() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [panel, settingsOpen]);
+
+  // Back closes Settings first, then the panel. It never ends a walk.
+  useEffect(
+    () =>
+      onBack(() => {
+        const dialog = document.querySelector('dialog[open]');
+        if (dialog) dialog.close();
+        else if (panel !== 'summary') dispatch({ type: 'closePanel' });
+        else return false;
+        return true;
+      }),
+    [panel],
+  );
 
   const openStop = useCallback((id) => dispatch({ type: 'openStop', stopId: id, stopIds }), []);
   const openOverview = () => dispatch({ type: 'openOverview' });

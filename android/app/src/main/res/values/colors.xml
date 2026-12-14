@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launch screen and icon appear before tokens.css exists. Keep these equal to the
+     sw-background and sw-action values of the dark theme. -->
+<resources>
+    <color name="storywatch_background">#181D1C</color>
+    <color name="storywatch_action">#63C7BE</color>
+</resources>

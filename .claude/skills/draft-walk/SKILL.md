@@ -5,6 +5,8 @@ description: Draft or review a bilingual (English and Hungarian) Storywatch walk
 
 # Draft or review a walk
 
+**Source control is the user's job.** Do not run any git command, not even `git status` or `git diff`, and do not use GitHub. Work only from the files in the repo.
+
 The result is one JSON file in the format of section 4 of `docs/PLAN.md`. Read that section first. `src/fixtures/demoWalk.json` is a complete example of the structure, but its content is filler.
 
 Save drafts as `content/drafts/<walk-id>.json`. The app cannot import files until Milestone 2b.

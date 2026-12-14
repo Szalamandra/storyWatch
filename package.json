@@ -7,15 +7,21 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "android": "node scripts/android.js",
     "test": "node tests/run-unit.js",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:android": "playwright test -c tests/android"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.2.0",
     "maplibre-gl": "^6.22.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
     "@playwright/test": "^1.66.0",
     "@vitejs/plugin-react": "^6.3.1",
     "vite": "^8.4.2",

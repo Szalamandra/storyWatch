@@ -1,6 +1,6 @@
 # Storywatch: project plan, and first milestone
 
-> **Status, 2026-12-13:** Milestone 1 is built and checked in a desktop browser. Not yet checked on a phone.
+> **Status, 2026-12-13:** Milestone 1 is built and checked in a desktop browser. Milestone 2 is in progress; its details and changes to this plan are in [MILESTONE-2.md](MILESTONE-2.md).
 
 ## Context
 
@@ -17,9 +17,9 @@
 | Finding | Effect |
 |---|---|
 | Node 26.13, npm 12.2 | Fine for Vite 8, Vitest 5 and Capacitor 9 (needs Node 24+) |
-| **Android Studio is not installed.** `Downloads` has the old 2021.2.1 installer; `android_sdk` has command-line tools but no platforms; no JDK or adb | Not needed for M1. M2 needs Android Studio **2026.1.4+**, so use a new download, not the old installer |
+| Android Studio 2026.2.3 with SDK 37 and an API 37 emulator | Meets Capacitor 9's minimum (2026.1.4) |
 | 8 GB RAM; 64 GB free on C:, 564 GB on D: | Test on your phone over USB. An emulator would be slow. Put the SDK on D: |
-| Git 2.28 (2020) rejects GitHub's certificate | Blocks the first push, not M1. Update Git for Windows. Do not turn off SSL verification |
+| Avast re-signs HTTPS traffic. Windows trusts its certificate; Git and Java use their own lists and reject it | Git: `git config --global http.sslBackend schannel`. Java: `scripts/android.js` handles it. Do not turn off certificate checks |
 | Microsoft Edge is present | Browser tests can use it, with no browser download |
 
 **Your decisions:** area is **Krisztinaváros and surroundings**; basemap is **OpenFreeMap with local schematic fallback**; devices are **Android phone only** (iOS kept compatible, reported as unverified).
@@ -30,7 +30,6 @@
 
 | Decision | Needed by |
 |---|---|
-| Permanent Android app ID (cannot change after publishing) | M2a |
 | Who researches and reviews the first real walk | M2b |
 | Release basemap: OpenFreeMap has no uptime guarantee | Before public release |
 | LLM provider and budget; Hungaricana permission | M4 |
@@ -58,7 +57,7 @@ Cloudflare Worker: M4 only, for research and LLM secrets. D1: not needed. Supaba
 2. A small inline script in `index.html` reads the preference and sets `<html data-theme>` before any CSS or app code. This prevents the wrong-theme flash.
 3. `tokens.css` is the only file with UI colours. Components use semantic names. The map reads the same tokens after `data-theme` is set.
 4. The OS listener only acts when the preference is `system`.
-5. On Android (M2) the preference also goes to Capacitor Preferences, because Android/iOS may clear WebView `localStorage`. The splash screen stays until the theme is known, and system bar icons follow it.
+5. On Android, system bar icons follow the resolved theme. The launch screen is always dark.
 
 **Tokens, with calculated WCAG contrast (background / surface):**
 
@@ -237,7 +236,7 @@ Separate format: one walk is for sharing, a backup is for moving the whole libra
 
 **File access on Android:**
 - **Open:** the standard file input, which should open Android's system picker. Verify on the phone.
-- **Save:** I found no published plugin confirmed to open Android's real "Save as" dialog. `@capgo/capacitor-file-sharer` saves straight to public folders such as Downloads, and the Capawesome picker only opens files. Plan a small local Capacitor plugin around `ACTION_CREATE_DOCUMENT`, with the share sheet as fallback. It needs no storage permission.
+- **Save:** I found no published plugin confirmed to open Android's real "Save as" dialog. `@capgo/capacitor-file-sharer` saves straight to public folders such as Downloads, and the Capawesome picker only opens files. A small local class around `ACTION_CREATE_DOCUMENT` does it (`FilesPlugin.java`). It needs no storage permission.
 - **USB:** Android documents external volumes in this picker but does not name USB drives, so test with your own phone and drive.
 - **iOS:** share sheet → Save to Files. Unverified until a Mac and iPhone exist.
 
@@ -360,7 +359,6 @@ Written after the M1 code works, so every command and path in them has been run.
 |---|---|---|
 | `maplibre-gl` | 6.22.0 | Worker setup in the production build (M1); WebGL2 on your phone (M2a) |
 | Capacitor core, Android | 9.2.0 | Android Studio 2026.1.4+, Android 8+ |
-| `@capacitor-community/text-to-speech` | 8.0.2 | Declares Capacitor 8 or newer; **not proven on 9**. Try first in M2a |
 | `idb` / `zod` | 8.0.4 / 4.6.7 | M2b |
 | OpenFreeMap Dark style | Available, but absent from its Quick Start; upstream abandoned | Keep our own copy if it changes |
 | Android automatic cloud backup | Set explicitly in M2a | Recommend off, so walks are not copied to a Google account unnoticed |
