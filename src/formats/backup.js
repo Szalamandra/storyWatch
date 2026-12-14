@@ -35,7 +35,8 @@ const library = z
           id: itemId,
           illustrative: z.boolean(),
           ...walkContent.shape,
-          stopIds: z.array(itemId).min(1).max(100),
+          stopIds: z.array(itemId).min(1).max(200), // up to 100 from a file and 100 added in the app
+          addedStopIds: z.array(itemId).max(100).optional(),
           savedAt: z.iso.datetime({ error: 'badDate' }),
         }),
       )

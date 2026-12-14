@@ -1,6 +1,8 @@
+import { useRef, useState } from 'react';
 import { pickText } from '../i18n/story.js';
 import { strings } from '../i18n/strings.js';
-import { walkTotals } from '../map/walkMath.js';
+import { MOST_STOPS } from '../library/walkStops.js';
+import { routeMissesStops, walkTotals } from '../map/walkMath.js';
 import { CloseIcon, Pictogram } from './icons.jsx';
 import Listen from './Listen.jsx';
 import WalkTag from './WalkTag.jsx';
@@ -40,6 +42,7 @@ export function WalkSummary({ walk, text, language, storyLanguage, onAbout, onSt
         <Fact label={text.stops} value={totals.stopCount} />
       </dl>
       {!walk.route && <p className="subtitle">{text.noRoute}</p>}
+      {routeMissesStops(walk) && <p className="message">{text.routeMissesStops}</p>}
       <div className="actions">
         <button type="button" className="button" id="about-walk" onClick={onAbout}>
           {text.aboutWalk}
@@ -197,8 +200,12 @@ export function Overview({ walk, text, storyLanguage, reader, onClose }) {
   );
 }
 
-/** The same stops as on the map, for anyone who prefers a list. */
-export function StopList({ walk, text, storyLanguage, onSelect, onClose }) {
+/**
+ * The same stops as on the map, for anyone who prefers a list. `edit` has the functions that change
+ * the walk, or is null for the built-in sample.
+ */
+export function StopList({ walk, text, storyLanguage, edit, onSelect, onLibrary, onClose }) {
+  const [toRemove, setToRemove] = useState(null);
   return (
     <>
       <PanelTop title={text.stopsTitle} text={text} onClose={onClose} />
@@ -207,29 +214,110 @@ export function StopList({ walk, text, storyLanguage, onSelect, onClose }) {
           const story = pickText(stop.story, storyLanguage);
           return (
             <li key={stop.id}>
-              <button type="button" className="row-main row-stop" onClick={() => onSelect(stop.id)}>
-                <span className="arch" aria-hidden="true">
-                  <Pictogram category={stop.category} />
-                  <span className="arch-number">{index + 1}</span>
-                </span>
-                <span>
-                  <span className="row-title" lang={story.language}>
-                    {story.text.title}
+              <div className="row">
+                <button type="button" className="row-main row-stop" onClick={() => onSelect(stop.id)}>
+                  <span className="arch" aria-hidden="true">
+                    <Pictogram category={stop.category} />
+                    <span className="arch-number">{index + 1}</span>
                   </span>
-                  <span className="row-detail">
-                    {text.category[stop.category]}, {stop.visitMinutes} {text.minutes}
+                  <span>
+                    <span className="row-title" lang={story.language}>
+                      {story.text.title}
+                    </span>
+                    <span className="row-detail">
+                      {text.category[stop.category]}, {stop.visitMinutes} {text.minutes}
+                    </span>
                   </span>
-                </span>
-              </button>
+                </button>
+                {edit && walk.stops.length > 1 && (
+                  <button
+                    type="button"
+                    className="row-action"
+                    aria-label={text.removeStop(story.text.title)}
+                    aria-expanded={toRemove === stop.id}
+                    onClick={() => setToRemove(toRemove === stop.id ? null : stop.id)}
+                  >
+                    {text.remove}
+                  </button>
+                )}
+              </div>
+              {toRemove === stop.id && (
+                <div className="confirm" role="group" aria-label={text.removeQuestion}>
+                  <p>{text.removeQuestion}</p>
+                  <div className="actions">
+                    <button type="button" className="button" onClick={() => setToRemove(null)}>
+                      {text.keep}
+                    </button>
+                    <button type="button" className="button button-danger" onClick={() => edit.onRemove(stop.id)}>
+                      {text.remove}
+                    </button>
+                  </div>
+                </div>
+              )}
             </li>
           );
         })}
       </ol>
+      {edit ? <AddStops walk={walk} text={text} edit={edit} /> : <SampleIsFixed text={text} onLibrary={onLibrary} />}
     </>
   );
 }
 
-function PanelTop({ title, text, onClose, children }) {
+function AddStops({ walk, text, edit }) {
+  const fileInput = useRef(null);
+  const readChosen = (event) => {
+    const [file] = event.target.files;
+    if (file) edit.onFile(file);
+    event.target.value = '';
+  };
+  if (walk.stops.length >= MOST_STOPS) return <p className="message">{text.tooManyStops(MOST_STOPS)}</p>;
+  return (
+    <section className="passage">
+      <h3>{text.addStopsTitle}</h3>
+      <input
+        ref={fileInput}
+        id="stops-file"
+        type="file"
+        accept=".json,application/json,text/plain,application/octet-stream"
+        hidden
+        onChange={readChosen}
+      />
+      <div className="actions">
+        {edit.onNew && (
+          <button type="button" className="button" onClick={edit.onNew}>
+            {text.newStop}
+          </button>
+        )}
+        <button type="button" className="button" onClick={() => fileInput.current.click()}>
+          {text.importStops}
+        </button>
+      </div>
+      {edit.onFromWalks && (
+        <div className="actions">
+          <button type="button" className="button" onClick={edit.onFromWalks}>
+            {text.fromMyWalks}
+          </button>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function SampleIsFixed({ text, onLibrary }) {
+  return (
+    <section className="passage">
+      <h3>{text.addStopsTitle}</h3>
+      <p>{text.sampleIsFixed}</p>
+      <div className="actions">
+        <button type="button" className="button" onClick={onLibrary}>
+          {text.myWalks}
+        </button>
+      </div>
+    </section>
+  );
+}
+
+export function PanelTop({ title, text, onClose, children }) {
   return (
     <div className="panel-top">
       <div className="panel-heading">

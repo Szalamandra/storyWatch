@@ -58,7 +58,7 @@ How Milestone 2 is built. The whole project is in [PLAN.md](PLAN.md); where the 
 | Where | What |
 |---|---|
 | `src/formats/walk.js` | The walk format. Errors name the stop, language and field; swapped coordinates have their own message. Unknown fields warn, newer versions are refused |
-| `npm run check-walk <file>` | The same check without the app. With `-- --schema` it writes `docs/walk.schema.json` |
+| `npm run check-walk <file>` | The same check without the app. It also checks stops files. With `-- --schema` it writes `docs/walk.schema.json` and `docs/stops.schema.json` |
 | `src/library/libraryStore.js` | IndexedDB: `stops`, `walks`, `meta`. A shared stop is stored once. Imported text (`base`) is apart from local edits (`overrides`) |
 | `src/library/importPlan.js` | Works out what an import would change. The preview shows this plan and `Save` stores it, so they cannot differ |
 | `src/components/Library.jsx`, `Import.jsx` | My walks; errors or preview; `Save`, `Update` or `Save as copy`. Nothing is stored before that |
@@ -69,6 +69,22 @@ How Milestone 2 is built. The whole project is in [PLAN.md](PLAN.md); where the 
 - The map moves when it gets another walk object, so an unchanged walk must stay the same object (`withOpenWalk` in `useLibrary.js`).
 - MapLibre's own location button switches itself off after one refusal and has no Hungarian, so the app has a small one. The dot is a marker, not a layer, so theme switches cannot drop it.
 - Deleting a walk also deletes the stops no other walk uses.
+
+**Adding stops to a walk** (added later, on request; in the `Stops` panel)
+
+| Button | Does |
+|---|---|
+| `New stop` | Move the map under a fixed pin, or use the location button, then write the text in one language. The stop is a draft without sources |
+| `Import stops` | Reads a stops file or the stops of a walk file. You tick which ones, and choose their place in the walk |
+| `Choose from my walks` | Reuses a stop of another walk. Shown only if there is one |
+| `Remove` | Takes a stop out of the walk. A stop no other walk uses is deleted. A walk keeps at least one stop |
+
+- `src/library/walkStops.js` works out the change, and `saveImport()` stores it, as for an import.
+- The sample walk is part of the app and cannot be changed. The panel says so.
+- Importing the walk's file again keeps the added stops (`addedStopIds`). A stop of the file that you removed comes back.
+- The route line does not change. If it misses a stop by more than 75 m, the walk says so. Real routes to added stops come with M3.
+- While you write a new stop on a phone, the form takes the whole height. With the keyboard open, half the screen is not enough.
+- Not built: changing the text of a saved stop, a second language or sources for a new stop, and changing the order.
 
 **Left for M3:** the `Add to my suggestions` tick (the field is already stored), merging possible duplicates, and the screen for conflicting local edits. The rule that a reimport keeps your edits is built and tested.
 
@@ -129,12 +145,14 @@ How Milestone 2 is built. The whole project is in [PLAN.md](PLAN.md); where the 
 - [ ] The location dot is in the right place, and battery use is acceptable
 - [ ] Reading goes on for several minutes with the phone in a pocket
 
+- [ ] Add a stop where you stand: `Stops` → `New stop` → location button → `Put it here`. The pin is at the right place, and the keyboard does not cover the field you write in
+
 **Facts to check along the draft walk**
-- [ ] Stop 1: where to stand safely to see the tunnel's west gate
-- [ ] Stop 2: the Déryné statue stands in Horváth-kert
-- [ ] Stop 3: the church and its tower look as described
-- [ ] Stop 4: the place to stop at Vérmező, and what can be seen from there
-- [ ] Sources disagree on: the church's enlargement (1940, 1943 or 1944), the tunnel's opening year (1856 or 1857), the start of the Budai Színkör (1842 or 1843)
+- [ ] Stop 1: where to stand safely to see the tunnel's west gate, its terrace and the iron railing
+- [ ] Stop 2: the Déryné statue is there and has a guitar. The district is planning to renovate Horváth-kert, perhaps by spring 2027, so paths may be closed
+- [ ] Stop 3: the statue niches, the doorway with columns and the copper tower roof can be seen from the street
+- [ ] Stop 4: what can be seen from Attila út, and the coffin-shaped memorial at the northern end of Vérmező
+- [ ] The church's enlargement: the parish says 1940, others 1943 or 1944. The text names the disagreement. The Metropolitan Library's article may settle it, but could only be opened by a person: https://cimlap.blog.hu/posztok/fovarosi/2022/10/30/a_templom_amit_eltoltak
 
 ---
 

@@ -13,31 +13,24 @@ const SAME_PLACE_M = 30;
 export function planImport({ illustrative, walk: fileWalk }, library, options = {}) {
   const { asCopy = false, newId = () => crypto.randomUUID(), now = () => new Date().toISOString() } = options;
   const { id: fileId, stops: fileStops, ...content } = fileWalk;
-  const saved = new Map(library.stops.map((stop) => [stop.id, stop]));
   const savedWalk = library.walks.find(({ id }) => id === fileId);
   const walkId = asCopy ? newId() : fileId;
 
-  const stopPlans = fileStops.map(({ id: fileStopId, ...base }) => {
-    const existing = saved.get(fileStopId);
-    let change = 'new';
-    if (existing) change = sameContent(existing.base, base) ? 'identical' : 'changed';
-    const id = asCopy && change === 'changed' ? newId() : fileStopId;
-    return {
-      change,
-      title: base.story,
-      // Local edits stay when the imported content is replaced.
-      record: { id, base, overrides: existing?.overrides ?? {}, suggested: existing?.suggested ?? false },
-      alsoIn: library.walks.filter((walk) => walk.id !== fileId && walk.stopIds.includes(fileStopId)).map((walk) => walk.title),
-      maybeSameAs: existing ? null : findDuplicate(base, library.stops),
-    };
+  const stopPlans = fileStops.map((stop) => {
+    const plan = compareStop(stop, library, fileId);
+    if (asCopy && plan.change === 'changed') plan.record.id = newId();
+    return plan;
   });
+  const fileStopIds = stopPlans.map(({ record }) => record.id);
+  const ownStops = asCopy ? [] : (savedWalk?.addedStopIds ?? []).filter((id) => !fileStopIds.includes(id));
 
   const walk = {
     id: walkId,
     illustrative,
     ...content,
     ...(asCopy && { title: copyTitle(content.title) }),
-    stopIds: stopPlans.map(({ record }) => record.id),
+    stopIds: keepOwnStops(fileStopIds, savedWalk, ownStops),
+    ...(ownStops.length > 0 && { addedStopIds: ownStops }),
     savedAt: now(),
   };
 
@@ -50,11 +43,37 @@ export function planImport({ illustrative, walk: fileWalk }, library, options = 
     status,
     canCopy: Boolean(savedWalk) || stopsChanged,
     stopPlans,
-    droppedTitles: dropped.map((id) => saved.get(id).base.story),
+    droppedTitles: dropped.map((id) => library.stops.find((stop) => stop.id === id).base.story),
     walk,
     stops: stopPlans.filter(({ change }) => change !== 'identical').map(({ record }) => record),
     removedStopIds: stopsOnlyIn(library, walkId, dropped),
   };
+}
+
+/** Compares a stop from a file with the library. `alsoIn` are the titles of other walks with it. */
+export function compareStop({ id, ...base }, library, walkId) {
+  const existing = library.stops.find((stop) => stop.id === id);
+  let change = 'new';
+  if (existing) change = sameContent(existing.base, base) ? 'identical' : 'changed';
+  return {
+    change,
+    // Local edits stay when the imported content is replaced.
+    record: { id, base, overrides: existing?.overrides ?? {}, suggested: existing?.suggested ?? false },
+    alsoIn: library.walks.filter((walk) => walk.id !== walkId && walk.stopIds.includes(id)).map((walk) => walk.title),
+    maybeSameAs: existing ? null : findDuplicate(base, library.stops),
+  };
+}
+
+/** Stops the person added stay behind the stop they followed, or at the end if that one is gone. */
+function keepOwnStops(fileStopIds, savedWalk, ownStops) {
+  const stopIds = [...fileStopIds];
+  for (const id of savedWalk?.stopIds.filter((stopId) => ownStops.includes(stopId)) ?? []) {
+    const place = savedWalk.stopIds.indexOf(id);
+    const before = stopIds.indexOf(savedWalk.stopIds[place - 1]);
+    if (place === 0) stopIds.unshift(id);
+    else stopIds.splice(before < 0 ? stopIds.length : before + 1, 0, id);
+  }
+  return stopIds;
 }
 
 // Shortened, because a title over the limit of the format could not be restored from a backup.

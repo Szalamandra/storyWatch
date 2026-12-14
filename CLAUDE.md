@@ -17,7 +17,7 @@ React, Vite, plain JavaScript, npm, MapLibre GL JS 6, Capacitor 9 for Android. T
 | `npm run emulator` | Starts the virtual phone in the only graphics mode that works on this PC |
 | `npm run android` | Builds, installs and starts the app on the running emulator or phone. Needs `JAVA_HOME` and `ANDROID_HOME` |
 | `npm run test:android` | Device tests. **Erases the app's data**, so it refuses to run with a real phone connected. Keep it that way |
-| `npm run check-walk <file>` | Checks a walk file with the same code as the import |
+| `npm run check-walk <file>` | Checks a walk file or a stops file with the same code as the import |
 
 After a map or theme change, use the `verify-app` skill. The fake map server cannot show everything the real one does. After an Android change, use `verify-android`. Before changing what is stored or backed up, use `change-backup-format`.
 
@@ -41,7 +41,9 @@ After a map or theme change, use the `verify-app` skill. The fake map server can
 
 **Library**
 - Only `src/library/libraryStore.js` touches IndexedDB, and each change is one transaction.
-- The import preview and `Save` use the same plan from `planImport()`. Do not work out the changes a second time.
+- The import preview and `Save` use the same plan from `planImport()`. Do not work out the changes a second time. Adding and removing stops makes such a plan too (`walkStops.js`).
+- Stops added in the app are in `addedStopIds` of the walk. A later import of the walk file must keep them.
+- The built-in sample walk cannot be changed.
 - Stories may lack a language. Read them only through `pickText()`, and set `lang` to the language it returns.
 - The position stays in memory. Never store or send it, and never ask for it before the location button is tapped.
 

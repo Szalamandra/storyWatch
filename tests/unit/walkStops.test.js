@@ -1,0 +1,114 @@
+import 'fake-indexeddb/auto';
+import { readFileSync } from 'node:fs';
+import { beforeEach, expect, test } from 'vitest';
+import { readBackup, writeBackup } from '../../src/formats/backup.js';
+import { readStops, readWalk } from '../../src/formats/walk.js';
+import demo from '../../src/fixtures/demoWalk.json';
+import { planImport } from '../../src/library/importPlan.js';
+import { openLibraryStore } from '../../src/library/libraryStore.js';
+import { newStop, planAddStops, planRemoveStop, stopsFromFile, stopsFromLibrary } from '../../src/library/walkStops.js';
+import { routeMissesStops } from '../../src/map/walkMath.js';
+import { church, corner, square, walkFile } from '../fixtures/walks.js';
+
+let store;
+let count = 0;
+beforeEach(async () => {
+  store = await openLibraryStore(`stops-${(count += 1)}`);
+  await importWalk(walkFile());
+});
+
+const importWalk = async (file) => store.saveImport(planImport(readWalk(JSON.stringify(file)).file, await store.read()));
+const stopsFile = (stops, more) => ({ format: 'storywatch.stops', schemaVersion: 1, illustrative: false, stops, ...more });
+const choices = async (stops) => stopsFromFile(readStops(JSON.stringify(stopsFile(stops))).file.stops, await store.read(), 'test-walk');
+const add = async (chosen, before) => store.saveImport(planAddStops(await store.read(), 'test-walk', chosen, before));
+const order = async () => (await store.read()).walks.find(({ id }) => id === 'test-walk').stopIds;
+const { id: _, ...content } = church();
+
+test('stops come from a stops file or out of a walk file', () => {
+  expect(readStops(JSON.stringify(stopsFile([church()]))).file.stops).toHaveLength(1);
+  expect(readStops(JSON.stringify(walkFile())).file.stops.map(({ id }) => id)).toEqual(['test-corner', 'test-square']);
+  const broken = church();
+  delete broken.story.hu.title;
+  expect(readStops(JSON.stringify(stopsFile([broken]))).problems).toMatchObject([
+    { path: ['stops', 0, 'story', 'hu', 'title'], code: 'missing' },
+  ]);
+  expect(readStops('{"format":"other"}').problems[0].code).toBe('notStops');
+  expect(readWalk(JSON.stringify(stopsFile([church()]))).problems[0].code).toBe('isStops');
+});
+
+test('stops are added at the end or before a chosen stop', async () => {
+  await add([newStop(content, 'own-one')]);
+  await add([newStop(content, 'own-two')], 'test-square');
+  expect(await order()).toEqual(['test-corner', 'own-two', 'test-square', 'own-one']);
+});
+
+test('a stop the walk already has is not added twice, but its text can be updated', async () => {
+  const reworded = corner();
+  reworded.story.en.title = 'New title';
+  const found = await choices([square(), reworded, church()]);
+  expect(found.map(({ change, inWalk }) => [change, inWalk])).toEqual([
+    ['identical', true],
+    ['changed', true],
+    ['new', false],
+  ]);
+  await add(found.slice(1));
+  expect(await order()).toEqual(['test-corner', 'test-square', 'test-church']);
+  expect((await store.read()).stops.find(({ id }) => id === 'test-corner').base.story.en.title).toBe('New title');
+});
+
+test('stops of other walks can be reused, made-up ones only in made-up walks', async () => {
+  await importWalk(walkFile({ id: 'second-walk', stops: [square(), church()] }));
+  const library = await store.read();
+  const found = stopsFromLibrary(library, 'test-walk');
+  expect(found.map(({ record }) => record.id)).toEqual(['test-church']);
+  await add(found);
+  expect((await store.read()).stops).toHaveLength(3);
+
+  library.walks.find(({ id }) => id === 'second-walk').illustrative = true;
+  expect(stopsFromLibrary(library, 'test-walk')).toEqual([]);
+});
+
+test('importing a newer version of the walk keeps the stops added in the app', async () => {
+  await add([newStop(content, 'own-one')], 'test-square');
+  await importWalk(walkFile({ title: { en: 'Newer' }, stops: [corner(), church(), square()] }));
+  expect(await order()).toEqual(['test-corner', 'own-one', 'test-church', 'test-square']);
+  // Nothing new in the file: the added stop alone is not a difference.
+  const file = readWalk(JSON.stringify(walkFile({ title: { en: 'Newer' }, stops: [corner(), church(), square()] }))).file;
+  expect(planImport(file, await store.read()).status).toBe('identical');
+});
+
+test('a removed stop is deleted unless another walk uses it', async () => {
+  await importWalk(walkFile({ id: 'second-walk', stops: [square()] }));
+  await store.saveImport(planRemoveStop(await store.read(), 'test-walk', 'test-square'));
+  expect((await store.read()).stops).toHaveLength(2);
+  await add([newStop(content, 'own-one')]);
+  await store.saveImport(planRemoveStop(await store.read(), 'test-walk', 'own-one'));
+  const { stops, walks } = await store.read();
+  expect(stops.map(({ id }) => id).sort()).toEqual(['test-corner', 'test-square']);
+  expect(walks.find(({ id }) => id === 'test-walk').addedStopIds).toEqual([]);
+});
+
+test('a removed stop of the file can be brought back by importing the file again', async () => {
+  await store.saveImport(planRemoveStop(await store.read(), 'test-walk', 'test-square'));
+  await importWalk(walkFile());
+  expect(await order()).toEqual(['test-corner', 'test-square']);
+});
+
+test('added stops are part of a backup', async () => {
+  await add([newStop(content)]);
+  const preferences = { appearance: 'dark', uiLanguage: 'en', storyLanguage: 'same-as-ui' };
+  const { walks, stops } = await store.read();
+  const { file, problems } = readBackup(writeBackup({ walks, stops }, preferences));
+  expect(problems).toEqual([]);
+  expect(file.library).toEqual({ walks, stops });
+});
+
+test('a route that passes every stop is told apart from one that misses a stop', () => {
+  const draft = JSON.parse(readFileSync('content/drafts/kv-tunnel-to-vermezo.json', 'utf8'));
+  expect(routeMissesStops(demo.walk)).toBe(false);
+  expect(routeMissesStops(draft.walk)).toBe(false);
+  const away = church();
+  away.location.coordinates = [19.05, 47.49];
+  expect(routeMissesStops({ ...draft.walk, stops: [...draft.walk.stops, away] })).toBe(true);
+  expect(routeMissesStops({ stops: [church()] })).toBe(false);
+});

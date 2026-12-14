@@ -263,6 +263,17 @@ a {
   pointer-events: auto;
 }
 
+/* The keyboard takes half of a phone, so a form gets all that is left instead of the map. */
+@media (max-width: 799.98px) {
+  .dock-form {
+    max-height: 100%;
+  }
+
+  .dock-form .dock-top {
+    display: none;
+  }
+}
+
 /* Notices on the left, the location button on the right, the map usable in between. */
 .dock-top {
   display: flex;
@@ -622,6 +633,40 @@ a {
   padding-bottom: 16px;
 }
 
+/* Writing a stop, and choosing stops */
+
+.field {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field :is(input, select, textarea) {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--sw-border);
+  border-radius: 10px;
+  background: var(--sw-surface);
+  color: var(--sw-text);
+  font: inherit;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.new-pin {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+}
+
 /* Import */
 
 .problems {
@@ -722,12 +767,18 @@ a {
   font-size: 1.0625rem;
 }
 
-.pin .arch-selected {
+/* The pin for a new stop has a plus instead of a pictogram and a number. */
+.new-pin .arch-selected .arch-number {
+  margin: auto;
+  font-size: 2rem;
+}
+
+:is(.pin, .new-pin) .arch-selected {
   margin-bottom: 10px;
   box-shadow: 0 0 0 3px var(--sw-selected);
 }
 
-.pin .arch-selected::after {
+:is(.pin, .new-pin) .arch-selected::after {
   position: absolute;
   bottom: -16px;
   width: 16px;

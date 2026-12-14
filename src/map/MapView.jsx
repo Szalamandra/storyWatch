@@ -1,6 +1,6 @@
 import { AttributionControl, Map as MapLibreMap, Marker, setWorkerUrl } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import StopPin from '../components/StopPin.jsx';
 import { readMapTokens } from '../theme/appearance.js';
@@ -30,6 +30,8 @@ export default function MapView({
   highlightedStopId,
   position,
   follow,
+  choosingPlace,
+  placeRef,
   sheetRef,
   basemapAttempt,
   onSelectStop,
@@ -43,6 +45,7 @@ export default function MapView({
   const cameraBeforeStop = useRef(null);
   const walkInView = useRef(null);
   const showLocation = useRef(null);
+  const [pinTip, setPinTip] = useState(null); // where the pin for a new stop points, in pixels
   const [pins, setPins] = useState([]); // { stop, host }
   // 'loading', 'schematic', or { dark, light } street map styles
   const [basemap, setBasemap] = useState('loading');
@@ -109,19 +112,23 @@ export default function MapView({
     return () => placed.forEach(({ marker }) => marker.remove());
   }, [walk]);
 
-  // Another walk: show all of it, and forget the view that belonged to the last one.
+  // Another walk, or other stops: show all of it, and forget the view that belonged to the last one.
+  // At a stop, the map stays there and shows the whole walk when the stop is closed.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || walkInView.current === walk) return;
     walkInView.current = walk;
-    cameraBeforeStop.current = null;
-    map.fitBounds(walkBounds(walk), {
+    const view = {
       padding: overviewPadding(containerRef.current, sheetRef.current),
       maxZoom: CLOSEST_OVERVIEW,
-      linear: true,
-      animate: motionAllowed(),
-    });
-  }, [walk, sheetRef]);
+    };
+    if (highlightedStopId) {
+      cameraBeforeStop.current = map.cameraForBounds(walkBounds(walk), view) ?? null;
+      return;
+    }
+    cameraBeforeStop.current = null;
+    map.fitBounds(walkBounds(walk), { ...view, linear: true, animate: motionAllowed() });
+  }, [walk, highlightedStopId, sheetRef]);
 
   useEffect(() => {
     let current = true;
@@ -190,9 +197,47 @@ export default function MapView({
     });
   }, [position, follow, sheetRef]);
 
+  // The pin for a new stop stays still while the map moves under it. It stands where the map also
+  // puts the device's position, so one tap on the location button chooses the place you are at.
+  useLayoutEffect(() => {
+    const map = mapRef.current;
+    if (!map || !choosingPlace) return undefined;
+    const place = () => {
+      const { offsetWidth, offsetHeight } = containerRef.current;
+      const [x, y] = clearAreaOffset(sheetRef.current);
+      const tip = [offsetWidth / 2 + x, offsetHeight / 2 + y];
+      setPinTip(tip);
+      placeRef.current = () => map.unproject(tip).toArray().map((degrees) => Number(degrees.toFixed(6)));
+    };
+    place();
+    map.on('resize', place);
+    return () => {
+      map.off('resize', place);
+      setPinTip(null);
+    };
+  }, [choosingPlace, placeRef, sheetRef]);
+
+  // Coming back to move the pin: start from the place already chosen.
+  useEffect(() => {
+    if (!choosingPlace?.coordinates) return;
+    mapRef.current?.easeTo({
+      center: choosingPlace.coordinates,
+      zoom: Math.max(mapRef.current.getZoom(), STOP_ZOOM),
+      offset: clearAreaOffset(sheetRef.current),
+      animate: false,
+    });
+  }, [choosingPlace, sheetRef]);
+
   return (
     <>
       <div ref={containerRef} className="map" />
+      {pinTip && (
+        <div className="new-pin" style={{ left: pinTip[0], top: pinTip[1] }} aria-hidden="true">
+          <span className="arch arch-selected">
+            <span className="arch-number">+</span>
+          </span>
+        </div>
+      )}
       {pins.map(({ stop, host }, index) =>
         createPortal(
           <StopPin

@@ -202,12 +202,22 @@ Rules:
 }
 ```
 
+### A file with only stops
+
+For adding stops to a walk you already have. Each stop is the same as in a walk file. `docs/stops.schema.json` is the schema.
+
+```json
+{ "format": "storywatch.stops", "schemaVersion": 1, "illustrative": false, "stops": [] }
+```
+
+`Import stops` also accepts a walk file and then offers its stops. Made-up stops are refused in a real walk.
+
 ### IDs, duplicates, reimport, edits
 
 - **IDs** are permanent. Files use readable slugs; the app uses UUIDs for anything it creates.
 - **Same ID** means the same stop. **Same Wikidata ID**, or a similar name within about 30 m, means *possible* duplicate: the app asks and never merges by itself.
 - **Local edits** are stored separately from imported text (`base` + `overrides` per field and language). Reimport updates `base` and keeps your edits. If both changed, the preview shows both and defaults to yours.
-- **Reimporting a walk** offers Update or Save as copy. An identical file reports "no changes". Updating a shared stop says which other walks use it.
+- **Reimporting a walk** offers Update or Save as copy. An identical file reports "no changes". Updating a shared stop says which other walks use it. Stops you added yourself (`addedStopIds` in the saved walk and in a backup) stay at their place.
 - **`Add these stops to my suggestions`** is an unticked import choice. It is never read from the file. A stop is suggested only if it is ticked *and* reviewed.
 - **Generated overviews** store a key made from the ordered stop IDs. If the route changes, they show as out of date. Authored overviews are never overwritten.
 
@@ -248,7 +258,7 @@ Separate format: one walk is for sharing, a backup is for moving the whole libra
 |---|---|---|
 | **M1 Dark-first map preview** (browser) | Section 8 | Capacitor, import, database, speech, GPS, routing, backup |
 | **M2a Android shell** | Android Studio, Capacitor 9, M1 on your phone, daylight and dusk check. Short trials of speech, file open, Save as | Store release, iOS |
-| **M2b Import and library** | Walk JSON, validation, preview, saving, stop list, story language, location | In-app editor, separate authoring app |
+| **M2b Import and library** | Walk JSON, validation, preview, saving, stop list, story language, location | Editing existing stops, separate authoring app |
 | **M2c Listen** | Device speech, voice matching, stop control | Audio files |
 | **M2d Backup and restore** | Section 5 | Merge, live use of an external folder |
 | **M3 Reusable stops and planning** | Suggestions, real pedestrian legs, time/distance budget, loop or point-to-point | Research, LLM |

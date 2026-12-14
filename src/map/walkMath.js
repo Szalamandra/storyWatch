@@ -33,6 +33,29 @@ export function distanceToWalk(walk, { lng, lat }) {
   return Math.min(...walk.stops.map((stop) => distanceMeters([lng, lat], stop.location.coordinates)));
 }
 
+const NEAR_ROUTE_M = 75;
+
+/** True if a stop is too far from the route line, for example one that was added later. */
+export function routeMissesStops({ route, stops }) {
+  if (!route) return false;
+  const { coordinates } = route.geometry;
+  return stops.some((stop) => {
+    const point = stop.location.coordinates;
+    return !coordinates.some((end, i) => distanceToLeg(point, coordinates[Math.max(0, i - 1)], end) <= NEAR_ROUTE_M);
+  });
+}
+
+/** Metres from a point to a short line. Over a few hundred metres the ground counts as flat. */
+function distanceToLeg(point, start, end) {
+  const shrink = Math.cos((point[1] * Math.PI) / 180);
+  const flat = ([lng, lat]) => [(lng - point[0]) * shrink, lat - point[1]];
+  const [[ax, ay], [bx, by]] = [flat(start), flat(end)];
+  const [dx, dy] = [bx - ax, by - ay];
+  const along = Math.min(1, Math.max(0, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
+  const degrees = Math.hypot(ax + along * dx, ay + along * dy);
+  return (degrees * Math.PI * EARTH_RADIUS_M) / 180;
+}
+
 /** [[west, south], [east, north]] around the route and every stop. */
 export function walkBounds(walk) {
   const points = [

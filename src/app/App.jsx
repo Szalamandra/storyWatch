@@ -1,14 +1,17 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
-import Dialog from '../components/Dialog.jsx';
 import { RestorePreview } from '../components/Backup.jsx';
+import ChooseStops, { readStopsFile } from '../components/ChooseStops.jsx';
+import Dialog from '../components/Dialog.jsx';
 import Header from '../components/Header.jsx';
 import Library from '../components/Library.jsx';
 import LocationButton from '../components/LocationButton.jsx';
+import { ChoosePlace, emptyStop, NewStop } from '../components/NewStop.jsx';
 import Settings from '../components/Settings.jsx';
 import { Overview, StopDetail, StopList, WalkProgress, WalkSummary } from '../components/panels.jsx';
 import { loadStoryLanguage, pickText, saveStoryLanguage } from '../i18n/story.js';
 import { loadLanguage, saveLanguage, strings } from '../i18n/strings.js';
 import { useLibrary } from '../library/useLibrary.js';
+import { planAddStops, planRemoveStop, stopsFromLibrary } from '../library/walkStops.js';
 import MapView from '../map/MapView.jsx';
 import { useLocation } from '../map/useLocation.js';
 import { distanceToWalk } from '../map/walkMath.js';
@@ -26,6 +29,8 @@ const FAR_FROM_WALK_M = 3000;
 /** What opened a panel, so focus can return there. */
 const PANEL_OPENERS = { overview: 'about-walk', stops: 'show-stops' };
 
+const NO_PLACE_YET = {};
+
 export default function App({ openedLibrary }) {
   const { preference, choosePreference, theme } = useAppearance();
   const [language, setLanguage] = useState(() => loadLanguage(localStorage, navigator.language));
@@ -33,17 +38,23 @@ export default function App({ openedLibrary }) {
   const library = useLibrary(openedLibrary);
   const location = useLocation();
   const [state, dispatch] = useReducer(walkReducer, initialWalkState);
-  const [dialog, setDialog] = useState(openedLibrary.lost ? 'lost' : null); // 'settings', 'library', 'lost' or null
+  const [dialog, setDialog] = useState(openedLibrary.lost ? 'lost' : null); // 'settings', 'library', 'stops', 'lost' or null
+  const [stopsFile, setStopsFile] = useState(null); // what readStopsFile() returned
+  const [savedDraft, setStopDraft] = useState(null); // a new stop that is not saved yet
   const [basemap, setBasemap] = useState('loading');
   const [basemapAttempt, setBasemapAttempt] = useState(0);
   const [mapAvailable, setMapAvailable] = useState(true);
   const [loading, setLoading] = useState(true);
   const sheetRef = useRef(null);
+  const placeRef = useRef(null); // returns the coordinates under the pin for a new stop
 
   const text = strings[language];
   const storyLanguage = storyChoice === 'same-as-ui' ? language : storyChoice;
   const { walk } = library;
-  const { panel, stopId, walking, stopIndex } = state;
+  const stopDraft = savedDraft?.walkId === walk.id ? savedDraft : null;
+  const { panel, stopId, walking } = state;
+  // Removing the last stop shortens the walk a moment before the state follows.
+  const stopIndex = Math.min(state.stopIndex, walk.stops.length - 1);
   const highlightedStopId = stopId ?? (walking ? walk.stops[stopIndex].id : null);
   const schematic = mapAvailable && basemap === 'schematic';
   const reader = useReader(panel === 'stop' || panel === 'overview');
@@ -142,6 +153,36 @@ export default function App({ openedLibrary }) {
     setDialog(null);
   };
 
+  const changeStops = async (plan) => {
+    const currentId = walk.stops[stopIndex].id;
+    await library.saveImport(plan);
+    const at = plan.walk.stopIds.indexOf(currentId);
+    dispatch({ type: 'stopsChanged', stopIndex: at < 0 ? Math.min(stopIndex, plan.walk.stopIds.length - 1) : at });
+  };
+  const addStops = async (chosen, before) => {
+    await changeStops(planAddStops(library.data, walk.id, chosen, before));
+    setDialog(null);
+  };
+  const editStops = !library.isSample && {
+    onNew: mapAvailable ? () => dispatch({ type: 'openPlace' }) : null,
+    onFile: async (file) => {
+      setStopsFile(await readStopsFile(file, walk));
+      setDialog('stops');
+    },
+    onFromWalks: stopsFromLibrary(library.data, walk.id).length
+      ? () => {
+          setStopsFile(null);
+          setDialog('stops');
+        }
+      : null,
+    onRemove: (id) => changeStops(planRemoveStop(library.data, walk.id, id)),
+  };
+  const choosePlace = () => {
+    const draft = stopDraft ?? { ...emptyStop(storyLanguage), walkId: walk.id };
+    setStopDraft({ ...draft, coordinates: placeRef.current() });
+    dispatch({ type: 'openNewStop' });
+  };
+
   const restore = async (backup) => {
     reader.stop(); // The voice belongs to the phone and would go on while the app starts again.
     await library.restore(backup);
@@ -170,7 +211,9 @@ export default function App({ openedLibrary }) {
             storyLanguage={storyLanguage}
             highlightedStopId={highlightedStopId}
             position={location.position}
-            follow={location.mode === 'following' && !far}
+            follow={location.mode === 'following' && (!far || panel === 'place')}
+            choosingPlace={panel === 'place' ? (stopDraft ?? NO_PLACE_YET) : null}
+            placeRef={placeRef}
             sheetRef={sheetRef}
             basemapAttempt={basemapAttempt}
             onSelectStop={openStop}
@@ -185,7 +228,7 @@ export default function App({ openedLibrary }) {
         ) : (
           <MapUnavailable walk={walk} text={text} storyLanguage={storyLanguage} onSelectStop={openStop} />
         )}
-        <div className="dock">
+        <div className={panel === 'newStop' ? 'dock dock-form' : 'dock'}>
           <div className="dock-top">
             <div className="notices" aria-live="polite">
               {(schematic || walk.illustrative) && (
@@ -232,8 +275,26 @@ export default function App({ openedLibrary }) {
                 walk={walk}
                 text={text}
                 storyLanguage={storyLanguage}
+                edit={editStops}
                 onSelect={openStop}
+                onLibrary={() => setDialog('library')}
                 onClose={closePanel}
+              />
+            )}
+            {panel === 'place' && <ChoosePlace text={text} onChoose={choosePlace} onCancel={closePanel} />}
+            {panel === 'newStop' && stopDraft && (
+              <NewStop
+                draft={stopDraft}
+                onDraft={setStopDraft}
+                walk={walk}
+                text={text}
+                storyLanguage={storyLanguage}
+                onMovePin={() => dispatch({ type: 'openPlace' })}
+                onSave={async (chosen, before) => {
+                  await addStops(chosen, before);
+                  setStopDraft(null);
+                }}
+                onCancel={closePanel}
               />
             )}
             {panel === 'summary' && !walking && (
@@ -293,6 +354,19 @@ export default function App({ openedLibrary }) {
             onCancel={() => setDialog(null)}
           />
         </Dialog>
+      )}
+      {dialog === 'stops' && (
+        <ChooseStops
+          key={stopsFile ? 'file' : 'walks'}
+          fromFile={stopsFile}
+          library={library.data}
+          walk={walk}
+          text={text}
+          storyLanguage={storyLanguage}
+          onAdd={addStops}
+          onChooseAnother={() => document.getElementById('stops-file').click()}
+          onClose={() => setDialog(null)}
+        />
       )}
       {dialog === 'library' && (
         <Library

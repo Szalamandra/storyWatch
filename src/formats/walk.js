@@ -4,6 +4,8 @@ import { z } from 'zod';
 
 export const WALK_FORMAT = 'storywatch.walk';
 export const WALK_VERSION = 1;
+export const STOPS_FORMAT = 'storywatch.stops';
+export const STOPS_VERSION = 1;
 export const MAX_WALK_BYTES = 5 * 1024 * 1024;
 
 export const STOP_TEXTS = ['title', 'whatToLookFor', 'whyItMatters'];
@@ -87,6 +89,8 @@ export function noRepeatedIds(items, context) {
   });
 }
 
+const stopList = z.array(z.object({ id, ...stopContent.shape })).min(1).max(100).superRefine(noRepeatedIds);
+
 export const walkFile = z.object({
   format: z.literal(WALK_FORMAT),
   schemaVersion: z.literal(WALK_VERSION),
@@ -94,8 +98,16 @@ export const walkFile = z.object({
   walk: z.object({
     id,
     ...walkContent.shape,
-    stops: z.array(z.object({ id, ...stopContent.shape })).min(1).max(100).superRefine(noRepeatedIds),
+    stops: stopList,
   }),
+});
+
+/** Stops without a walk around them, to add to a walk in the app. */
+export const stopsFile = z.object({
+  format: z.literal(STOPS_FORMAT),
+  schemaVersion: z.literal(STOPS_VERSION),
+  illustrative: z.boolean(),
+  stops: stopList,
 });
 
 /**
@@ -106,12 +118,30 @@ export function readWalk(text) {
   const { data, problem } = readJson(text);
   if (problem) return failed(problem);
   if (data?.format === 'storywatch.library-backup') return failed('isBackup');
+  if (data?.format === STOPS_FORMAT) return failed('isStops');
   if (data?.format !== WALK_FORMAT) return failed('notAWalk');
   if (data.schemaVersion > WALK_VERSION) return failed('newerVersion');
 
   const { value, problems } = check(walkFile, data);
   if (!value) return { file: null, problems, warnings: [] };
   return { file: value, problems: [], warnings: [...unknownFields(data, value), ...withoutSources(value.walk)] };
+}
+
+/** Reads the stops of a stops file or of a walk file. Like readWalk(), with { illustrative, stops } as `file`. */
+export function readStops(text) {
+  const { data, problem } = readJson(text);
+  if (problem) return failed(problem);
+  if (data?.format === WALK_FORMAT) {
+    const { file, ...rest } = readWalk(text);
+    return { ...rest, file: file && { illustrative: file.illustrative, stops: file.walk.stops } };
+  }
+  if (data?.format === 'storywatch.library-backup') return failed('isBackup');
+  if (data?.format !== STOPS_FORMAT) return failed('notStops');
+  if (data.schemaVersion > STOPS_VERSION) return failed('newerVersion');
+
+  const { value, problems } = check(stopsFile, data);
+  if (!value) return { file: null, problems, warnings: [] };
+  return { file: value, problems: [], warnings: [...unknownFields(data, value), ...stopsWithoutSources(value.stops, ['stops'])] };
 }
 
 export const failed = (code) => ({ file: null, problems: [{ path: [], code }], warnings: [] });
@@ -154,9 +184,10 @@ export function unknownFields(input, output, path = []) {
 }
 
 function withoutSources(walk) {
-  const warnings = walk.stops.flatMap((stop, index) =>
-    stop.sources.length ? [] : [{ path: ['walk', 'stops', index], code: 'noSources' }],
-  );
+  const warnings = stopsWithoutSources(walk.stops, ['walk', 'stops']);
   if (!walk.overview.sources.length) warnings.unshift({ path: ['walk', 'overview'], code: 'noSources' });
   return warnings;
 }
+
+const stopsWithoutSources = (stops, path) =>
+  stops.flatMap((stop, index) => (stop.sources.length ? [] : [{ path: [...path, index], code: 'noSources' }]));
