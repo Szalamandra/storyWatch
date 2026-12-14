@@ -10,9 +10,7 @@ description: Build Storywatch for Android, install it on the emulator or a conne
 The tests erase the app's data on the device. If a real phone is connected, ask first.
 
 1. Free memory. This PC has 8 GB. Ask the user to close Chrome and Android Studio; do not close their programs yourself.
-2. Start the emulator in the background if `adb devices` is empty:
-   `"$ANDROID_HOME/emulator/emulator" -avd Medium_Phone_API_37.0 -no-snapshot-save`
-   Wait until `adb shell getprop sys.boot_completed` prints `1`. If it stops with a hypervisor message, Windows Hypervisor Platform is off or Windows was not restarted after turning it on.
+2. If `adb devices` is empty, run `npm run emulator` and wait for `Ready`, then another minute. Do not start the emulator in its automatic graphics mode: it crashed here as soon as the app opened.
 3. Run `npm run test:android`. Set `SKIP_BUILD=1` to repeat it without rebuilding.
 4. Look at every `screenshots/android-*.png`. Check the clock and battery icons against the header, the gesture bar against the panel, and the route against the streets.
 5. Run `npm run android` to put the normal build back. The test build exposes the map to the tests.
@@ -23,6 +21,11 @@ The tests erase the app's data on the device. If a real phone is connected, ask 
 - **`JAVA_HOME` or `ANDROID_HOME` not set:** they are user variables. Programs that were already open do not see them. Restart VS Code, or set them for the one command.
 - **Certificate error from Gradle:** see `trustStoreForScannedHttps()` in `scripts/android.js`. Never turn certificate checks off.
 - **`ENOTEMPTY` or `EPERM` from Capacitor:** a program is holding folders in `android/`. The project is on an exFAT drive, where that blocks deleting. The dev server already ignores `android/`.
+
+- **Emulator stops or does nothing:** read `storywatch-emulator.log` in the temp folder. After a crash it can also wait for an answer in a crash report window.
+- **Schematic map although online:** look for `net_error -202` in `adb logcat`. The PC's antivirus is re-signing the connection. The tests press `Load street map` for this reason.
+- **The page seems always light:** Playwright pretends light mode by default. `openPage()` in `tests/android/device.js` switches that off.
+- **Text not found in another app:** Playwright cannot follow a link into another app. Use `findOnScreen()`.
 
 ## Report
 

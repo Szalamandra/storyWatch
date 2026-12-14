@@ -10,6 +10,9 @@ const native = (page, plugin, method, options = {}) =>
     options,
   });
 
+test.beforeAll(device.forgetCrashes);
+test.afterAll(() => expect(device.crashes()).toBe(''));
+
 test('speech: lists voices, speaks to the end, and can be stopped', async () => {
   const page = await device.openPage();
   const { voices } = await native(page, 'Speech', 'voices');

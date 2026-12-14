@@ -4,7 +4,7 @@ Bilingual (English and Hungarian) app for self-guided architecture and history w
 
 React, Vite, plain JavaScript, npm, MapLibre GL JS 6, Capacitor 9 for Android. The full plan, the JSON formats and the milestones are in [docs/PLAN.md](docs/PLAN.md). Milestone 2 has its own file, [docs/MILESTONE-2.md](docs/MILESTONE-2.md), which is newer where they differ. Read the relevant section before starting a milestone, and do not build ahead of it.
 
-**Status:** Milestone 1 is done. M2a (Android app) is written; see the status line in `docs/MILESTONE-2.md`.
+**Status:** Milestone 1 is done. M2a (Android app) is done on the emulator. Next is M2b (import and library), after the user has tried M2a. See the status in `docs/MILESTONE-2.md`.
 
 ## Commands
 
@@ -14,6 +14,7 @@ React, Vite, plain JavaScript, npm, MapLibre GL JS 6, Capacitor 9 for Android. T
 | `npm test` | Unit tests. Use this, not `npx vitest`, which finds no tests when the folder is opened as `d:\` |
 | `npm run test:e2e` | Browser tests on a production build, in the installed Edge, with a fake map server |
 | `npm run build` | Production build in `dist/` |
+| `npm run emulator` | Starts the virtual phone in the only graphics mode that works on this PC |
 | `npm run android` | Builds, installs and starts the app on the running emulator or phone. Needs `JAVA_HOME` and `ANDROID_HOME` |
 | `npm run test:android` | Device tests. **Erases the app's data on that device** |
 

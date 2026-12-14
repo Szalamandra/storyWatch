@@ -3,6 +3,8 @@ import { _android as android, expect } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { adb, APP_ID, startApp } from '../../scripts/android.js';
 
+export { startApp };
+
 export const shell = (command) => adb(`shell ${command}`).toString();
 
 export const setNightMode = (on) => shell(`cmd uimode night ${on ? 'yes' : 'no'}`);
@@ -10,6 +12,13 @@ export const setAirplaneMode = (on) => shell(`cmd connectivity airplane-mode ${o
 export const pressBack = () => shell('input keyevent KEYCODE_BACK');
 export const stopApp = () => shell(`am force-stop ${APP_ID}`);
 export const eraseAppData = () => shell(`pm clear ${APP_ID}`);
+
+export const forgetCrashes = () => shell('logcat -b crash -c');
+/** What Android recorded about crashes of the app, or an empty text. */
+export const crashes = () => {
+  const log = shell('logcat -b crash -d');
+  return log.includes(APP_ID) ? log : '';
+};
 
 /** The package name of the app on screen. */
 export const appOnScreen = () =>
@@ -19,8 +28,21 @@ export const appOnScreen = () =>
 export async function openPage() {
   startApp();
   const [device] = await android.devices();
-  const webView = await device.webView({ pkg: APP_ID });
-  return webView.page();
+  // By process, because a copy of the app that was just closed is still listed for a moment.
+  let pid;
+  await expect
+    .poll(() => {
+      pid = shell(`"pidof ${APP_ID} || true"`).trim();
+      // After erasing the app's data, Android may still close it once. crashes() finds real ones.
+      if (!pid) startApp();
+      return pid;
+    })
+    .not.toBe('');
+  const webView = await device.webView({ socketName: `webview_devtools_remote_${pid}` });
+  const page = await webView.page();
+  // Playwright pretends the page is in light mode unless told not to.
+  await page.emulateMedia({ colorScheme: null });
+  return page;
 }
 
 export function screenshot(name) {
@@ -28,13 +50,15 @@ export function screenshot(name) {
   writeFileSync(`screenshots/android-${name}.png`, adb('exec-out screencap -p'));
 }
 
-/** Taps something outside the app, such as a button in Android's file dialog. */
-export async function tapOnScreen(pattern) {
+/** Waits for a text on the device's screen, inside or outside the app, and returns its middle. */
+export async function findOnScreen(pattern) {
   let spot;
   await expect
     .poll(
       () => {
-        const nodes = shell('uiautomator dump /dev/tty').match(/<node [^>]*>/g) ?? [];
+        // Writes no file while the screen is still moving, so this may take a few tries.
+        shell('uiautomator dump /sdcard/window_dump.xml');
+        const nodes = shell('"cat /sdcard/window_dump.xml 2>/dev/null; rm -f /sdcard/window_dump.xml"').match(/<node [^>]*>/g) ?? [];
         const node = nodes.find((one) => pattern.test(/ text="([^"]*)"/.exec(one)?.[1] ?? ''));
         spot = node && /bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(node);
         return Boolean(spot);
@@ -43,5 +67,11 @@ export async function tapOnScreen(pattern) {
     )
     .toBe(true);
   const [left, top, right, bottom] = spot.slice(1).map(Number);
-  shell(`input tap ${Math.round((left + right) / 2)} ${Math.round((top + bottom) / 2)}`);
+  return { x: Math.round((left + right) / 2), y: Math.round((top + bottom) / 2) };
+}
+
+/** Taps something outside the app, such as a button in Android's file dialog. */
+export async function tapOnScreen(pattern) {
+  const { x, y } = await findOnScreen(pattern);
+  shell(`input tap ${x} ${y}`);
 }

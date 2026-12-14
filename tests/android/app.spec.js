@@ -6,10 +6,26 @@ import * as device from './device.js';
 const STREET_MAP = 'Demo, not for navigation';
 const SCHEMATIC_MAP = 'Schematic map, not for navigation';
 
-async function firstStart({ phoneIsDark = false } = {}) {
+async function firstStart({ phoneIsDark = false, online = true } = {}) {
   device.setNightMode(phoneIsDark);
   device.eraseAppData();
-  return ready(await device.openPage());
+  const page = await ready(await device.openPage());
+  if (online) await showStreetMap(page);
+  return page;
+}
+
+/**
+ * On a PC whose antivirus re-signs HTTPS, the emulator rejects some connections to the map server.
+ * The app then offers to load the street map again, so do what a person would.
+ */
+async function showStreetMap(page) {
+  await expect(async () => {
+    const retry = page.getByRole('button', { name: 'Load street map' });
+    if (await retry.isVisible()) await retry.click();
+    await page.waitForFunction(() => window.__storywatchMap.getSource('openmaptiles'), null, { timeout: 10_000 });
+    await expect(page.getByText(STREET_MAP)).toBeVisible({ timeout: 2000 });
+  }).toPass({ timeout: 60_000 });
+  await mapSettled(page);
 }
 
 async function ready(page) {
@@ -21,7 +37,9 @@ async function ready(page) {
 
 async function restart() {
   device.stopApp();
-  return ready(await device.openPage());
+  const page = await ready(await device.openPage());
+  await showStreetMap(page);
+  return page;
 }
 
 async function shot(page, name) {
@@ -30,7 +48,10 @@ async function shot(page, name) {
   device.screenshot(name);
 }
 
+test.beforeAll(device.forgetCrashes);
+
 test.afterAll(() => {
+  expect(device.crashes()).toBe('');
   device.setAirplaneMode(false);
   device.setNightMode(false);
 });
@@ -39,7 +60,6 @@ test('first start is dark on a light phone, with the street map', async () => {
   const page = await firstStart();
   expect(await theme(page)).toBe('dark');
   await expect(page.getByText(STREET_MAP)).toBeVisible();
-  await page.waitForFunction(() => window.__storywatchMap.areTilesLoaded());
   await shot(page, 'dark-summary');
 });
 
@@ -129,10 +149,13 @@ test('Back closes Settings, then the stop, then leaves the app with the walk int
 test('a source opens in the browser, not inside the app', async () => {
   const page = await firstStart();
   await page.locator('.pin').first().click();
-  await page.getByRole('link').first().click();
+  // Playwright waits for a page that opens in another app, so it cannot finish this click or
+  // read the page afterwards. The rest looks at the device's screen instead.
+  await page.locator('.sources a').first().click({ timeout: 5000 }).catch(() => {});
   await expect.poll(device.appOnScreen).not.toBe(APP_ID);
-  await device.openPage();
-  await expect(page.getByText('What to look for')).toBeVisible();
+  device.startApp();
+  await device.findOnScreen(/^What to look for$/);
+  expect(device.appOnScreen()).toBe(APP_ID);
 });
 
 test('Hungarian fits the screen', async () => {
@@ -148,7 +171,7 @@ test('Hungarian fits the screen', async () => {
 test('without internet the schematic map and all texts work', async () => {
   device.setAirplaneMode(true);
   try {
-    const page = await firstStart();
+    const page = await firstStart({ online: false });
     await expect(page.getByText(SCHEMATIC_MAP)).toBeVisible();
     await page.locator('.pin').nth(1).click();
     await expect(page.getByText('What to look for')).toBeVisible();

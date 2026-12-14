@@ -2,7 +2,13 @@
 
 How Milestone 2 is built. The whole project is in [PLAN.md](PLAN.md); where the two differ, this file is newer.
 
-> **Status, 2026-12-13:** M2a is written and builds. Emulator checks are pending. M2b, M2c and M2d have not started.
+> **Status, 2026-12-14:** M2a is done and checked on the emulator (Android 17, WebView 145): all 13 device tests pass, and the screenshots were looked at. It waits for the user to try it. M2b, M2c and M2d have not started. Nothing has been checked on a real phone.
+
+**Learned on the emulator**
+- The WebView follows the phone's dark and light setting by itself. No native code is needed for it.
+- Hungarian voices are listed but not installed on a fresh phone. `SpeechPlugin` reports that as `installed: false`, and Listen (M2c) must use it.
+- A setting changed within seconds of a power cut can be lost. A normal restart, or a power cut a minute later, keeps it.
+- On this PC the emulator's WebView rejects some connections to the map server because of the certificate, most likely Avast's HTTPS scanning. The app then shows the schematic map, and `Load street map` works.
 
 **Decisions:** app ID `szalamandra.storywatch`; tests on the emulator only for now; a pause after M2a.
 

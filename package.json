@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "emulator": "node scripts/emulator.js",
     "android": "node scripts/android.js",
     "test": "node tests/run-unit.js",
     "test:e2e": "playwright test",
