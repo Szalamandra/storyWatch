@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Storywatch</string>
-    <string name="title_activity_main">Storywatch</string>
+    <string name="app_name">StoryWatch</string>
+    <string name="title_activity_main">StoryWatch</string>
     <string name="package_name">szalamandra.storywatch</string>
     <string name="custom_url_scheme">szalamandra.storywatch</string>
 </resources>

@@ -20,8 +20,8 @@ How Milestone 2 is built. The whole project is in [PLAN.md](PLAN.md); where the 
 **Packages:** `@capacitor/core`, `@capacitor/android`, `@capacitor/app` (Back button), dev `@capacitor/cli`. All 9.x.
 
 **Build**
-1. `capacitor.config.json` (ID, name `Storywatch`, `webDir: dist`, dark WebView background). Then `npx cap add android`, which creates `android/`.
-2. **Manifest and resources:** cloud backup and device transfer off; only the internet permission; launcher icon and dark launch screen with the Storywatch logo instead of Capacitor's pictures.
+1. `capacitor.config.json` (ID, name `StoryWatch`, `webDir: dist`, dark WebView background). Then `npx cap add android`, which creates `android/`.
+2. **Manifest and resources:** cloud backup and device transfer off; only the internet permission; launcher icon and dark launch screen with the StoryWatch logo instead of Capacitor's pictures.
    - The launch screen is always dark, even if you chose Light. That needs no extra plugin, and dark users never see a light flash.
 3. **`src/platform/android.js`**, the only file that talks to Capacitor:
    - System bar icons follow the resolved theme. Called from the layout effect in `useAppearance()` (`src/theme/appearance.js`).
@@ -70,13 +70,14 @@ How Milestone 2 is built. The whole project is in [PLAN.md](PLAN.md); where the 
 - MapLibre's own location button switches itself off after one refusal and has no Hungarian, so the app has a small one. The dot is a marker, not a layer, so theme switches cannot drop it.
 - Deleting a walk also deletes the stops no other walk uses.
 
-**Adding stops to a walk** (added later, on request; in the `Stops` panel)
+**Changing the stops of a walk** (added later, on request; in the `Stops` panel)
 
 | Button | Does |
 |---|---|
 | `New stop` | Move the map under a fixed pin, or use the location button, then write the text in one language. The stop is a draft without sources |
 | `Import stops` | Reads a stops file or the stops of a walk file. You tick which ones, and choose their place in the walk |
 | `Choose from my walks` | Reuses a stop of another walk. Shown only if there is one |
+| `Change order or remove` | Shows arrows and `Remove` under every stop. Each tap is saved at once |
 | `Remove` | Takes a stop out of the walk. A stop no other walk uses is deleted. A walk keeps at least one stop |
 
 - `src/library/walkStops.js` works out the change, and `saveImport()` stores it, as for an import.
@@ -84,9 +85,12 @@ How Milestone 2 is built. The whole project is in [PLAN.md](PLAN.md); where the 
 - Importing the walk's file again keeps the added stops (`addedStopIds`). A stop of the file that you removed comes back.
 - The route line does not change. If it misses a stop by more than 75 m, the walk says so. Real routes to added stops come with M3.
 - While you write a new stop on a phone, the form takes the whole height. With the keyboard open, half the screen is not enough.
-- Not built: changing the text of a saved stop, a second language or sources for a new stop, and changing the order.
+- `Edit text` at the end of a stop opens its texts in both languages. A language is complete or empty, as in a walk file. `Back to the original text` undoes edits of an imported language; a translation you added has no original.
+- Edits are stored in `overrides`, only the texts that differ. So importing the file again cannot undo them, and the preview says that they stay. The order works the same way with `ownOrder`.
+- After a new order, the route line still follows the old one, and the walk says so.
+- Not built: changing the place, kind, minutes or sources of a saved stop.
 
-**Left for M3:** the `Add to my suggestions` tick (the field is already stored), merging possible duplicates, and the screen for conflicting local edits. The rule that a reimport keeps your edits is built and tested.
+**Left for M3:** the `Add to my suggestions` tick (the field is already stored), merging possible duplicates, and a screen that shows your text beside a changed imported text. The rule that a reimport keeps your edits is built and tested.
 
 **First real walk:** `content/drafts/kv-tunnel-to-vermezo.json`, from the Tunnel to Vérmező, 4 stops, all `draft`. It is not built into the app; import it.
 

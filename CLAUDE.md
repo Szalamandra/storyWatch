@@ -1,4 +1,6 @@
-# Storywatch
+# StoryWatch
+
+The name is written `StoryWatch` in every text people see. File formats, storage keys, the database, the app ID and `package.json` keep the lower-case `storywatch`: changing them would lose people's data.
 
 Bilingual (English and Hungarian) app for self-guided architecture and history walks, starting with Krisztinaváros in Budapest. Local-first: no account, no required server.
 
@@ -30,7 +32,7 @@ After a map or theme change, use the `verify-app` skill. The fake map server can
 - Dark is the default on first launch, even on a light device. Store the preference (`dark`, `light`, `system`), never the resolved theme.
 - The script in `index.html` repeats the rules in `src/theme/appearance.js` so the first paint is right. Change both together.
 - The loading page is in `index.html`, so it shows before the app code runs. `App.jsx` hides it when the map is drawn, or after 5 seconds, and shows it again for `Load street map`. It and the logo stay dark in Light, because the drawings have cream parts.
-- `src/assets/*.png` are the original drawings. The app uses the small copies: `logo.webp` and `loading.webp` there, `public/favicon.png`, and under `android/app/src/main/res/` `mipmap-xxxhdpi/ic_launcher_foreground.webp` and `drawable-nodpi/launch_logo.webp`. If a drawing changes, make them again.
+- `src/assets/*.png` are the original drawings. The app uses the small copies: `logo.webp` and `loading.webp` there, `public/favicon.png`, and under `android/app/src/main/res/` `mipmap-xxxhdpi/ic_launcher_foreground.webp` and `drawable-nodpi/launch_logo.webp`. If a drawing changes, make them again. In `loading.webp` the W of the name was made a capital; the original drawing still says Storywatch.
 - Selected states need shape, size or text as well as colour.
 
 **Map**
@@ -41,8 +43,8 @@ After a map or theme change, use the `verify-app` skill. The fake map server can
 
 **Library**
 - Only `src/library/libraryStore.js` touches IndexedDB, and each change is one transaction.
-- The import preview and `Save` use the same plan from `planImport()`. Do not work out the changes a second time. Adding and removing stops makes such a plan too (`walkStops.js`).
-- Stops added in the app are in `addedStopIds` of the walk. A later import of the walk file must keep them.
+- The import preview and `Save` use the same plan from `planImport()`. Do not work out the changes a second time. Adding, moving, removing and editing stops make such a plan too (`walkStops.js`).
+- A later import of the walk file must keep what was changed in the app: added stops (`addedStopIds`), the order (`ownOrder`) and edited texts (`overrides`). Never write an edit into `base`.
 - The built-in sample walk cannot be changed.
 - Stories may lack a language. Read them only through `pickText()`, and set `lang` to the language it returns.
 - The position stays in memory. Never store or send it, and never ask for it before the location button is tapped.

@@ -1,9 +1,9 @@
 ---
 name: verify-android
-description: Build Storywatch for Android, install it on the emulator or a connected phone, run the device tests and look at the screenshots. Use after a change to android/, src/platform/, the Back button, system bars, speech, files, or before saying an Android change is done.
+description: Build StoryWatch for Android, install it on the emulator or a connected phone, run the device tests and look at the screenshots. Use after a change to android/, src/platform/, the Back button, system bars, speech, files, or before saying an Android change is done.
 ---
 
-# Verify Storywatch on Android
+# Verify StoryWatch on Android
 
 **Source control is the user's job.** Do not run any git command, not even `git status` or `git diff`, and do not use GitHub. Work only from the files in the repo.
 

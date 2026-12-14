@@ -16,6 +16,7 @@ const STOP_ZOOM = 16.5;
 const FOLLOW_ZOOM = 15.5;
 const CLOSEST_OVERVIEW = 17; // for a walk with one stop, or stops side by side
 const PIN_HEIGHT = 56;
+const HIGHEST_PANEL = 0.62; // matches .dock in app.css
 const WIDE_LAYOUT = '(min-width: 800px)'; // matches app.css
 
 /**
@@ -270,7 +271,8 @@ function overviewPadding(container, sheet) {
 
 /** Moves the stop to the middle of the part of the map the sheet leaves free. */
 function clearAreaOffset(sheet) {
-  return matchMedia(WIDE_LAYOUT).matches
-    ? [sheet.offsetWidth / 2, PIN_HEIGHT / 2]
-    : [0, PIN_HEIGHT / 2 - sheet.offsetHeight / 2];
+  if (matchMedia(WIDE_LAYOUT).matches) return [sheet.offsetWidth / 2, PIN_HEIGHT / 2];
+  // A form covers the whole map for a while. The panel after it is never higher than this.
+  const height = Math.min(sheet.offsetHeight, sheet.closest('.stage').offsetHeight * HIGHEST_PANEL);
+  return [0, PIN_HEIGHT / 2 - height / 2];
 }

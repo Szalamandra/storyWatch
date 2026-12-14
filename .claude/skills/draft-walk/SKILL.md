@@ -1,6 +1,6 @@
 ---
 name: draft-walk
-description: Draft or review a bilingual (English and Hungarian) Storywatch walk JSON file with real, opened sources. Use when the user wants to research, write, translate, extend or check a walk, a stop or a walk overview.
+description: Draft or review a bilingual (English and Hungarian) StoryWatch walk JSON file with real, opened sources. Use when the user wants to research, write, translate, extend or check a walk, a stop or a walk overview.
 ---
 
 # Draft or review a walk

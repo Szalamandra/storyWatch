@@ -64,7 +64,8 @@ test('stops are imported and written, and are there after a restart', async () =
   await page.getByLabel('Title', { exact: true }).fill('My doorway');
   await page.getByLabel('What to look for').fill('Made up.');
   await why.click();
-  await page.waitForTimeout(1500);
+  await expect.poll(device.keyboardIsOpen, { timeout: 20_000 }).toBe(true);
+  await page.waitForTimeout(1500); // it slides in, and a key pressed meanwhile is lost
   device.shell('input text Invented');
   await expect(why).toHaveValue('Invented');
   device.screenshot('stops-keyboard');
@@ -92,4 +93,25 @@ test('stops are imported and written, and are there after a restart', async () =
   await expect(page.locator('.pin')).toHaveCount(4);
   await page.locator('.pin').last().click();
   await expect(page.getByRole('heading', { name: 'My doorway' })).toBeVisible();
+
+  // Editing: a translation is added, and Back goes from the form to the stop.
+  await button(page, 'Edit text').click();
+  const hungarian = page.getByRole('group', { name: 'Hungarian' });
+  await hungarian.getByLabel('Title').fill('Kapu');
+  await hungarian.getByLabel('What to look for').fill('Kitalált.');
+  await hungarian.getByLabel('Why it matters').fill('Kitalált.');
+  await page.locator('.sheet').evaluate((sheet) => (sheet.scrollTop = 0));
+  await page.waitForTimeout(1000);
+  device.screenshot('stops-edit');
+  device.pressBack(); // the keyboard
+  await page.waitForTimeout(1000);
+  device.pressBack();
+  await expect(page.locator('form')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'My doorway' })).toBeVisible();
+  await button(page, 'Edit text').click();
+  await button(page, 'Save').click();
+  await expect(page.getByRole('heading', { name: 'My doorway' })).toBeVisible();
+  await button(page, 'HU, Magyar').click();
+  await expect(page.getByRole('heading', { name: 'Kapu' })).toBeVisible();
+  await button(page, 'EN, English').click();
 });

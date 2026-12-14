@@ -5,6 +5,7 @@ import { newStop } from '../library/walkStops.js';
 import { ProblemList } from './Import.jsx';
 import { PanelTop } from './panels.jsx';
 import PlaceInWalk from './PlaceInWalk.jsx';
+import StoryFields, { Field } from './StoryFields.jsx';
 
 export const emptyStop = (language) => ({
   language,
@@ -72,16 +73,14 @@ export function NewStop({ draft, onDraft, walk, text, storyLanguage, onMovePin, 
   return (
     <form onSubmit={save} noValidate>
       <PanelTop title={text.newStop} text={text} onClose={onCancel} />
-      <Field label={text.storyTitle} name="title">
-        <input type="text" maxLength={200} lang={draft.language} {...field('title')} />
-      </Field>
-      <Field label={text.whatToLookFor} name="whatToLookFor">
-        <textarea rows={3} maxLength={5000} lang={draft.language} {...field('whatToLookFor')} />
-      </Field>
-      <Field label={text.whyItMatters} name="whyItMatters">
-        <textarea rows={3} maxLength={5000} lang={draft.language} {...field('whyItMatters')} />
-      </Field>
-      <Field label={text.writtenIn} name="language">
+      <StoryFields
+        id="new-stop"
+        language={draft.language}
+        texts={draft}
+        text={text}
+        onChange={(texts) => onDraft({ ...draft, ...texts })}
+      />
+      <Field id="new-stop-language" label={text.writtenIn}>
         <select {...field('language')}>
           {LANGUAGES.map((code) => (
             <option key={code} value={code}>
@@ -90,7 +89,7 @@ export function NewStop({ draft, onDraft, walk, text, storyLanguage, onMovePin, 
           ))}
         </select>
       </Field>
-      <Field label={text.kindOfPlace} name="category">
+      <Field id="new-stop-category" label={text.kindOfPlace}>
         <select {...field('category')}>
           {Object.entries(text.category).map(([name, label]) => (
             <option key={name} value={name}>
@@ -99,7 +98,7 @@ export function NewStop({ draft, onDraft, walk, text, storyLanguage, onMovePin, 
           ))}
         </select>
       </Field>
-      <Field label={text.minutesHere} name="visitMinutes">
+      <Field id="new-stop-visitMinutes" label={text.minutesHere}>
         <input type="number" inputMode="numeric" min={0} max={600} {...field('visitMinutes')} />
       </Field>
       <PlaceInWalk
@@ -122,14 +121,5 @@ export function NewStop({ draft, onDraft, walk, text, storyLanguage, onMovePin, 
         </button>
       </div>
     </form>
-  );
-}
-
-function Field({ label, name, children }) {
-  return (
-    <div className="field">
-      <label htmlFor={`new-stop-${name}`}>{label}</label>
-      {children}
-    </div>
   );
 }

@@ -1,5 +1,6 @@
-// Adding stops to a saved walk and removing them. Like planImport(), these only work out what
-// would change: the result goes to saveImport() of the store.
+// Changing the stops of a saved walk. Like planImport(), these only work out what would change:
+// the result goes to saveImport() of the store.
+import { check, STOP_TEXTS, stopContent } from '../formats/walk.js';
 import { compareStop } from './importPlan.js';
 import { stopsOnlyIn } from './library.js';
 
@@ -57,5 +58,44 @@ export function planRemoveStop(library, walkId, stopId) {
     walk: { ...walk, stopIds: without(walk.stopIds), ...(walk.addedStopIds && { addedStopIds: without(walk.addedStopIds) }) },
     stops: [],
     removedStopIds: stopsOnlyIn(library, walkId, [stopId]),
+  };
+}
+
+/** Swaps a stop with its neighbour: `by` is -1 or 1. */
+export function planMoveStop(library, walkId, stopId, by) {
+  const walk = library.walks.find(({ id }) => id === walkId);
+  const at = walk.stopIds.indexOf(stopId);
+  const neighbour = walk.stopIds[at + by];
+  // `ownOrder` says that the order of the walk file no longer counts. Moving an added stop leaves it.
+  const isAdded = (id) => walk.addedStopIds?.includes(id);
+  const ownOrder = walk.ownOrder || !(isAdded(stopId) || isAdded(neighbour));
+  return {
+    walk: { ...walk, stopIds: walk.stopIds.with(at, neighbour).with(at + by, stopId), ...(ownOrder && { ownOrder }) },
+    stops: [],
+    removedStopIds: [],
+  };
+}
+
+/**
+ * Checks edited texts, { en, hu } with all three texts each. A language with no text at all is left
+ * out, unless the original has it: then the missing texts are reported.
+ */
+export function checkStory(texts, original) {
+  const isEmpty = (code) => STOP_TEXTS.every((name) => !texts[code][name].trim());
+  const codes = Object.keys(texts).filter((code) => original[code] || !isEmpty(code));
+  return check(stopContent.shape.story, Object.fromEntries(codes.map((code) => [code, texts[code]])));
+}
+
+/** Keeps the imported texts and stores only what differs, so a later import cannot undo an edit. */
+export function planEditStop(library, walkId, stopId, story) {
+  const record = library.stops.find(({ id }) => id === stopId);
+  const edits = Object.entries(story).flatMap(([code, texts]) => {
+    const changed = STOP_TEXTS.filter((name) => texts[name] !== record.base.story[code]?.[name]);
+    return changed.length ? [[code, Object.fromEntries(changed.map((name) => [name, texts[name]]))]] : [];
+  });
+  return {
+    walk: library.walks.find(({ id }) => id === walkId),
+    stops: [{ ...record, overrides: edits.length ? { story: Object.fromEntries(edits) } : {} }],
+    removedStopIds: [],
   };
 }

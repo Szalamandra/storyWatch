@@ -24,13 +24,16 @@ export function planImport({ illustrative, walk: fileWalk }, library, options = 
   const fileStopIds = stopPlans.map(({ record }) => record.id);
   const ownStops = asCopy ? [] : (savedWalk?.addedStopIds ?? []).filter((id) => !fileStopIds.includes(id));
 
+  const ownOrder = !asCopy && savedWalk?.ownOrder;
+
   const walk = {
     id: walkId,
     illustrative,
     ...content,
     ...(asCopy && { title: copyTitle(content.title) }),
-    stopIds: keepOwnStops(fileStopIds, savedWalk, ownStops),
+    stopIds: ownOrder ? keepOwnOrder(fileStopIds, savedWalk, ownStops) : keepOwnStops(fileStopIds, savedWalk, ownStops),
     ...(ownStops.length > 0 && { addedStopIds: ownStops }),
+    ...(ownOrder && { ownOrder }),
     savedAt: now(),
   };
 
@@ -43,14 +46,17 @@ export function planImport({ illustrative, walk: fileWalk }, library, options = 
     status,
     canCopy: Boolean(savedWalk) || stopsChanged,
     stopPlans,
-    droppedTitles: dropped.map((id) => library.stops.find((stop) => stop.id === id).base.story),
+    droppedTitles: dropped.map((id) => showStop(library.stops.find((stop) => stop.id === id)).story),
     walk,
     stops: stopPlans.filter(({ change }) => change !== 'identical').map(({ record }) => record),
     removedStopIds: stopsOnlyIn(library, walkId, dropped),
   };
 }
 
-/** Compares a stop from a file with the library. `alsoIn` are the titles of other walks with it. */
+/**
+ * Compares a stop from a file with the library. `alsoIn` are the titles of other walks with it,
+ * `isEdited` says that the person changed its text in the app.
+ */
 export function compareStop({ id, ...base }, library, walkId) {
   const existing = library.stops.find((stop) => stop.id === id);
   let change = 'new';
@@ -59,6 +65,7 @@ export function compareStop({ id, ...base }, library, walkId) {
     change,
     // Local edits stay when the imported content is replaced.
     record: { id, base, overrides: existing?.overrides ?? {}, suggested: existing?.suggested ?? false },
+    isEdited: Boolean(existing?.overrides.story),
     alsoIn: library.walks.filter((walk) => walk.id !== walkId && walk.stopIds.includes(id)).map((walk) => walk.title),
     maybeSameAs: existing ? null : findDuplicate(base, library.stops),
   };
@@ -73,6 +80,15 @@ function keepOwnStops(fileStopIds, savedWalk, ownStops) {
     if (place === 0) stopIds.unshift(id);
     else stopIds.splice(before < 0 ? stopIds.length : before + 1, 0, id);
   }
+  return stopIds;
+}
+
+/** The order chosen in the app stays. A stop that is new in the file goes behind the one before it there. */
+function keepOwnOrder(fileStopIds, savedWalk, ownStops) {
+  const stopIds = savedWalk.stopIds.filter((id) => fileStopIds.includes(id) || ownStops.includes(id));
+  fileStopIds.forEach((id, place) => {
+    if (!stopIds.includes(id)) stopIds.splice(stopIds.indexOf(fileStopIds[place - 1]) + 1, 0, id);
+  });
   return stopIds;
 }
 

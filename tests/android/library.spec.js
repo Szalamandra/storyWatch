@@ -101,7 +101,7 @@ test('refusing the location leaves the walk usable', async () => {
   const page = await firstStart();
   await page.getByRole('button', { name: 'Show my location' }).click();
   await device.tapOnScreen(/^don.t allow$/i);
-  await expect(page.getByText('Storywatch may not use your location.')).toBeVisible();
+  await expect(page.getByText('StoryWatch may not use your location.')).toBeVisible();
   device.screenshot('location-refused');
   await page.getByRole('button', { name: 'Start walk' }).click();
   await expect(page.getByText('Stop 1 of 5')).toBeVisible();

@@ -30,6 +30,14 @@ export function StopIcon() {
   );
 }
 
+export function MoveIcon({ down }) {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d={down ? 'M12 5v14M6 13l6 6 6-6' : 'M12 19V5M6 11l6-6 6 6'} />
+    </svg>
+  );
+}
+
 export function CloseIcon() {
   return (
     <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">

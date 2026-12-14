@@ -1,6 +1,6 @@
 {
   "appId": "szalamandra.storywatch",
-  "appName": "Storywatch",
+  "appName": "StoryWatch",
   "webDir": "dist",
   "backgroundColor": "#181D1C",
   "plugins": {

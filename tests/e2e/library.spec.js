@@ -205,10 +205,10 @@ test.describe('location', () => {
   test('refusing leaves the walk usable and explains what to do', async ({ page, context }) => {
     await context.grantPermissions([]);
     await button(page, 'Show my location').click();
-    await expect(page.getByText('Storywatch may not use your location.')).toBeVisible();
+    await expect(page.getByText('StoryWatch may not use your location.')).toBeVisible();
     await expect(button(page, 'Show my location')).toBeVisible();
     await button(page, 'OK').click();
-    await expect(page.getByText('Storywatch may not use your location.')).toHaveCount(0);
+    await expect(page.getByText('StoryWatch may not use your location.')).toHaveCount(0);
     await button(page, 'Start walk').click();
     await expect(page.getByText('Stop 1 of 5')).toBeVisible();
   });

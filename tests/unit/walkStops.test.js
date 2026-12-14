@@ -6,7 +6,16 @@ import { readStops, readWalk } from '../../src/formats/walk.js';
 import demo from '../../src/fixtures/demoWalk.json';
 import { planImport } from '../../src/library/importPlan.js';
 import { openLibraryStore } from '../../src/library/libraryStore.js';
-import { newStop, planAddStops, planRemoveStop, stopsFromFile, stopsFromLibrary } from '../../src/library/walkStops.js';
+import {
+  checkStory,
+  newStop,
+  planAddStops,
+  planEditStop,
+  planMoveStop,
+  planRemoveStop,
+  stopsFromFile,
+  stopsFromLibrary,
+} from '../../src/library/walkStops.js';
 import { routeMissesStops } from '../../src/map/walkMath.js';
 import { church, corner, square, walkFile } from '../fixtures/walks.js';
 
@@ -94,10 +103,54 @@ test('a removed stop of the file can be brought back by importing the file again
   expect(await order()).toEqual(['test-corner', 'test-square']);
 });
 
-test('added stops are part of a backup', async () => {
+const move = async (id, by) => store.saveImport(planMoveStop(await store.read(), 'test-walk', id, by));
+const edit = async (id, story) => store.saveImport(planEditStop(await store.read(), 'test-walk', id, story));
+const saved = async (id) => (await store.read()).stops.find((stop) => stop.id === id);
+
+test('a changed order stays when the file is imported again, and new stops go behind the one before them', async () => {
+  await move('test-square', -1);
+  expect(await order()).toEqual(['test-square', 'test-corner']);
+  expect(planImport(readWalk(JSON.stringify(walkFile())).file, await store.read()).status).toBe('identical');
+  await importWalk(walkFile({ stops: [corner(), church(), square()] }));
+  expect(await order()).toEqual(['test-square', 'test-corner', 'test-church']);
+  await importWalk(walkFile({ stops: [{ ...church(), id: 'test-first' }, corner(), square()] }));
+  expect(await order()).toEqual(['test-first', 'test-square', 'test-corner']);
+});
+
+test('moving only an added stop does not freeze the order of the file', async () => {
+  await add([newStop(content, 'own-one')]);
+  await move('own-one', -1);
+  await importWalk(walkFile({ stops: [square(), corner()] }));
+  expect(await order()).toEqual(['test-square', 'test-corner', 'own-one']);
+});
+
+test('an edit stores only what differs, and nothing after the original text is back', async () => {
+  const { story } = corner();
+  await edit('test-corner', { ...story, en: { ...story.en, title: 'Mine' } });
+  expect((await saved('test-corner')).overrides).toEqual({ story: { en: { title: 'Mine' } } });
+  expect((await saved('test-corner')).base.story).toEqual(story);
+  await edit('test-corner', story);
+  expect((await saved('test-corner')).overrides).toEqual({});
+});
+
+test('edited texts are checked: a language is complete or empty, and an imported one cannot be emptied', () => {
+  const { en, hu } = corner().story;
+  const none = { title: '', whatToLookFor: ' ', whyItMatters: '' };
+  expect(checkStory({ en, hu: none }, { en }).value).toEqual({ en });
+  expect(checkStory({ en, hu: { ...none, title: 'Cím' } }, { en }).problems.map(({ path, code }) => [path.join(), code])).toEqual([
+    ['hu,whatToLookFor', 'empty'],
+    ['hu,whyItMatters', 'empty'],
+  ]);
+  expect(checkStory({ en, hu: none }, { en, hu }).problems).toHaveLength(3);
+});
+
+test('added, moved and edited stops are part of a backup', async () => {
   await add([newStop(content)]);
+  await move('test-square', -1);
+  await edit('test-square', { ...square().story, hu: { ...square().story.hu, title: 'Saját' } });
   const preferences = { appearance: 'dark', uiLanguage: 'en', storyLanguage: 'same-as-ui' };
   const { walks, stops } = await store.read();
+  expect(walks[0].ownOrder).toBe(true);
   const { file, problems } = readBackup(writeBackup({ walks, stops }, preferences));
   expect(problems).toEqual([]);
   expect(file.library).toEqual({ walks, stops });

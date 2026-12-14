@@ -1,6 +1,6 @@
 ---
 name: change-backup-format
-description: Change what Storywatch stores or backs up without losing anyone's walks. Use before any change to src/formats/backup.js, src/formats/walk.js, src/library/libraryStore.js, a stored field, an allowed value or limit, or a preference that backups contain.
+description: Change what StoryWatch stores or backs up without losing anyone's walks. Use before any change to src/formats/backup.js, src/formats/walk.js, src/library/libraryStore.js, a stored field, an allowed value or limit, or a preference that backups contain.
 ---
 
 # Change the backup or storage format

@@ -34,7 +34,7 @@ for (const appearance of ['dark', 'light']) {
     await page.addInitScript((value) => localStorage.setItem('storywatch.appearance', value), appearance);
     await page.route('**/assets/*.js', (route) => route.abort());
     await page.goto('/');
-    await expect(page.getByRole('img', { name: 'Storywatch' })).toBeVisible();
+    await expect(page.getByRole('img', { name: 'StoryWatch' })).toBeVisible();
     await expect(loadingPage(page)).toHaveCSS('background-color', 'rgb(24, 29, 28)');
   });
 }

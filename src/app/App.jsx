@@ -2,6 +2,7 @@ import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { RestorePreview } from '../components/Backup.jsx';
 import ChooseStops, { readStopsFile } from '../components/ChooseStops.jsx';
 import Dialog from '../components/Dialog.jsx';
+import EditStop, { editableStory } from '../components/EditStop.jsx';
 import Header from '../components/Header.jsx';
 import Library from '../components/Library.jsx';
 import LocationButton from '../components/LocationButton.jsx';
@@ -11,7 +12,7 @@ import { Overview, StopDetail, StopList, WalkProgress, WalkSummary } from '../co
 import { loadStoryLanguage, pickText, saveStoryLanguage } from '../i18n/story.js';
 import { loadLanguage, saveLanguage, strings } from '../i18n/strings.js';
 import { useLibrary } from '../library/useLibrary.js';
-import { planAddStops, planRemoveStop, stopsFromLibrary } from '../library/walkStops.js';
+import { planAddStops, planEditStop, planMoveStop, planRemoveStop, stopsFromLibrary } from '../library/walkStops.js';
 import MapView from '../map/MapView.jsx';
 import { useLocation } from '../map/useLocation.js';
 import { distanceToWalk } from '../map/walkMath.js';
@@ -41,6 +42,7 @@ export default function App({ openedLibrary }) {
   const [dialog, setDialog] = useState(openedLibrary.lost ? 'lost' : null); // 'settings', 'library', 'stops', 'lost' or null
   const [stopsFile, setStopsFile] = useState(null); // what readStopsFile() returned
   const [savedDraft, setStopDraft] = useState(null); // a new stop that is not saved yet
+  const [savedEdit, setEditDraft] = useState(null); // changed texts of a stop that are not saved yet
   const [basemap, setBasemap] = useState('loading');
   const [basemapAttempt, setBasemapAttempt] = useState(0);
   const [mapAvailable, setMapAvailable] = useState(true);
@@ -53,6 +55,7 @@ export default function App({ openedLibrary }) {
   const { walk } = library;
   const stopDraft = savedDraft?.walkId === walk.id ? savedDraft : null;
   const { panel, stopId, walking } = state;
+  const editDraft = savedEdit?.walkId === walk.id && savedEdit.stopId === stopId ? savedEdit.texts : null;
   // Removing the last stop shortens the walk a moment before the state follows.
   const stopIndex = Math.min(state.stopIndex, walk.stops.length - 1);
   const highlightedStopId = stopId ?? (walking ? walk.stops[stopIndex].id : null);
@@ -149,6 +152,7 @@ export default function App({ openedLibrary }) {
   };
   const saveImport = async (plan) => {
     await library.saveImport(plan);
+    setEditDraft(null); // the import may have brought new texts
     dispatch({ type: 'changeWalk' });
     setDialog(null);
   };
@@ -175,7 +179,13 @@ export default function App({ openedLibrary }) {
           setDialog('stops');
         }
       : null,
+    onMove: (id, by) => changeStops(planMoveStop(library.data, walk.id, id, by)),
     onRemove: (id) => changeStops(planRemoveStop(library.data, walk.id, id)),
+  };
+  const saveTexts = async (story) => {
+    await library.saveImport(planEditStop(library.data, walk.id, stopId, story));
+    setEditDraft(null);
+    openStop(stopId);
   };
   const choosePlace = () => {
     const draft = stopDraft ?? { ...emptyStop(storyLanguage), walkId: walk.id };
@@ -228,7 +238,7 @@ export default function App({ openedLibrary }) {
         ) : (
           <MapUnavailable walk={walk} text={text} storyLanguage={storyLanguage} onSelectStop={openStop} />
         )}
-        <div className={panel === 'newStop' ? 'dock dock-form' : 'dock'}>
+        <div className={panel === 'newStop' || panel === 'editStop' ? 'dock dock-form' : 'dock'}>
           <div className="dock-top">
             <div className="notices" aria-live="polite">
               {(schematic || walk.illustrative) && (
@@ -264,6 +274,25 @@ export default function App({ openedLibrary }) {
                 language={language}
                 storyLanguage={storyLanguage}
                 reader={reader}
+                onEdit={library.isSample ? null : () => dispatch({ type: 'openEdit' })}
+                onClose={closePanel}
+              />
+            )}
+            {panel === 'editStop' && (
+              <EditStop
+                draft={editDraft ?? editableStory(walk.stops[stopIndex].story)}
+                onDraft={(texts) => setEditDraft({ walkId: walk.id, stopId, texts })}
+                original={library.data.stops.find(({ id }) => id === stopId).base.story}
+                alsoIn={library.data.walks
+                  .filter(({ id, stopIds }) => id !== walk.id && stopIds.includes(stopId))
+                  .map(({ title }) => title)}
+                text={text}
+                storyLanguage={storyLanguage}
+                onSave={saveTexts}
+                onCancel={() => {
+                  setEditDraft(null);
+                  closePanel();
+                }}
                 onClose={closePanel}
               />
             )}

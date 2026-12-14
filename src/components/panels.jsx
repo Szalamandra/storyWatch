@@ -3,7 +3,7 @@ import { pickText } from '../i18n/story.js';
 import { strings } from '../i18n/strings.js';
 import { MOST_STOPS } from '../library/walkStops.js';
 import { routeMissesStops, walkTotals } from '../map/walkMath.js';
-import { CloseIcon, Pictogram } from './icons.jsx';
+import { CloseIcon, MoveIcon, Pictogram } from './icons.jsx';
 import Listen from './Listen.jsx';
 import WalkTag from './WalkTag.jsx';
 
@@ -43,6 +43,7 @@ export function WalkSummary({ walk, text, language, storyLanguage, onAbout, onSt
       </dl>
       {!walk.route && <p className="subtitle">{text.noRoute}</p>}
       {routeMissesStops(walk) && <p className="message">{text.routeMissesStops}</p>}
+      {walk.ownOrder && walk.route && <p className="message">{text.routeOtherOrder}</p>}
       <div className="actions">
         <button type="button" className="button" id="about-walk" onClick={onAbout}>
           {text.aboutWalk}
@@ -122,7 +123,8 @@ export function WalkProgress({ walk, stopIndex, text, storyLanguage, onStep, onR
   );
 }
 
-export function StopDetail({ stop, number, illustrative, text, language, storyLanguage, reader, onClose }) {
+/** `onEdit` is null for the built-in sample. */
+export function StopDetail({ stop, number, illustrative, text, language, storyLanguage, reader, onEdit, onClose }) {
   const story = pickText(stop.story, storyLanguage);
   const spoken = strings[story.language]; // headings in the language of the story, for its voice
   return (
@@ -161,6 +163,13 @@ export function StopDetail({ stop, number, illustrative, text, language, storyLa
       <Passage heading={text.whatToLookFor} body={story.text.whatToLookFor} language={story.language} />
       <Passage heading={text.whyItMatters} body={story.text.whyItMatters} language={story.language} />
       <Sources sources={stop.sources} text={text} />
+      {onEdit && (
+        <div className="actions">
+          <button type="button" className="button" onClick={onEdit}>
+            {text.editText}
+          </button>
+        </div>
+      )}
     </>
   );
 }
@@ -205,7 +214,35 @@ export function Overview({ walk, text, storyLanguage, reader, onClose }) {
  * the walk, or is null for the built-in sample.
  */
 export function StopList({ walk, text, storyLanguage, edit, onSelect, onLibrary, onClose }) {
+  const [changing, setChanging] = useState(false);
   const [toRemove, setToRemove] = useState(null);
+  const [moved, setMoved] = useState(''); // for screen readers
+  const [failed, setFailed] = useState(false);
+  const busy = useRef(false);
+  const last = walk.stops.length - 1;
+  const canChange = edit && last > 0; // a walk keeps at least one stop
+
+  // One change at a time, because each one starts from the saved walk.
+  const save = async (change) => {
+    if (busy.current) return false;
+    busy.current = true;
+    setFailed(false);
+    try {
+      await change();
+      return true;
+    } catch (error) {
+      console.warn('The stops could not be saved.', error);
+      setFailed(true);
+      return false;
+    } finally {
+      busy.current = false;
+    }
+  };
+  const move = async (stop, title, to, by) => {
+    if (to < 0 || to > last) return;
+    if (await save(() => edit.onMove(stop.id, by))) setMoved(text.movedTo(title, to + 1, walk.stops.length));
+  };
+
   return (
     <>
       <PanelTop title={text.stopsTitle} text={text} onClose={onClose} />
@@ -214,22 +251,41 @@ export function StopList({ walk, text, storyLanguage, edit, onSelect, onLibrary,
           const story = pickText(stop.story, storyLanguage);
           return (
             <li key={stop.id}>
-              <div className="row">
-                <button type="button" className="row-main row-stop" onClick={() => onSelect(stop.id)}>
-                  <span className="arch" aria-hidden="true">
-                    <Pictogram category={stop.category} />
-                    <span className="arch-number">{index + 1}</span>
+              <button type="button" className="row-main row-stop" onClick={() => onSelect(stop.id)}>
+                <span className="arch" aria-hidden="true">
+                  <Pictogram category={stop.category} />
+                  <span className="arch-number">{index + 1}</span>
+                </span>
+                <span>
+                  <span className="row-title" lang={story.language}>
+                    {story.text.title}
                   </span>
-                  <span>
-                    <span className="row-title" lang={story.language}>
-                      {story.text.title}
-                    </span>
-                    <span className="row-detail">
-                      {text.category[stop.category]}, {stop.visitMinutes} {text.minutes}
-                    </span>
+                  <span className="row-detail">
+                    {text.category[stop.category]}, {stop.visitMinutes} {text.minutes}
                   </span>
-                </button>
-                {edit && walk.stops.length > 1 && (
+                </span>
+              </button>
+              {canChange && changing && (
+                <div className="row-tools">
+                  {/* At the ends not `disabled`, which would take the focus away. */}
+                  <button
+                    type="button"
+                    className="icon-button"
+                    aria-label={text.moveUp(story.text.title)}
+                    aria-disabled={index === 0}
+                    onClick={() => move(stop, story.text.title, index - 1, -1)}
+                  >
+                    <MoveIcon />
+                  </button>
+                  <button
+                    type="button"
+                    className="icon-button"
+                    aria-label={text.moveDown(story.text.title)}
+                    aria-disabled={index === last}
+                    onClick={() => move(stop, story.text.title, index + 1, 1)}
+                  >
+                    <MoveIcon down />
+                  </button>
                   <button
                     type="button"
                     className="row-action"
@@ -239,16 +295,16 @@ export function StopList({ walk, text, storyLanguage, edit, onSelect, onLibrary,
                   >
                     {text.remove}
                   </button>
-                )}
-              </div>
-              {toRemove === stop.id && (
+                </div>
+              )}
+              {canChange && changing && toRemove === stop.id && (
                 <div className="confirm" role="group" aria-label={text.removeQuestion}>
                   <p>{text.removeQuestion}</p>
                   <div className="actions">
                     <button type="button" className="button" onClick={() => setToRemove(null)}>
                       {text.keep}
                     </button>
-                    <button type="button" className="button button-danger" onClick={() => edit.onRemove(stop.id)}>
+                    <button type="button" className="button button-danger" onClick={() => save(() => edit.onRemove(stop.id))}>
                       {text.remove}
                     </button>
                   </div>
@@ -258,6 +314,21 @@ export function StopList({ walk, text, storyLanguage, edit, onSelect, onLibrary,
           );
         })}
       </ol>
+      <p className="visually-hidden" aria-live="polite">
+        {moved}
+      </p>
+      {failed && (
+        <p className="message" role="alert">
+          {text.saveFailed}
+        </p>
+      )}
+      {canChange && (
+        <div className="actions">
+          <button type="button" className={changing ? 'button button-primary' : 'button'} onClick={() => setChanging(!changing)}>
+            {changing ? text.done : text.changeList}
+          </button>
+        </div>
+      )}
       {edit ? <AddStops walk={walk} text={text} edit={edit} /> : <SampleIsFixed text={text} onLibrary={onLibrary} />}
     </>
   );

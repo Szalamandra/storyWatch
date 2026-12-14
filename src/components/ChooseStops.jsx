@@ -67,7 +67,7 @@ function Choices({ fromFile, library, walk, text, storyLanguage, onAdd, onClose 
     <>
       <ul className="rows">
         {choices.map((choice) => {
-          const { record, change, inWalk, alsoIn, maybeSameAs } = choice;
+          const { record, change, inWalk, isEdited, alsoIn, maybeSameAs } = choice;
           const story = pickText(showStop(record).story, storyLanguage);
           const titles = alsoIn.map((walkTitle) => pickText(walkTitle, storyLanguage).text).join(', ');
           return (
@@ -77,6 +77,7 @@ function Choices({ fromFile, library, walk, text, storyLanguage, onAdd, onClose 
                 <span>
                   <span lang={story.language}>{story.text.title}</span>
                   {inWalk && <small>{change === 'changed' ? text.newTextForStop : text.alreadyInWalk}</small>}
+                  {change === 'changed' && isEdited && <small>{text.yourTextStays}</small>}
                   {alsoIn.length > 0 && <small>{text.alsoUsedBy(titles)}</small>}
                   {change === 'changed' && alsoIn.length > 0 && <small>{text.changesThereToo}</small>}
                   {maybeSameAs && <small>{text.maybeDuplicate(pickText(maybeSameAs, storyLanguage).text.title)}</small>}

@@ -77,10 +77,11 @@ export function ImportPreview({ file, warnings, library, text, storyLanguage, on
       {!walk.route && <p className="subtitle">{text.noRoute}</p>}
 
       <ol className="stop-changes">
-        {plan.stopPlans.map(({ change, record: { base: { story: title } }, alsoIn, maybeSameAs }, index) => (
+        {plan.stopPlans.map(({ change, record: { base: { story: title } }, isEdited, alsoIn, maybeSameAs }, index) => (
           <li key={index}>
             <span lang={pick(title).language}>{titleOf(title)}</span>
             {showChanges && <span className="tag">{text.stopChange[change]}</span>}
+            {change === 'changed' && isEdited && <small>{text.yourTextStays}</small>}
             {change === 'changed' && alsoIn.length > 0 && (
               <small>{text.alsoUsedBy(alsoIn.map((walkTitle) => pick(walkTitle).text).join(', '))}</small>
             )}

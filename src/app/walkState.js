@@ -1,5 +1,5 @@
 export const initialWalkState = {
-  panel: 'summary', // 'summary', 'stop', 'stops', 'overview', or 'place' and 'newStop' to write a stop
+  panel: 'summary', // 'summary', 'stop', 'stops', 'overview', 'place' and 'newStop' to add a stop, or 'editStop'
   stopId: null,
   walking: false,
   stopIndex: 0,
@@ -23,11 +23,15 @@ export function walkReducer(state, action) {
       return { ...state, panel: 'place', stopId: null };
     case 'openNewStop':
       return { ...state, panel: 'newStop', stopId: null };
-    // After adding or removing, a walk in progress stays at the same stop.
+    // The stop stays selected, and closing goes back to it.
+    case 'openEdit':
+      return { ...state, panel: 'editStop' };
+    // After adding, moving or removing, a walk in progress stays at the same stop.
     case 'stopsChanged':
       return { ...state, panel: 'stops', stopId: null, stopIndex: Math.max(0, action.stopIndex) };
     case 'closePanel':
       if (['place', 'newStop'].includes(state.panel)) return { ...state, panel: 'stops' };
+      if (state.panel === 'editStop') return { ...state, panel: 'stop' };
       return { ...state, panel: 'summary', stopId: null };
     case 'startWalk':
       return { panel: 'summary', stopId: null, walking: true, stopIndex: 0 };

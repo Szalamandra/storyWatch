@@ -1,9 +1,9 @@
 ---
 name: verify-app
-description: Check that Storywatch really works after a change to the map, theme, layout or panels. Runs the tests and build, checks the real street map in both themes, and looks at the screenshots. Use before saying such a change is done.
+description: Check that StoryWatch really works after a change to the map, theme, layout or panels. Runs the tests and build, checks the real street map in both themes, and looks at the screenshots. Use before saying such a change is done.
 ---
 
-# Verify Storywatch
+# Verify StoryWatch
 
 **Source control is the user's job.** Do not run any git command, not even `git status` or `git diff`, and do not use GitHub. Work only from the files in the repo.
 

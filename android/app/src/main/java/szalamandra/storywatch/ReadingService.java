@@ -70,7 +70,7 @@ public class ReadingService extends Service {
 
     private void startSession(String title, String stopLabel) {
         if (session == null) {
-            session = new MediaSession(this, "Storywatch");
+            session = new MediaSession(this, "StoryWatch");
             session.setCallback(
                 new MediaSession.Callback() {
                     @Override

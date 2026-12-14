@@ -10,6 +10,7 @@ export const shell = (command) => adb(`shell ${command}`).toString();
 export const setNightMode = (on) => shell(`cmd uimode night ${on ? 'yes' : 'no'}`);
 export const setAirplaneMode = (on) => shell(`cmd connectivity airplane-mode ${on ? 'enable' : 'disable'}`);
 export const pressBack = () => shell('input keyevent KEYCODE_BACK');
+export const keyboardIsOpen = () => shell('dumpsys input_method').includes('mInputShown=true');
 export const stopApp = () => shell(`am force-stop ${APP_ID}`);
 export const eraseAppData = () => shell(`pm clear ${APP_ID}`);
 

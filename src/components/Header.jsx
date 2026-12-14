@@ -11,7 +11,7 @@ export default function Header({ text, language, onLanguage, onSettings }) {
         <span className="logo">
           <img src={logo} alt="" />
         </span>
-        Storywatch
+        StoryWatch
       </h1>
       <div className="language" role="group" aria-label={text.language}>
         {LANGUAGES.map((code) => (

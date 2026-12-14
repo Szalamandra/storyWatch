@@ -47,8 +47,12 @@ test.beforeEach(async ({ page }) => {
 test('the sample walk cannot be changed, and says what to do instead', async ({ page }) => {
   await openStops(page);
   await expect(page.getByText('The sample walk cannot be changed.')).toBeVisible();
-  for (const name of ['New stop', 'Import stops']) await expect(button(page, name)).toHaveCount(0);
+  for (const name of ['New stop', 'Import stops', 'Change order or remove']) await expect(button(page, name)).toHaveCount(0);
   await expect(button(page, /^Remove/, false)).toHaveCount(0);
+  await page.locator('.sheet .row-stop').first().click();
+  await expect(button(page, 'Edit text')).toHaveCount(0);
+  await button(page, 'Close').click();
+  await openStops(page);
   await page.locator('.sheet').getByRole('button', { name: 'My walks' }).click();
   await expect(page.locator('dialog')).toBeVisible();
 });
@@ -202,6 +206,7 @@ test('a stop of another walk can be reused, and a removed stop stays in the othe
   await addChosen(page, 1);
   await expect(button(page, 'Choose from my walks')).toHaveCount(0); // nothing is left to choose
 
+  await button(page, 'Change order or remove').click();
   await button(page, 'Remove Test church').click();
   await button(page, 'Keep').click();
   await button(page, 'Remove Test church').click();
@@ -233,6 +238,7 @@ test('adding a stop during a walk stays at the same stop', async ({ page }) => {
 
   // Removing the stop you are at moves to a stop that exists.
   await openStops(page);
+  await button(page, 'Change order or remove').click();
   await button(page, 'Remove Test square').click();
   await button(page, 'Remove').click();
   await button(page, 'Close').click();
@@ -242,4 +248,97 @@ test('adding a stop during a walk stays at the same stop', async ({ page }) => {
   await button(page, 'End walk').click();
   await mapSettled(page);
   expect(Number((await mapState(page)).camera.zoom)).toBeLessThan(16.5);
+});
+
+test('the order can be changed, with the focus staying on the arrow, and survives an import', async ({ page }) => {
+  await importWalk(page, walkFile({ stops: [corner(), square(), church()] }));
+  await openStops(page);
+  await button(page, 'Change order or remove').click();
+  await button(page, 'Move Test corner down').click();
+  await expectStops(page, ['Test square', 'Test corner', 'Test church']);
+  await expect(button(page, 'Move Test corner down')).toBeFocused();
+  await expect(page.getByText('Test corner is now stop 2 of 3.')).toBeAttached();
+  await page.keyboard.press('Enter');
+  await expectStops(page, ['Test square', 'Test church', 'Test corner']);
+  await page.keyboard.press('Enter'); // already the last one
+  await button(page, 'Move Test church up').click();
+  await expectStops(page, ['Test church', 'Test square', 'Test corner']);
+  await button(page, 'Done').click();
+  await expect(button(page, 'Move Test church up')).toHaveCount(0);
+  await button(page, 'Close').click();
+  await expect(page.getByText('The route on the map still follows the old one.')).toBeVisible();
+
+  await button(page, 'My walks').click();
+  const newer = walkFile({ subtitle: { en: 'Newer' }, stops: [corner(), square(), church()] });
+  await page.locator('dialog input[type=file]').setInputFiles(asFile(newer));
+  await button(page, 'Update').click();
+  await expect(page.getByText('Newer')).toBeVisible();
+  await restart(page);
+  await openStops(page);
+  await expectStops(page, ['Test church', 'Test square', 'Test corner']);
+});
+
+test('a text can be changed and translated, and an import does not undo it', async ({ page }) => {
+  const onlyEnglish = corner();
+  delete onlyEnglish.story.hu;
+  await importWalk(page, walkFile({ stops: [onlyEnglish, square()] }));
+  await importWalk(page, walkFile({ id: 'second-walk', title: { en: 'Second walk' }, stops: [onlyEnglish] }));
+  await page.locator('.pin').first().click();
+  await mapSettled(page);
+  const view = (await mapState(page)).camera;
+  await button(page, 'Edit text').click();
+  await expect(page.getByText('Also in: Test walk. The text changes there too.')).toBeVisible();
+  const english = page.getByRole('group', { name: 'English' });
+  const hungarian = page.getByRole('group', { name: 'Hungarian' });
+  await english.getByLabel('Title').fill('Better title');
+  await hungarian.getByLabel('Title').fill('Saját cím');
+
+  // Half a translation is refused. Back keeps what was written, and goes back to the stop.
+  await button(page, 'Save').click();
+  await expect(page.getByText('Hungarian → Why it matters: empty')).toBeVisible();
+  // The form covers the map, also the pin under it.
+  const pinIsCovered = await page.evaluate(() => {
+    const { left, top, width, height } = document.querySelector('.pin .arch-selected').getBoundingClientRect();
+    return document.elementFromPoint(left + width / 2, top + height / 2).closest('.sheet') !== null;
+  });
+  expect(pinIsCovered).toBe(true);
+  await button(page, 'Close').click();
+  await expect(page.getByRole('heading', { name: 'Test corner' })).toBeVisible();
+  await button(page, 'Edit text').click();
+  await expect(hungarian.getByLabel('Title')).toHaveValue('Saját cím');
+  await hungarian.getByLabel('What to look for').fill('Kitalált.');
+  await hungarian.getByLabel('Why it matters').fill('Az is.');
+  await button(page, 'Save').click();
+  await expect(page.getByRole('heading', { name: 'Better title' })).toBeVisible();
+  await mapSettled(page);
+  const after = (await mapState(page)).camera;
+  expect(Number(after.lat)).toBeCloseTo(Number(view.lat), 3);
+  expect(Number(after.lng)).toBeCloseTo(Number(view.lng), 3);
+  await button(page, 'Close').click();
+
+  // The imported text changes, the person's own text stays, and the preview says so.
+  const reworded = corner();
+  reworded.story.en.title = 'Title of the file';
+  reworded.story.en.whyItMatters = 'A new reason.';
+  delete reworded.story.hu;
+  await button(page, 'My walks').click();
+  await page.locator('dialog input[type=file]').setInputFiles(asFile(walkFile({ stops: [reworded, square()] })));
+  await expect(page.getByText('The texts you changed yourself stay as they are.')).toBeVisible();
+  await button(page, 'Update').click();
+  await expect(page.locator('dialog')).toHaveCount(0);
+  await page.locator('.pin').first().click();
+  await expect(page.getByRole('heading', { name: 'Better title' })).toBeVisible();
+  await expect(page.getByText('A new reason.')).toBeVisible();
+
+  // The original can be brought back, and Cancel throws changes away.
+  await button(page, 'Edit text').click();
+  await button(page, 'Back to the original text').click();
+  await expect(english.getByLabel('Title')).toHaveValue('Title of the file');
+  await expect(hungarian.getByLabel('Title')).toHaveValue('Saját cím');
+  await button(page, 'Cancel').click();
+  await expect(page.getByRole('heading', { name: 'Better title' })).toBeVisible();
+  await button(page, 'Edit text').click();
+  await button(page, 'Back to the original text').click();
+  await button(page, 'Save').click();
+  await expect(page.getByRole('heading', { name: 'Title of the file' })).toBeVisible();
 });

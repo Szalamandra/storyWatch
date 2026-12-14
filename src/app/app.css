@@ -229,6 +229,7 @@ a {
 .stage .map {
   position: absolute;
   inset: 0;
+  isolation: isolate; /* pins and the map credit never lie over a panel */
   font: inherit;
 }
 
@@ -271,6 +272,10 @@ a {
 
   .dock-form .dock-top {
     display: none;
+  }
+
+  .dock-form .sheet {
+    border-radius: 0;
   }
 }
 
@@ -629,8 +634,46 @@ a {
   text-underline-offset: 0.2em;
 }
 
+/* Under the title, because three buttons beside it would leave no room for the text. */
+.row-tools {
+  display: flex;
+  align-items: center;
+  padding: 0 0 8px 36px;
+}
+
+.row-tools .icon-button[aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.row-tools .row-action {
+  margin-left: auto;
+}
+
 .confirm {
   padding-bottom: 16px;
+}
+
+.story-language {
+  min-width: 0;
+  margin: 24px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.story-language legend {
+  padding: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.story-language legend::first-letter {
+  text-transform: uppercase;
+}
+
+.story-language .button-quiet {
+  margin-top: 8px;
+  padding-inline: 0;
 }
 
 /* Writing a stop, and choosing stops */
@@ -657,7 +700,10 @@ a {
 }
 
 .field textarea {
+  min-height: 6.5em;
+  max-height: 20em;
   resize: vertical;
+  field-sizing: content; /* grows with the text */
 }
 
 .new-pin {
@@ -786,6 +832,16 @@ a {
   background: var(--sw-selected);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   content: '';
+}
+
+/* Read out by a screen reader, not shown. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Settings and My walks */
