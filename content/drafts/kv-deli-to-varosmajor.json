@@ -110,12 +110,12 @@
           "en": {
             "title": "Déli Station, the layered terminus",
             "whatToLookFor": "Look at the plain, functional lines and large glazed surfaces of the station building, and compare them with the older houses of Krisztinaváros around it.",
-            "whyItMatters": "The Buda terminus opened in 1861. The present station complex was built in 1972–80 to plans by György Kővári, in the modernist manner. In the Second World War the area was also used for defence and the old station was badly damaged."
+            "whyItMatters": "The Buda terminus opened in 1861. In the Second World War it was declared a fortress and was largely destroyed. The present station was built in stages from the 1960s to plans by György Kővári, and the last hall of 1861 was blown up in 1975."
           },
           "hu": {
             "title": "A Déli pályaudvar, a rétegzett végállomás",
             "whatToLookFor": "Nézd meg az állomásépület letisztult, funkcionális vonalait és a nagy üvegfelületeket, majd hasonlítsd össze a körülötte álló régebbi krisztinavárosi házakkal.",
-            "whyItMatters": "A budai végállomás 1861-ben nyílt meg. A mai állomásegyüttes 1972–80 között épült Kővári György tervei szerint, modernista stílusban. A második világháborúban a területet védelmi célra is használták, a régi indóház pedig súlyosan megsérült."
+            "whyItMatters": "A budai végállomás 1861-ben nyílt meg. A második világháborúban erődnek nyilvánították, és nagyrészt elpusztult. A mai állomás az 1960-as évektől több szakaszban épült Kővári György tervei szerint, az utolsó 1861-es csarnokot 1975-ben robbantották fel."
           }
         },
         "sources": [
@@ -124,7 +124,7 @@
             "title": "160 éve nyílt meg a Déli pályaudvar (PestBuda)",
             "url": "https://pestbuda.hu/cikk/20210324_160_eve_nyilt_meg_a_deli_palyaudvar",
             "language": "hu",
-            "accessedOn": "2026-12-14",
+            "accessedOn": "2026-12-15",
             "supports": [
               "whatToLookFor",
               "whyItMatters"
@@ -135,9 +135,19 @@
             "title": "Az „állomásváros” – A Déli pályaudvar (Lechner Tudásközpont)",
             "url": "https://lechnerkozpont.hu/cikk/az-allomasvaros-a-deli-palyaudvar",
             "language": "hu",
-            "accessedOn": "2026-12-14",
+            "accessedOn": "2026-12-15",
             "supports": [
               "whatToLookFor",
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s3",
+            "title": "Csáki Csaba: Erőd is volt, majd megsemmisült – a Déli pályaudvar története (We Love Budapest)",
+            "url": "https://welovebudapest.com/cikk/2017/01/06/erod-is-volt-majd-megsemmisult-a-deli-palyaudvar-tortenete",
+            "language": "hu",
+            "accessedOn": "2026-12-15",
+            "supports": [
               "whyItMatters"
             ]
           }

@@ -1,0 +1,39 @@
+{
+  "format": "storywatch.stops",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "stops": [
+    {
+      "id": "kv-greguss-4",
+      "category": "residential",
+      "address": "Budapest, Greguss utca 4, 1123",
+      "visitMinutes": 4,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The former Gulden house, Greguss utca 4",
+          "whatToLookFor": "Find the inscription beside the entrance. It names the Román brothers as architects. The building is three storeys high around a square courtyard.",
+          "whyItMatters": "The Gulden house was built in 1912."
+        },
+        "hu": {
+          "title": "A hajdani Gulden-ház, Greguss utca 4.",
+          "whatToLookFor": "Keresd a bejárat melletti feliratot, amely a Román fivéreket nevezi meg tervezőként. Az épület háromemeletes, négyzetes udvarú.",
+          "whyItMatters": "A Gulden-ház 1912-ben épült."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "A Krisztinaváros lakóházainak építészei (Hegyvidék újság)",
+          "url": "https://www.hegyvidekujsag.hu/archivum-2014-junius-3/krisztinavaros",
+          "language": "hu",
+          "accessedOn": "2026-12-14",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    }
+  ]
+}
