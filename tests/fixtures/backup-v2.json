@@ -1,0 +1,295 @@
+{
+  "format": "storywatch.library-backup",
+  "backupVersion": 2,
+  "exportedAt": "2026-12-15T10:00:00.000Z",
+  "appVersion": "0.1.0",
+  "counts": {
+    "walks": 3,
+    "stops": 3
+  },
+  "library": {
+    "stops": [
+      {
+        "id": "test-church",
+        "base": {
+          "category": "church",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              19.0345,
+              47.4958
+            ]
+          },
+          "visitMinutes": 5,
+          "reviewStatus": "draft",
+          "story": {
+            "en": {
+              "title": "Test church",
+              "whatToLookFor": "A made-up detail. It is not real.",
+              "whyItMatters": "A made-up reason."
+            },
+            "hu": {
+              "title": "Próba church",
+              "whatToLookFor": "Kitalált részlet. Nem valódi.",
+              "whyItMatters": "Kitalált ok."
+            }
+          },
+          "sources": [
+            {
+              "id": "s1",
+              "title": "Placeholder source",
+              "url": "https://example.org/test",
+              "language": "en",
+              "accessedOn": "2026-12-14",
+              "supports": [
+                "whatToLookFor"
+              ]
+            }
+          ]
+        },
+        "overrides": {},
+        "suggested": false
+      },
+      {
+        "id": "test-corner",
+        "base": {
+          "category": "residential",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              19.0301,
+              47.4982
+            ]
+          },
+          "visitMinutes": 5,
+          "reviewStatus": "draft",
+          "story": {
+            "en": {
+              "title": "Test corner",
+              "whatToLookFor": "A made-up detail. It is not real.",
+              "whyItMatters": "A made-up reason."
+            },
+            "hu": {
+              "title": "Próba corner",
+              "whatToLookFor": "Kitalált részlet. Nem valódi.",
+              "whyItMatters": "Kitalált ok."
+            }
+          },
+          "sources": [
+            {
+              "id": "s1",
+              "title": "Placeholder source",
+              "url": "https://example.org/test",
+              "language": "en",
+              "accessedOn": "2026-12-14",
+              "supports": [
+                "whatToLookFor"
+              ]
+            }
+          ]
+        },
+        "overrides": {
+          "reviewStatus": "reviewed"
+        },
+        "suggested": true
+      },
+      {
+        "id": "test-square",
+        "base": {
+          "category": "square",
+          "location": {
+            "type": "Point",
+            "coordinates": [
+              19.0322,
+              47.4969
+            ]
+          },
+          "visitMinutes": 5,
+          "reviewStatus": "draft",
+          "story": {
+            "en": {
+              "title": "Test square",
+              "whatToLookFor": "A made-up detail. It is not real.",
+              "whyItMatters": "A made-up reason."
+            },
+            "hu": {
+              "title": "Próba square",
+              "whatToLookFor": "Kitalált részlet. Nem valódi.",
+              "whyItMatters": "Kitalált ok."
+            }
+          },
+          "sources": [
+            {
+              "id": "s1",
+              "title": "Placeholder source",
+              "url": "https://example.org/test",
+              "language": "en",
+              "accessedOn": "2026-12-14",
+              "supports": [
+                "whatToLookFor"
+              ]
+            }
+          ]
+        },
+        "overrides": {
+          "story": {
+            "hu": {
+              "title": "Saját cím"
+            }
+          }
+        },
+        "suggested": false
+      }
+    ],
+    "walks": [
+      {
+        "id": "planned-walk",
+        "illustrative": false,
+        "title": {
+          "en": "Planned test walk"
+        },
+        "shape": "point-to-point",
+        "start": {
+          "coordinates": [
+            19.029,
+            47.4985
+          ],
+          "avoidSteps": false
+        },
+        "stopIds": [
+          "test-corner"
+        ],
+        "ownRoute": {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                19.029,
+                47.4985
+              ],
+              [
+                19.0301,
+                47.4982
+              ]
+            ]
+          },
+          "stopIds": [
+            "test-corner"
+          ],
+          "climb": 3
+        },
+        "savedAt": "2026-12-15T10:00:00.000Z"
+      },
+      {
+        "id": "second-walk",
+        "illustrative": false,
+        "title": {
+          "en": "Test walk",
+          "hu": "Próbaséta"
+        },
+        "subtitle": {
+          "en": "Made up for a test",
+          "hu": "Kitalálva egy próbához"
+        },
+        "shape": "point-to-point",
+        "overview": {
+          "origin": "authored",
+          "text": {
+            "en": {
+              "connection": "Made up.",
+              "styles": "Made up.",
+              "people": "Made up."
+            },
+            "hu": {
+              "connection": "Kitalált.",
+              "styles": "Kitalált.",
+              "people": "Kitalált."
+            }
+          },
+          "sources": []
+        },
+        "stopIds": [
+          "test-square",
+          "test-church"
+        ],
+        "savedAt": "2026-12-15T09:02:53.869Z"
+      },
+      {
+        "id": "test-walk",
+        "illustrative": false,
+        "title": {
+          "en": "Test walk",
+          "hu": "Próbaséta"
+        },
+        "subtitle": {
+          "en": "Made up for a test",
+          "hu": "Kitalálva egy próbához"
+        },
+        "shape": "point-to-point",
+        "overview": {
+          "origin": "authored",
+          "text": {
+            "en": {
+              "connection": "Made up.",
+              "styles": "Made up.",
+              "people": "Made up."
+            },
+            "hu": {
+              "connection": "Kitalált.",
+              "styles": "Kitalált.",
+              "people": "Kitalált."
+            }
+          },
+          "sources": []
+        },
+        "route": {
+          "origin": "authored",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                19.0301,
+                47.4982
+              ],
+              [
+                19.0322,
+                47.4969
+              ]
+            ]
+          }
+        },
+        "stopIds": [
+          "test-square",
+          "test-corner"
+        ],
+        "savedAt": "2026-12-15T09:02:53.868Z",
+        "ownOrder": true,
+        "ownRoute": {
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                19.0322,
+                47.4969
+              ],
+              [
+                19.0301,
+                47.4982
+              ]
+            ]
+          },
+          "stopIds": [
+            "test-square",
+            "test-corner"
+          ],
+          "climb": 7
+        }
+      }
+    ]
+  },
+  "preferences": {
+    "appearance": "dark",
+    "uiLanguage": "en",
+    "storyLanguage": "same-as-ui"
+  }
+}

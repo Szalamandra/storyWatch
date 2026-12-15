@@ -8,7 +8,8 @@ import { ImportPreview, ImportProblems } from './Import.jsx';
 import WalkTag from './WalkTag.jsx';
 
 /** The list of walks, and importing one. Only `Save` in the preview changes the library. */
-export default function Library({ library, text, storyLanguage, onOpen, onSave, onDelete, onClose }) {
+/** `onPlan` is null when the map cannot be shown, because the start is chosen on it. */
+export default function Library({ library, text, storyLanguage, onOpen, onSave, onDelete, onPlan, onClose }) {
   const [chosenFile, setChosenFile] = useState(null); // what readWalk() returned
   const fileInput = useRef(null);
 
@@ -47,6 +48,7 @@ export default function Library({ library, text, storyLanguage, onOpen, onSave, 
           onOpen={onOpen}
           onDelete={onDelete}
           onImport={chooseFile}
+          onPlan={onPlan}
         />
       )}
       {chosenFile && !chosenFile.file && (
@@ -81,7 +83,7 @@ async function readFile(file) {
   }
 }
 
-function WalkList({ library, text, storyLanguage, onOpen, onDelete, onImport }) {
+function WalkList({ library, text, storyLanguage, onOpen, onDelete, onImport, onPlan }) {
   const { data, available, walk: openWalk } = library;
   const [toDelete, setToDelete] = useState(null);
 
@@ -127,6 +129,11 @@ function WalkList({ library, text, storyLanguage, onOpen, onDelete, onImport }) 
       </ul>
       {available && (
         <div className="actions">
+          {onPlan && (
+            <button type="button" className="button" onClick={onPlan}>
+              {text.planWalk}
+            </button>
+          )}
           <button type="button" className="button button-primary" onClick={onImport}>
             {text.importWalk}
           </button>

@@ -13,6 +13,8 @@ Save drafts as `content/drafts/<walk-id>.json`. Drafts are not built into the ap
 
 To add stops to a walk the user already has, write only the stops: `{ "format": "storywatch.stops", "schemaVersion": 1, "illustrative": false, "stops": [ … ] }`, with each stop as in a walk file. Save it as `content/drafts/<name>-stops.json`. The user imports it with Stops → Import stops.
 
+New stops for the planner start in `content/candidates.md`: a list of places with links that were really opened. Write only the places the user marked with `[x]`, 4 to 5 at a time, and look for a second source before writing each one. Keep `reviewStatus` at `draft`: in the app, only the user taps `Mark as checked`. Never set anything in a file that ticks `Use in planned walks`; that is the user's choice at import.
+
 ## Facts and sources
 
 - Open every source before citing it. A search result or memory is not a source.

@@ -33,9 +33,22 @@ export function ProblemList({ problems, text }) {
   );
 }
 
+export function SuggestTick({ checked, onChange, text }) {
+  return (
+    <label className="choice">
+      <input type="checkbox" checked={checked} onChange={() => onChange(!checked)} />
+      <span>
+        {text.useAllInPlans}
+        <small>{text.useAllInPlansHint}</small>
+      </span>
+    </label>
+  );
+}
+
 /** Shows exactly what `Save` will do: both use the same plan. */
 export function ImportPreview({ file, warnings, library, text, storyLanguage, onSave, onCancel }) {
-  const plan = useMemo(() => planImport(file, library), [file, library]);
+  const [suggest, setSuggest] = useState(false);
+  const plan = useMemo(() => planImport(file, library, { suggest }), [file, library, suggest]);
   const [state, setState] = useState('ready'); // 'ready', 'saving' or 'failed'
   const pick = (texts) => pickText(texts, storyLanguage);
   const titleOf = (story) => pick(story).text.title;
@@ -51,7 +64,7 @@ export function ImportPreview({ file, warnings, library, text, storyLanguage, on
   const save = async (asCopy) => {
     setState('saving');
     try {
-      await onSave(asCopy ? planImport(file, library, { asCopy: true }) : plan);
+      await onSave(asCopy ? planImport(file, library, { asCopy: true, suggest }) : plan);
     } catch (error) {
       console.warn('The walk could not be saved.', error);
       setState('failed');
@@ -74,14 +87,15 @@ export function ImportPreview({ file, warnings, library, text, storyLanguage, on
         <dt>{text.sourceCount}</dt>
         <dd>{sources}</dd>
       </dl>
-      {!walk.route && <p className="subtitle">{text.noRoute}</p>}
+      {!walk.route && !nothingToSave && <p className="subtitle">{text.routeWillBeCalculated}</p>}
 
       <ol className="stop-changes">
-        {plan.stopPlans.map(({ change, record: { base: { story: title } }, isEdited, alsoIn, maybeSameAs }, index) => (
+        {plan.stopPlans.map(({ change, record: { base: { story: title } }, isEdited, losesCheck, alsoIn, maybeSameAs }, index) => (
           <li key={index}>
             <span lang={pick(title).language}>{titleOf(title)}</span>
             {showChanges && <span className="tag">{text.stopChange[change]}</span>}
             {change === 'changed' && isEdited && <small>{text.yourTextStays}</small>}
+            {losesCheck && <small>{text.losesCheck}</small>}
             {change === 'changed' && alsoIn.length > 0 && (
               <small>{text.alsoUsedBy(alsoIn.map((walkTitle) => pick(walkTitle).text).join(', '))}</small>
             )}
@@ -99,6 +113,7 @@ export function ImportPreview({ file, warnings, library, text, storyLanguage, on
           <ProblemList problems={warnings} text={text} />
         </section>
       )}
+      {!file.illustrative && !nothingToSave && <SuggestTick checked={suggest} onChange={setSuggest} text={text} />}
       {state === 'failed' && (
         <p className="message" role="alert">
           {text.saveFailed}

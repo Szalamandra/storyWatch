@@ -4,7 +4,7 @@ import { pickText } from '../i18n/story.js';
 import { showStop } from '../library/library.js';
 import { MOST_STOPS, stopsFromFile, stopsFromLibrary } from '../library/walkStops.js';
 import Dialog from './Dialog.jsx';
-import { ImportProblems, ProblemList } from './Import.jsx';
+import { ImportProblems, ProblemList, SuggestTick } from './Import.jsx';
 import PlaceInWalk from './PlaceInWalk.jsx';
 
 /** Reads a file of stops, or takes the stops out of a walk file. */
@@ -44,6 +44,7 @@ function Choices({ fromFile, library, walk, text, storyLanguage, onAdd, onClose 
   // A file was chosen for its stops. From other walks, people pick one or two.
   const [chosen, setChosen] = useState(() => new Set(fromFile ? choices.filter(canChoose) : []));
   const [before, setBefore] = useState('');
+  const [suggest, setSuggest] = useState(false);
   const [state, setState] = useState('ready'); // 'ready', 'saving' or 'failed'
 
   const toggle = (choice) => {
@@ -56,7 +57,7 @@ function Choices({ fromFile, library, walk, text, storyLanguage, onAdd, onClose 
   const add = async () => {
     setState('saving');
     try {
-      await onAdd(choices.filter((choice) => chosen.has(choice)), before || null);
+      await onAdd(choices.filter((choice) => chosen.has(choice)), before || null, { suggest });
     } catch (error) {
       console.warn('The stops could not be saved.', error);
       setState('failed');
@@ -67,7 +68,7 @@ function Choices({ fromFile, library, walk, text, storyLanguage, onAdd, onClose 
     <>
       <ul className="rows">
         {choices.map((choice) => {
-          const { record, change, inWalk, isEdited, alsoIn, maybeSameAs } = choice;
+          const { record, change, inWalk, isEdited, losesCheck, alsoIn, maybeSameAs } = choice;
           const story = pickText(showStop(record).story, storyLanguage);
           const titles = alsoIn.map((walkTitle) => pickText(walkTitle, storyLanguage).text).join(', ');
           return (
@@ -78,6 +79,7 @@ function Choices({ fromFile, library, walk, text, storyLanguage, onAdd, onClose 
                   <span lang={story.language}>{story.text.title}</span>
                   {inWalk && <small>{change === 'changed' ? text.newTextForStop : text.alreadyInWalk}</small>}
                   {change === 'changed' && isEdited && <small>{text.yourTextStays}</small>}
+                  {losesCheck && <small>{text.losesCheck}</small>}
                   {alsoIn.length > 0 && <small>{text.alsoUsedBy(titles)}</small>}
                   {change === 'changed' && alsoIn.length > 0 && <small>{text.changesThereToo}</small>}
                   {maybeSameAs && <small>{text.maybeDuplicate(pickText(maybeSameAs, storyLanguage).text.title)}</small>}
@@ -94,6 +96,7 @@ function Choices({ fromFile, library, walk, text, storyLanguage, onAdd, onClose 
         </section>
       )}
       <PlaceInWalk walk={walk} text={text} storyLanguage={storyLanguage} before={before} onBefore={setBefore} />
+      {fromFile && !fromFile.file.illustrative && <SuggestTick checked={suggest} onChange={setSuggest} text={text} />}
       <div role="alert">
         {full && <p className="message">{text.tooManyStops(MOST_STOPS)}</p>}
         {state === 'failed' && <p className="message">{text.saveFailed}</p>}

@@ -1,4 +1,4 @@
-// The backup of a whole library, version 1. docs/PLAN.md section 5 describes it for people.
+// The backup of a whole library, version 2. docs/PLAN.md section 5 describes it for people.
 // Before changing anything here, read the skill `change-backup-format`: files people already
 // have must stay readable.
 import { z } from 'zod';
@@ -6,14 +6,17 @@ import { version as appVersion } from '../../package.json';
 import { STORY_LANGUAGES } from '../i18n/story.js';
 import { LANGUAGES } from '../i18n/strings.js';
 import { PREFERENCES } from '../theme/appearance.js';
-import { check, failed, itemId, noRepeatedIds, readJson, stopContent, STOP_TEXTS, storyText, walkContent } from './walk.js';
+import { check, failed, itemId, noRepeatedIds, position, readJson, routeLine, stopContent, STOP_TEXTS, storyText, walkContent } from './walk.js';
 
 export const BACKUP_FORMAT = 'storywatch.library-backup';
-export const BACKUP_VERSION = 1;
+export const BACKUP_VERSION = 2;
 export const MAX_BACKUP_BYTES = 100 * 1024 * 1024;
 
 /** UPGRADES[1] turns a version 1 backup into version 2, and so on. */
-const UPGRADES = {};
+const UPGRADES = {
+  // Version 2 allows walks without an overview. An older app cannot show those and refuses the file.
+  1: (backup) => ({ ...backup, backupVersion: 2 }),
+};
 
 const editedTexts = z.object(Object.fromEntries(STOP_TEXTS.map((name) => [name, storyText(name).optional()])));
 
@@ -24,7 +27,10 @@ const library = z
         z.object({
           id: itemId,
           base: stopContent,
-          overrides: z.object({ story: z.object({ en: editedTexts.optional(), hu: editedTexts.optional() }).optional() }),
+          overrides: z.object({
+            story: z.object({ en: editedTexts.optional(), hu: editedTexts.optional() }).optional(),
+            reviewStatus: stopContent.shape.reviewStatus.optional(),
+          }),
           suggested: z.boolean(),
         }),
       )
@@ -35,9 +41,14 @@ const library = z
           id: itemId,
           illustrative: z.boolean(),
           ...walkContent.shape,
+          overview: walkContent.shape.overview.optional(), // a walk planned in the app has none
           stopIds: z.array(itemId).min(1).max(200), // up to 100 from a file and 100 added in the app
           addedStopIds: z.array(itemId).max(100).optional(),
           ownOrder: z.literal(true).optional(),
+          start: z.object({ coordinates: position, avoidSteps: z.boolean() }).optional(),
+          ownRoute: z
+            .object({ geometry: routeLine, stopIds: z.array(itemId).min(1).max(200), climb: z.number().min(0).optional() })
+            .optional(),
           savedAt: z.iso.datetime({ error: 'badDate' }),
         }),
       )

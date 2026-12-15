@@ -34,8 +34,11 @@ export const newStop = (content, id = crypto.randomUUID()) => ({
   inWalk: false,
 });
 
-/** Puts the chosen stops before the stop with the ID `before`, or at the end. */
-export function planAddStops(library, walkId, chosen, before = null) {
+/**
+ * Puts the chosen stops before the stop with the ID `before`, or at the end. With `suggest` they may be
+ * used in planned walks. `stopsChanged` says in all these plans that the walk needs another route.
+ */
+export function planAddStops(library, walkId, chosen, before = null, { suggest = false } = {}) {
   const walk = library.walks.find(({ id }) => id === walkId);
   const added = chosen.filter(({ inWalk }) => !inWalk).map(({ record }) => record.id);
   const at = before === null ? walk.stopIds.length : walk.stopIds.indexOf(before);
@@ -46,8 +49,11 @@ export function planAddStops(library, walkId, chosen, before = null) {
       stopIds: walk.stopIds.toSpliced(at, 0, ...added),
       addedStopIds: [...(walk.addedStopIds ?? []), ...added],
     },
-    stops: chosen.filter(({ change }) => change !== 'identical').map(({ record }) => record),
+    stops: chosen
+      .filter(({ change }) => suggest || change !== 'identical')
+      .map(({ record }) => (suggest ? { ...record, suggested: true } : record)),
     removedStopIds: [],
+    stopsChanged: true,
   };
 }
 
@@ -58,6 +64,7 @@ export function planRemoveStop(library, walkId, stopId) {
     walk: { ...walk, stopIds: without(walk.stopIds), ...(walk.addedStopIds && { addedStopIds: without(walk.addedStopIds) }) },
     stops: [],
     removedStopIds: stopsOnlyIn(library, walkId, [stopId]),
+    stopsChanged: true,
   };
 }
 
@@ -73,6 +80,7 @@ export function planMoveStop(library, walkId, stopId, by) {
     walk: { ...walk, stopIds: walk.stopIds.with(at, neighbour).with(at + by, stopId), ...(ownOrder && { ownOrder }) },
     stops: [],
     removedStopIds: [],
+    stopsChanged: true,
   };
 }
 
@@ -89,13 +97,29 @@ export function checkStory(texts, original) {
 /** Keeps the imported texts and stores only what differs, so a later import cannot undo an edit. */
 export function planEditStop(library, walkId, stopId, story) {
   const record = library.stops.find(({ id }) => id === stopId);
+  const { story: _, ...others } = record.overrides;
   const edits = Object.entries(story).flatMap(([code, texts]) => {
     const changed = STOP_TEXTS.filter((name) => texts[name] !== record.base.story[code]?.[name]);
     return changed.length ? [[code, Object.fromEntries(changed.map((name) => [name, texts[name]]))]] : [];
   });
   return {
     walk: library.walks.find(({ id }) => id === walkId),
-    stops: [{ ...record, overrides: edits.length ? { story: Object.fromEntries(edits) } : {} }],
+    stops: [{ ...record, overrides: { ...others, ...(edits.length && { story: Object.fromEntries(edits) }) } }],
     removedStopIds: [],
   };
+}
+
+/**
+ * Says about a stop that its facts were checked, or may be used in planned walks, or takes that back.
+ * Only a tap of the person does this. A checked stop may be used, unless that is switched off later.
+ */
+export function planMarkStop(library, walkId, stopId, { isChecked, suggested }) {
+  const record = library.stops.find(({ id }) => id === stopId);
+  const { reviewStatus: _, ...others } = record.overrides;
+  let next = { ...record, suggested: suggested ?? (isChecked || record.suggested) };
+  if (isChecked !== undefined) {
+    const reviewStatus = isChecked ? 'reviewed' : 'draft';
+    next = { ...next, overrides: { ...others, ...(reviewStatus !== record.base.reviewStatus && { reviewStatus }) } };
+  }
+  return { walk: library.walks.find(({ id }) => id === walkId), stops: [next], removedStopIds: [] };
 }

@@ -10,6 +10,7 @@
     "emulator": "node scripts/emulator.js",
     "android": "node scripts/android.js",
     "check-walk": "node scripts/check-walk.js",
+    "build-paths": "node --use-system-ca scripts/build-paths.js",
     "test": "node tests/run-unit.js",
     "test:e2e": "playwright test",
     "test:android": "playwright test -c tests/android"

@@ -9,9 +9,10 @@ const SAME_PLACE_M = 30;
  * The preview shows this and the store saves it, so the two cannot differ.
  *
  * With `asCopy` the walk and every changed stop get new IDs, and nothing already saved changes.
+ * With `suggest` all stops of the file may be used in planned walks.
  */
 export function planImport({ illustrative, walk: fileWalk }, library, options = {}) {
-  const { asCopy = false, newId = () => crypto.randomUUID(), now = () => new Date().toISOString() } = options;
+  const { asCopy = false, suggest = false, newId = () => crypto.randomUUID(), now = () => new Date().toISOString() } = options;
   const { id: fileId, stops: fileStops, ...content } = fileWalk;
   const savedWalk = library.walks.find(({ id }) => id === fileId);
   const walkId = asCopy ? newId() : fileId;
@@ -19,6 +20,7 @@ export function planImport({ illustrative, walk: fileWalk }, library, options = 
   const stopPlans = fileStops.map((stop) => {
     const plan = compareStop(stop, library, fileId);
     if (asCopy && plan.change === 'changed') plan.record.id = newId();
+    if (suggest) plan.record.suggested = true;
     return plan;
   });
   const fileStopIds = stopPlans.map(({ record }) => record.id);
@@ -36,6 +38,7 @@ export function planImport({ illustrative, walk: fileWalk }, library, options = 
     ...(ownOrder && { ownOrder }),
     savedAt: now(),
   };
+  if (!asCopy && ownRouteStays(savedWalk, walk, stopPlans, library)) walk.ownRoute = savedWalk.ownRoute;
 
   const dropped = !asCopy && savedWalk ? savedWalk.stopIds.filter((id) => !walk.stopIds.includes(id)) : [];
   const stopsChanged = stopPlans.some(({ change }) => change === 'changed');
@@ -48,27 +51,48 @@ export function planImport({ illustrative, walk: fileWalk }, library, options = 
     stopPlans,
     droppedTitles: dropped.map((id) => showStop(library.stops.find((stop) => stop.id === id)).story),
     walk,
-    stops: stopPlans.filter(({ change }) => change !== 'identical').map(({ record }) => record),
+    stops: stopPlans.filter(({ change }) => suggest || change !== 'identical').map(({ record }) => record),
     removedStopIds: stopsOnlyIn(library, walkId, dropped),
   };
 }
 
 /**
  * Compares a stop from a file with the library. `alsoIn` are the titles of other walks with it,
- * `isEdited` says that the person changed its text in the app.
+ * `isEdited` says that the person changed its text in the app, `losesCheck` that its text was checked
+ * and is now another one.
  */
 export function compareStop({ id, ...base }, library, walkId) {
   const existing = library.stops.find((stop) => stop.id === id);
   let change = 'new';
   if (existing) change = sameContent(existing.base, base) ? 'identical' : 'changed';
+  const { reviewStatus, ...edits } = existing?.overrides ?? {};
+  const newText = change === 'changed' && !sameContent(existing.base.story, base.story);
   return {
     change,
     // Local edits stay when the imported content is replaced.
-    record: { id, base, overrides: existing?.overrides ?? {}, suggested: existing?.suggested ?? false },
+    record: {
+      id,
+      base,
+      overrides: newText || !reviewStatus ? edits : { ...edits, reviewStatus },
+      suggested: existing?.suggested ?? false,
+    },
+    losesCheck: newText && reviewStatus === 'reviewed' && base.reviewStatus !== 'reviewed',
     isEdited: Boolean(existing?.overrides.story),
     alsoIn: library.walks.filter((walk) => walk.id !== walkId && walk.stopIds.includes(id)).map((walk) => walk.title),
     maybeSameAs: existing ? null : findDuplicate(base, library.stops),
   };
+}
+
+/** The route calculated in the app stays while it passes the same stops at the same places. */
+function ownRouteStays(savedWalk, walk, stopPlans, library) {
+  const ids = savedWalk?.ownRoute?.stopIds;
+  if (!ids || ids.join() !== walk.stopIds.join()) return false;
+  // Nothing was changed in the app and the file has a route: that one counts.
+  if (walk.route && !walk.ownOrder && !walk.addedStopIds) return false;
+  return stopPlans.every(({ record }) => {
+    const saved = library.stops.find(({ id }) => id === record.id);
+    return saved && sameContent(saved.base.location, record.base.location);
+  });
 }
 
 /** Stops the person added stay behind the stop they followed, or at the end if that one is gone. */

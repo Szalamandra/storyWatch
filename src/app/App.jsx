@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { RestorePreview } from '../components/Backup.jsx';
 import ChooseStops, { readStopsFile } from '../components/ChooseStops.jsx';
 import Dialog from '../components/Dialog.jsx';
@@ -7,16 +7,22 @@ import Header from '../components/Header.jsx';
 import Library from '../components/Library.jsx';
 import LocationButton from '../components/LocationButton.jsx';
 import { ChoosePlace, emptyStop, NewStop } from '../components/NewStop.jsx';
+import { budgetOf, emptyPlan, PlanWalk } from '../components/PlanWalk.jsx';
+import { PlannedWalk } from '../components/PlannedWalk.jsx';
 import Settings from '../components/Settings.jsx';
 import { Overview, StopDetail, StopList, WalkProgress, WalkSummary } from '../components/panels.jsx';
 import { loadStoryLanguage, pickText, saveStoryLanguage } from '../i18n/story.js';
 import { loadLanguage, saveLanguage, strings } from '../i18n/strings.js';
+import { planSavePlanned, showPlanned } from '../library/plannedWalk.js';
 import { useLibrary } from '../library/useLibrary.js';
-import { planAddStops, planEditStop, planMoveStop, planRemoveStop, stopsFromLibrary } from '../library/walkStops.js';
+import { planAddStops, planEditStop, planMarkStop, planMoveStop, planRemoveStop, stopsFromLibrary } from '../library/walkStops.js';
 import MapView from '../map/MapView.jsx';
 import { useLocation } from '../map/useLocation.js';
+import { removeMap } from '../map/offlineMap.js';
 import { distanceToWalk } from '../map/walkMath.js';
 import { onBack, setSystemBars } from '../platform/android.js';
+import { askPlan, askRoute } from '../routing/router.js';
+import { withRoute } from '../routing/withRoute.js';
 import { useReader } from '../speech/useReader.js';
 import { useAppearance } from '../theme/appearance.js';
 import { initialWalkState, walkReducer } from './walkState.js';
@@ -43,6 +49,11 @@ export default function App({ openedLibrary }) {
   const [stopsFile, setStopsFile] = useState(null); // what readStopsFile() returned
   const [savedDraft, setStopDraft] = useState(null); // a new stop that is not saved yet
   const [savedEdit, setEditDraft] = useState(null); // changed texts of a stop that are not saved yet
+  const [planDraft, setPlanDraft] = useState(emptyPlan); // the form of the planner
+  const [planResult, setPlanResult] = useState(null); // { walk, budget, leftOut, candidates }, not saved yet
+  const [planBusy, setPlanBusy] = useState(false);
+  const [planProblem, setPlanProblem] = useState(null);
+  const [savedProblem, setRouteProblem] = useState(null); // why the walk has no calculated route
   const [basemap, setBasemap] = useState('loading');
   const [basemapAttempt, setBasemapAttempt] = useState(0);
   const [mapAvailable, setMapAvailable] = useState(true);
@@ -54,11 +65,17 @@ export default function App({ openedLibrary }) {
   const storyLanguage = storyChoice === 'same-as-ui' ? language : storyChoice;
   const { walk } = library;
   const stopDraft = savedDraft?.walkId === walk.id ? savedDraft : null;
+  const routeProblem = savedProblem?.walkId === walk.id ? savedProblem : null;
   const { panel, stopId, walking } = state;
   const editDraft = savedEdit?.walkId === walk.id && savedEdit.stopId === stopId ? savedEdit.texts : null;
   // Removing the last stop shortens the walk a moment before the state follows.
   const stopIndex = Math.min(state.stopIndex, walk.stops.length - 1);
-  const highlightedStopId = stopId ?? (walking ? walk.stops[stopIndex].id : null);
+  const planned = panel === 'planned' ? planResult?.walk : null;
+  const highlightedStopId = planned ? null : (stopId ?? (walking ? walk.stops[stopIndex].id : null));
+  const choosingStart = useMemo(() => (planDraft.start ? { coordinates: planDraft.start } : NO_PLACE_YET), [planDraft.start]);
+  let choosingPlace = null;
+  if (panel === 'place') choosingPlace = stopDraft ?? NO_PLACE_YET;
+  if (panel === 'planPlace') choosingPlace = choosingStart;
   const schematic = mapAvailable && basemap === 'schematic';
   const reader = useReader(panel === 'stop' || panel === 'overview');
 
@@ -150,8 +167,21 @@ export default function App({ openedLibrary }) {
     dispatch({ type: 'changeWalk' });
     setDialog(null);
   };
+  // Every change of the stops also gets the route that fits them. Without one, the rest is saved.
+  const saveWithRoute = async (plan) => {
+    const { plan: complete, problem } = await withRoute(plan, library.data, askRoute);
+    await library.saveImport(complete);
+    setRouteProblem(problem && { ...problem, walkId: plan.walk.id });
+  };
+  const calculateRoute = () =>
+    saveWithRoute({
+      walk: library.data.walks.find(({ id }) => id === walk.id),
+      stops: [],
+      removedStopIds: [],
+      stopsChanged: true,
+    });
   const saveImport = async (plan) => {
-    await library.saveImport(plan);
+    await saveWithRoute(plan);
     setEditDraft(null); // the import may have brought new texts
     dispatch({ type: 'changeWalk' });
     setDialog(null);
@@ -159,12 +189,13 @@ export default function App({ openedLibrary }) {
 
   const changeStops = async (plan) => {
     const currentId = walk.stops[stopIndex].id;
-    await library.saveImport(plan);
+    await saveWithRoute(plan);
     const at = plan.walk.stopIds.indexOf(currentId);
-    dispatch({ type: 'stopsChanged', stopIndex: at < 0 ? Math.min(stopIndex, plan.walk.stopIds.length - 1) : at });
+    const { stopIds } = plan.walk;
+    dispatch({ type: 'stopsChanged', stopIds, stopIndex: at < 0 ? Math.min(stopIndex, stopIds.length - 1) : at });
   };
-  const addStops = async (chosen, before) => {
-    await changeStops(planAddStops(library.data, walk.id, chosen, before));
+  const addStops = async (chosen, before, options) => {
+    await changeStops(planAddStops(library.data, walk.id, chosen, before, options));
     setDialog(null);
   };
   const editStops = !library.isSample && {
@@ -187,10 +218,46 @@ export default function App({ openedLibrary }) {
     setEditDraft(null);
     openStop(stopId);
   };
+  const markStop = (marks) => library.saveImport(planMarkStop(library.data, walk.id, stopId, marks));
   const choosePlace = () => {
     const draft = stopDraft ?? { ...emptyStop(storyLanguage), walkId: walk.id };
     setStopDraft({ ...draft, coordinates: placeRef.current() });
     dispatch({ type: 'openNewStop' });
+  };
+
+  /** With `chosenIds` exactly these stops are put in order, for `Leave out` and `Add anyway`. */
+  const findWalk = async (candidates, chosenIds) => {
+    setPlanBusy(true);
+    setPlanProblem(null);
+    const budget = budgetOf(planDraft.budget);
+    try {
+      const found = await askPlan({
+        start: planDraft.start,
+        stops: candidates.map(({ id, location, visitMinutes }) => ({ id, coordinates: location.coordinates, visitMinutes })),
+        budget,
+        loop: planDraft.loop,
+        avoidSteps: planDraft.avoidSteps,
+        chosenIds,
+      });
+      if (found.problem) setPlanProblem(found.problem);
+      else if (!found.stopIds.length) setPlanProblem('nothingFits');
+      else if (!found.route) setPlanProblem('failed');
+      else {
+        setPlanResult({ walk: showPlanned(library.data, planDraft, found), budget, leftOut: found.leftOut, candidates });
+        dispatch({ type: 'openPlanned' });
+      }
+    } catch (error) {
+      console.warn('No walk could be planned.', error);
+      setPlanProblem('failed');
+    } finally {
+      setPlanBusy(false);
+    }
+  };
+  const savePlanned = async (title) => {
+    await library.saveImport(planSavePlanned(planResult.walk, title));
+    setPlanResult(null);
+    setPlanDraft(emptyPlan());
+    dispatch({ type: 'changeWalk' });
   };
 
   const restore = async (backup) => {
@@ -215,18 +282,18 @@ export default function App({ openedLibrary }) {
       <main className="stage">
         {mapAvailable ? (
           <MapView
-            walk={walk}
+            walk={planned ?? walk}
             theme={theme}
             text={text}
             storyLanguage={storyLanguage}
             highlightedStopId={highlightedStopId}
             position={location.position}
-            follow={location.mode === 'following' && (!far || panel === 'place')}
-            choosingPlace={panel === 'place' ? (stopDraft ?? NO_PLACE_YET) : null}
+            follow={location.mode === 'following' && (!far || Boolean(choosingPlace))}
+            choosingPlace={choosingPlace}
             placeRef={placeRef}
             sheetRef={sheetRef}
             basemapAttempt={basemapAttempt}
-            onSelectStop={openStop}
+            onSelectStop={planned ? (id) => document.getElementById(`planned-${id}`)?.focus() : openStop}
             onUserMove={stopFollowing}
             onBasemapChange={setBasemap}
             onReady={finishLoading}
@@ -238,7 +305,7 @@ export default function App({ openedLibrary }) {
         ) : (
           <MapUnavailable walk={walk} text={text} storyLanguage={storyLanguage} onSelectStop={openStop} />
         )}
-        <div className={panel === 'newStop' || panel === 'editStop' ? 'dock dock-form' : 'dock'}>
+        <div className={['newStop', 'editStop', 'plan'].includes(panel) ? 'dock dock-form' : 'dock'}>
           <div className="dock-top">
             <div className="notices" aria-live="polite">
               {(schematic || walk.illustrative) && (
@@ -275,6 +342,8 @@ export default function App({ openedLibrary }) {
                 storyLanguage={storyLanguage}
                 reader={reader}
                 onEdit={library.isSample ? null : () => dispatch({ type: 'openEdit' })}
+                suggested={library.data.stops.find(({ id }) => id === stopId)?.suggested ?? false}
+                onMark={library.isSample || walk.illustrative ? null : markStop}
                 onClose={closePanel}
               />
             )}
@@ -303,6 +372,7 @@ export default function App({ openedLibrary }) {
               <StopList
                 walk={walk}
                 text={text}
+                language={language}
                 storyLanguage={storyLanguage}
                 edit={editStops}
                 onSelect={openStop}
@@ -326,12 +396,55 @@ export default function App({ openedLibrary }) {
                 onCancel={closePanel}
               />
             )}
+            {panel === 'plan' && (
+              <PlanWalk
+                draft={planDraft}
+                onDraft={setPlanDraft}
+                library={library.data}
+                text={text}
+                language={language}
+                busy={planBusy}
+                problem={planProblem}
+                onChooseStart={() => dispatch({ type: 'openPlanPlace' })}
+                onFind={(candidates) => findWalk(candidates)}
+                onClose={() => dispatch({ type: 'endWalk' })}
+              />
+            )}
+            {panel === 'planPlace' && (
+              <ChoosePlace
+                text={{ ...text, placeTitle: text.startTitle, placeHint: text.startHint }}
+                onChoose={() => {
+                  setPlanDraft({ ...planDraft, start: placeRef.current() });
+                  setPlanProblem(null);
+                  closePanel();
+                }}
+                onCancel={closePanel}
+              />
+            )}
+            {planned && (
+              <PlannedWalk
+                walk={planned}
+                result={planResult}
+                candidates={planResult.candidates}
+                text={text}
+                language={language}
+                storyLanguage={storyLanguage}
+                busy={planBusy}
+                problem={planProblem}
+                onChange={(ids) => findWalk(planResult.candidates, ids)}
+                onSave={savePlanned}
+                onBack={closePanel}
+                onClose={closePanel}
+              />
+            )}
             {panel === 'summary' && !walking && (
               <WalkSummary
                 walk={walk}
                 text={text}
                 language={language}
                 storyLanguage={storyLanguage}
+                routeProblem={routeProblem}
+                onCalculate={library.isSample ? null : calculateRoute}
                 onAbout={openOverview}
                 onStart={() => dispatch({ type: 'startWalk' })}
                 onStops={openStops}
@@ -404,7 +517,18 @@ export default function App({ openedLibrary }) {
           storyLanguage={storyLanguage}
           onOpen={openWalk}
           onSave={saveImport}
-          onDelete={library.deleteWalk}
+          onDelete={async (id) => {
+            await library.deleteWalk(id);
+            await removeMap(id);
+          }}
+          onPlan={
+            mapAvailable
+              ? () => {
+                  setDialog(null);
+                  dispatch({ type: 'openPlan' });
+                }
+              : null
+          }
           onClose={() => setDialog(null)}
         />
       )}

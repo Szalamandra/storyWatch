@@ -28,7 +28,7 @@ const texts = (names) => inLanguages(z.object(Object.fromEntries(names.map((name
 
 const inHungary = ([lng, lat]) => lng > 16 && lng < 23 && lat > 45.7 && lat < 48.6;
 
-const position = z.tuple([z.number(), z.number()]).superRefine((point, context) => {
+export const position = z.tuple([z.number(), z.number()]).superRefine((point, context) => {
   const [lng, lat] = point;
   // In Hungary both orders are valid numbers, and the wrong one lands in Saudi Arabia.
   if (!inHungary(point) && inHungary([lat, lng])) context.addIssue({ code: 'custom', message: 'swapped' });
@@ -46,6 +46,8 @@ const sources = (supported) =>
       supports: z.array(z.enum(supported)).optional(),
     }),
   );
+
+export const routeLine = z.object({ type: z.literal('LineString'), coordinates: z.array(position).min(2).max(20_000) });
 
 /** What a stop says, without its ID. Stored as `base` in the library. */
 export const stopContent = z.object({
@@ -73,7 +75,7 @@ export const walkContent = z.object({
   route: z
     .object({
       origin: z.enum(['authored', 'generated']),
-      geometry: z.object({ type: z.literal('LineString'), coordinates: z.array(position).min(2).max(20_000) }),
+      geometry: routeLine,
     })
     .optional(),
 });

@@ -1,0 +1,174 @@
+import { useState } from 'react';
+import { check, walkContent } from '../formats/walk.js';
+import { pickText } from '../i18n/story.js';
+import { walkTotals } from '../map/walkMath.js';
+import { Pictogram } from './icons.jsx';
+import { PanelTop } from './panels.jsx';
+import { Field } from './StoryFields.jsx';
+
+/**
+ * The walk the planner found, shown on the map and not saved yet. `result` has `leftOut` and
+ * `budget`; `walk` is in the shape of showWalk().
+ */
+export function PlannedWalk({
+  walk,
+  result,
+  candidates,
+  text,
+  language,
+  storyLanguage,
+  busy,
+  problem,
+  onChange,
+  onSave,
+  onBack,
+  onClose,
+}) {
+  const [title, setTitle] = useState(() => defaultTitle(result.budget, text, language));
+  const [state, setState] = useState('ready'); // 'ready', 'saving', 'failed' or 'badTitle'
+  const totals = walkTotals(walk);
+  const total = totals.walkingMinutes + totals.visitMinutes;
+  const format = new Intl.NumberFormat(language, { maximumFractionDigits: 1 });
+  const titleOf = (stop) => pickText(stop.story, storyLanguage);
+  const over = result.budget.minutes ? total - result.budget.minutes : Math.round(totals.kilometers * 1000) - result.budget.meters;
+  const ids = walk.stops.map(({ id }) => id);
+
+  const save = async () => {
+    const titles = { [language]: title };
+    if (!check(walkContent.shape.title, titles).value) {
+      setState('badTitle');
+      return;
+    }
+    setState('saving');
+    try {
+      await onSave(titles);
+    } catch (error) {
+      console.warn('The walk could not be saved.', error);
+      setState('failed');
+    }
+  };
+
+  return (
+    <>
+      <PanelTop title={text.plannedTitle} text={text} onClose={onClose}>
+        <p className="subtitle">{text.howManyFit(walk.stops.length, candidates.length, budgetText(result.budget, text, format))}</p>
+      </PanelTop>
+      <dl className="facts">
+        <Fact label={text.distance} value={`${format.format(totals.kilometers)} km`} />
+        <Fact label={text.walking} value={`${totals.walkingMinutes} ${text.minutes}`} />
+        {walk.route.climb !== undefined && <Fact label={text.climb} value={`${walk.route.climb} m`} />}
+        <Fact label={text.atStops} value={`${totals.visitMinutes} ${text.minutes}`} />
+      </dl>
+      {walk.route.climb === undefined && <p className="subtitle">{text.noClimb}</p>}
+      {over > 0 && (
+        <p className="message">
+          {result.budget.minutes ? text.longerBy(`${over} ${text.minutes}`) : text.longerBy(`${format.format(over / 1000)} km`)}
+        </p>
+      )}
+      <ol className="rows">
+        {walk.stops.map((stop, index) => {
+          const story = titleOf(stop);
+          return (
+            <li key={stop.id} id={`planned-${stop.id}`} tabIndex={-1} className="row">
+              <span className="row-main row-stop">
+                <span className="arch" aria-hidden="true">
+                  <Pictogram category={stop.category} />
+                  <span className="arch-number">{index + 1}</span>
+                </span>
+                <span>
+                  <span className="row-title" lang={story.language}>
+                    {story.text.title}
+                  </span>
+                  <span className="row-detail">
+                    {text.category[stop.category]}, {stop.visitMinutes} {text.minutes}
+                    {stop.reviewStatus === 'draft' && <>, {text.draft.toLocaleLowerCase(language)}</>}
+                  </span>
+                </span>
+              </span>
+              {walk.stops.length > 1 && (
+                <button
+                  type="button"
+                  className="row-action"
+                  disabled={busy}
+                  aria-label={text.leaveOutStop(story.text.title)}
+                  onClick={() => onChange(ids.filter((id) => id !== stop.id))}
+                >
+                  {text.leaveOut}
+                </button>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      {result.leftOut.length > 0 && (
+        <section className="passage">
+          <h3>{text.notInWalk}</h3>
+          <ul className="rows">
+            {result.leftOut.map(({ id, extra }) => {
+              const stop = candidates.find((candidate) => candidate.id === id);
+              const story = titleOf(stop);
+              let cost = text.tooFarAway;
+              if (extra) {
+                cost = result.budget.minutes
+                  ? `+${Math.max(1, Math.round(extra.minutes))} ${text.minutes}`
+                  : `+${format.format(Math.max(0.1, extra.meters / 1000))} km`;
+              }
+              return (
+                <li key={id} className="row">
+                  <span className="row-main">
+                    <span className="row-title" lang={story.language}>
+                      {story.text.title}
+                    </span>
+                    <span className="row-detail">{cost}</span>
+                  </span>
+                  {extra && (
+                    <button
+                      type="button"
+                      className="row-action row-action-plain"
+                      disabled={busy}
+                      aria-label={text.addAnywayStop(story.text.title)}
+                      onClick={() => onChange([...ids, id])}
+                    >
+                      {text.addAnyway}
+                    </button>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+      <Field id="planned-title" label={text.walkTitle}>
+        <input id="planned-title" type="text" maxLength={200} lang={language} value={title} onChange={(event) => setTitle(event.target.value)} />
+      </Field>
+      <div role="alert">
+        {problem && !busy && <p className="message">{text.planProblem[problem]}</p>}
+        {state === 'badTitle' && <p className="message">{text.titleNeeded}</p>}
+        {state === 'failed' && <p className="message">{text.saveFailed}</p>}
+      </div>
+      <div className="actions">
+        <button type="button" className="button" onClick={onBack}>
+          {text.changePlan}
+        </button>
+        <button type="button" className="button button-primary" disabled={busy || state === 'saving'} onClick={save}>
+          {text.saveWalk}
+        </button>
+      </div>
+    </>
+  );
+}
+
+function Fact({ label, value }) {
+  return (
+    <div>
+      <dt>{label}</dt>
+      <dd>{value}</dd>
+    </div>
+  );
+}
+
+const budgetText = (budget, text, format) =>
+  budget.minutes ? `${budget.minutes} ${text.minutes}` : `${format.format(budget.meters / 1000)} km`;
+
+const defaultTitle = (budget, text, language) =>
+  text.plannedWalkName(budgetText(budget, text, new Intl.NumberFormat(language, { maximumFractionDigits: 1 })));

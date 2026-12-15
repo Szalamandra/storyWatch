@@ -92,7 +92,7 @@ test('damaged, newer, inconsistent and wrong files are refused with a reason', a
   expect(problems(text.slice(0, -40))).toEqual([strings.en.problem.notJson]);
   expect(problems('null')).toEqual([strings.en.problem.notABackup]);
   expect(problems(walkFile())).toEqual([strings.en.problem.isWalk]);
-  expect(changed((backup) => (backup.backupVersion = 2))).toEqual([strings.en.problem.newerVersion]);
+  expect(changed((backup) => (backup.backupVersion = 3))).toEqual([strings.en.problem.newerVersion]);
   expect(changed((backup) => (backup.backupVersion = 'one'))).toEqual([strings.en.problem.notABackup]);
   expect(changed((backup) => (backup.counts.stops = 7))).toEqual([strings.en.problem.countsDiffer]);
   expect(

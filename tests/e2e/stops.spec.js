@@ -166,7 +166,8 @@ test('stops are imported from a stops file, and only the ticked ones', async ({ 
 
   // The walk's own file knows nothing of the added stop. Importing it again keeps the stop.
   await button(page, 'Close').click();
-  await expect(page.getByText('The route on the map does not pass every stop.')).toBeVisible();
+  await expect(page.getByText('Distance')).toBeVisible();
+  await expect(page.getByText('The route on the map does not pass every stop.')).toHaveCount(0);
   await button(page, 'My walks').click();
   await page.locator('dialog input[type=file]').setInputFiles(asFile(walkFile({ subtitle: { en: 'Newer' } })));
   await button(page, 'Update').click();
@@ -266,7 +267,8 @@ test('the order can be changed, with the focus staying on the arrow, and survive
   await button(page, 'Done').click();
   await expect(button(page, 'Move Test church up')).toHaveCount(0);
   await button(page, 'Close').click();
-  await expect(page.getByText('The route on the map still follows the old one.')).toBeVisible();
+  await expect(page.getByText('Distance')).toBeVisible();
+  await expect(page.getByText('The route on the map still follows the old one.')).toHaveCount(0);
 
   await button(page, 'My walks').click();
   const newer = walkFile({ subtitle: { en: 'Newer' }, stops: [corner(), square(), church()] });

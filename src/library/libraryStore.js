@@ -3,6 +3,7 @@
 //   stops  { id, base, overrides, suggested }   base = imported content, overrides = local edits
 //   walks  { id, illustrative, title, …, stopIds, savedAt }   stops by ID, never copies
 //          addedStopIds, ownOrder: what was changed in the app, see walkStops.js
+//          ownRoute, start: calculated in the app, see ../routing/
 //   meta   single values by name
 import { openDB } from 'idb';
 

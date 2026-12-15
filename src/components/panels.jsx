@@ -5,11 +5,25 @@ import { MOST_STOPS } from '../library/walkStops.js';
 import { routeMissesStops, walkTotals } from '../map/walkMath.js';
 import { CloseIcon, MoveIcon, Pictogram } from './icons.jsx';
 import Listen from './Listen.jsx';
+import SavedMap from './SavedMap.jsx';
+import { canSaveMaps } from '../map/offlineMap.js';
 import WalkTag from './WalkTag.jsx';
 
 // `language` is the language of the app, `storyLanguage` the wanted one for the stories.
 
-export function WalkSummary({ walk, text, language, storyLanguage, onAbout, onStart, onStops, onLibrary }) {
+/** `onCalculate` is null for the built-in sample. */
+export function WalkSummary({
+  walk,
+  text,
+  language,
+  storyLanguage,
+  routeProblem,
+  onCalculate,
+  onAbout,
+  onStart,
+  onStops,
+  onLibrary,
+}) {
   const totals = walkTotals(walk);
   const title = pickText(walk.title, storyLanguage);
   const subtitle = walk.subtitle && pickText(walk.subtitle, storyLanguage);
@@ -41,13 +55,14 @@ export function WalkSummary({ walk, text, language, storyLanguage, onAbout, onSt
         <Fact label={text.atStops} value={`${totals.visitMinutes} ${text.minutes}`} />
         <Fact label={text.stops} value={totals.stopCount} />
       </dl>
-      {!walk.route && <p className="subtitle">{text.noRoute}</p>}
-      {routeMissesStops(walk) && <p className="message">{text.routeMissesStops}</p>}
-      {walk.ownOrder && walk.route && <p className="message">{text.routeOtherOrder}</p>}
+      <RouteState {...{ walk, text, storyLanguage, routeProblem, onCalculate }} />
       <div className="actions">
-        <button type="button" className="button" id="about-walk" onClick={onAbout}>
-          {text.aboutWalk}
-        </button>
+        {/* A walk planned in the app has no overview: nobody has written one. */}
+        {walk.overview && (
+          <button type="button" className="button" id="about-walk" onClick={onAbout}>
+            {text.aboutWalk}
+          </button>
+        )}
         <button type="button" className="button button-primary" onClick={onStart}>
           {text.startWalk}
         </button>
@@ -60,6 +75,40 @@ export function WalkSummary({ walk, text, language, storyLanguage, onAbout, onSt
           {text.myWalks}
         </button>
       </div>
+    </>
+  );
+}
+
+/** Says what is wrong with the route, and offers to calculate one that fits. */
+function RouteState({ walk, text, storyLanguage, routeProblem, onCalculate }) {
+  const [busy, setBusy] = useState(false);
+  const misses = routeMissesStops(walk);
+  const otherOrder = Boolean(walk.ownOrder && walk.route && !walk.route.isCalculated);
+  if (walk.route && !misses && !otherOrder) return null;
+
+  const calculate = async () => {
+    setBusy(true);
+    try {
+      await onCalculate();
+    } finally {
+      setBusy(false);
+    }
+  };
+  const stop = walk.stops.find(({ id }) => id === routeProblem?.stopId);
+  const place = stop ? pickText(stop.story, storyLanguage).text.title : text.startOfWalk;
+  return (
+    <>
+      {!walk.route && !routeProblem && <p className="subtitle">{text.noRoute}</p>}
+      {misses && <p className="message">{text.routeMissesStops}</p>}
+      {otherOrder && <p className="message">{text.routeOtherOrder}</p>}
+      <div role="status">{routeProblem && !busy && <p className="message">{text.routeProblem[routeProblem.code](place)}</p>}</div>
+      {onCalculate && (
+        <div className="actions">
+          <button type="button" className="button" disabled={busy} onClick={calculate}>
+            {busy ? text.calculating : text.calculateRoute}
+          </button>
+        </div>
+      )}
     </>
   );
 }
@@ -109,9 +158,11 @@ export function WalkProgress({ walk, stopIndex, text, storyLanguage, onStep, onR
         </button>
       </div>
       <div className="actions">
-        <button type="button" className="button button-quiet" id="about-walk" onClick={onAbout}>
-          {text.aboutWalk}
-        </button>
+        {walk.overview && (
+          <button type="button" className="button button-quiet" id="about-walk" onClick={onAbout}>
+            {text.aboutWalk}
+          </button>
+        )}
         <button type="button" className="button button-quiet" id="show-stops" onClick={onStops}>
           {text.showStops}
         </button>
@@ -123,8 +174,20 @@ export function WalkProgress({ walk, stopIndex, text, storyLanguage, onStep, onR
   );
 }
 
-/** `onEdit` is null for the built-in sample. */
-export function StopDetail({ stop, number, illustrative, text, language, storyLanguage, reader, onEdit, onClose }) {
+/** `onEdit` is null for the built-in sample, and `onMark` for all made-up stops. */
+export function StopDetail({
+  stop,
+  number,
+  illustrative,
+  text,
+  language,
+  storyLanguage,
+  reader,
+  onEdit,
+  suggested,
+  onMark,
+  onClose,
+}) {
   const story = pickText(stop.story, storyLanguage);
   const spoken = strings[story.language]; // headings in the language of the story, for its voice
   return (
@@ -163,6 +226,7 @@ export function StopDetail({ stop, number, illustrative, text, language, storyLa
       <Passage heading={text.whatToLookFor} body={story.text.whatToLookFor} language={story.language} />
       <Passage heading={text.whyItMatters} body={story.text.whyItMatters} language={story.language} />
       <Sources sources={stop.sources} text={text} />
+      {onMark && <Marks stop={stop} suggested={suggested} text={text} onMark={onMark} />}
       {onEdit && (
         <div className="actions">
           <button type="button" className="button" onClick={onEdit}>
@@ -171,6 +235,41 @@ export function StopDetail({ stop, number, illustrative, text, language, storyLa
         </div>
       )}
     </>
+  );
+}
+
+/** What only the person can say about a stop: its facts are checked, and it may be used in planned walks. */
+function Marks({ stop, suggested, text, onMark }) {
+  const [failed, setFailed] = useState(false);
+  const isChecked = stop.reviewStatus === 'reviewed';
+  const mark = async (marks) => {
+    setFailed(false);
+    try {
+      await onMark(marks);
+    } catch (error) {
+      console.warn('The stop could not be saved.', error);
+      setFailed(true);
+    }
+  };
+  return (
+    <section className="passage">
+      <h3>{text.checkTitle}</h3>
+      <p>{isChecked ? text.isChecked : text.checkHint}</p>
+      <div className="actions">
+        <button type="button" className="button" onClick={() => mark({ isChecked: !isChecked })}>
+          {isChecked ? text.notChecked : text.markAsChecked}
+        </button>
+      </div>
+      <label className="choice">
+        <input type="checkbox" checked={suggested} onChange={() => mark({ suggested: !suggested })} />
+        <span>{text.useInPlans}</span>
+      </label>
+      {failed && (
+        <p className="message" role="alert">
+          {text.saveFailed}
+        </p>
+      )}
+    </section>
   );
 }
 
@@ -213,7 +312,7 @@ export function Overview({ walk, text, storyLanguage, reader, onClose }) {
  * The same stops as on the map, for anyone who prefers a list. `edit` has the functions that change
  * the walk, or is null for the built-in sample.
  */
-export function StopList({ walk, text, storyLanguage, edit, onSelect, onLibrary, onClose }) {
+export function StopList({ walk, text, language, storyLanguage, edit, onSelect, onLibrary, onClose }) {
   const [changing, setChanging] = useState(false);
   const [toRemove, setToRemove] = useState(null);
   const [moved, setMoved] = useState(''); // for screen readers
@@ -330,6 +429,7 @@ export function StopList({ walk, text, storyLanguage, edit, onSelect, onLibrary,
         </div>
       )}
       {edit ? <AddStops walk={walk} text={text} edit={edit} /> : <SampleIsFixed text={text} onLibrary={onLibrary} />}
+      {canSaveMaps && <SavedMap walk={walk} text={text} language={language} />}
     </>
   );
 }

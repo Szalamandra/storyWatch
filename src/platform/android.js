@@ -4,6 +4,9 @@ import { Capacitor, registerPlugin, SystemBars, SystemBarsStyle } from '@capacit
 
 const onAndroid = Capacitor.getPlatform() === 'android';
 
+/** True inside the Android app, false in a browser. */
+export const isAndroidApp = onAndroid;
+
 /** Keeps the clock and battery icons readable. `Dark` means light icons on a dark background. */
 export function setSystemBars(theme) {
   if (!onAndroid) return;

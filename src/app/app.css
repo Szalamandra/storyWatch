@@ -946,3 +946,54 @@ a {
     border-radius: 20px;
   }
 }
+
+/* Planning a walk */
+
+.field-label {
+  font-weight: 600;
+}
+
+.field .actions {
+  margin-top: 0;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  column-gap: 16px;
+}
+
+.choice-grid legend {
+  margin-bottom: 4px;
+  font-weight: 600;
+  color: var(--sw-text);
+}
+
+.choice-grid .choice:last-child {
+  border-bottom: 1px solid var(--sw-divider);
+}
+
+.row-action-plain {
+  color: var(--sw-action);
+}
+
+.row-action:disabled {
+  opacity: 0.5;
+}
+
+.rows > li.row:focus {
+  outline: 2px solid var(--sw-focus, var(--sw-action));
+  outline-offset: 2px;
+}
+
+/* Where a planned walk starts: a label, not a pin, so it cannot be taken for a stop. */
+.start-mark {
+  padding: 2px 8px;
+  border: 2px solid var(--sw-route);
+  border-radius: 999px;
+  background: var(--sw-surface);
+  color: var(--sw-text);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  pointer-events: none;
+}

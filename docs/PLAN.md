@@ -218,19 +218,20 @@ For adding stops to a walk you already have. Each stop is the same as in a walk 
 - **Same ID** means the same stop. **Same Wikidata ID**, or a similar name within about 30 m, means *possible* duplicate: the app asks and never merges by itself.
 - **Local edits** are stored separately from imported text (`base` + `overrides` per field and language). Reimport updates `base` and keeps your edits. If both changed, yours stays and the preview says so.
 - **Reimporting a walk** offers Update or Save as copy. An identical file reports "no changes". Updating a shared stop says which other walks use it. Stops you added yourself (`addedStopIds` in the saved walk and in a backup) stay at their place. If you changed the order of the file's stops (`ownOrder`), your order stays too.
-- **`Add these stops to my suggestions`** is an unticked import choice. It is never read from the file. A stop is suggested only if it is ticked *and* reviewed.
+- **`Use these stops in planned walks`** is an unticked import choice (stored as `suggested`). It is never read from the file. The planner uses drafts among them only if asked to. Built in M3, see [MILESTONE-3.md](MILESTONE-3.md).
+- **`Mark as checked`** is stored as `overrides.reviewStatus`. Only a tap of the person sets it. A file with a new text for the stop takes it away again; the person's own edits do not.
 - **Generated overviews** store a key made from the ordered stop IDs. If the route changes, they show as out of date. Authored overviews are never overwritten.
 
 ---
 
-## 5. Backup and restore (built in M2d)
+## 5. Backup and restore (built in M2d, version 2 in M3)
 
 Separate format: one walk is for sharing, a backup is for moving the whole library.
 
 ```json
 {
   "format": "storywatch.library-backup",
-  "backupVersion": 1,
+  "backupVersion": 2,
   "exportedAt": "2026-12-13T18:00:00Z",
   "appVersion": "informational only",
   "counts": { "walks": 2, "stops": 9 },
@@ -240,7 +241,8 @@ Separate format: one walk is for sharing, a backup is for moving the whole libra
 ```
 
 - **Three independent versions:** backup format, internal database, app release.
-- **Included:** stops with `base`, `overrides`, review status, suggestion flag and sources; walks with stop order, geometry and overviews; preferences (`system` stays `system`). **Excluded:** secrets, permissions, caches, audio, tiles.
+- **Version 2** (M3) allows walks without an overview: a walk planned in the app has none. New optional fields: `start` and `ownRoute` on a walk, `reviewStatus` in a stop's `overrides`. A version 1 backup is read as version 2 unchanged. An app that only knows version 1 refuses a version 2 file with "made for a newer version". Walk and stops files are still version 1.
+- **Included:** stops with `base`, `overrides`, review status, suggestion flag and sources; walks with stop order, geometry, calculated route, start and overviews; preferences (`system` stays `system`). **Excluded:** secrets, permissions, caches, audio, tiles, the path data of the app, the live position.
 - **Restore order:** read → check format and version → migrate in memory (`v1→v2→…`) → validate fields *and* relationships → preview (date, counts, what is replaced) → confirm → replace everything in one transaction. Failure at any step leaves the library untouched. Preferences are written in the same transaction and applied afterwards.
 - A newer, unsupported version is rejected with a clear message. Merging is deferred.
 
@@ -266,7 +268,7 @@ Separate format: one walk is for sharing, a backup is for moving the whole libra
 
 **M2c notes.** Split long text into sentences (Android limits input length). Choose the voice from the language shown. Stop speech on closing the card, changing stop, walk or story language, but not on theme change. Reading goes on when the app is left (changed in M2). The plugin's `localService` flag hints that a voice is offline; only an airplane-mode test proves it.
 
-**M3 routing.** Recommended first trial: a small walking network for Krisztinaváros extracted from OpenStreetMap and bundled in the app. It works offline, needs no key or Worker, sends no location anywhere, and lets us penalise or avoid steps. Use an online provider only for other areas. The planner includes visit time and the loop's return leg. If the budget is too small it says so, e.g. "3 of 5 stops fit in 60 minutes", and does not add filler.
+**M3 routing.** Built for all of Budapest, see [MILESTONE-3.md](MILESTONE-3.md). The first idea was: a small walking network for Krisztinaváros extracted from OpenStreetMap and bundled in the app. It works offline, needs no key or Worker, sends no location anywhere, and lets us penalise or avoid steps. Use an online provider only for other areas. The planner includes visit time and the loop's return leg. If the budget is too small it says so, e.g. "3 of 5 stops fit in 60 minutes", and does not add filler.
 
 **Offline map.** OpenFreeMap's terms allow user-started downloads up to 3,000 tiles and 50 MB, with limits on parallel requests and a required app identifier. A neighbourhood should fit easily. Schedule after M2d.
 

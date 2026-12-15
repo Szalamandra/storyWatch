@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { STORY_LANGUAGES } from '../i18n/story.js';
+import { pathsDate } from '../routing/router.js';
 import { PREFERENCES } from '../theme/appearance.js';
 import { BackupSection, readBackupFile, RestorePreview } from './Backup.jsx';
 import Dialog from './Dialog.jsx';
@@ -33,6 +34,7 @@ export default function Settings({ text, language, library, storyLanguage, onRes
         <>
           <Preferences text={text} {...choices} />
           <BackupSection library={library} text={text} onRestore={chooseFile} />
+          <MapData text={text} language={language} />
         </>
       )}
       {chosenFile && !chosenFile.file && (
@@ -58,6 +60,36 @@ export default function Settings({ text, language, library, storyLanguage, onRes
         />
       )}
     </Dialog>
+  );
+}
+
+/** The credit that the licences of the path and height data ask for. */
+function MapData({ text, language }) {
+  const [date, setDate] = useState(null);
+  useEffect(() => {
+    pathsDate().then(setDate, (error) => console.warn('No date for the path data.', error));
+  }, []);
+  return (
+    <section className="choices">
+      <h3>{text.mapData}</h3>
+      <p className="subtitle">{text.mapDataHint}</p>
+      {date && (
+        <p className="subtitle">{text.mapDataDate(new Intl.DateTimeFormat(language, { dateStyle: 'long' }).format(new Date(date)))}</p>
+      )}
+      <p className="subtitle">{text.mapDataCredit}</p>
+      <ul className="sources">
+        <li>
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
+            © OpenStreetMap
+          </a>
+        </li>
+        <li>
+          <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">
+            Open Database License (ODbL)
+          </a>
+        </li>
+      </ul>
+    </section>
   );
 }
 

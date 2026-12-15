@@ -113,6 +113,17 @@ export default function MapView({
     return () => placed.forEach(({ marker }) => marker.remove());
   }, [walk]);
 
+  // A planned walk starts where the person chose. Their live position is never part of a walk.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !walk.start) return undefined;
+    const element = document.createElement('div');
+    element.className = 'start-mark';
+    element.textContent = text.startMark;
+    const marker = new Marker({ element }).setLngLat(walk.start.coordinates).addTo(map);
+    return () => marker.remove();
+  }, [walk, text]);
+
   // Another walk, or other stops: show all of it, and forget the view that belonged to the last one.
   // At a stop, the map stays there and shows the whole walk when the stop is closed.
   useEffect(() => {

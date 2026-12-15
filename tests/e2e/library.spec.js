@@ -121,11 +121,22 @@ test('the same file again offers nothing to save; a changed one can become a cop
   await expect(page.getByRole('button', { name: /^Test walk 2 stops/ })).toBeVisible();
 });
 
-test('a walk without a route has pins but no line and no distance', async ({ page }) => {
+test('a walk without a route gets one on the paths, from the data that comes with the app', async ({ page }) => {
   const file = walkFile();
   delete file.walk.route;
   await importWalk(page, file);
-  await expect(page.getByText('No walking route available')).toBeVisible();
+  await expect(page.getByText('Distance')).toBeVisible();
+  const state = await mapState(page);
+  expect(state.overlays).toContain('sw-route');
+  expect(state.routePoints).toBeGreaterThan(2); // along streets, not a straight line
+});
+
+test('a stop that no path reaches is named, and the walk has pins but no line and no distance', async ({ page }) => {
+  const file = walkFile();
+  delete file.walk.route;
+  file.walk.stops[1].location.coordinates = [21.6254, 47.5316]; // outside Budapest
+  await importWalk(page, file);
+  await expect(page.getByText('no known path leads near this place: Test square')).toBeVisible();
   await expect(page.getByText('Distance')).toHaveCount(0);
   await expect(page.locator('.pin')).toHaveCount(2);
   const layers = () => page.evaluate(() => window.__storywatchMap.getStyle().layers.map((layer) => layer.id));

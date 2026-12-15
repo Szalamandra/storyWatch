@@ -1,5 +1,9 @@
 const EARTH_RADIUS_M = 6371000;
 const WALKING_M_PER_MINUTE = 75; // 4.5 km/h on level ground
+const CLIMB_M_PER_MINUTE = 10; // on top of that, uphill
+
+/** `climb` in metres, or null if it is not known. */
+export const walkingMinutes = (meters, climb) => meters / WALKING_M_PER_MINUTE + (climb ?? 0) / CLIMB_M_PER_MINUTE;
 
 export function lineLengthMeters(coordinates) {
   let total = 0;
@@ -22,7 +26,7 @@ export function walkTotals(walk) {
   const meters = walk.route ? lineLengthMeters(walk.route.geometry.coordinates) : null;
   return {
     kilometers: meters && meters / 1000,
-    walkingMinutes: meters && Math.round(meters / WALKING_M_PER_MINUTE),
+    walkingMinutes: meters && Math.round(walkingMinutes(meters, walk.route.climb)),
     visitMinutes: walk.stops.reduce((sum, stop) => sum + stop.visitMinutes, 0),
     stopCount: walk.stops.length,
   };
@@ -34,31 +38,37 @@ export function distanceToWalk(walk, { lng, lat }) {
 }
 
 const NEAR_ROUTE_M = 75;
+const NEAR_CALCULATED_ROUTE_M = 105; // a little more than FARTHEST_FROM_PATH_M in routing/route.js
 
 /** True if a stop is too far from the route line, for example one that was added later. */
 export function routeMissesStops({ route, stops }) {
   if (!route) return false;
   const { coordinates } = route.geometry;
+  const limit = route.isCalculated ? NEAR_CALCULATED_ROUTE_M : NEAR_ROUTE_M;
   return stops.some((stop) => {
     const point = stop.location.coordinates;
-    return !coordinates.some((end, i) => distanceToLeg(point, coordinates[Math.max(0, i - 1)], end) <= NEAR_ROUTE_M);
+    return !coordinates.some((end, i) => nearestOnLeg(point, coordinates[Math.max(0, i - 1)], end).off <= limit);
   });
 }
 
-/** Metres from a point to a short line. Over a few hundred metres the ground counts as flat. */
-function distanceToLeg(point, start, end) {
+/** The nearest place on a short line and the metres to it. Over a few hundred metres the ground counts as flat. */
+export function nearestOnLeg(point, start, end) {
   const shrink = Math.cos((point[1] * Math.PI) / 180);
   const flat = ([lng, lat]) => [(lng - point[0]) * shrink, lat - point[1]];
   const [[ax, ay], [bx, by]] = [flat(start), flat(end)];
   const [dx, dy] = [bx - ax, by - ay];
   const along = Math.min(1, Math.max(0, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
   const degrees = Math.hypot(ax + along * dx, ay + along * dy);
-  return (degrees * Math.PI * EARTH_RADIUS_M) / 180;
+  return {
+    place: [start[0] + along * (end[0] - start[0]), start[1] + along * (end[1] - start[1])],
+    off: (degrees * Math.PI * EARTH_RADIUS_M) / 180,
+  };
 }
 
 /** [[west, south], [east, north]] around the route and every stop. */
 export function walkBounds(walk) {
   const points = [
+    ...(walk.start ? [walk.start.coordinates] : []),
     ...(walk.route?.geometry.coordinates ?? []),
     ...walk.stops.map((stop) => stop.location.coordinates),
   ];
