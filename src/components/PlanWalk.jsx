@@ -1,33 +1,28 @@
 import { useState } from 'react';
-import { stopsToPlanWith } from '../library/plannedWalk.js';
+import { AMOUNTS, budgetOf, CATEGORIES } from '../library/planSettings.js';
+import { stopsToPlanWith, withinReach } from '../library/plannedWalk.js';
 import { PanelTop } from './panels.jsx';
 import { Field } from './StoryFields.jsx';
 
-export const AMOUNTS = { minutes: [30, 45, 60, 90, 120], meters: [2000, 3000, 4000, 5000, 6000] };
-const CATEGORIES = ['residential', 'church', 'public', 'square', 'monument'];
-
-/** What the form starts with. The app keeps it while the start is chosen on the map. */
-export const emptyPlan = () => ({
-  start: null,
-  budget: 'minutes-60',
-  loop: true,
-  categories: CATEGORIES,
-  avoidSteps: false,
-  drafts: false,
-});
-
-/** "minutes-60" → { minutes: 60 } */
-export const budgetOf = (value) => {
-  const [name, amount] = value.split('-');
-  return { [name]: Number(amount) };
-};
-
 /**
  * The form of the planner. `problem` is what the last search found wrong, see App.jsx.
- * `onFind` gets the stops to choose from.
+ * `onFind` gets the stops to choose from. `appStops` are stops of the app that are not in the library:
+ * those within reach of the start can be added with `onAddApp`, which is null without a library.
  */
-export function PlanWalk({ draft, onDraft, library, text, language, busy, problem, onChooseStart, onFind, onClose }) {
+export function PlanWalk({ draft, onDraft, library, appStops, text, language, busy, problem, onChooseStart, onAddApp, onFind, onClose }) {
   const { stops, draftCount } = stopsToPlanWith(library, draft);
+  const wanted = appStops.filter(({ category }) => draft.categories.includes(category));
+  const nearStart = draft.start && onAddApp ? withinReach(draft.start, wanted, budgetOf(draft.budget), draft.loop) : [];
+  const [addFailed, setAddFailed] = useState(false);
+  const addNear = async () => {
+    setAddFailed(false);
+    try {
+      await onAddApp(nearStart);
+    } catch (error) {
+      console.warn('The stops could not be saved.', error);
+      setAddFailed(true);
+    }
+  };
   const set = (change) => onDraft({ ...draft, ...change });
   const toggle = (category) =>
     set({
@@ -110,6 +105,21 @@ export function PlanWalk({ draft, onDraft, library, text, language, busy, proble
           </span>
         </label>
       </fieldset>
+      {nearStart.length > 0 && (
+        <div className="field">
+          <p className="subtitle">{text.appStopsNearStart(nearStart.length)}</p>
+          <div className="actions">
+            <button type="button" className="button" onClick={addNear}>
+              {text.addThemForPlanning}
+            </button>
+          </div>
+          {addFailed && (
+            <p className="message" role="alert">
+              {text.stopSaveFailed}
+            </p>
+          )}
+        </div>
+      )}
       <div role="status">
         <p className={stops.length ? 'subtitle' : 'message'}>{stops.length ? text.stopsToChooseFrom(stops.length) : text.noStopsToPlan}</p>
         {problem && !busy && <p className="message">{text.planProblem[problem]}</p>}

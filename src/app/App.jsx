@@ -7,15 +7,27 @@ import Header from '../components/Header.jsx';
 import Library from '../components/Library.jsx';
 import LocationButton from '../components/LocationButton.jsx';
 import { ChoosePlace, emptyStop, NewStop } from '../components/NewStop.jsx';
-import { budgetOf, emptyPlan, PlanWalk } from '../components/PlanWalk.jsx';
+import { PlanWalk } from '../components/PlanWalk.jsx';
 import { PlannedWalk } from '../components/PlannedWalk.jsx';
 import Settings from '../components/Settings.jsx';
-import { Overview, StopDetail, StopList, WalkProgress, WalkSummary } from '../components/panels.jsx';
+import { OtherStop, Overview, StopDetail, StopList, WalkProgress, WalkSummary } from '../components/panels.jsx';
 import { loadStoryLanguage, pickText, saveStoryLanguage } from '../i18n/story.js';
 import { loadLanguage, saveLanguage, strings } from '../i18n/strings.js';
+import { choiceOf, planAddForPlanning, stopsBeside } from '../library/catalogue.js';
+import { budgetOf, loadPlanSettings, savePlanSettings } from '../library/planSettings.js';
 import { planSavePlanned, showPlanned } from '../library/plannedWalk.js';
+import { useCatalogue } from '../library/useCatalogue.js';
 import { useLibrary } from '../library/useLibrary.js';
-import { planAddStops, planEditStop, planMarkStop, planMoveStop, planRemoveStop, stopsFromLibrary } from '../library/walkStops.js';
+import {
+  MOST_STOPS,
+  planAddStops,
+  planDeleteStop,
+  planEditStop,
+  planMarkStop,
+  planMoveStop,
+  planRemoveStop,
+  stopsFromLibrary,
+} from '../library/walkStops.js';
 import MapView from '../map/MapView.jsx';
 import { useLocation } from '../map/useLocation.js';
 import { removeMap } from '../map/offlineMap.js';
@@ -37,6 +49,10 @@ const FAR_FROM_WALK_M = 3000;
 const PANEL_OPENERS = { overview: 'about-walk', stops: 'show-stops' };
 
 const NO_PLACE_YET = {};
+const NO_STOPS = [];
+
+/** While these panels are open, the map also shows the stops beside the walk. */
+const SHOWS_OTHERS = ['summary', 'stop', 'stops', 'overview', 'other'];
 
 export default function App({ openedLibrary }) {
   const { preference, choosePreference, theme } = useAppearance();
@@ -49,8 +65,10 @@ export default function App({ openedLibrary }) {
   const [stopsFile, setStopsFile] = useState(null); // what readStopsFile() returned
   const [savedDraft, setStopDraft] = useState(null); // a new stop that is not saved yet
   const [savedEdit, setEditDraft] = useState(null); // changed texts of a stop that are not saved yet
-  const [planDraft, setPlanDraft] = useState(emptyPlan); // the form of the planner
-  const [planResult, setPlanResult] = useState(null); // { walk, budget, leftOut, candidates }, not saved yet
+  const [planDraft, setPlanDraft] = useState(() => loadPlanSettings(localStorage)); // the form of the planner
+  // The walks the planner found since the form was sent, and the one shown: { walk, budget, leftOut, candidates }
+  const [plans, setPlans] = useState({ list: [], at: 0 });
+  const [view, setView] = useState(null); // what the map shows: { bounds, zoom }
   const [planBusy, setPlanBusy] = useState(false);
   const [planProblem, setPlanProblem] = useState(null);
   const [savedProblem, setRouteProblem] = useState(null); // why the walk has no calculated route
@@ -60,13 +78,15 @@ export default function App({ openedLibrary }) {
   const [loading, setLoading] = useState(true);
   const sheetRef = useRef(null);
   const placeRef = useRef(null); // returns the coordinates under the pin for a new stop
+  const catalogue = useCatalogue(view?.bounds ?? null);
 
   const text = strings[language];
   const storyLanguage = storyChoice === 'same-as-ui' ? language : storyChoice;
   const { walk } = library;
   const stopDraft = savedDraft?.walkId === walk.id ? savedDraft : null;
   const routeProblem = savedProblem?.walkId === walk.id ? savedProblem : null;
-  const { panel, stopId, walking } = state;
+  const { panel, stopId, otherId, walking } = state;
+  const planResult = plans.list[plans.at] ?? null;
   const editDraft = savedEdit?.walkId === walk.id && savedEdit.stopId === stopId ? savedEdit.texts : null;
   // Removing the last stop shortens the walk a moment before the state follows.
   const stopIndex = Math.min(state.stopIndex, walk.stops.length - 1);
@@ -77,7 +97,23 @@ export default function App({ openedLibrary }) {
   if (panel === 'place') choosingPlace = stopDraft ?? NO_PLACE_YET;
   if (panel === 'planPlace') choosingPlace = choosingStart;
   const schematic = mapAvailable && basemap === 'schematic';
-  const reader = useReader(panel === 'stop' || panel === 'overview');
+  const reader = useReader(['stop', 'overview', 'other'].includes(panel));
+
+  // Stops beside the walk: the person's other stops, and those of the app that are not in the library.
+  const beside = useMemo(() => stopsBeside(library.data, walk, catalogue.stops), [library.data, walk, catalogue.stops]);
+  const other = panel === 'other' ? beside.find(({ stop }) => stop.id === otherId) : null;
+  // A planned walk shows the stops it left out instead, to add them from the map.
+  const leftOut = useMemo(
+    () =>
+      planResult
+        ? planResult.leftOut.map(({ id }) => ({ stop: planResult.candidates.find((stop) => stop.id === id), kind: 'leftOut' }))
+        : NO_STOPS,
+    [planResult],
+  );
+  let otherStops = NO_STOPS;
+  if (planned) otherStops = leftOut;
+  else if (SHOWS_OTHERS.includes(panel)) otherStops = beside;
+  const appStops = useMemo(() => beside.filter(({ kind }) => kind === 'app').map(({ stop }) => stop), [beside]);
 
   const metersAway = location.position ? distanceToWalk(walk, location.position) : 0;
   const far = metersAway > FAR_FROM_WALK_M;
@@ -98,17 +134,26 @@ export default function App({ openedLibrary }) {
   useEffect(() => setSystemBars(loading ? 'dark' : theme), [loading, theme]);
 
   // Focus moves into a panel when it opens and back to what opened it when it closes.
-  const lastView = useRef({ panel, stopId });
+  const lastView = useRef({ panel, stopId, otherId });
   useEffect(() => {
     const last = lastView.current;
-    if (panel === last.panel && stopId === last.stopId) return;
-    lastView.current = { panel, stopId };
+    if (panel === last.panel && stopId === last.stopId && otherId === last.otherId) return;
+    lastView.current = { panel, stopId, otherId };
 
     let target = 'panel-title';
-    if (panel === 'summary') target = last.stopId ? `pin-${last.stopId}` : PANEL_OPENERS[last.panel];
+    if (panel === 'summary') {
+      target = PANEL_OPENERS[last.panel];
+      if (last.stopId) target = `pin-${last.stopId}`;
+      if (last.otherId) target = `other-${last.otherId}`;
+    }
     document.getElementById(target)?.focus({ preventScroll: true });
     sheetRef.current.scrollTop = 0;
-  }, [panel, stopId]);
+  }, [panel, stopId, otherId]);
+
+  // A stop beside the walk that is gone, such as after another walk was opened, has nothing to show.
+  useEffect(() => {
+    if (panel === 'other' && !other) dispatch({ type: 'closePanel' });
+  }, [panel, other]);
 
   useEffect(() => {
     if (panel === 'summary' || dialog) return undefined;
@@ -142,6 +187,7 @@ export default function App({ openedLibrary }) {
     (id) => dispatch({ type: 'openStop', stopId: id, stopIds: walk.stops.map((stop) => stop.id) }),
     [walk],
   );
+  const openOther = useCallback((id) => dispatch({ type: 'openOther', stopId: id }), []);
   const finishLoading = useCallback(() => setLoading(false), []);
   const openOverview = () => dispatch({ type: 'openOverview' });
   const openStops = () => dispatch({ type: 'openStops' });
@@ -219,14 +265,37 @@ export default function App({ openedLibrary }) {
     openStop(stopId);
   };
   const markStop = (marks) => library.saveImport(planMarkStop(library.data, walk.id, stopId, marks));
+
+  // A stop beside the walk goes into it, or into the library for planned walks, or away.
+  const canAddToWalk = !library.isSample && !walk.illustrative && walk.stops.length < MOST_STOPS;
+  const addOther = async ({ stop, kind }, before) => {
+    const choice =
+      kind === 'app'
+        ? choiceOf(library.data, stop)
+        : { change: 'identical', record: library.data.stops.find(({ id }) => id === stop.id), inWalk: false };
+    const plan = planAddStops(library.data, walk.id, [choice], before);
+    await changeStops(plan);
+    dispatch({ type: 'openStop', stopId: stop.id, stopIds: plan.walk.stopIds });
+  };
+  const planOther = ({ stop }) => addForPlanning([stop]);
+  const markOther = (marks) => library.saveImport(planMarkStop(library.data, null, otherId, marks));
+  const deleteOther = async () => {
+    await library.saveImport(planDeleteStop(library.data, otherId));
+    closePanel();
+  };
+  const inNoWalk = (id) => !library.data.walks.some(({ stopIds }) => stopIds.includes(id));
+  const addForPlanning = (stops) => library.saveImport(planAddForPlanning(library.data, stops));
   const choosePlace = () => {
     const draft = stopDraft ?? { ...emptyStop(storyLanguage), walkId: walk.id };
     setStopDraft({ ...draft, coordinates: placeRef.current() });
     dispatch({ type: 'openNewStop' });
   };
 
-  /** With `chosenIds` exactly these stops are put in order, for `Leave out` and `Add anyway`. */
-  const findWalk = async (candidates, chosenIds) => {
+  /**
+   * From the form, the most stops that fit. `chosenIds` puts exactly these in order, for `Leave out` and
+   * `Add anyway`, in place of the walk shown. `another` is a random mix other than the walks found so far.
+   */
+  const findWalk = async (candidates, { chosenIds, another = false } = {}) => {
     setPlanBusy(true);
     setPlanProblem(null);
     const budget = budgetOf(planDraft.budget);
@@ -238,12 +307,22 @@ export default function App({ openedLibrary }) {
         loop: planDraft.loop,
         avoidSteps: planDraft.avoidSteps,
         chosenIds,
+        ...(another && {
+          seed: Math.floor(Math.random() * 2 ** 32),
+          avoid: plans.list.map((result) => result.walk.stops.map(({ id }) => id)),
+        }),
       });
       if (found.problem) setPlanProblem(found.problem);
+      else if (another && found.same) setPlanProblem('noOtherWalk');
       else if (!found.stopIds.length) setPlanProblem('nothingFits');
       else if (!found.route) setPlanProblem('failed');
       else {
-        setPlanResult({ walk: showPlanned(library.data, planDraft, found), budget, leftOut: found.leftOut, candidates });
+        const result = { walk: showPlanned(library.data, planDraft, found), budget, leftOut: found.leftOut, candidates };
+        setPlans(({ list, at }) => {
+          if (chosenIds) return { list: list.with(at, result), at };
+          if (another) return { list: [...list, result], at: list.length };
+          return { list: [result], at: 0 };
+        });
         dispatch({ type: 'openPlanned' });
       }
     } catch (error) {
@@ -253,10 +332,14 @@ export default function App({ openedLibrary }) {
       setPlanBusy(false);
     }
   };
+  const changePlanDraft = (draft) => {
+    setPlanDraft(draft);
+    savePlanSettings(localStorage, draft);
+  };
   const savePlanned = async (title) => {
     await library.saveImport(planSavePlanned(planResult.walk, title));
-    setPlanResult(null);
-    setPlanDraft(emptyPlan());
+    setPlans({ list: [], at: 0 });
+    setPlanDraft((draft) => ({ ...draft, start: null })); // the other choices are remembered
     dispatch({ type: 'changeWalk' });
   };
 
@@ -293,7 +376,11 @@ export default function App({ openedLibrary }) {
             placeRef={placeRef}
             sheetRef={sheetRef}
             basemapAttempt={basemapAttempt}
+            otherStops={otherStops}
+            selectedOtherId={other ? otherId : null}
             onSelectStop={planned ? (id) => document.getElementById(`planned-${id}`)?.focus() : openStop}
+            onSelectOther={planned ? (id) => document.getElementById(`left-${id}`)?.focus() : openOther}
+            onView={setView}
             onUserMove={stopFollowing}
             onBasemapChange={setBasemap}
             onReady={finishLoading}
@@ -344,6 +431,24 @@ export default function App({ openedLibrary }) {
                 onEdit={library.isSample ? null : () => dispatch({ type: 'openEdit' })}
                 suggested={library.data.stops.find(({ id }) => id === stopId)?.suggested ?? false}
                 onMark={library.isSample || walk.illustrative ? null : markStop}
+                onClose={closePanel}
+              />
+            )}
+            {other && (
+              <OtherStop
+                key={other.stop.id}
+                stop={other.stop}
+                kind={other.kind}
+                walk={walk}
+                suggested={library.data.stops.find(({ id }) => id === otherId)?.suggested ?? false}
+                text={text}
+                language={language}
+                storyLanguage={storyLanguage}
+                reader={reader}
+                onAdd={canAddToWalk ? (before) => addOther(other, before) : null}
+                onPlan={other.kind === 'app' && library.available ? () => planOther(other) : null}
+                onMark={markOther}
+                onDelete={other.kind === 'mine' && inNoWalk(otherId) ? deleteOther : null}
                 onClose={closePanel}
               />
             )}
@@ -399,13 +504,15 @@ export default function App({ openedLibrary }) {
             {panel === 'plan' && (
               <PlanWalk
                 draft={planDraft}
-                onDraft={setPlanDraft}
+                onDraft={changePlanDraft}
                 library={library.data}
+                appStops={appStops}
                 text={text}
                 language={language}
                 busy={planBusy}
                 problem={planProblem}
                 onChooseStart={() => dispatch({ type: 'openPlanPlace' })}
+                onAddApp={library.available ? addForPlanning : null}
                 onFind={(candidates) => findWalk(candidates)}
                 onClose={() => dispatch({ type: 'endWalk' })}
               />
@@ -414,7 +521,7 @@ export default function App({ openedLibrary }) {
               <ChoosePlace
                 text={{ ...text, placeTitle: text.startTitle, placeHint: text.startHint }}
                 onChoose={() => {
-                  setPlanDraft({ ...planDraft, start: placeRef.current() });
+                  changePlanDraft({ ...planDraft, start: placeRef.current() });
                   setPlanProblem(null);
                   closePanel();
                 }}
@@ -431,7 +538,16 @@ export default function App({ openedLibrary }) {
                 storyLanguage={storyLanguage}
                 busy={planBusy}
                 problem={planProblem}
-                onChange={(ids) => findWalk(planResult.candidates, ids)}
+                onChange={(ids) => findWalk(planResult.candidates, { chosenIds: ids })}
+                onAnother={() => findWalk(planResult.candidates, { another: true })}
+                onPrevious={
+                  plans.at > 0
+                    ? () => {
+                        setPlanProblem(null);
+                        setPlans(({ list, at }) => ({ list, at: at - 1 }));
+                      }
+                    : null
+                }
                 onSave={savePlanned}
                 onBack={closePanel}
                 onClose={closePanel}
@@ -513,12 +629,13 @@ export default function App({ openedLibrary }) {
       {dialog === 'library' && (
         <Library
           library={library}
+          catalogue={catalogue}
           text={text}
           storyLanguage={storyLanguage}
           onOpen={openWalk}
           onSave={saveImport}
-          onDelete={async (id) => {
-            await library.deleteWalk(id);
+          onDelete={async (id, options) => {
+            await library.deleteWalk(id, options);
             await removeMap(id);
           }}
           onPlan={

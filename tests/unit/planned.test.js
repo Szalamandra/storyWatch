@@ -7,7 +7,7 @@ import { readWalk } from '../../src/formats/walk.js';
 import { planImport } from '../../src/library/importPlan.js';
 import { showWalk } from '../../src/library/library.js';
 import { openLibraryStore } from '../../src/library/libraryStore.js';
-import { planSavePlanned, showPlanned, stopsToPlanWith } from '../../src/library/plannedWalk.js';
+import { planSavePlanned, showPlanned, stopsToPlanWith, withinReach } from '../../src/library/plannedWalk.js';
 import { newStop, planAddStops, planEditStop, planMarkStop, planMoveStop } from '../../src/library/walkStops.js';
 import { walkTotals } from '../../src/map/walkMath.js';
 import { withRoute } from '../../src/routing/withRoute.js';
@@ -191,4 +191,12 @@ test('a version 1 backup becomes version 2 without changes to its walks', () => 
   const { file } = readBackup(JSON.stringify(v1));
   expect(file.backupVersion).toBe(2);
   expect(file.library).toEqual(v1.library);
+});
+
+test('stops within reach of the start: there and back for a loop, with the time at the stop', () => {
+  const start = [19.03, 47.4982];
+  const stops = [corner(), church()]; // about 10 and 430 m away
+  expect(withinReach(start, stops, { meters: 500 }, false).map(({ id }) => id)).toEqual(['test-corner', 'test-church']);
+  expect(withinReach(start, stops, { meters: 500 }, true).map(({ id }) => id)).toEqual(['test-corner']);
+  expect(withinReach(start, stops, { minutes: 6 }, false).map(({ id }) => id)).toEqual(['test-corner']);
 });

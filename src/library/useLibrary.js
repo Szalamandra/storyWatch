@@ -58,8 +58,8 @@ export function useLibrary({ store, data: initial, lost }) {
       navigator.storage?.persist?.(); // Asks the device not to clear the library when space is low.
       updateSafetyCopy(await refresh());
     },
-    async deleteWalk(id) {
-      await store.deleteWalk(planDelete(data, id));
+    async deleteWalk(id, options) {
+      await store.deleteWalk(planDelete(data, id, options));
       updateSafetyCopy(await refresh());
     },
     /** Replaces everything and starts the app again, which shows the loading page meanwhile. */

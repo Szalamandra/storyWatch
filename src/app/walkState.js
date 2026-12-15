@@ -1,8 +1,9 @@
 export const initialWalkState = {
   // 'summary', 'stop', 'stops', 'overview', 'place' and 'newStop' to add a stop, 'editStop',
-  // or 'plan', 'planPlace' and 'planned' to plan a walk
+  // 'other' for a stop beside the walk, or 'plan', 'planPlace' and 'planned' to plan a walk
   panel: 'summary',
   stopId: null,
+  otherId: null, // the stop beside the walk that is open
   walking: false,
   stopIndex: 0,
 };
@@ -17,6 +18,8 @@ export function walkReducer(state, action) {
         stopId: action.stopId,
         stopIndex: action.stopIds.indexOf(action.stopId),
       };
+    case 'openOther':
+      return { ...state, panel: 'other', stopId: null, otherId: action.stopId };
     case 'openOverview':
       return { ...state, panel: 'overview', stopId: null };
     case 'openStops':
@@ -46,9 +49,9 @@ export function walkReducer(state, action) {
       if (['place', 'newStop'].includes(state.panel)) return { ...state, panel: 'stops' };
       if (state.panel === 'editStop') return { ...state, panel: 'stop' };
       if (['planPlace', 'planned'].includes(state.panel)) return { ...state, panel: 'plan' };
-      return { ...state, panel: 'summary', stopId: null };
+      return { ...state, panel: 'summary', stopId: null, otherId: null };
     case 'startWalk':
-      return { panel: 'summary', stopId: null, walking: true, stopIndex: 0 };
+      return { ...initialWalkState, walking: true };
     case 'endWalk':
     case 'changeWalk':
       return initialWalkState;

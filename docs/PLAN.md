@@ -32,7 +32,7 @@
 |---|---|
 | Who researches and reviews the first real walk | M2b |
 | Release basemap: OpenFreeMap has no uptime guarantee | Before public release |
-| LLM provider and budget; Hungaricana permission | M4 |
+| LLM provider and budget; Hungaricana permission | M5 |
 
 ---
 
@@ -46,7 +46,7 @@ React UI ── app state (panel, selected stop, walk mode, languages)
    ├─ formats/   walk JSON, backup JSON, migrations (M2)
    ├─ speech/    device text-to-speech             (M2)
    └─ routing/   pedestrian legs                   (M3)
-Cloudflare Worker: M4 only, for research and LLM secrets. D1: not needed. Supabase: not used.
+Cloudflare Worker: M5 only, for research and LLM secrets. D1: not needed. Supabase: not used.
 ```
 
 **Three separate map concerns.** Rendering is MapLibre. The basemap is a provider returning a style for a theme. Routing is a function returning legs. Replacing one does not touch the others.
@@ -108,7 +108,8 @@ Stores: `stops`, `walks` (ordered stop IDs, not copies), `meta`.
 | Settings | Appearance | M1 |
 | Stop list, location and recenter, story language, Listen | Added to the screens above | M2 |
 | Library, Import (validate → preview → save), Data & backups | | M2 |
-| Plan a walk / Discover | | M3 / M4 |
+| Plan a walk / Discover | | M3 / M5 |
+| Stops beside the walk, stops that come with the app, Another walk | | M4 |
 
 **State:** `panel` = `summary | stop(id) | overview`; `walkMode` = `preview | walking`. Opening a stop saves the camera and closing restores it. Moving between stops keeps the first saved camera. Android Back closes the top layer (M2).
 
@@ -224,7 +225,8 @@ In files, `"category": "house"` is another name for `residential` (shown as Resi
 - **Same ID** means the same stop. **Same Wikidata ID**, or a similar name within about 30 m, means *possible* duplicate: the app asks and never merges by itself.
 - **Local edits** are stored separately from imported text (`base` + `overrides` per field and language). Reimport updates `base` and keeps your edits. If both changed, yours stays and the preview says so.
 - **Reimporting a walk** offers Update or Save as copy. An identical file reports "no changes". Updating a shared stop says which other walks use it. Stops you added yourself (`addedStopIds` in the saved walk and in a backup) stay at their place. If you changed the order of the file's stops (`ownOrder`), your order stays too.
-- **`Use these stops in planned walks`** is an unticked import choice (stored as `suggested`). It is never read from the file. The planner uses drafts among them only if asked to. Built in M3, see [MILESTONE-3.md](MILESTONE-3.md).
+- **`Use these stops in planned walks`** is an unticked import choice (stored as `suggested`). It is never read from the file. The planner uses drafts among them only if asked to. Built in M3, see [MILESTONE-3.md](MILESTONE-3.md). `Add for planning` and `Add them for planning` (M4) set it too, only by a tap.
+- **A stop in no walk** stays in the library: removing it from a walk keeps it, and deleting a walk keeps its stops unless asked otherwise. It shows on the map beside the walk. Made-up stops go when no walk has them. See [MILESTONE-4.md](MILESTONE-4.md).
 - **`Mark as checked`** is stored as `overrides.reviewStatus`. Only a tap of the person sets it. A file with a new text for the stop takes it away again; the person's own edits do not.
 - **Generated overviews** store a key made from the ordered stop IDs. If the route changes, they show as out of date. Authored overviews are never overwritten.
 
@@ -270,7 +272,8 @@ Separate format: one walk is for sharing, a backup is for moving the whole libra
 | **M2c Listen** | Device speech, voice matching, stop control | Audio files |
 | **M2d Backup and restore** | Section 5 | Merge, live use of an external folder |
 | **M3 Reusable stops and planning** | Suggestions, real pedestrian legs, time/distance budget, loop or point-to-point | Research, LLM |
-| **M4 Discover** | Wikipedia search, Wikidata matching, drafts with sources | Automatic publishing, shared catalogue |
+| **M4 Stops on the map** | Stops beside the walk, stops that come with the app (`npm run build-catalogue`), remembered planner choices, Another walk. See [MILESTONE-4.md](MILESTONE-4.md) | Research in the app, a catalogue online |
+| **M5 Discover** | Wikipedia search, Wikidata matching, drafts with sources | Automatic publishing, shared catalogue |
 
 **M2c notes.** Split long text into sentences (Android limits input length). Choose the voice from the language shown. Stop speech on closing the card, changing stop, walk or story language, but not on theme change. Reading goes on when the app is left (changed in M2). The plugin's `localService` flag hints that a voice is offline; only an airplane-mode test proves it.
 
@@ -278,7 +281,7 @@ Separate format: one walk is for sharing, a backup is for moving the whole libra
 
 **Offline map.** OpenFreeMap's terms allow user-started downloads up to 3,000 tiles and 50 MB, with limits on parallel requests and a required app identifier. A neighbourhood should fit easily. Schedule after M2d.
 
-**M4 notes.** Wikipedia Geosearch allows up to 10 km radius and 500 results. Hungaricana's FAQ blocked my automated read; a search excerpt says commercial use is forbidden, so link to it only until you have confirmed terms. The Worker holds keys, treats fetched pages as data, validates output, links only to pages actually retrieved, and receives no private walks or live GPS. Everything stays a draft until accepted.
+**M5 notes.** Wikipedia Geosearch allows up to 10 km radius and 500 results. Hungaricana's FAQ blocked my automated read; a search excerpt says commercial use is forbidden, so link to it only until you have confirmed terms. The Worker holds keys, treats fetched pages as data, validates output, links only to pages actually retrieved, and receives no private walks or live GPS. Everything stays a draft until accepted.
 
 ---
 

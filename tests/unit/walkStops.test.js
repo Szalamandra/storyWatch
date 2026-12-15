@@ -10,7 +10,9 @@ import {
   checkStory,
   newStop,
   planAddStops,
+  planDeleteStop,
   planEditStop,
+  planMarkStop,
   planMoveStop,
   planRemoveStop,
   stopsFromFile,
@@ -86,15 +88,31 @@ test('importing a newer version of the walk keeps the stops added in the app', a
   expect(planImport(file, await store.read()).status).toBe('identical');
 });
 
-test('a removed stop is deleted unless another walk uses it', async () => {
+test('a removed stop stays in the library, on the map, and can be deleted once no walk has it', async () => {
   await importWalk(walkFile({ id: 'second-walk', stops: [square()] }));
   await store.saveImport(planRemoveStop(await store.read(), 'test-walk', 'test-square'));
   expect((await store.read()).stops).toHaveLength(2);
   await add([newStop(content, 'own-one')]);
   await store.saveImport(planRemoveStop(await store.read(), 'test-walk', 'own-one'));
-  const { stops, walks } = await store.read();
-  expect(stops.map(({ id }) => id).sort()).toEqual(['test-corner', 'test-square']);
-  expect(walks.find(({ id }) => id === 'test-walk').addedStopIds).toEqual([]);
+  let library = await store.read();
+  expect(library.stops.map(({ id }) => id).sort()).toEqual(['own-one', 'test-corner', 'test-square']);
+  expect(library.walks.find(({ id }) => id === 'test-walk').addedStopIds).toEqual([]);
+
+  // A stop in no walk can still be marked, which leaves the walks as they are.
+  await store.saveImport(planMarkStop(library, null, 'own-one', { suggested: true }));
+  library = await store.read();
+  expect(library.stops.find(({ id }) => id === 'own-one').suggested).toBe(true);
+  expect(library.walks).toHaveLength(2);
+
+  expect(() => planDeleteStop(library, 'test-square')).toThrow();
+  await store.saveImport(planDeleteStop(library, 'own-one'));
+  expect((await store.read()).stops.map(({ id }) => id).sort()).toEqual(['test-corner', 'test-square']);
+});
+
+test('a removed stop of a made-up walk goes, unless another walk has it', async () => {
+  await importWalk({ ...walkFile({ id: 'made-up', stops: [{ ...church(), id: 'made-up-church' }, { ...corner(), id: 'made-up-corner' }] }), illustrative: true });
+  await store.saveImport(planRemoveStop(await store.read(), 'made-up', 'made-up-church'));
+  expect((await store.read()).stops.map(({ id }) => id)).not.toContain('made-up-church');
 });
 
 test('a removed stop of the file can be brought back by importing the file again', async () => {

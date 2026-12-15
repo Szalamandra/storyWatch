@@ -21,3 +21,28 @@ export default function StopPin({ stop, number, selected, text, storyLanguage, o
     </button>
   );
 }
+
+/**
+ * A stop beside the walk: smaller and without a number. A draft is lighter and has a dashed outline,
+ * and its label says so, so the difference does not rest on colour alone.
+ */
+export function OtherPin({ stop, selected, text, storyLanguage, onSelect }) {
+  const title = pickText(stop.story, storyLanguage).text.title;
+  const draft = stop.reviewStatus === 'draft';
+  const label = [title, text.category[stop.category], text.notInWalk, ...(draft ? [text.draft] : [])];
+
+  return (
+    <button
+      type="button"
+      id={`other-${stop.id}`}
+      className="other-pin"
+      aria-label={label.join(', ')}
+      aria-pressed={selected}
+      onClick={() => onSelect(stop.id)}
+    >
+      <span className={['arch', 'arch-other', draft && 'arch-draft', selected && 'arch-selected'].filter(Boolean).join(' ')}>
+        <Pictogram category={stop.category} />
+      </span>
+    </button>
+  );
+}

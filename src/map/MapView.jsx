@@ -2,7 +2,7 @@ import { AttributionControl, Map as MapLibreMap, Marker, setWorkerUrl } from 'ma
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import StopPin from '../components/StopPin.jsx';
+import StopPin, { OtherPin } from '../components/StopPin.jsx';
 import { readMapTokens } from '../theme/appearance.js';
 import { loadBasemapStyles, TILE_SOURCE } from './basemap.js';
 import { composeStyle } from './composeStyle.js';
@@ -18,6 +18,7 @@ const CLOSEST_OVERVIEW = 17; // for a walk with one stop, or stops side by side
 const PIN_HEIGHT = 56;
 const HIGHEST_PANEL = 0.62; // matches .dock in app.css
 const WIDE_LAYOUT = '(min-width: 800px)'; // matches app.css
+export const CLOSE_ZOOM = 14; // from here on, stops beside the walk show (app.css)
 
 /**
  * Owns the single MapLibre instance. It is created once and stays mounted; changes of theme,
@@ -35,7 +36,11 @@ export default function MapView({
   placeRef,
   sheetRef,
   basemapAttempt,
+  otherStops = [],
+  selectedOtherId = null,
   onSelectStop,
+  onSelectOther,
+  onView,
   onUserMove,
   onBasemapChange,
   onReady,
@@ -48,6 +53,9 @@ export default function MapView({
   const showLocation = useRef(null);
   const [pinTip, setPinTip] = useState(null); // where the pin for a new stop points, in pixels
   const [pins, setPins] = useState([]); // { stop, host }
+  const [otherPins, setOtherPins] = useState([]); // { stop, host }
+  const reportView = useRef(onView);
+  reportView.current = onView;
   // 'loading', 'schematic', or { dark, light } street map styles
   const [basemap, setBasemap] = useState('loading');
 
@@ -80,6 +88,14 @@ export default function MapView({
     walkInView.current = walk;
     showLocation.current = addLocationMarker(map);
     map.on('dragstart', onUserMove);
+    // What is in view: the app reads its stops for this area. Close up, stops beside the walk show.
+    const viewChanged = () => {
+      const zoom = map.getZoom();
+      containerRef.current.classList.toggle('is-close', zoom >= CLOSE_ZOOM);
+      reportView.current?.({ bounds: map.getBounds().toArray().flat(), zoom });
+    };
+    viewChanged();
+    map.on('moveend', viewChanged);
     if (import.meta.env.DEV || import.meta.env.VITE_EXPOSE_MAP) window.__storywatchMap = map;
 
     // The style can load while its tiles do not. Without a single tile there is no street map.
@@ -112,6 +128,22 @@ export default function MapView({
     setPins(placed);
     return () => placed.forEach(({ marker }) => marker.remove());
   }, [walk]);
+
+  // Stops beside the walk. Added after the pins of the walk; those are drawn above them (zIndex below).
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return undefined;
+    const placed = otherStops.map(({ stop, kind }) => {
+      const host = document.createElement('div');
+      host.setAttribute('role', 'none');
+      host.className = kind === 'leftOut' ? 'other-host is-left-out' : 'other-host';
+      const marker = new Marker({ element: host, anchor: 'bottom' });
+      marker.setLngLat(stop.location.coordinates).addTo(map);
+      return { stop, host, marker };
+    });
+    setOtherPins(placed);
+    return () => placed.forEach(({ marker }) => marker.remove());
+  }, [otherStops]);
 
   // A planned walk starts where the person chose. Their live position is never part of a walk.
   useEffect(() => {
@@ -191,10 +223,20 @@ export default function MapView({
     });
   }, [highlightedStopId, sheetRef, walk]);
 
-  // The selected pin is drawn above its neighbours.
+  // An opened stop beside the walk moves to where the panel leaves it free.
   useEffect(() => {
-    for (const { stop, host } of pins) host.style.zIndex = stop.id === highlightedStopId ? '1' : '';
-  }, [highlightedStopId, pins]);
+    const map = mapRef.current;
+    const stop = otherStops.find((other) => other.stop.id === selectedOtherId)?.stop;
+    if (!map || !stop) return;
+    map.easeTo({ center: stop.location.coordinates, offset: clearAreaOffset(sheetRef.current), animate: motionAllowed() });
+    // Only when another stop is opened, not when the list around it changes.
+  }, [selectedOtherId, sheetRef]);
+
+  // The pins of the walk are drawn above the others, and the selected pin above all.
+  useEffect(() => {
+    for (const { stop, host } of pins) host.style.zIndex = stop.id === highlightedStopId ? '2' : '1';
+    for (const { stop, host } of otherPins) host.style.zIndex = stop.id === selectedOtherId ? '2' : '';
+  }, [highlightedStopId, pins, selectedOtherId, otherPins]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -262,6 +304,19 @@ export default function MapView({
           />,
           host,
           stop.id,
+        ),
+      )}
+      {otherPins.map(({ stop, host }) =>
+        createPortal(
+          <OtherPin
+            stop={stop}
+            selected={stop.id === selectedOtherId}
+            text={text}
+            storyLanguage={storyLanguage}
+            onSelect={onSelectOther}
+          />,
+          host,
+          `other-${stop.id}`,
         ),
       )}
     </>

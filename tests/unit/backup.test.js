@@ -56,6 +56,20 @@ test('a restored backup brings back walks, the shared stop, local edits and pref
   expect((await store.read()).newPreferences).toBeNull();
 });
 
+test('a stop that is in no walk, as after removing it or adding it for planning, is backed up too', async () => {
+  await fillLibrary();
+  const library = await store.read();
+  const loose = { ...library.stops.find(({ id }) => id === 'test-church'), id: 'loose-stop', suggested: true };
+  await store.saveImport({ walk: null, stops: [loose], removedStopIds: [] });
+  const before = await store.read();
+  expect(before.openWalkId).toBe(library.openWalkId);
+  const { file } = readBackup(await backupNow());
+
+  store = await newStore();
+  await store.restore(file);
+  expect(await store.read()).toEqual(before);
+});
+
 test('an empty library can be backed up and restored', async () => {
   const { file } = readBackup(await backupNow());
   await save(walkFile());

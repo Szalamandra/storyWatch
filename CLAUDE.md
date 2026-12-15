@@ -4,9 +4,9 @@ The name is written `StoryWatch` in every text people see. File formats, storage
 
 Bilingual (English and Hungarian) app for self-guided architecture and history walks, starting with Krisztinaváros in Budapest. Local-first: no account, no required server.
 
-React, Vite, plain JavaScript, npm, MapLibre GL JS 6, Capacitor 9 for Android. The full plan, the JSON formats and the milestones are in [docs/PLAN.md](docs/PLAN.md). Milestones 2 and 3 have their own files, [docs/MILESTONE-2.md](docs/MILESTONE-2.md) and [docs/MILESTONE-3.md](docs/MILESTONE-3.md), which are newer where they differ. Read the relevant section before starting a milestone, and do not build ahead of it.
+React, Vite, plain JavaScript, npm, MapLibre GL JS 6, Capacitor 9 for Android. The full plan, the JSON formats and the milestones are in [docs/PLAN.md](docs/PLAN.md). Milestones 2, 3 and 4 have their own files, [docs/MILESTONE-2.md](docs/MILESTONE-2.md), [docs/MILESTONE-3.md](docs/MILESTONE-3.md) and [docs/MILESTONE-4.md](docs/MILESTONE-4.md), which are newer where they differ. Read the relevant section before starting a milestone, and do not build ahead of it.
 
-**Status:** Milestones 1, 2 and 3 are built in the app. The new stops of Milestone 3 wait for the user's choice in `content/candidates.md`. All three are checked on the emulator only; the user goes through the phone checklists in the milestone files.
+**Status:** Milestones 1 to 4 are built in the app. The stops of `content/candidates.md` are written; all are drafts until the user checks them. Milestones 1 to 3 are checked on the emulator only, Milestone 4 in the browser; the user goes through the phone checklists in the milestone files. Milestone 5 (Discover) is next.
 
 ## Commands
 
@@ -20,6 +20,7 @@ React, Vite, plain JavaScript, npm, MapLibre GL JS 6, Capacitor 9 for Android. T
 | `npm run android` | Builds, installs and starts the app on the running emulator or phone. Needs `JAVA_HOME` and `ANDROID_HOME` |
 | `npm run test:android` | Device tests. **Erases the app's data**, so it refuses to run with a real phone connected. Keep it that way |
 | `npm run check-walk <file>` | Checks a walk file or a stops file with the same code as the import |
+| `npm run build-catalogue` | Builds the valid files of `content/drafts/` into `public/catalogue/`, the stops and walks that come with the app. Says which files it left out and why |
 | `npm run build-paths` | Makes `public/paths/` and `public/addresses/` again from OpenStreetMap: about 130 MB download, a few minutes. Only to refresh the data. `-- --only addresses` keeps the paths |
 
 After a map or theme change, use the `verify-app` skill. The fake map server cannot show everything the real one does. After an Android change, use `verify-android`. Before changing what is stored or backed up, use `change-backup-format`.
@@ -47,6 +48,7 @@ After a map or theme change, use the `verify-app` skill. The fake map server can
 - Everything is calculated on the device, from `public/paths/`. Never send a position or a stop to a routing service.
 - `public/paths/` and `public/addresses/` are made by `npm run build-paths`, never by hand. Their licence texts must stay: OpenStreetMap (ODbL) and the EU-DEM credit. Settings shows the same.
 - A stop in a file may give `address` instead of `location`. `placeAddresses()` finds the coordinates after `readWalk()` / `readStops()`, from the list that comes with the app; nothing is asked online. Only coordinates are stored.
+- The planner's choices (not the start) are kept in `storywatch.planSettings`, like the theme. Backups do not carry them.
 - The route of a walk file stays in `route`. A calculated one goes to `ownRoute`, with the stop order it was made for; `showWalk()` uses it only while that order fits. Never join stops with a straight line.
 - A planned walk has no overview, so it has no `About this walk`. Its start is a place chosen on the map, never the live position.
 
@@ -55,6 +57,8 @@ After a map or theme change, use the `verify-app` skill. The fake map server can
 - The import preview and `Save` use the same plan from `planImport()`. Do not work out the changes a second time. Adding, moving, removing and editing stops make such a plan too (`walkStops.js`).
 - A later import of the walk file must keep what was changed in the app: added stops (`addedStopIds`), the order (`ownOrder`) and edited texts (`overrides`). Never write an edit into `base`.
 - The built-in sample walk cannot be changed.
+- Removing a stop from a walk keeps it in the library and on the map; deleting a walk keeps its stops unless the person ticks otherwise. Only made-up stops go when no walk has them, and they never show beside a walk.
+- Stops of the app (`public/catalogue/`) are not in the library until the person adds one: with `Add to this walk`, `Add for planning`, `Add them for planning` or a walk of the app through the import preview. Adding uses the same plans as an import.
 - `Mark as checked` (`overrides.reviewStatus`) and `Use in planned walks` (`suggested`) are set only by a tap of the person, never from a file.
 - Stories may lack a language. Read them only through `pickText()`, and set `lang` to the language it returns.
 - The position stays in memory. Never store or send it, and never ask for it before the location button is tapped.
@@ -65,7 +69,8 @@ After a map or theme change, use the `verify-app` skill. The fake map server can
 
 **Content**
 - Never invent facts about Budapest. Sample content stays marked as sample and links to `example.org`.
-- Real walks are files in `content/drafts/`, not part of the app. Only the user marks a stop as reviewed.
+- Real walks are files in `content/drafts/`. `npm run build-catalogue` builds the valid ones into the app, as drafts until checked; `public/catalogue/` is made only by that command. Only the user marks a stop as reviewed, in the app.
+- Drafts must look different from checked stops: a lighter pin with a dashed outline, and `Draft` in its label and card.
 - A source link must have been opened and must support the text it is attached to.
 - Every interface text exists in both languages in `src/i18n/strings.js`.
 

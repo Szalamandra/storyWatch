@@ -200,7 +200,7 @@ test('the app still works with the sample walk when the device allows no databas
 });
 
 test.describe('location', () => {
-  const button = (page, name) => page.getByRole('button', { name });
+  const button = (page, name) => page.getByRole('button', { name, exact: true });
   const center = async (page) => {
     await mapSettled(page);
     return page.evaluate(() => window.__storywatchMap.project([19.0318, 47.4968]));

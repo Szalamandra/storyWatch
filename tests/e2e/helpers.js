@@ -33,7 +33,8 @@ export const loadingPage = (page) => page.locator('#loading');
 
 export async function openApp(page) {
   await page.goto('/');
-  await expect(page.locator('.pin')).toHaveCount(5);
+  // The first page of a fresh browser can take 6 seconds to load the app's code on this PC.
+  await expect(page.locator('.pin')).toHaveCount(5, { timeout: 15000 });
   await expect(loadingPage(page)).toBeHidden();
   await mapSettled(page);
 }

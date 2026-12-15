@@ -754,9 +754,10 @@ a {
   color: var(--sw-text-secondary);
 }
 
-/* Pins: a doorway shape, shared by the map and the stop panel */
+/* Pins: a doorway shape, shared by the map and the stop panel. Stops beside the walk have `other-pin`. */
 
-.pin {
+.pin,
+.other-pin {
   display: grid;
   place-items: end center;
   min-width: 48px;
@@ -813,18 +814,42 @@ a {
   font-size: 1.0625rem;
 }
 
+/* A stop beside the walk: smaller, without a number. A draft is lighter, with a dashed outline. */
+.arch-other:not(.arch-selected) {
+  width: 26px;
+  height: 32px;
+  border-width: 2px;
+  border-radius: 13px 13px 3px 3px;
+}
+
+.arch-other:not(.arch-selected) .pictogram {
+  width: 14px;
+  height: 14px;
+}
+
+.arch-draft:not(.arch-selected) {
+  border-style: dashed;
+  border-color: var(--sw-border);
+  color: var(--sw-text-secondary);
+}
+
+/* Further out, stops beside the walk would cover the walk. The stops the planner left out stay. */
+.map:not(.is-close) .other-host:not(.is-left-out) {
+  visibility: hidden;
+}
+
 /* The pin for a new stop has a plus instead of a pictogram and a number. */
 .new-pin .arch-selected .arch-number {
   margin: auto;
   font-size: 2rem;
 }
 
-:is(.pin, .new-pin) .arch-selected {
+:is(.pin, .other-pin, .new-pin) .arch-selected {
   margin-bottom: 10px;
   box-shadow: 0 0 0 3px var(--sw-selected);
 }
 
-:is(.pin, .new-pin) .arch-selected::after {
+:is(.pin, .other-pin, .new-pin) .arch-selected::after {
   position: absolute;
   bottom: -16px;
   width: 16px;

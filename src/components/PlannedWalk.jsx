@@ -8,7 +8,8 @@ import { Field } from './StoryFields.jsx';
 
 /**
  * The walk the planner found, shown on the map and not saved yet. `result` has `leftOut` and
- * `budget`; `walk` is in the shape of showWalk().
+ * `budget`; `walk` is in the shape of showWalk(). `onAnother` asks for another mix of stops, and
+ * `onPrevious` goes back to the walk found before; it is null for the first one.
  */
 export function PlannedWalk({
   walk,
@@ -20,6 +21,8 @@ export function PlannedWalk({
   busy,
   problem,
   onChange,
+  onAnother,
+  onPrevious,
   onSave,
   onBack,
   onClose,
@@ -65,6 +68,15 @@ export function PlannedWalk({
           {result.budget.minutes ? text.longerBy(`${over} ${text.minutes}`) : text.longerBy(`${format.format(over / 1000)} km`)}
         </p>
       )}
+      <div className="actions">
+        <button type="button" className="button" disabled={busy || !onPrevious} onClick={onPrevious}>
+          {text.previousWalk}
+        </button>
+        <button type="button" className="button" disabled={busy} onClick={onAnother}>
+          {busy ? text.calculating : text.anotherWalk}
+        </button>
+      </div>
+      <div role="status">{problem && !busy && <p className="message">{text.planProblem[problem]}</p>}</div>
       <ol className="rows">
         {walk.stops.map((stop, index) => {
           const story = titleOf(stop);
@@ -114,7 +126,7 @@ export function PlannedWalk({
                   : `+${format.format(Math.max(0.1, extra.meters / 1000))} km`;
               }
               return (
-                <li key={id} className="row">
+                <li key={id} id={`left-${id}`} tabIndex={-1} className="row">
                   <span className="row-main">
                     <span className="row-title" lang={story.language}>
                       {story.text.title}
@@ -142,7 +154,6 @@ export function PlannedWalk({
         <input id="planned-title" type="text" maxLength={200} lang={language} value={title} onChange={(event) => setTitle(event.target.value)} />
       </Field>
       <div role="alert">
-        {problem && !busy && <p className="message">{text.planProblem[problem]}</p>}
         {state === 'badTitle' && <p className="message">{text.titleNeeded}</p>}
         {state === 'failed' && <p className="message">{text.saveFailed}</p>}
       </div>

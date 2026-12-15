@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import { buildPaths, isOpenToWalkers } from '../../scripts/paths.js';
 import { lineLengthMeters } from '../../src/map/walkMath.js';
 import { addSquare, newNetwork } from '../../src/routing/network.js';
-import { arrange, planWalk } from '../../src/routing/planWalk.js';
+import { arrange, planWalk, randomOne, seededRandom } from '../../src/routing/planWalk.js';
 import { climbOf, routeThrough } from '../../src/routing/route.js';
 import { openRouter } from '../../src/routing/tasks.js';
 
@@ -145,6 +145,50 @@ test('the fast planner finds as many stops as the exact one, and nearly as short
   }
 });
 
+/** Places scattered over a square of `size` metres, with ways 1.3 times as long as a straight line. */
+function scattered(count, seed, size = 3000) {
+  const random = seededRandom(seed);
+  const places = Array.from({ length: count }, () => [random() * size, random() * size]);
+  return places.map((a) =>
+    places.map((b) => {
+      const meters = Math.hypot(a[0] - b[0], a[1] - b[1]) * 1.3;
+      return { meters, minutes: meters / 75 };
+    }),
+  );
+}
+
+test('one random mix after another: each fits the budget, is new, and is nearly as full as the best', () => {
+  const legs = scattered(16, 3, 1500);
+  const task = { legs, visits: legs.slice(1).map(() => 5), budget: { minutes: 60 }, loop: true };
+  const best = planWalk(task);
+  const shown = [best.order];
+  for (let seed = 1; seed <= 6; seed += 1) {
+    const mix = randomOne({ ...task, random: seededRandom(seed), avoid: shown });
+    expect(mix.same).toBe(false);
+    expect(mix.total.minutes).toBeLessThanOrEqual(60);
+    expect(mix.order.length).toBeGreaterThanOrEqual(best.order.length - 2);
+    expect(mix.leftOut).toHaveLength(15 - mix.order.length);
+    shown.push(mix.order);
+  }
+  expect(new Set(shown.map((order) => order.toSorted((a, b) => a - b).join())).size).toBe(7);
+  // The same seed gives the same walk.
+  expect(randomOne({ ...task, random: seededRandom(4) })).toEqual(randomOne({ ...task, random: seededRandom(4) }));
+});
+
+test('a random mix avoids the walks already shown, and says when it finds no other', () => {
+  const legs = scattered(10, 5);
+  const task = { legs, visits: legs.slice(1).map(() => 5), budget: { minutes: 45 }, loop: false };
+  const first = randomOne({ ...task, random: seededRandom(1) });
+  const second = randomOne({ ...task, random: seededRandom(1), avoid: [first.order] });
+  expect(second.same).toBe(false);
+  expect(second.order.toSorted()).not.toEqual(first.order.toSorted());
+  // With one stop that fits, there is only one walk.
+  const one = { legs: onALine([0, 1, 9]), visits: [5, 5], budget: { minutes: 20 }, loop: false };
+  const only = randomOne({ ...one, random: seededRandom(2) });
+  expect(only.order).toEqual([0]);
+  expect(randomOne({ ...one, random: seededRandom(3), avoid: [[0]] })).toMatchObject({ order: [0], same: true });
+});
+
 test('the router plans on the paths, and stops further than the budget allows are left out', async () => {
   const { squares } = buildPaths({ elements: grid(), border: BORDER, heightAt });
   const router = openRouter(async (name) => (name === 'index' ? { squares: [...squares.keys()] } : squares.get(name)));
@@ -160,4 +204,7 @@ test('the router plans on the paths, and stops further than the budget allows ar
   const chosen = await router.plan({ start: at(0, 0), stops, budget: { minutes: 30 }, loop: true, avoidSteps: false, chosenIds: ['middle'] });
   expect(chosen.stopIds).toEqual(['middle']);
   expect(chosen.leftOut.map(({ id }) => id)).toEqual(['near', 'far']);
+  // Another walk: a random mix other than the one shown. Here only one other set fits.
+  const another = await router.plan({ start: at(0, 0), stops, budget: { minutes: 14 }, loop: false, avoidSteps: false, seed: 1, avoid: [['near']] });
+  expect(another).toMatchObject({ stopIds: ['middle'], same: false });
 });

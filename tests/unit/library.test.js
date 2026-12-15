@@ -86,13 +86,25 @@ test('a stop dropped by an update goes, unless another walk uses it', async () =
   expect(update.removedStopIds).toEqual(['test-corner']);
 });
 
-test('deleting a walk keeps the stops another walk uses', async () => {
+test('deleting a walk keeps its stops, or on request those no other walk uses', async () => {
   await save(walkFile());
   await save(second());
   await store.deleteWalk(planDelete(await store.read(), 'test-walk'));
-  const { walks, stops } = await store.read();
+  let { walks, stops } = await store.read();
+  expect(walks.map(({ id }) => id)).toEqual(['second-walk']);
+  expect(stops.map(({ id }) => id).sort()).toEqual(['test-church', 'test-corner', 'test-square']);
+
+  await save(walkFile());
+  expect(planDelete(await store.read(), 'test-walk', { withStops: true }).stopIds).toEqual(['test-corner']);
+  await store.deleteWalk(planDelete(await store.read(), 'test-walk', { withStops: true }));
+  ({ walks, stops } = await store.read());
   expect(walks.map(({ id }) => id)).toEqual(['second-walk']);
   expect(stops.map(({ id }) => id).sort()).toEqual(['test-church', 'test-square']);
+});
+
+test('deleting a made-up walk always deletes the stops no other walk uses', async () => {
+  await save({ ...walkFile(), illustrative: true });
+  expect(planDelete(await store.read(), 'test-walk').stopIds).toEqual(['test-corner', 'test-square']);
 });
 
 test('a stop that may already be saved under another ID is pointed out', async () => {

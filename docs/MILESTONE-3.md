@@ -22,7 +22,7 @@ A planner also needs stops to choose from. Today there are 4 real ones, all draf
 | Area with known paths | All of Budapest |
 | Extra | Street map without internet |
 
-**Not included:** saving a walk as a file, time to the next stop, turn-by-turn directions, merging double stops, online research inside the app (Milestone 4), iOS, a store release, Git.
+**Not included:** saving a walk as a file, time to the next stop, turn-by-turn directions, merging double stops, online research inside the app (Milestone 5), iOS, a store release, Git.
 
 ## What I measured (trial outside the project)
 

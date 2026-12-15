@@ -68,13 +68,13 @@ export async function openLibraryStore(name = 'storywatch') {
       return change(({ remove }) => remove('meta', 'newPreferences'));
     },
 
-    /** Saves what planImport() worked out, and opens the walk. */
+    /** Saves what planImport() worked out, and opens the walk. Without a walk, only stops change. */
     saveImport({ walk, stops, removedStopIds }) {
       return change(({ put, remove }) => {
-        put('walks', walk);
+        if (walk) put('walks', walk);
         for (const stop of stops) put('stops', stop);
         for (const id of removedStopIds) remove('stops', id);
-        put('meta', walk.id, 'openWalkId');
+        if (walk) put('meta', walk.id, 'openWalkId');
       });
     },
 

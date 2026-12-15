@@ -9,7 +9,7 @@ description: Draft or review a bilingual (English and Hungarian) StoryWatch walk
 
 The result is one JSON file in the format of section 4 of `docs/PLAN.md`. Read that section first. `src/fixtures/demoWalk.json` is a complete example of the structure, but its content is filler.
 
-Save drafts as `content/drafts/<walk-id>.json`. Drafts are not built into the app; the user imports them with My walks → Import a walk.
+Save drafts as `content/drafts/<walk-id>.json`. `npm run build-catalogue` builds every valid file there into the app, marked as not checked: its stops show on the map, and its walk is listed under My walks → Walks in the app. Run the command after adding or changing a file, and tell the user which files it left out. A file can also be imported by hand with My walks → Import a walk.
 
 To add stops to a walk the user already has, write only the stops: `{ "format": "storywatch.stops", "schemaVersion": 1, "illustrative": false, "stops": [ … ] }`, with each stop as in a walk file. Save it as `content/drafts/<name>-stops.json`. The user imports it with Stops → Import stops.
 
@@ -47,6 +47,6 @@ Keep each field to two to four short sentences. They will be read on a phone in 
 
 ## Before handing over
 
-1. Run `npm run check-walk content/drafts/<walk-id>.json`. It uses the same check as the app. Fix every error and look at every warning.
+1. Run `npm run check-walk content/drafts/<walk-id>.json`. It uses the same check as the app. Fix every error and look at every warning. Then run `npm run build-catalogue`.
 2. Open every link again.
 3. Give the user the file path, the claims left out or uncertain, what to check on site, and any sources that disagree.

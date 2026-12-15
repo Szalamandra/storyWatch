@@ -3,17 +3,29 @@ import { placeAddresses } from '../formats/placeAddresses.js';
 import { failed, MAX_WALK_BYTES, readWalk } from '../formats/walk.js';
 import { pickText } from '../i18n/story.js';
 import { loadAddresses } from '../library/addressList.js';
-import { showWalk } from '../library/library.js';
+import { planDelete, showWalk } from '../library/library.js';
 import { sampleWalk } from '../library/useLibrary.js';
 import Dialog from './Dialog.jsx';
 import { ImportPreview, ImportProblems } from './Import.jsx';
 import WalkTag from './WalkTag.jsx';
 
-/** The list of walks, and importing one. Only `Save` in the preview changes the library. */
-/** `onPlan` is null when the map cannot be shown, because the start is chosen on it. */
-export default function Library({ library, text, storyLanguage, onOpen, onSave, onDelete, onPlan, onClose }) {
+/**
+ * The list of walks, and importing one. Only `Save` in the preview changes the library. `onPlan` is
+ * null when the map cannot be shown, because the start is chosen on it. `catalogue` has the walks
+ * that come with the app: adding one is importing its file.
+ */
+export default function Library({ library, catalogue, text, storyLanguage, onOpen, onSave, onDelete, onPlan, onClose }) {
   const [chosenFile, setChosenFile] = useState(null); // what readWalk() returned
   const fileInput = useRef(null);
+
+  const chooseFromApp = async (name) => {
+    try {
+      setChosenFile(await catalogue.readWalk(name));
+    } catch (error) {
+      console.warn(`The walk ${name} cannot be read.`, error);
+      setChosenFile(failed('unreadable'));
+    }
+  };
 
   const chooseFile = () => fileInput.current.click();
   const readChosen = async (event) => {
@@ -53,6 +65,9 @@ export default function Library({ library, text, storyLanguage, onOpen, onSave, 
           onPlan={onPlan}
         />
       )}
+      {!chosenFile && library.available && (
+        <WalksInApp walks={catalogue.walks} library={library.data} text={text} storyLanguage={storyLanguage} onChoose={chooseFromApp} />
+      )}
       {chosenFile && !chosenFile.file && (
         <ImportProblems
           problems={chosenFile.problems}
@@ -88,6 +103,11 @@ async function readFile(file) {
 function WalkList({ library, text, storyLanguage, onOpen, onDelete, onImport, onPlan }) {
   const { data, available, walk: openWalk } = library;
   const [toDelete, setToDelete] = useState(null);
+  const [withStops, setWithStops] = useState(false);
+  const askDelete = (id) => {
+    setToDelete(toDelete === id ? null : id);
+    setWithStops(false);
+  };
 
   return (
     <>
@@ -104,23 +124,21 @@ function WalkList({ library, text, storyLanguage, onOpen, onDelete, onImport, on
                   className="row-action"
                   aria-label={text.deleteWalk(pickText(walk.title, storyLanguage).text)}
                   aria-expanded={toDelete === id}
-                  onClick={() => setToDelete(toDelete === id ? null : id)}
+                  onClick={() => askDelete(id)}
                 >
                   {text.delete}
                 </button>
               </WalkRow>
               {toDelete === id && (
-                <div className="confirm" role="group" aria-label={text.deleteQuestion}>
-                  <p>{text.deleteQuestion}</p>
-                  <div className="actions">
-                    <button type="button" className="button" onClick={() => setToDelete(null)}>
-                      {text.keep}
-                    </button>
-                    <button type="button" className="button button-danger" onClick={() => onDelete(id)}>
-                      {text.delete}
-                    </button>
-                  </div>
-                </div>
+                <DeleteWalk
+                  walk={walk}
+                  ownStops={planDelete(data, id, { withStops: true }).stopIds.length}
+                  withStops={withStops}
+                  onWithStops={setWithStops}
+                  text={text}
+                  onKeep={() => setToDelete(null)}
+                  onDelete={() => onDelete(id, { withStops })}
+                />
               )}
             </li>
           );
@@ -142,6 +160,65 @@ function WalkList({ library, text, storyLanguage, onOpen, onDelete, onImport, on
         </div>
       )}
     </>
+  );
+}
+
+/**
+ * The stops of a deleted walk stay on the map, unless the person ticks that they go too. Those of a
+ * made-up walk always go, if no other walk has them.
+ */
+function DeleteWalk({ walk, ownStops, withStops, onWithStops, text, onKeep, onDelete }) {
+  const question = walk.illustrative || ownStops === 0 ? text.deleteMadeUpQuestion : text.deleteQuestion;
+  return (
+    <div className="confirm" role="group" aria-label={question}>
+      <p>{question}</p>
+      {!walk.illustrative && ownStops > 0 && (
+        <label className="choice">
+          <input type="checkbox" checked={withStops} onChange={() => onWithStops(!withStops)} />
+          <span>{text.alsoDeleteStops(ownStops)}</span>
+        </label>
+      )}
+      <div className="actions">
+        <button type="button" className="button" onClick={onKeep}>
+          {text.keep}
+        </button>
+        <button type="button" className="button button-danger" onClick={onDelete}>
+          {text.delete}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** Walks that come with the app and are not in the library yet. Choosing one shows the import preview. */
+function WalksInApp({ walks, library, text, storyLanguage, onChoose }) {
+  const shown = walks.filter(({ id }) => !library.walks.some((walk) => walk.id === id));
+  if (!shown.length) return null;
+  return (
+    <section className="passage">
+      <h3>{text.walksInApp}</h3>
+      <p>{text.walksInAppHint}</p>
+      <ul className="rows">
+        {shown.map(({ name, title, stops, reviewed }) => {
+          const picked = pickText(title, storyLanguage);
+          return (
+            <li key={name}>
+              <div className="row">
+                <button type="button" className="row-main" onClick={() => onChoose(name)}>
+                  <span className="row-title" lang={picked.language}>
+                    {picked.text}
+                  </span>
+                  <span className="row-detail">
+                    {text.stopCount(stops)}
+                    {reviewed < stops && <span className="tag">{text.draft}</span>}
+                  </span>
+                </button>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 

@@ -57,15 +57,25 @@ export function planAddStops(library, walkId, chosen, before = null, { suggest =
   };
 }
 
+/**
+ * The stop leaves the walk but stays in the library, on the map, for planned walks and other walks.
+ * Only a made-up stop goes when no other walk has it: it must not turn up beside real ones.
+ */
 export function planRemoveStop(library, walkId, stopId) {
   const walk = library.walks.find(({ id }) => id === walkId);
   const without = (ids) => ids?.filter((id) => id !== stopId);
   return {
     walk: { ...walk, stopIds: without(walk.stopIds), ...(walk.addedStopIds && { addedStopIds: without(walk.addedStopIds) }) },
     stops: [],
-    removedStopIds: stopsOnlyIn(library, walkId, [stopId]),
+    removedStopIds: walk.illustrative ? stopsOnlyIn(library, walkId, [stopId]) : [],
     stopsChanged: true,
   };
+}
+
+/** Deletes a stop that no walk has. Stops of walks are removed from the walk first. */
+export function planDeleteStop(library, stopId) {
+  if (library.walks.some(({ stopIds }) => stopIds.includes(stopId))) throw new Error(`Stop ${stopId} is in a walk.`);
+  return { walk: null, stops: [], removedStopIds: [stopId] };
 }
 
 /** Swaps a stop with its neighbour: `by` is -1 or 1. */
@@ -114,6 +124,7 @@ export function planEditStop(library, walkId, stopId, story) {
  * Only a tap of the person does this. A checked stop may be used, unless that is switched off later.
  */
 export function planMarkStop(library, walkId, stopId, { isChecked, suggested }) {
+  // walkId is null for a stop shown beside the walk: the open walk stays as it is.
   const record = library.stops.find(({ id }) => id === stopId);
   const { reviewStatus: _, ...others } = record.overrides;
   let next = { ...record, suggested: suggested ?? (isChecked || record.suggested) };

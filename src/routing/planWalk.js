@@ -17,6 +17,64 @@ export function planWalk({ legs, visits, budget, loop, exactUpTo = EXACT_UP_TO }
   return describe(order, all, legs, visits, loop);
 }
 
+/** For `Another walk`: this many random mixes are compared. */
+export const RANDOM_TRIES = 16;
+
+/**
+ * A walk from a random mix. The candidates are tried in a shuffled order and put in where they cost
+ * least, as long as the walk still fits; then the order is made as short as it gets. Of several mixes
+ * the one with the most stops wins, so a far stop does not use up the whole walk. `random()` gives
+ * numbers from 0 to 1, so a test can repeat it. `avoid` lists sets of candidates already shown: those
+ * do not count. Returns what planWalk() does, and `same` if no other mix was found.
+ */
+export function randomOne({ legs, visits, budget, loop, random, avoid = [], tries = RANDOM_TRIES }) {
+  const measure = measureFor(legs, visits, budget, loop);
+  const all = visits.map((_, i) => i);
+  const shown = new Set(avoid.map(setKey));
+  const better = (a, b) => !b || a.length > b.length || (a.length === b.length && lengthOf(a, measure) < lengthOf(b, measure));
+  let first = null;
+  let best = null;
+  for (let attempt = 0; attempt < tries; attempt += 1) {
+    const mix = shuffled(all, random);
+    let order = [];
+    // A second round, because a shorter order can leave room for a stop that did not fit before.
+    for (let round = 0; round < 2; round += 1) {
+      for (const item of mix) {
+        if (order.includes(item)) continue;
+        const longer = insertCheapest(order, item, measure);
+        if (longer.length <= measure.limit) order = longer.order;
+      }
+      order = improve(order, measure);
+    }
+    first ??= order;
+    if (!shown.has(setKey(order)) && better(order, best)) best = order;
+  }
+  return { ...describe(best ?? first, all, legs, visits, loop), same: !best };
+}
+
+const setKey = (items) => items.toSorted((a, b) => a - b).join();
+
+function shuffled(items, random) {
+  const mixed = [...items];
+  for (let i = mixed.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [mixed[i], mixed[j]] = [mixed[j], mixed[i]];
+  }
+  return mixed;
+}
+
+/** Numbers from 0 to 1 that repeat for the same `seed` (mulberry32). */
+export function seededRandom(seed) {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = state;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
 /** The best order of exactly these candidates, however long it gets. */
 export function arrange({ legs, visits, chosen, budget, loop }) {
   const measure = { ...measureFor(legs, visits, budget, loop), limit: Infinity };

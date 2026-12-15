@@ -1,7 +1,7 @@
 // What worker.js does: loads the squares around the given places and calculates with them.
 import { distanceMeters, walkingMinutes } from '../map/walkMath.js';
 import { addSquare, nearestPath, newNetwork } from './network.js';
-import { arrange, planWalk } from './planWalk.js';
+import { arrange, planWalk, randomOne, seededRandom } from './planWalk.js';
 import { climbOf, FARTHEST_FROM_PATH_M, findWays, routeThrough } from './route.js';
 import { squaresAround } from './squares.js';
 
@@ -65,17 +65,26 @@ export function openRouter(load) {
     },
 
     /**
-     * { start, stops: [{ id, coordinates, visitMinutes }], budget, loop, avoidSteps, chosenIds }
-     * With `chosenIds` exactly these stops are put in order. Without, the ones that fit are chosen.
-     * Returns { problem } or { stopIds, total, leftOut: [{ id, extra }], route }.
+     * { start, stops: [{ id, coordinates, visitMinutes }], budget, loop, avoidSteps, chosenIds, seed, avoid }
+     * With `chosenIds` exactly these stops are put in order. With a `seed`, a random mix of them that
+     * fits, other than the sets of stop IDs in `avoid`. Without either, the most that fit.
+     * Returns { problem } or { stopIds, total, leftOut: [{ id, extra }], route, same }: `same` says
+     * that no mix other than those in `avoid` was found.
      */
-    async plan({ start, stops, budget, loop, avoidSteps, chosenIds }) {
+    async plan({ start, stops, budget, loop, avoidSteps, chosenIds, seed, avoid = [] }) {
       const { near, far } = withinReach(start, stops, budget, loop);
       const { legs, startOnPath } = await legsBetween([start, ...near.map(({ coordinates }) => coordinates)], { avoidSteps });
       if (!startOnPath) return { problem: 'startFarFromPath' };
       const task = { legs, visits: near.map(({ visitMinutes }) => visitMinutes), budget, loop };
-      const chosen = chosenIds?.map((id) => near.findIndex((stop) => stop.id === id));
-      const { order, total, leftOut } = chosen ? arrange({ ...task, chosen }) : planWalk(task);
+      const placeOf = (id) => near.findIndex((stop) => stop.id === id);
+      const chosen = chosenIds?.map(placeOf);
+      let found;
+      if (chosen) found = arrange({ ...task, chosen });
+      else if (seed !== undefined) {
+        const shown = avoid.map((ids) => ids.map(placeOf).filter((place) => place >= 0));
+        found = randomOne({ ...task, random: seededRandom(seed), avoid: shown });
+      } else found = planWalk(task);
+      const { order, total, leftOut, same = false } = found;
       const points = order.map((i) => near[i].coordinates);
       const { route = null } = order.length
         ? routeThrough(network, [start, ...points, ...(loop ? [start] : [])], { avoidSteps })
@@ -88,6 +97,7 @@ export function openRouter(load) {
           ...far.map(({ id }) => ({ id, extra: null })),
         ],
         route,
+        same,
       };
     },
   };

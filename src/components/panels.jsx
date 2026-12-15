@@ -5,6 +5,7 @@ import { MOST_STOPS } from '../library/walkStops.js';
 import { routeMissesStops, walkTotals } from '../map/walkMath.js';
 import { CloseIcon, MoveIcon, Pictogram } from './icons.jsx';
 import Listen from './Listen.jsx';
+import PlaceInWalk from './PlaceInWalk.jsx';
 import SavedMap from './SavedMap.jsx';
 import { canSaveMaps } from '../map/offlineMap.js';
 import WalkTag from './WalkTag.jsx';
@@ -78,6 +79,7 @@ export function WalkSummary({
     </>
   );
 }
+
 
 /** Says what is wrong with the route, and offers to calculate one that fits. */
 function RouteState({ walk, text, storyLanguage, routeProblem, onCalculate }) {
@@ -174,10 +176,14 @@ export function WalkProgress({ walk, stopIndex, text, storyLanguage, onStep, onR
   );
 }
 
-/** `onEdit` is null for the built-in sample, and `onMark` for all made-up stops. */
+/**
+ * `onEdit` is null for the built-in sample, and `onMark` for all made-up stops. A stop beside the walk
+ * has no `number` but a `place`, such as Not in this walk, and its actions as `children`.
+ */
 export function StopDetail({
   stop,
-  number,
+  number = null,
+  place = null,
   illustrative,
   text,
   language,
@@ -187,6 +193,7 @@ export function StopDetail({
   suggested,
   onMark,
   onClose,
+  children,
 }) {
   const story = pickText(stop.story, storyLanguage);
   const spoken = strings[story.language]; // headings in the language of the story, for its voice
@@ -195,14 +202,14 @@ export function StopDetail({
       <div className="panel-top">
         <span className="arch arch-selected" aria-hidden="true">
           <Pictogram category={stop.category} />
-          <span className="arch-number">{number}</span>
+          {number !== null && <span className="arch-number">{number}</span>}
         </span>
         <div className="panel-heading">
           <h2 id="panel-title" tabIndex={-1} lang={story.language}>
             {story.text.title}
           </h2>
           <p className="subtitle">
-            {text.stop(number)}, {text.category[stop.category].toLocaleLowerCase(language)}
+            {number !== null ? text.stop(number) : place}, {text.category[stop.category].toLocaleLowerCase(language)}
           </p>
         </div>
         <CloseButton text={text} onClose={onClose} />
@@ -234,7 +241,96 @@ export function StopDetail({
           </button>
         </div>
       )}
+      {children}
     </>
+  );
+}
+
+/**
+ * A stop beside the open walk: one of the person's own (`mine`) or one that comes with the app (`app`).
+ * `onAdd(before)` puts it in the walk and is null where the walk cannot change. `onPlan` adds a stop
+ * of the app for planned walks. `onDelete` is there for a stop of the person's that no walk has.
+ */
+export function OtherStop({ stop, kind, walk, suggested, text, language, storyLanguage, reader, onAdd, onPlan, onMark, onDelete, onClose }) {
+  const [before, setBefore] = useState('');
+  const [deleting, setDeleting] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const save = async (change) => {
+    setFailed(false);
+    setBusy(true);
+    try {
+      await change();
+    } catch (error) {
+      console.warn('The stop could not be saved.', error);
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <StopDetail
+      stop={stop}
+      place={kind === 'app' ? text.fromTheApp : text.notInWalk}
+      illustrative={false}
+      text={text}
+      language={language}
+      storyLanguage={storyLanguage}
+      reader={reader}
+      onEdit={null}
+      suggested={suggested}
+      onMark={kind === 'mine' ? onMark : null}
+      onClose={onClose}
+    >
+      {onAdd && (
+        <section className="passage">
+          <h3>{text.addToWalk}</h3>
+          <PlaceInWalk walk={walk} text={text} storyLanguage={storyLanguage} before={before} onBefore={setBefore} />
+          <div className="actions">
+            <button type="button" className="button button-primary" disabled={busy} onClick={() => save(() => onAdd(before || null))}>
+              {text.addToWalk}
+            </button>
+          </div>
+        </section>
+      )}
+      {onPlan && (
+        <section className="passage">
+          <h3>{text.forPlanning}</h3>
+          <p>{text.forPlanningHint}</p>
+          <div className="actions">
+            <button type="button" className="button" disabled={busy} onClick={() => save(onPlan)}>
+              {text.addForPlanning}
+            </button>
+          </div>
+        </section>
+      )}
+      {onDelete && (
+        <div className="actions">
+          <button type="button" className="button button-quiet" aria-expanded={deleting} onClick={() => setDeleting(!deleting)}>
+            {text.deleteStop}
+          </button>
+        </div>
+      )}
+      {onDelete && deleting && (
+        <div className="confirm" role="group" aria-label={text.deleteStopQuestion}>
+          <p>{text.deleteStopQuestion}</p>
+          <div className="actions">
+            <button type="button" className="button" onClick={() => setDeleting(false)}>
+              {text.keep}
+            </button>
+            <button type="button" className="button button-danger" disabled={busy} onClick={() => save(onDelete)}>
+              {text.delete}
+            </button>
+          </div>
+        </div>
+      )}
+      {failed && (
+        <p className="message" role="alert">
+          {text.stopSaveFailed}
+        </p>
+      )}
+    </StopDetail>
   );
 }
 
@@ -320,6 +416,8 @@ export function StopList({ walk, text, language, storyLanguage, edit, onSelect, 
   const busy = useRef(false);
   const last = walk.stops.length - 1;
   const canChange = edit && last > 0; // a walk keeps at least one stop
+  // A removed stop stays on the map, unless it is made up: then it goes, if no other walk has it.
+  const removeQuestion = walk.illustrative ? text.removeMadeUpQuestion : text.removeQuestion;
 
   // One change at a time, because each one starts from the saved walk.
   const save = async (change) => {
@@ -397,8 +495,8 @@ export function StopList({ walk, text, language, storyLanguage, edit, onSelect, 
                 </div>
               )}
               {canChange && changing && toRemove === stop.id && (
-                <div className="confirm" role="group" aria-label={text.removeQuestion}>
-                  <p>{text.removeQuestion}</p>
+                <div className="confirm" role="group" aria-label={removeQuestion}>
+                  <p>{removeQuestion}</p>
                   <div className="actions">
                     <button type="button" className="button" onClick={() => setToRemove(null)}>
                       {text.keep}

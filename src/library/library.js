@@ -33,7 +33,17 @@ export function stopsOnlyIn(library, walkId, stopIds) {
   return stopIds.filter((id) => !elsewhere.has(id));
 }
 
-export function planDelete(library, walkId) {
-  const { stopIds } = library.walks.find(({ id }) => id === walkId);
-  return { walkId, stopIds: stopsOnlyIn(library, walkId, stopIds) };
+/**
+ * Deletes a walk. Its stops stay in the library unless `withStops`; those of a made-up walk always go,
+ * because they must not turn up beside real ones.
+ */
+export function planDelete(library, walkId, { withStops = false } = {}) {
+  const { stopIds, illustrative } = library.walks.find(({ id }) => id === walkId);
+  return { walkId, stopIds: withStops || illustrative ? stopsOnlyIn(library, walkId, stopIds) : [] };
+}
+
+/** Stops that only made-up walks have. They are never shown beside a real walk. */
+export function isMadeUp(library, stopId) {
+  const usedIn = library.walks.filter(({ stopIds }) => stopIds.includes(stopId));
+  return usedIn.length > 0 && usedIn.every(({ illustrative }) => illustrative);
 }
