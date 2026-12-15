@@ -1,0 +1,314 @@
+{
+  "format": "storywatch.walk",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "walk": {
+    "id": "kv-deli-to-varosmajor",
+    "title": {
+      "en": "From Déli Station to Városmajor",
+      "hu": "A Déli pályaudvartól a Városmajorig"
+    },
+    "subtitle": {
+      "en": "Houses and layers of style in Krisztinaváros",
+      "hu": "Házak és stílusrétegek a Krisztinavárosban"
+    },
+    "shape": "point-to-point",
+    "overview": {
+      "origin": "authored",
+      "text": {
+        "en": {
+          "connection": "This short walk goes from Déli Station into Városmajor and the nearby streets of Krisztinaváros. It links a modernist station, an early-Romantic house, a Classicist villa and an Art Deco house.",
+          "styles": "The Barabás Villa is neoclassical. The Schachtner house is early Romantic. Városmajor utca 73 is historicist with clinker brick. Déli Station is modernist and Maros utca 10 is Art Deco.",
+          "people": "The painter Miklós Barabás bought the villa's plot in 1839. György Kővári designed the present station. The architect Móric Pogány took over the Schachtner house in 1931."
+        },
+        "hu": {
+          "connection": "Ez a rövid séta a Déli pályaudvartól a Városmajor és a közeli krisztinavárosi utcák felé vezet. Egy modernista állomást, egy korai romantikus házat, egy klasszicista villát és egy art deco házat köt össze.",
+          "styles": "A Barabás-villa neoklasszicista, a Schachtner-ház korai romantikus, a Városmajor utca 73. klinkertéglás historizáló. A Déli pályaudvar modernista, a Maros utca 10. art deco.",
+          "people": "Barabás Miklós festő 1839-ben vásárolta meg a villa telkét. A mai állomást Kővári György tervezte. A Schachtner-házat 1931-ben Pogány Móric építész vette át."
+        }
+      },
+      "sources": [
+        {
+          "id": "o1",
+          "title": "160 éve nyílt meg a Déli pályaudvar (PestBuda)",
+          "url": "https://pestbuda.hu/cikk/20210324_160_eve_nyilt_meg_a_deli_palyaudvar",
+          "language": "hu",
+          "accessedOn": "2026-12-14",
+          "supports": [
+            "connection"
+          ]
+        },
+        {
+          "id": "o2",
+          "title": "Barabás-villa (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/Barab%C3%A1s-villa",
+          "language": "hu",
+          "accessedOn": "2026-12-14",
+          "supports": [
+            "styles",
+            "people"
+          ]
+        },
+        {
+          "id": "o3",
+          "title": "Védett épületek (Hegyvidéki Önkormányzat)",
+          "url": "https://hegyvidek.hu/elet-hegyvideken/vedett-epuletek",
+          "language": "hu",
+          "accessedOn": "2026-12-14",
+          "supports": [
+            "styles"
+          ]
+        },
+        {
+          "id": "o4",
+          "title": "A hónap műtárgya, 2023. július (Magyar Építészeti Múzeum)",
+          "url": "https://memmdk.hu/cikkek/a-honap-mutargya/a-honap-mutargya-2023-julius",
+          "language": "hu",
+          "accessedOn": "2026-12-14",
+          "supports": [
+            "people"
+          ]
+        },
+        {
+          "id": "o5",
+          "title": "Maros utca 10. (We Love Budapest)",
+          "url": "https://welovebudapest.com/cikk/2026/02/16/maros-utca-10-art-deco-lakohaz-holub-jozsef-krisztinavaros/",
+          "language": "hu",
+          "accessedOn": "2026-12-14",
+          "supports": [
+            "styles"
+          ]
+        },
+        {
+          "id": "o6",
+          "title": "Az „állomásváros” – A Déli pályaudvar (Lechner Tudásközpont)",
+          "url": "https://lechnerkozpont.hu/cikk/az-allomasvaros-a-deli-palyaudvar",
+          "language": "hu",
+          "accessedOn": "2026-12-14",
+          "supports": [
+            "styles",
+            "people"
+          ]
+        }
+      ]
+    },
+    "stops": [
+      {
+        "id": "kv-deli-station",
+        "category": "public",
+        "location": {
+          "type": "Point",
+          "coordinates": [
+            19.024666,
+            47.500376
+          ]
+        },
+        "address": "Budapest, Krisztina körút 37/a, 1013",
+        "visitMinutes": 6,
+        "reviewStatus": "draft",
+        "story": {
+          "en": {
+            "title": "Déli Station, the layered terminus",
+            "whatToLookFor": "Look at the plain, functional lines and large glazed surfaces of the station building, and compare them with the older houses of Krisztinaváros around it.",
+            "whyItMatters": "The Buda terminus opened in 1861. The present station complex was built in 1972–80 to plans by György Kővári, in the modernist manner. In the Second World War the area was also used for defence and the old station was badly damaged."
+          },
+          "hu": {
+            "title": "A Déli pályaudvar, a rétegzett végállomás",
+            "whatToLookFor": "Nézd meg az állomásépület letisztult, funkcionális vonalait és a nagy üvegfelületeket, majd hasonlítsd össze a körülötte álló régebbi krisztinavárosi házakkal.",
+            "whyItMatters": "A budai végállomás 1861-ben nyílt meg. A mai állomásegyüttes 1972–80 között épült Kővári György tervei szerint, modernista stílusban. A második világháborúban a területet védelmi célra is használták, a régi indóház pedig súlyosan megsérült."
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "title": "160 éve nyílt meg a Déli pályaudvar (PestBuda)",
+            "url": "https://pestbuda.hu/cikk/20210324_160_eve_nyilt_meg_a_deli_palyaudvar",
+            "language": "hu",
+            "accessedOn": "2026-12-14",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s2",
+            "title": "Az „állomásváros” – A Déli pályaudvar (Lechner Tudásközpont)",
+            "url": "https://lechnerkozpont.hu/cikk/az-allomasvaros-a-deli-palyaudvar",
+            "language": "hu",
+            "accessedOn": "2026-12-14",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kv-schachtner-haz",
+        "category": "residential",
+        "address": "Budapest, Városmajor utca 24, 1122",
+        "visitMinutes": 6,
+        "reviewStatus": "draft",
+        "story": {
+          "en": {
+            "title": "The Schachtner house, Városmajor utca 24",
+            "whatToLookFor": "The front is still symmetrical and horizontal, a legacy of Classicism, but the pointed-arch openings and ornaments already belong to early Romanticism.",
+            "whyItMatters": "Baker Jakab Schachtner of Pest built the house in 1847, and the weekly Honderű praised it as being in the Gothic taste. In 1931 the architect Móric Pogány took it over and carefully kept the Gothic-style street front while altering the inside. The Sisters of the Cross held it from April 1949 until the orders were dissolved in autumn 1950. They are renovating and extending it today."
+          },
+          "hu": {
+            "title": "A Schachtner-ház, Városmajor utca 24.",
+            "whatToLookFor": "A homlokzat a klasszicizmus öröksége szerint még szimmetrikus és vízszintes hangsúlyú, a csúcsíves nyílások és díszek viszont már a korai romantikát mutatják.",
+            "whyItMatters": "Schachtner Jakab pesti pékmester 1847-ben építtette, és a Honderű hetilap „gót ízlésű” házként dicsérte. 1931-ben Pogány Móric építész vette át, aki a belső átalakítások mellett gondosan megőrizte a gótizáló utcai homlokzatot. A Keresztes Nővérek 1949 áprilisától 1950 őszéig, a rendek feloszlatásáig tartották kézben. Ma ők újítják fel és bővítik."
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "title": "Meseszerű épület a Városmajor utcában (PestBuda)",
+            "url": "https://pestbuda.hu/cikk/20250616_meseszeru_epulet_a_varosmajor_utcaban_a_felujitott_schachtner_haz",
+            "language": "hu",
+            "accessedOn": "2026-12-14",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s2",
+            "title": "Női szerzetesrend újítja fel Buda egyik legidősebb házát (24.hu)",
+            "url": "https://24.hu/kultura/2021/03/28/varosmajor-utca-felujitas-muemlek-keresztes-noverek-3h-epitesziroda-epiteszet/",
+            "language": "hu",
+            "accessedOn": "2026-12-14",
+            "supports": [
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s3",
+            "title": "Schachtner-ház, Budapest (kitervezte.hu)",
+            "url": "https://www.kitervezte.hu/epuletek/csaladihaz/schachtner-haz-budapest",
+            "language": "hu",
+            "accessedOn": "2026-12-14",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s4",
+            "title": "A hónap műtárgya, 2023. július (Magyar Építészeti Múzeum)",
+            "url": "https://memmdk.hu/cikkek/a-honap-mutargya/a-honap-mutargya-2023-julius",
+            "language": "hu",
+            "accessedOn": "2026-12-14",
+            "supports": [
+              "whyItMatters"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kv-barabas-villa",
+        "category": "residential",
+        "location": {
+          "type": "Point",
+          "coordinates": [
+            19.017881,
+            47.505159
+          ]
+        },
+        "address": "Budapest, Városmajor utca 44, 1122",
+        "visitMinutes": 6,
+        "reviewStatus": "draft",
+        "story": {
+          "en": {
+            "title": "Barabás Villa",
+            "whatToLookFor": "Look for the calm, symmetrical neoclassical front and the large garden around it, a reminder of how green and rural this street once was.",
+            "whyItMatters": "The painter Miklós Barabás bought the plot in 1839. The villa is almost the only building from the first settlers of Városmajor utca that survives intact. The estate once had vineyards that reached up the Kissvábhegy slope."
+          },
+          "hu": {
+            "title": "A Barabás-villa",
+            "whatToLookFor": "Keresd a nyugodt, szimmetrikus, neoklasszicista homlokzatot és a körülötte lévő nagy kertet, amely megmutatja, milyen zöld, falusias volt egykor ez az utca.",
+            "whyItMatters": "Barabás Miklós festőművész 1839-ben vásárolta meg a telket. A villa szinte az egyetlen épület, amely a Városmajor utca első betelepülőinek korából épen fennmaradt. A birtokhoz egykor szőlő tartozott, amely a Kissvábhegy oldaláig húzódott."
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "title": "Barabás-villa (Wikipédia)",
+            "url": "https://hu.wikipedia.org/wiki/Barab%C3%A1s-villa",
+            "language": "hu",
+            "accessedOn": "2026-12-14",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kv-varosmajor-73",
+        "category": "residential",
+        "address": "Budapest, Városmajor utca 73, 1122",
+        "visitMinutes": 4,
+        "reviewStatus": "draft",
+        "story": {
+          "en": {
+            "title": "Városmajor utca 73, the former customs-guard barracks",
+            "whatToLookFor": "Look at the yellow-brown clinker brick cladding and the original pattern of openings on this historicist building.",
+            "whyItMatters": "The building did not exist in 1903, but by 1908 maps show it as a customs-guard barracks, where the Buda customs control was housed and the guards lived on site. Its architect and builder are unknown because no plans survive. By the 1920s it had lost its function, and in 1924 conversion to flats was already proposed."
+          },
+          "hu": {
+            "title": "Városmajor utca 73., az egykori pénzügyőrségi laktanya",
+            "whatToLookFor": "Nézd meg a klinkertéglás burkolatot és az eredeti nyílásrendet ezen a historizáló épületen.",
+            "whyItMatters": "Az épület 1903-ban még nem állt, 1908-ban viszont már pénzügyőrségi laktanyaként szerepel a térképeken: itt volt a budai vám ellenőrzése, és a pénzügyőrök helyben laktak. Építésze és építtetője nem ismert, mert tervrajzai nem maradtak fenn. Az 1920-as évekre elvesztette eredeti funkcióját, 1924-ben már felmerült a társasházzá alakítása."
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "title": "Védett épületek (Hegyvidéki Önkormányzat)",
+            "url": "https://hegyvidek.hu/elet-hegyvideken/vedett-epuletek",
+            "language": "hu",
+            "accessedOn": "2026-12-14",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kv-maros-10",
+        "category": "residential",
+        "address": "Budapest, Maros utca 10, 1122",
+        "visitMinutes": 4,
+        "reviewStatus": "draft",
+        "story": {
+          "en": {
+            "title": "Maros utca 10, the colourful Art Deco house",
+            "whatToLookFor": "The house is narrow and not very tall, but its bright colour stands out in the row. Find the two plaques on the side: one names the architect, the other the designer József Cserny.",
+            "whyItMatters": "József Holub built it in 1913 for a family that lived in one huge first-floor flat. After nationalisation it was cut into 12 small flats. Little else is known about its history, and the residents themselves put up the plaque to Holub."
+          },
+          "hu": {
+            "title": "Maros utca 10., a színes art deco ház",
+            "whatToLookFor": "A ház keskeny és nem túl magas, de élénk színe kiugrik a sorból. Keresd az oldalán a két emléktáblát: az egyik a tervezőt, a másik Cserny József iparművészt említi.",
+            "whyItMatters": "Holub József építette 1913-ban egy család számára, amely az első emelet egész óriási lakásában élt. Az államosítás után 12 kis lakásra osztották. A ház történetéről kevés adat maradt, és a Holub-emléktáblát a lakók maguk állíttatták."
+          }
+        },
+        "sources": [
+          {
+            "id": "s1",
+            "title": "Maros utca 10. (We Love Budapest)",
+            "url": "https://welovebudapest.com/cikk/2026/02/16/maros-utca-10-art-deco-lakohaz-holub-jozsef-krisztinavaros/",
+            "language": "hu",
+            "accessedOn": "2026-12-14",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

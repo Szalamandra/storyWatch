@@ -1,0 +1,5 @@
+The addresses in this folder are made from OpenStreetMap, state of 2026-12-13.
+© OpenStreetMap contributors, https://www.openstreetmap.org/copyright
+They are available under the Open Database License 1.0: https://opendatacommons.org/licenses/odbl/1-0/
+They were made with scripts/build-paths.js: street, house number, postcode and the middle of each
+building or point in Budapest, grouped by the first letter of the street.

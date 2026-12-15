@@ -145,6 +145,29 @@ test('a stop that no path reaches is named, and the walk has pins but no line an
   expect(await layers()).not.toContain('sw-route');
 });
 
+test('a stop may give its address instead of coordinates, from the list that comes with the app', async ({ page }) => {
+  const file = walkFile();
+  delete file.walk.route;
+  delete file.walk.stops[1].location;
+  file.walk.stops[1].address = 'Attila utca 999';
+  await openMyWalks(page);
+  await chooseFile(page, file);
+  await expect(page.getByText('Stop 2 → address: not found among the addresses of Budapest')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Save' })).toHaveCount(0);
+
+  file.walk.stops[1].address = '1012 Budapest, Attila út 127';
+  await chooseFile(page, file);
+  await expect(page.getByText('Stop 2 → address: position found from Attila út 127, 1012')).toBeVisible();
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await mapSettled(page);
+  await expect(page.locator('.pin')).toHaveCount(2);
+  await expect(page.getByText('Distance')).toBeVisible();
+  // The route ends at the path nearest to the house.
+  const end = await page.evaluate(() => window.__storywatchMap.getStyle().sources['sw-route'].data.geometry.coordinates.at(-1));
+  expect(Math.abs(end[0] - 19.02617)).toBeLessThan(0.0015);
+  expect(Math.abs(end[1] - 47.50332)).toBeLessThan(0.001);
+});
+
 test('stories can have another language than the app, and missing ones say so', async ({ page }) => {
   const onlyHungarian = corner();
   delete onlyHungarian.story.en;

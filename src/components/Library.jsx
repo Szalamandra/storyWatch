@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react';
+import { placeAddresses } from '../formats/placeAddresses.js';
 import { failed, MAX_WALK_BYTES, readWalk } from '../formats/walk.js';
 import { pickText } from '../i18n/story.js';
+import { loadAddresses } from '../library/addressList.js';
 import { showWalk } from '../library/library.js';
 import { sampleWalk } from '../library/useLibrary.js';
 import Dialog from './Dialog.jsx';
@@ -77,7 +79,7 @@ export default function Library({ library, text, storyLanguage, onOpen, onSave, 
 async function readFile(file) {
   if (file.size > MAX_WALK_BYTES) return failed('tooBig');
   try {
-    return readWalk(await file.text());
+    return await placeAddresses(readWalk(await file.text()), loadAddresses);
   } catch {
     return failed('unreadable');
   }

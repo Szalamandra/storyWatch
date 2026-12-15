@@ -158,6 +158,15 @@ I work through without stopping and send a short report after each part. The pla
 
 ---
 
+## M3e: Addresses instead of coordinates
+
+Added on request, 2026-12-15. In a walk or stops file, a stop may give `"address": "1016 Budapest, Tigris utca 42"` instead of `location`. The rules are in [PLAN.md section 4](PLAN.md#an-address-instead-of-coordinates).
+
+- The list comes with the app: `public/addresses/`, made from the same OpenStreetMap download as the paths. 125,225 addresses on 5,006 streets inside Budapest, 2.1 MB (0.7 MB zipped). Addresses outside the city border and on multipolygon buildings (2,542) are left out.
+- Online services did not fit: [Nominatim](https://operations.osmfoundation.org/policies/nominatim/) allows 1 request per second and asks apps for their own server, and [Google's terms](https://maps.google.com/help/terms_maps/) forbid copying its content.
+- Not every house has its number in OpenStreetMap. Then the import says `not found`, and coordinates are needed.
+- Files: `src/formats/address.js`, `src/formats/placeAddresses.js`, `src/library/addressList.js`, `scripts/addresses.js`, `scripts/osm.js`.
+
 ## As built
 
 **Different from the plan**

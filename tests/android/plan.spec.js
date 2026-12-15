@@ -40,7 +40,10 @@ test('a planned walk and its saved map work without internet', async () => {
   test.setTimeout(240_000);
   const name = `storywatch-test-${Date.now()}-plan.json`;
   mkdirSync('test-results', { recursive: true });
-  writeFileSync(join('test-results', name), JSON.stringify(walkFile({ stops: [corner(), square(), church()] })));
+  // The third stop gives an address instead of coordinates, so the address list is read in the app.
+  const { location, ...byAddress } = church();
+  const stops = [corner(), square(), { ...byAddress, address: 'Attila út 2' }];
+  writeFileSync(join('test-results', name), JSON.stringify(walkFile({ stops })));
   adb(`push "${join('test-results', name)}" /sdcard/Download/${name}`, { stdio: 'pipe' });
 
   device.eraseAppData();
@@ -50,6 +53,7 @@ test('a planned walk and its saved map work without internet', async () => {
   await button(page, 'My walks').click();
   await button(page, 'Import a walk').click();
   await device.tapOnScreen(new RegExp(`^${name}$`));
+  await expect(page.getByText('Stop 3 → address: position found from Attila út 2, 1013')).toBeVisible();
   await page.getByRole('checkbox', { name: /Use these stops in planned walks/ }).check();
   await button(page, 'Save').click();
   await expect(page.locator('.pin')).toHaveCount(3);

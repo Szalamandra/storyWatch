@@ -91,7 +91,32 @@ export function noRepeatedIds(items, context) {
   });
 }
 
-const stopList = z.array(z.object({ id, ...stopContent.shape })).min(1).max(100).superRefine(noRepeatedIds);
+/**
+ * In a file, `house` is another name for `residential`. The library stores only `residential`,
+ * so backups and older apps see no new value.
+ */
+const fileCategory = z
+  .enum(['residential', 'house', ...stopContent.shape.category.options.slice(1)])
+  .transform((category) => (category === 'house' ? 'residential' : category));
+
+/**
+ * A stop in a file may give its address instead of its coordinates. placeAddresses() then finds
+ * the coordinates before the import, so the library only ever stores coordinates.
+ * `"location": null` counts as no location, so it gets the same message as a missing one.
+ */
+const fileStop = z
+  .object({
+    id,
+    ...stopContent.shape,
+    category: fileCategory,
+    location: stopContent.shape.location.nullish().transform((location) => location ?? undefined),
+    address: line.optional(),
+  })
+  .superRefine((stop, context) => {
+    if (!stop.location && !stop.address) context.addIssue({ code: 'custom', message: 'noPlace', path: ['location'] });
+  });
+
+const stopList = z.array(fileStop).min(1).max(100).superRefine(noRepeatedIds);
 
 export const walkFile = z.object({
   format: z.literal(WALK_FORMAT),

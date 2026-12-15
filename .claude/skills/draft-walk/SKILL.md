@@ -31,8 +31,9 @@ New stops for the planner start in `content/candidates.md`: a list of places wit
 ## Fields
 
 - `id`: lower-case words with hyphens, such as `kv-example-house`. Never change the ID of an existing stop.
-- `category`: `residential`, `church`, `public`, `square` or `monument`. The app has pictograms only for these.
+- `category`: `residential` (or `house`, read as residential), `church`, `public`, `square` or `monument`. The app has pictograms only for these.
 - `coordinates`: `[longitude, latitude]`. Around Krisztinaváros that is about `[19.03, 47.50]`.
+- `address` instead of `location`, such as `"1016 Budapest, Tigris utca 42"`: the app finds it in its address list. Use it when the address is certain and coordinates are not. `npm run check-walk` says which house it found (`Tigris utca 42-46, 1016`): compare that with the source. An old or changed house number gives the wrong house. If a source gives coordinates, keep them in `location` and add the address too: the check then warns if the two are more than 100 m apart.
 - `reviewStatus`: always `draft`. Only the user marks a stop as reviewed.
 - `illustrative`: `false` for real content.
 - `route`: include only geometry that follows real walkable paths. Otherwise leave `route` out; never join stops with straight lines.

@@ -40,7 +40,7 @@ test('all errors are listed at once', () => {
     }),
   ).toEqual([
     'route → point 2: longitude and latitude look swapped. Longitude comes first',
-    'Stop 1 → category: must be residential, church, public, square, monument',
+    'Stop 1 → category: must be residential, house, church, public, square, monument',
     'Stop 1 → English → Why it matters: empty',
     'Stop 2 → visit minutes: wrong kind of value',
     'Stop 2 → Source 1 → link: must be a web address starting with http:// or https://',
@@ -66,6 +66,13 @@ test('one language and no route are fine', () => {
   delete file.walk.stops[0].story.en;
   delete file.walk.title.hu;
   expect(read(file).problems).toEqual([]);
+});
+
+test('house is read as residential, and an empty location asks for a place', () => {
+  const file = walkFile();
+  file.walk.stops[1].category = 'house';
+  expect(read(file).file.walk.stops[1].category).toBe('residential');
+  expect(broken((walk) => (walk.stops[0].location = null))).toEqual(['Stop 1 → location: needs coordinates or an address']);
 });
 
 test('unknown fields and missing sources are warnings, and unknown fields are left out', () => {

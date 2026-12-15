@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
+import { placeAddresses } from '../formats/placeAddresses.js';
 import { failed, MAX_WALK_BYTES, readStops } from '../formats/walk.js';
 import { pickText } from '../i18n/story.js';
+import { loadAddresses } from '../library/addressList.js';
 import { showStop } from '../library/library.js';
 import { MOST_STOPS, stopsFromFile, stopsFromLibrary } from '../library/walkStops.js';
 import Dialog from './Dialog.jsx';
@@ -11,7 +13,7 @@ import PlaceInWalk from './PlaceInWalk.jsx';
 export async function readStopsFile(file, walk) {
   if (file.size > MAX_WALK_BYTES) return failed('tooBig');
   try {
-    const result = readStops(await file.text());
+    const result = await placeAddresses(readStops(await file.text()), loadAddresses);
     return result.file?.illustrative && !walk.illustrative ? failed('sampleStops') : result;
   } catch {
     return failed('unreadable');

@@ -136,7 +136,7 @@ export const strings = {
     mapData: 'About the map data',
     mapDataHint: 'Routes are calculated on this device from a copy of OpenStreetMap. Closed gates, building works and opening hours may be missing. Trust the signs on the way.',
     mapDataDate: (date) => `State of the paths: ${date}`,
-    mapDataCredit: 'Paths © OpenStreetMap contributors, under the Open Database License. Heights: produced using Copernicus data and information funded by the European Union, EU-DEM layers, changed for this app.',
+    mapDataCredit: 'Paths and addresses © OpenStreetMap contributors, under the Open Database License. Heights: produced using Copernicus data and information funded by the European Union, EU-DEM layers, changed for this app.',
     routeMissesStops: 'The route on the map does not pass every stop.',
     routeOtherOrder: 'You changed the order of the stops. The route on the map still follows the old one.',
     myWalks: 'My walks',
@@ -216,6 +216,7 @@ export const strings = {
       category: 'category',
       coordinates: 'coordinates',
       location: 'location',
+      address: 'address',
       visitMinutes: 'visit minutes',
       reviewStatus: 'review status',
       sources: 'sources',
@@ -264,6 +265,17 @@ export const strings = {
       countsDiffer: 'The numbers of walks and stops do not match. The file was changed or damaged.',
       unknownField: 'unknown field, left out',
       noSources: 'no sources',
+      noPlace: 'needs coordinates or an address',
+      badAddress: 'must be a street and house number, such as Tigris utca 42',
+      addressNotFound: 'not found among the addresses of Budapest. Check the spelling, or give the coordinates',
+      addressInSeveralPlaces: ({ postcodes }) =>
+        postcodes
+          ? `found in several places (${postcodes}). Put the postcode in front, such as 1016 Tigris utca 42`
+          : 'found in several places on this street. Give the coordinates',
+      noAddressList: 'The list of addresses could not be read. Try again, or give coordinates in the file.',
+      placedByAddress: ({ label }) =>
+        `position found from ${label}. The pin stands in the middle of the building: check it on the map`,
+      farFromAddress: ({ meters, label }) => `the coordinates are ${meters} m from ${label}. The coordinates are used`,
     },
     backups: 'Data and backups',
     backupsHint: 'A backup is one file with all your walks and settings. Keep it somewhere outside this device.',
@@ -453,7 +465,7 @@ export const strings = {
     mapData: 'A térképadatokról',
     mapDataHint: 'Az útvonalakat ez az eszköz számolja az OpenStreetMap egy másolatából. Zárt kapuk, építkezések és nyitvatartások hiányozhatnak belőle. A helyszíni táblák számítanak.',
     mapDataDate: (date) => `Az utak állapota: ${date}`,
-    mapDataCredit: 'Utak: © az OpenStreetMap közreműködői, Open Database License. Magasságok: az Európai Unió által finanszírozott Copernicus-adatok és -információk (EU-DEM) felhasználásával, ehhez az alkalmazáshoz átalakítva.',
+    mapDataCredit: 'Utak és címek: © az OpenStreetMap közreműködői, Open Database License. Magasságok: az Európai Unió által finanszírozott Copernicus-adatok és -információk (EU-DEM) felhasználásával, ehhez az alkalmazáshoz átalakítva.',
     routeMissesStops: 'A térképen látható útvonal nem érint minden megállót.',
     routeOtherOrder: 'Megváltoztattad a megállók sorrendjét. A térképen az útvonal még a régit követi.',
     myWalks: 'Sétáim',
@@ -533,6 +545,7 @@ export const strings = {
       category: 'kategória',
       coordinates: 'koordináták',
       location: 'hely',
+      address: 'utca és házszám',
       visitMinutes: 'időtartam (visitMinutes)',
       reviewStatus: 'ellenőrzés állapota (reviewStatus)',
       sources: 'források',
@@ -581,6 +594,18 @@ export const strings = {
       countsDiffer: 'A séták és megállók száma nem egyezik. A fájl megváltozott vagy megsérült.',
       unknownField: 'ismeretlen mező, kimarad',
       noSources: 'nincs forrás',
+      noPlace: 'koordináta vagy cím kell',
+      badAddress: 'utca és házszám kell, például Tigris utca 42',
+      addressNotFound: 'nincs a budapesti címek között. Ellenőrizd az írásmódot, vagy add meg a koordinátákat',
+      addressInSeveralPlaces: ({ postcodes }) =>
+        postcodes
+          ? `több helyen is van (${postcodes}). Írd elé az irányítószámot, például 1016 Tigris utca 42`
+          : 'ebben az utcában több helyen is van. Add meg a koordinátákat',
+      noAddressList: 'A címlistát nem sikerült beolvasni. Próbáld újra, vagy adj meg koordinátákat a fájlban.',
+      placedByAddress: ({ label }) =>
+        `a hely a címből: ${label}. A tű az épület közepén áll, nézd meg a térképen`,
+      farFromAddress: ({ meters, label }) =>
+        `a koordináták ${meters} m-re vannak ettől: ${label}. Az alkalmazás a koordinátákat használja`,
     },
     backups: 'Adatok és mentések',
     backupsHint: 'A mentés egyetlen fájl az összes sétáddal és beállításoddal. Tartsd ezen az eszközön kívül.',

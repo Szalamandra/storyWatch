@@ -212,6 +212,12 @@ For adding stops to a walk you already have. Each stop is the same as in a walk 
 
 `Import stops` also accepts a walk file and then offers its stops. Made-up stops are refused in a real walk.
 
+### An address instead of coordinates
+
+In a walk file or a stops file, a stop may give `"address": "1016 Budapest, Tigris utca 42"` instead of `location`. The postcode and the town are optional; `u.`, `krt.` and missing accents are understood. The app finds the address in a list that comes with it (`public/addresses/`, made from OpenStreetMap by `npm run build-paths`), puts the pin in the middle of the building, and says so in the import preview. A house written in OpenStreetMap as `42-46` is found for 42, 44 and 46. If the address is not found, or the street is in several districts and there is no postcode, the preview names the stop and nothing is saved. If a stop has both, the coordinates are used and the address only checks them (a warning above 100 m). Only coordinates are stored, so the library and backups do not change. `npm run check-walk` does the same.
+
+In files, `"category": "house"` is another name for `residential` (shown as Residential building); the app stores `residential`. `"location": null` counts as a missing location.
+
 ### IDs, duplicates, reimport, edits
 
 - **IDs** are permanent. Files use readable slugs; the app uses UUIDs for anything it creates.
