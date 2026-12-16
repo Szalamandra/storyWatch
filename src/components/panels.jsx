@@ -3,6 +3,7 @@ import { pickText } from '../i18n/story.js';
 import { strings } from '../i18n/strings.js';
 import { MOST_STOPS } from '../library/walkStops.js';
 import { routeMissesStops, walkTotals } from '../map/walkMath.js';
+import { splitUncertain } from './uncertain.js';
 import { CloseIcon, MoveIcon, Pictogram } from './icons.jsx';
 import Listen from './Listen.jsx';
 import PlaceInWalk from './PlaceInWalk.jsx';
@@ -617,7 +618,11 @@ function Passage({ heading, body, language }) {
   return (
     <section className="passage">
       <h3>{heading}</h3>
-      <p lang={language}>{body}</p>
+      <p lang={language}>
+        {splitUncertain(body).map((part, index) =>
+          part.uncertain ? <em key={index}>{part.text}</em> : part.text,
+        )}
+      </p>
     </section>
   );
 }

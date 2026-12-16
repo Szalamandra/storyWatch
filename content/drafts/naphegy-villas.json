@@ -174,12 +174,12 @@
           "en": {
             "title": "Naphegy utca 15, where Margit Kaffka lived",
             "whatToLookFor": "Find the plaque to Margit Kaffka on number 15. With its neighbours up to number 21, the house has a coloured front, balconies and a wrought-iron gate.",
-            "whyItMatters": "The four houses, numbers 15 to 21, were built in 1914 to plans by László Lipót Németh; the First World War made them hard to finish. The writer Margit Kaffka lived at number 15 from July 1915 until her death in December 1918."
+            "whyItMatters": "The four houses, numbers 15 to 21 (or on Lisznyai utca), were built in 1914 to plans by László Lipót Németh; the First World War made them hard to finish. The writer Margit Kaffka lived at number 15 from July 1915 until her death in December 1918."
           },
           "hu": {
             "title": "Naphegy utca 15., Kaffka Margit háza",
             "whatToLookFor": "Keresd Kaffka Margit emléktábláját a 15. számú házon. A 21. számig tartó szomszédaival együtt színes homlokzata, erkélyei és kovácsoltvas kapuja van.",
-            "whyItMatters": "A 15–21. számú négy ház 1914-ben épült Németh László Lipót tervei szerint, befejezésüket az első világháború nehezítette. Kaffka Margit író 1915 júliusától 1918 decemberében bekövetkezett haláláig a 15. számban lakott."
+            "whyItMatters": "A 15–21. számú négy ház (vagy a Lisznyai utcában álló négy ház) 1914-ben épült Németh László Lipót tervei szerint, befejezésüket az első világháború nehezítette. Kaffka Margit író 1915 júliusától 1918 decemberében bekövetkezett haláláig a 15. számban lakott."
           }
         },
         "sources": [
@@ -204,6 +204,14 @@
               "whatToLookFor",
               "whyItMatters"
             ]
+          },
+          {
+            "id": "s3",
+            "title": "Titkos osztrák villa, kohót rejtő óriásműterem és modernista luxus – A Naphegyen kalandoztunk (We Love Budapest, 2022)",
+            "url": "https://welovebudapest.com/cikk/2022/07/13/latnivalok-es-kultura-titkos-osztrak-villa-kohot-rejto-oriasmuterem-es-modernista-luxus-a-naphegyen-kalandoztunk",
+            "language": "hu",
+            "accessedOn": "2026-12-16",
+            "supports": ["whyItMatters"]
           }
         ]
       },
@@ -301,12 +309,12 @@
         "story": {
           "en": {
             "title": "Dezső utca 2 and 3",
-            "whatToLookFor": "At number 2, find the plaque on the stone fence: it names Antal Hendrich as the architect, and László Müller and his family as the owners. The neo-Baroque villa is covered in ivy and has changed little since it was built. Across the road, number 3 stands behind an ornate fence with plants.",
+            "whatToLookFor": "At number 2, find the plaque on the stone fence: it names Antall Hendrich as the architect, and László Müller and his family as the owners. The neo-Baroque villa is covered in ivy and has changed little since it was built. Across the road, number 3 stands behind an ornate fence with plants.",
             "whyItMatters": "Müller was a chemical engineer and a reserve first lieutenant, who soon changed his name to Pesthy; his descendants still own part of the house. Across the road was one of the protected houses where Raoul Wallenberg continued his rescue work."
           },
           "hu": {
             "title": "Dezső utca 2. és 3.",
-            "whatToLookFor": "A 2. számú ház kőkerítésén keresd a táblát: Hendrich Antalt nevezi meg tervezőként, Müller Lászlót és családját építtetőként. A neobarokk villát borostyán futja be, építése óta alig változott. Szemben a 3. szám díszes, növényekkel benőtt kerítés mögött áll.",
+            "whatToLookFor": "A 2. számú ház kőkerítésén keresd a táblát: Hendrich Antallt nevezi meg tervezőként, Müller Lászlót és családját építtetőként. A neobarokk villát borostyán futja be, építése óta alig változott. Szemben a 3. szám díszes, növényekkel benőtt kerítés mögött áll.",
             "whyItMatters": "Müller vegyészmérnök és tartalékos főhadnagy volt, aki nem sokkal később Pesthyre magyarosította nevét; leszármazottai ma is a tulajdonosok között vannak. Szemben állt az egyik védett ház, ahol Raoul Wallenberg embermentő tevékenységét folytatta."
           }
         },

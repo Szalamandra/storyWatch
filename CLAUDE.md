@@ -20,7 +20,7 @@ React, Vite, plain JavaScript, npm, MapLibre GL JS 6, Capacitor 9 for Android. T
 | `npm run android` | Builds, installs and starts the app on the running emulator or phone. Needs `JAVA_HOME` and `ANDROID_HOME` |
 | `npm run test:android` | Device tests. **Erases the app's data**, so it refuses to run with a real phone connected. Keep it that way |
 | `npm run check-walk <file>` | Checks a walk file or a stops file with the same code as the import |
-| `npm run build-catalogue` | Builds the valid files of `content/drafts/` into `public/catalogue/`, the stops and walks that come with the app. Says which files it left out and why |
+| `npm run build-catalogue` | Builds the valid files of `content/drafts/` into `public/catalogue/`, the stops and walks that come with the app, and `places.json`, the list of the Places screen. Says which files it left out and why |
 | `npm run build-paths` | Makes `public/paths/` and `public/addresses/` again from OpenStreetMap: about 130 MB download, a few minutes. Only to refresh the data. `-- --only addresses` keeps the paths |
 
 After a map or theme change, use the `verify-app` skill. The fake map server cannot show everything the real one does. After an Android change, use `verify-android`. Before changing what is stored or backed up, use `change-backup-format`.
@@ -58,6 +58,7 @@ After a map or theme change, use the `verify-app` skill. The fake map server can
 - A later import of the walk file must keep what was changed in the app: added stops (`addedStopIds`), the order (`ownOrder`) and edited texts (`overrides`). Never write an edit into `base`.
 - The built-in sample walk cannot be changed.
 - Removing a stop from a walk keeps it in the library and on the map; deleting a walk keeps its stops unless the person ticks otherwise. Only made-up stops go when no walk has them, and they never show beside a walk.
+- The Places screen (`src/components/Places.jsx`, behind the magnifier in the header) lists every stop of the app by district and street from `public/catalogue/places.json`, and finds a typed address in `public/addresses/`. It never searches online. Its button hides during the steps that opening a stop would break.
 - Stops of the app (`public/catalogue/`) are not in the library until the person adds one: with `Add to this walk`, `Add for planning`, `Add them for planning` or a walk of the app through the import preview. Adding uses the same plans as an import.
 - `Mark as checked` (`overrides.reviewStatus`) and `Use in planned walks` (`suggested`) are set only by a tap of the person, never from a file.
 - Stories may lack a language. Read them only through `pickText()`, and set `lang` to the language it returns.
@@ -72,6 +73,7 @@ After a map or theme change, use the `verify-app` skill. The fake map server can
 - Real walks are files in `content/drafts/`. `npm run build-catalogue` builds the valid ones into the app, as drafts until checked; `public/catalogue/` is made only by that command. Only the user marks a stop as reviewed, in the app.
 - Drafts must look different from checked stops: a lighter pin with a dashed outline, and `Draft` in its label and card.
 - A source link must have been opened and must support the text it is attached to.
+- When sources disagree, the story gives both: the stronger source's value first, then the other in brackets starting with `or` / `vagy`, such as `527 m (or 529 m)`. The app shows those brackets in italics (`src/components/uncertain.js`). Never leave a fact out because sources disagree. Details in the `draft-walk` skill.
 - Every interface text exists in both languages in `src/i18n/strings.js`.
 
 **Android**

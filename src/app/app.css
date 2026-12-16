@@ -142,19 +142,32 @@ a {
 .header {
   display: flex;
   align-items: center;
-  gap: 8px;
   padding: calc(4px + env(safe-area-inset-top)) 8px 4px 12px;
   background: var(--sw-surface);
 }
 
+/* The buttons need no gap between them: each has room around its label or icon. */
 .brand {
   display: flex;
   flex: 1;
   align-items: center;
   gap: 10px;
+  margin-right: 4px;
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+}
+
+/* Phones: the name, the languages, Places and Settings fit in one line from 360 px. */
+@media (max-width: 400px) {
+  .header {
+    padding-left: 8px;
+  }
+
+  .brand {
+    gap: 6px;
+    font-size: 1.125rem;
+  }
 }
 
 .logo {
@@ -172,7 +185,7 @@ a {
 }
 
 /* No room for both on the narrowest screens. */
-@media (max-width: 345px) {
+@media (max-width: 359.98px) {
   .logo {
     display: none;
   }
@@ -1021,4 +1034,33 @@ a {
   font-size: 0.8125rem;
   font-weight: 700;
   pointer-events: none;
+}
+
+/* Places: every stop by district and street, with a search on top */
+
+.places-search small {
+  color: var(--sw-text-secondary);
+  font-size: 0.875rem;
+}
+
+.places h3 {
+  margin-top: 20px;
+  color: var(--sw-text-secondary);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.places-count {
+  margin-top: 12px;
+  color: var(--sw-text-secondary);
+  font-size: 0.875rem;
+}
+
+.places .rows {
+  margin-top: 4px;
+}
+
+.row-text {
+  flex: 1;
+  min-width: 0;
 }

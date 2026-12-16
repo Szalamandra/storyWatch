@@ -223,12 +223,18 @@ export default function MapView({
     });
   }, [highlightedStopId, sheetRef, walk]);
 
-  // An opened stop beside the walk moves to where the panel leaves it free.
+  // An opened stop beside the walk moves to where the panel leaves it free, close enough for its pin
+  // to show: it may come from the Places screen, far from the map's view.
   useEffect(() => {
     const map = mapRef.current;
     const stop = otherStops.find((other) => other.stop.id === selectedOtherId)?.stop;
     if (!map || !stop) return;
-    map.easeTo({ center: stop.location.coordinates, offset: clearAreaOffset(sheetRef.current), animate: motionAllowed() });
+    map.easeTo({
+      center: stop.location.coordinates,
+      zoom: Math.max(map.getZoom(), CLOSE_ZOOM + 1),
+      offset: clearAreaOffset(sheetRef.current),
+      animate: motionAllowed(),
+    });
     // Only when another stop is opened, not when the list around it changes.
   }, [selectedOtherId, sheetRef]);
 

@@ -39,12 +39,12 @@
         "en": {
           "title": "The Istenszeme villa, Zugliget",
           "whatToLookFor": "Look at the old villa in its large wooded garden, empty for years. In 2024 the district took it over from the state; it plans to restore it for public use and to open most of the wood of nearly four hectares that belongs to it. Until work starts it may be fenced off.",
-          "whyItMatters": "Local legend says an inn called Istenszeme (Eye of God) stood here from the 1760s. Archive research published in the district paper shows that the present house is a new summer villa, built in 1884–85 for Károly Haggenmacher, a Swiss-born mill director who made a fortune with his plansifter. Sources still disagree whether anything of the old inn survives. From 1949 until about 2000 the house was the Kossuth Lajos children's home."
+          "whyItMatters": "An inn called Istenszeme (Eye of God) is said to have stood here from the 1760s. The present house is a new summer villa, built in 1884–85 for Károly Haggenmacher, a Swiss-born mill director who made a fortune with his plansifter (or the old inn itself, later turned into his villa). From 1949 until about 2000 the house was the Kossuth Lajos children's home."
         },
         "hu": {
           "title": "Az Istenszeme-villa, Zugliget",
           "whatToLookFor": "Nézd meg a nagy, erdős kertben álló, évek óta üres villát. 2024-ben az államtól a kerülethez került, amely felújítás után közösségi célra szánja, és megnyitná a hozzá tartozó, közel négyhektáros erdő nagy részét. A munkák kezdetéig kerítés veheti körül.",
-          "whyItMatters": "A helyi legenda szerint itt már az 1760-as évektől Istenszeme nevű fogadó működött. A Hegyvidék újságban közölt levéltári kutatás szerint azonban a mai ház új nyaraló, amelyet 1884–85-ben építtetett Haggenmacher Károly, a síkszitával vagyont szerzett, svájci származású malomigazgató. A források ma is eltérnek abban, maradt-e valami a régi fogadóból. 1949-től az ezredfordulóig a Kossuth Lajos Gyermekotthon működött benne."
+          "whyItMatters": "A hagyomány szerint itt már az 1760-as évektől Istenszeme nevű fogadó működött. A mai ház új nyaraló, amelyet 1884–85-ben építtetett Haggenmacher Károly, a síkszitával vagyont szerzett, svájci származású malomigazgató (vagy maga a régi fogadó, amelyből később az ő villája lett). 1949-től az ezredfordulóig a Kossuth Lajos Gyermekotthon működött benne."
         }
       },
       "sources": [
@@ -63,18 +63,19 @@
         "en": {
           "title": "The Erzsébet lookout tower, János-hegy",
           "whatToLookFor": "Look at the round neo-Romanesque tower of limestone and its open terraces. It has been closed since February 2026: plaster fell off, and in July experts found a serious structural fault. Their report suggests taking down the top two levels and rebuilding them watertight.",
-          "whyItMatters": "In 1902 the Budapest hoteliers' and innkeepers' association decided, on Frigyes Glück's proposal, to build a tower in memory of Queen Elisabeth, who had visited the earlier wooden lookout. Pál Klunzinger drew the plans, and Frigyes Schulek, architect of the Fisherman's Bastion, reworked them. It opened on 8 September 1910 on the highest point of Budapest. A planned roof was never built, and leaks were noticed as early as 1923."
+          "whyItMatters": "In 1902 the Budapest hoteliers' and innkeepers' association decided, on Frigyes Glück's proposal, to build a tower in memory of Queen Elisabeth, who had visited the earlier wooden lookout. Pál Klunzinger drew the plans, and Frigyes Schulek, architect of the Fisherman's Bastion, reworked them. It opened on 8 September 1910 on the highest point of Budapest, the 529 m (or 527 m) summit of János-hegy. A planned roof was never built, and leaks were noticed as early as 1923."
         },
         "hu": {
           "title": "Az Erzsébet-kilátó, János-hegy",
           "whatToLookFor": "Nézd meg a kör alaprajzú, neoromán mészkőtornyot és nyitott teraszait. 2026 februárja óta zárva van: levált a vakolat, júliusban pedig a szakértők súlyos statikai hibát találtak. Szakvéleményük a felső két szint elbontását és vízzáró visszaépítését javasolja.",
-          "whyItMatters": "A Budapesti Szállodások és Vendéglősök Ipartársulata 1902-ben, Glück Frigyes indítványára határozta el, hogy kilátót építtet Erzsébet királyné emlékére, aki a korábbi fakilátót is felkereste. A terveket Klunzinger Pál készítette, és a Halászbástya tervezője, Schulek Frigyes dolgozta át. 1910. szeptember 8-án adták át Budapest legmagasabb pontján. A tervezett tető sosem készült el, a beázást már 1923-ban észlelték."
+          "whyItMatters": "A Budapesti Szállodások és Vendéglősök Ipartársulata 1902-ben, Glück Frigyes indítványára határozta el, hogy kilátót építtet Erzsébet királyné emlékére, aki a korábbi fakilátót is felkereste. A terveket Klunzinger Pál készítette, és a Halászbástya tervezője, Schulek Frigyes dolgozta át. 1910. szeptember 8-án adták át Budapest legmagasabb pontján, az 529 (vagy 527) méter magas János-hegy tetején. A tervezett tető sosem készült el, a beázást már 1923-ban észlelték."
         }
       },
       "sources": [
         { "id": "s1", "title": "Szerkezeti problémák miatt tart zárva az Erzsébet-kilátó (PestBuda, 2026)", "url": "https://pestbuda.hu/cikk/20260325_szerkezeti_problemak_miatt_tart_zarva_az_erzsebet_kilato", "language": "hu", "accessedOn": "2026-12-16", "supports": ["whatToLookFor", "whyItMatters"] },
         { "id": "s2", "title": "Súlyos statikai hibát találtak az Erzsébet-kilátón (Telex, 2026)", "url": "https://telex.hu/belfold/2026/07/16/hegyvidek-12-kerulet-onkormanyzat-statikai-hiba-erzsebet-kilato-vizsgalat", "language": "hu", "accessedOn": "2026-12-16", "supports": ["whatToLookFor", "whyItMatters"] },
-        { "id": "s3", "title": "Erzsébet-kilátó (Wikipédia)", "url": "https://hu.wikipedia.org/wiki/Erzs%C3%A9bet-kil%C3%A1t%C3%B3", "language": "hu", "accessedOn": "2026-12-16", "supports": ["whatToLookFor", "whyItMatters"] }
+        { "id": "s3", "title": "Erzsébet-kilátó (Wikipédia)", "url": "https://hu.wikipedia.org/wiki/Erzs%C3%A9bet-kil%C3%A1t%C3%B3", "language": "hu", "accessedOn": "2026-12-16", "supports": ["whatToLookFor", "whyItMatters"] },
+        { "id": "s4", "title": "Százéves a János-hegyi Erzsébet-kilátó (Hegyvidék újság, 2010)", "url": "https://hegyvidekujsag.hu/archivum-2010-szeptember/szazeves-janos-hegyi", "language": "hu", "accessedOn": "2026-12-16", "supports": ["whyItMatters"] }
       ]
     },
     {
@@ -110,12 +111,12 @@
         "en": {
           "title": "Gaudiopolis, the children's republic, Budakeszi út 48",
           "whatToLookFor": "Look for the memorial plaque on the main building, which the children called the Farkastanya (Wolf Farm). A children's home named after Gábor Sztehlo still works here.",
-          "whyItMatters": "During the war the Lutheran pastor Gábor Sztehlo hid hundreds of children, many of them Jewish, in children's homes and cellars. In 1945 he made a home here, in empty villas, for 700–800 orphans, and in September the children founded Gaudiopolis, the City of Joy, with their own constitution, elected leaders and money, the Gapo dollar. The state took over the home in 1950, and the republic ended. Yad Vashem later named Sztehlo Righteous Among the Nations."
+          "whyItMatters": "During the war the Lutheran pastor Gábor Sztehlo hid hundreds of children, many of them Jewish, in children's homes and cellars. In 1945 he made a home here, in empty villas, for 700–800 orphans, and in September the children founded Gaudiopolis, the City of Joy, with their own constitution, elected leaders and money, the Gapo dollar. The state took over the home in 1950, and the republic ended. Sztehlo followed his family to Switzerland in 1960 (or 1961), and Yad Vashem named him Righteous Among the Nations in 1973 (or 1972); he died in 1974."
         },
         "hu": {
           "title": "Gaudiopolis, a gyerekköztársaság, Budakeszi út 48.",
           "whatToLookFor": "Keresd az emléktáblát a központi épület, a gyerekek által Farkastanyának hívott ház falán. Ma is Sztehlo Gábor nevét viselő gyermekotthon működik itt.",
-          "whyItMatters": "A háború alatt Sztehlo Gábor evangélikus lelkész gyermekotthonokban és pincékben bújtatott több száz gyereket, köztük sok zsidó gyereket. 1945-ben az itteni üres villákban otthont teremtett 700–800 árvának, akik szeptemberben megalapították Gaudiopolist, az Örömvárost, saját alkotmánnyal, választott vezetőkkel és pénzzel, a Gapo-dollárral. 1950-ben az otthont államosították, a köztársaság megszűnt. A Jad Vasem később a Világ Igazai közé választotta Sztehlót."
+          "whyItMatters": "A háború alatt Sztehlo Gábor evangélikus lelkész gyermekotthonokban és pincékben bújtatott több száz gyereket, köztük sok zsidó gyereket. 1945-ben az itteni üres villákban otthont teremtett 700–800 árvának, akik szeptemberben megalapították Gaudiopolist, az Örömvárost, saját alkotmánnyal, választott vezetőkkel és pénzzel, a Gapo-dollárral. 1950-ben az otthont államosították, a köztársaság megszűnt. Sztehlo 1960-ban (vagy 1961-ben) követte családját Svájcba; a Jad Vasem 1973-ban (vagy 1972-ben) a Világ Igazai közé választotta, 1974-ben halt meg."
         }
       },
       "sources": [
@@ -158,18 +159,19 @@
         "en": {
           "title": "Makovecz's funeral chapel, Farkasrét cemetery",
           "whatToLookFor": "Near the main gate on Németvölgyi út, find the funeral chapel. If no ceremony is under way, look inside: ribs arch over the room. Imre Makovecz wanted it to feel like the inside of a chest, with the dead lying where the heart is.",
-          "whyItMatters": "The cemetery opened in 1894. Its entrance buildings, with a church and a bell tower, were built in 1938 to plans by Ferenc Módos and Virgil Krassói; the church was destroyed by a bomb in the siege. Makovecz remodelled the funeral chapel in 1975–77 (Budapest100 gives 1977), and it became one of his best-known works."
+          "whyItMatters": "The cemetery opened in 1894. Its entrance buildings, with a church and a bell tower, were built in 1938 to plans by Ferenc Módos and Virgil Krassói; the church was destroyed by a bomb in the siege. Makovecz remodelled the funeral chapel in 1977 (or 1975–77), and it became one of his best-known works."
         },
         "hu": {
           "title": "Makovecz ravatalozója a Farkasréti temetőben",
           "whatToLookFor": "A Németvölgyi úti főbejárat közelében keresd a ravatalozót. Ha éppen nincs szertartás, nézz be: bordák ívelnek a terem fölött. Makovecz Imre azt akarta, hogy olyan legyen, mint egy mellkas belseje, ahol a halott a szív helyén fekszik.",
-          "whyItMatters": "A temető 1894-ben nyílt meg. Bejárati épületegyüttese templommal és harangtoronnyal 1938-ban épült Módos Ferenc és Krassói Virgil tervei szerint; a templomot az ostromban bombatalálat pusztította el. A ravatalozót Makovecz 1975–77-ben alakította át (a Budapest100 szerint 1977-ben), ez lett egyik legismertebb műve."
+          "whyItMatters": "A temető 1894-ben nyílt meg. Bejárati épületegyüttese templommal és harangtoronnyal 1938-ban épült Módos Ferenc és Krassói Virgil tervei szerint; a templomot az ostromban bombatalálat pusztította el. A ravatalozót Makovecz 1977-ben (vagy 1975–77-ben) alakította át, ez lett egyik legismertebb műve."
         }
       },
       "sources": [
         { "id": "s1", "title": "Németvölgyi út 99. (Budapest100)", "url": "https://budapest100.hu/en/house/nemetvolgyi-ut-99", "language": "en", "accessedOn": "2026-12-16", "supports": ["whatToLookFor", "whyItMatters"] },
         { "id": "s2", "title": "A Farkasréti temető ravatalozója és új árkádsora (Wikipédia)", "url": "https://hu.wikipedia.org/wiki/A_Farkasr%C3%A9ti_temet%C5%91_ravataloz%C3%B3ja_%C3%A9s_%C3%BAj_%C3%A1rk%C3%A1dsora", "language": "hu", "accessedOn": "2026-12-16", "supports": ["whyItMatters"] },
-        { "id": "s3", "title": "Megcsodáltuk a farkasréti Mindenszentek-plébániatemplomot (We Love Budapest, 2025)", "url": "https://welovebudapest.com/cikk/2025/04/23/farkasreti-mindenszentek-plebania-szabo-istvan-keso-modern-epiteszet/", "language": "hu", "accessedOn": "2026-12-16", "supports": ["whyItMatters"] }
+        { "id": "s3", "title": "Megcsodáltuk a farkasréti Mindenszentek-plébániatemplomot (We Love Budapest, 2025)", "url": "https://welovebudapest.com/cikk/2025/04/23/farkasreti-mindenszentek-plebania-szabo-istvan-keso-modern-epiteszet/", "language": "hu", "accessedOn": "2026-12-16", "supports": ["whyItMatters"] },
+        { "id": "s2", "title": "Hegyvidék temetői (II.) (Hegyvidék újság, 2007)", "url": "https://hegyvidekujsag.hu/archivum-2007-xxxvii/hegyvidek-temetoi-ii", "language": "hu", "accessedOn": "2026-12-16", "supports": ["whyItMatters"] }
       ]
     },
     {

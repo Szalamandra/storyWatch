@@ -46,6 +46,16 @@ export function CloseIcon() {
   );
 }
 
+/** A magnifier, for the Places screen and its search. */
+export function SearchIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="10.5" cy="10.5" r="6" />
+      <path d="M15 15l5 5" />
+    </svg>
+  );
+}
+
 export function SettingsIcon() {
   return (
     <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">

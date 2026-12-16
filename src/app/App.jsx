@@ -7,6 +7,7 @@ import Header from '../components/Header.jsx';
 import Library from '../components/Library.jsx';
 import LocationButton from '../components/LocationButton.jsx';
 import { ChoosePlace, emptyStop, NewStop } from '../components/NewStop.jsx';
+import Places from '../components/Places.jsx';
 import { PlanWalk } from '../components/PlanWalk.jsx';
 import { PlannedWalk } from '../components/PlannedWalk.jsx';
 import Settings from '../components/Settings.jsx';
@@ -53,6 +54,8 @@ const NO_STOPS = [];
 
 /** While these panels are open, the map also shows the stops beside the walk. */
 const SHOWS_OTHERS = ['summary', 'stop', 'stops', 'overview', 'other'];
+// Steps that opening a stop from the Places screen would break, so its button hides meanwhile.
+const KEEPS_PLACES_CLOSED = ['place', 'newStop', 'editStop', 'plan', 'planPlace', 'planned'];
 
 export default function App({ openedLibrary }) {
   const { preference, choosePreference, theme } = useAppearance();
@@ -61,7 +64,7 @@ export default function App({ openedLibrary }) {
   const library = useLibrary(openedLibrary);
   const location = useLocation();
   const [state, dispatch] = useReducer(walkReducer, initialWalkState);
-  const [dialog, setDialog] = useState(openedLibrary.lost ? 'lost' : null); // 'settings', 'library', 'stops', 'lost' or null
+  const [dialog, setDialog] = useState(openedLibrary.lost ? 'lost' : null); // 'settings', 'library', 'stops', 'places', 'lost' or null
   const [stopsFile, setStopsFile] = useState(null); // what readStopsFile() returned
   const [savedDraft, setStopDraft] = useState(null); // a new stop that is not saved yet
   const [savedEdit, setEditDraft] = useState(null); // changed texts of a stop that are not saved yet
@@ -188,6 +191,25 @@ export default function App({ openedLibrary }) {
     [walk],
   );
   const openOther = useCallback((id) => dispatch({ type: 'openOther', stopId: id }), []);
+
+  // A stop chosen on the Places screen. One of the app may be in a file not read yet: it opens once
+  // the file is there, because a panel for a stop that is not beside the walk closes at once.
+  const [wantedOther, setWantedOther] = useState(null);
+  const openFromPlaces = (entry) => {
+    setDialog(null);
+    if (walk.stops.some(({ id }) => id === entry.id)) {
+      setWantedOther(null);
+      openStop(entry.id);
+      return;
+    }
+    setWantedOther(entry.id);
+    if (entry.file) catalogue.load(entry.file);
+  };
+  useEffect(() => {
+    if (!wantedOther || !beside.some(({ stop }) => stop.id === wantedOther)) return;
+    setWantedOther(null);
+    openOther(wantedOther);
+  }, [wantedOther, beside, openOther]);
   const finishLoading = useCallback(() => setLoading(false), []);
   const openOverview = () => dispatch({ type: 'openOverview' });
   const openStops = () => dispatch({ type: 'openStops' });
@@ -360,6 +382,7 @@ export default function App({ openedLibrary }) {
         text={text}
         language={language}
         onLanguage={chooseLanguage}
+        onPlaces={KEEPS_PLACES_CLOSED.includes(panel) ? null : () => setDialog('places')}
         onSettings={() => setDialog('settings')}
       />
       <main className="stage">
@@ -623,6 +646,15 @@ export default function App({ openedLibrary }) {
           storyLanguage={storyLanguage}
           onAdd={addStops}
           onChooseAnother={() => document.getElementById('stops-file').click()}
+          onClose={() => setDialog(null)}
+        />
+      )}
+      {dialog === 'places' && (
+        <Places
+          library={library.data}
+          text={text}
+          storyLanguage={storyLanguage}
+          onOpen={openFromPlaces}
           onClose={() => setDialog(null)}
         />
       )}

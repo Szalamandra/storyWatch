@@ -2,23 +2,33 @@
 import { describeProblem } from '../src/formats/describeProblem.js';
 import { strings } from '../src/i18n/strings.js';
 import { sameContent } from '../src/library/importPlan.js';
+import { addressesIn, buildPlaces, readAllHouses } from './places.js';
 import { readContent } from './readContent.js';
 
 export const CATALOGUE_FORMAT = 'storywatch.catalogue';
 export const CATALOGUE_VERSION = 1;
 
+// Names the folder already uses for its own files.
+const RESERVED = ['index', 'places'];
+
 /**
  * `entries`: [{ name, text }] in the order they should be read, `name` without `.json`.
- * Returns { index, files: { name: file }, skipped: [{ name, reasons }] }. A file that is not valid,
- * made up, or has a stop that another file has with other content, is left out and said why.
+ * Returns { index, files: { name: file }, places, skipped: [{ name, reasons }] }. A file that is not
+ * valid, made up, or has a stop that another file has with other content, is left out and said why.
+ * `places` is the list for the Places screen (scripts/places.js).
  */
 export async function buildCatalogue(entries, readAddresses) {
   const files = {};
   const listed = [];
   const skipped = [];
   const seen = new Map(); // stop ID → { name, stop }
+  const forPlaces = [];
 
   for (const { name, text } of entries) {
+    if (RESERVED.includes(name)) {
+      skipped.push({ name, reasons: [`${name}.json is a name the catalogue uses itself`] });
+      continue;
+    }
     let result;
     try {
       result = await readContent(text, readAddresses);
@@ -46,6 +56,7 @@ export async function buildCatalogue(entries, readAddresses) {
     }
     for (const stop of stops) if (!seen.has(stop.id)) seen.set(stop.id, { name, stop });
     files[name] = file;
+    forPlaces.push({ name, stops, addresses: addressesIn(text) });
     listed.push({
       name,
       kind: file.walk ? 'walk' : 'stops',
@@ -55,7 +66,9 @@ export async function buildCatalogue(entries, readAddresses) {
       reviewed: stops.filter(({ reviewStatus }) => reviewStatus === 'reviewed').length,
     });
   }
-  return { index: { format: CATALOGUE_FORMAT, version: CATALOGUE_VERSION, files: listed }, files, skipped };
+  const houses = forPlaces.length ? await readAllHouses(readAddresses) : [];
+  const places = buildPlaces(forPlaces, houses);
+  return { index: { format: CATALOGUE_FORMAT, version: CATALOGUE_VERSION, files: listed }, files, places, skipped };
 }
 
 /** [west, south, east, north] */

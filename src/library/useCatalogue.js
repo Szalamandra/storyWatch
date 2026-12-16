@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { loadCatalogueFile, loadCatalogueIndex, overlaps } from './catalogue.js';
 
 /**
@@ -8,6 +8,7 @@ import { loadCatalogueFile, loadCatalogueIndex, overlaps } from './catalogue.js'
 export function useCatalogue(view) {
   const [index, setIndex] = useState([]);
   const [files, setFiles] = useState({}); // name → checked file
+  const asked = useRef(new Set()); // each file is read once
 
   useEffect(() => {
     let current = true;
@@ -23,15 +24,20 @@ export function useCatalogue(view) {
     return file;
   }, []);
 
+  /** Reads a file now, wherever the map is: the Places screen opens stops out of view. */
+  const load = useCallback(
+    (name) => {
+      if (asked.current.has(name)) return;
+      asked.current.add(name);
+      read(name).catch((error) => console.warn(`The stops of ${name} cannot be read.`, error));
+    },
+    [read],
+  );
+
   useEffect(() => {
     if (!view) return;
-    for (const { name, bounds } of index) {
-      if (!(name in files) && overlaps(bounds, view)) {
-        setFiles((loaded) => (name in loaded ? loaded : { ...loaded, [name]: null })); // asked once
-        read(name).catch((error) => console.warn(`The stops of ${name} cannot be read.`, error));
-      }
-    }
-  }, [index, files, view, read]);
+    for (const { name, bounds } of index) if (overlaps(bounds, view)) load(name);
+  }, [index, view, load]);
 
   const stops = useMemo(() => {
     const seen = new Set();
@@ -43,6 +49,7 @@ export function useCatalogue(view) {
 
   return {
     stops,
+    load,
     walks: index.filter(({ kind }) => kind === 'walk'),
     /** The whole file of a walk, as the import preview wants it: { file, problems, warnings }. */
     readWalk: (name) => loadCatalogueFile(name),
