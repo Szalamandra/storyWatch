@@ -1,0 +1,336 @@
+{
+  "format": "storywatch.stops",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "stops": [
+    {
+      "id": "i-matyas-church",
+      "category": "church",
+      "location": { "type": "Point", "coordinates": [19.03416667, 47.50194444] },
+      "visitMinutes": 10,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Mátyás church (Church of Our Lady), Szentháromság tér",
+          "whatToLookFor": "The tall Mátyás tower on the south side copies King Matthias's tower, topped by a stone-lace spire of Frigyes Schulek's own design; the squat Béla tower on the north has a roof of coloured glazed tiles. In the porch of the south door is the Mary portal, from the early 15th century, one of the few medieval carvings left. Matthias's coat of arms of 1470, found on the tower, gave the church its popular name.",
+          "whyItMatters": "Founded with the town in the 1250s, the Church of Our Lady was the parish of Buda's German burghers, and King Matthias held both his weddings here. In 1541 Sultan Suleiman said his Friday prayer in it, and it served as a mosque until Buda was retaken in 1686. Franz Joseph and Elisabeth were crowned here in 1867. Schulek's rebuilding of 1874–96 removed so much later work that the church is largely a 19th-century recreation of the 13th-century one."
+        },
+        "hu": {
+          "title": "A Mátyás-templom (Nagyboldogasszony-templom), Szentháromság tér",
+          "whatToLookFor": "A déli oldal magas Mátyás-tornya Mátyás király tornyának helyreállított mása, kőcsipkés sisakja Schulek Frigyes saját leleménye; az északi, zömök Béla-torony sisakját színes mázas cserepek fedik. A déli kapu előcsarnokában a 15. század eleji Mária-kapu a kevés megmaradt középkori faragás egyike. A tornyon megtalált, 1470-es Mátyás-címerről kapta a templom népszerű nevét.",
+          "whyItMatters": "A várossal együtt, az 1250-es években alapított Boldogasszony-templom a budai német polgárok plébániája volt; Mátyás király mindkét esküvőjét itt tartotta. 1541-ben Szulejmán szultán itt mondta el pénteki imáját, és Buda 1686-os visszafoglalásáig dzsámiként működött. 1867-ben itt koronázták meg Ferenc Józsefet és Erzsébetet. Schulek 1874–96-os átépítése annyi későbbi részt bontott el, hogy a templom ma nagyrészt a 13. századi épület 19. századi újraalkotása."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Szentháromság tér – Nagyboldogasszony-templom (Mátyás-templom) (Budavár, BTK)",
+          "url": "http://budavar.btk.mta.hu/hu/utcak-terek-epuletek/szentharomsag-ter/89-szentharomsag-ter-nagyboldogasszony-templom-matyas-templom.html",
+          "language": "hu",
+          "accessedOn": "2026-12-16",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "Mátyás-templom (Wikipedia)",
+          "url": "https://hu.wikipedia.org/wiki/M%C3%A1ty%C3%A1s-templom",
+          "language": "hu",
+          "accessedOn": "2026-12-16",
+          "supports": ["whyItMatters"]
+        }
+      ]
+    },
+    {
+      "id": "i-trinity-column",
+      "category": "monument",
+      "location": { "type": "Point", "coordinates": [19.0335125, 47.5016858] },
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Holy Trinity column, Szentháromság tér",
+          "whatToLookFor": "At the top of the six-sided column sit God the Father with a sceptre and the Son with the cross, under the dove of the Holy Spirit. Lower down stand plague saints, among them Roch showing his wound and Sebastian pierced by arrows. One of the reliefs shows the plague raging in the Castle; the coats of arms are those of the emperor, of Buda and of Hungary.",
+          "whyItMatters": "Plague struck Buda again and again after it was retaken from the Turks. In 1694 the council decided to raise a Trinity monument against the epidemics and in thanks for their end. The first one, finished in 1706, was moved to Újlak after a new outbreak in 1709, and the town ordered a bigger one: Fülöp Ungleich's column, unveiled on 11 June 1713."
+        },
+        "hu": {
+          "title": "A Szentháromság-oszlop, Szentháromság tér",
+          "whatToLookFor": "A hatszögletű oszlop csúcsán a kormánypálcás Atya és a keresztet tartó Fiú ül, fölöttük galamb képében a Szentlélek. Lejjebb pestisszentek állnak, köztük a sebét mutató Szent Rókus és a nyilakkal átlőtt Szent Sebestyén. Az egyik dombormű a várban dühöngő járványt ábrázolja; a címerek a császáré, Budáé és Magyarországé.",
+          "whyItMatters": "A töröktől visszafoglalt Budát újra és újra pestis sújtotta. 1694-ben a tanács elhatározta, hogy Szentháromság-emléket állít a járványok ellen és megszűnésük hálájául. Az 1706-ra elkészült első szobrot egy újabb járvány után, 1709-ben Újlakra vitték, és a város nagyobbat rendelt: Ungleich Fülöp emlékoszlopát 1713. június 11-én avatták fel."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Szentháromság-emlék(-oszlop) (Budavár, BTK)",
+          "url": "http://budavar.btk.mta.hu/hu/utcak-terek-epuletek/szentharomsag-emlek-oszlop.html",
+          "language": "hu",
+          "accessedOn": "2026-12-16",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "Szentháromság-szobor (Budai Várnegyed) (Wikipedia)",
+          "url": "https://hu.wikipedia.org/wiki/Szenth%C3%A1roms%C3%A1g-szobor_(Budai_V%C3%A1rnegyed)",
+          "language": "hu",
+          "accessedOn": "2026-12-16",
+          "supports": ["whyItMatters"]
+        }
+      ]
+    },
+    {
+      "id": "i-old-town-hall",
+      "category": "public",
+      "location": { "type": "Point", "coordinates": [19.033611, 47.501389] },
+      "address": "Budapest, Szentháromság utca 2, 1014",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The old Buda town hall, Szentháromság utca 2",
+          "whatToLookFor": "The one-storey baroque building fills the whole south side of little Szentháromság utca, with side fronts on Tárnok utca and Úri utca. Look for the ornate corner balcony, its carving modelled by Francesco Giuseppe Barbieri, and the small bell tower above the former chapel.",
+          "whyItMatters": "Where Buda's medieval town hall stood is not known. After 1686 the new council got two ruined medieval houses here, repaired them in 1689–90 and rebuilt its own house in baroque style in 1702–10. It was Buda's town hall until Pest, Buda and Óbuda were united in 1873, then the office of district I until 1944. Later a museum, a linguistics institute and, from 1991, the Collegium Budapest for visiting researchers used it."
+        },
+        "hu": {
+          "title": "A régi budai városháza, Szentháromság utca 2.",
+          "whatToLookFor": "Az egyemeletes barokk épület a kis Szentháromság utca egész déli oldalát elfoglalja, oldalhomlokzatai a Tárnok és az Úri utcára néznek. Figyeld a díszes sarokerkélyt, amelynek szobrászati munkáit Francesco Giuseppe Barbieri mintázta, és a volt kápolna fölötti kis harangtornyot.",
+          "whyItMatters": "Buda középkori tanácsházának pontos helyét nem ismerjük. 1686 után az új tanács két romos középkori házat kapott itt, 1689–90-ben kijavíttatta őket, saját épületét pedig 1702–10-ben barokk stílusban átépíttette. Pest, Buda és Óbuda 1873-as egyesítéséig Buda városháza volt, utána 1944-ig az I. kerületi elöljáróság működött benne. Később múzeum, az MTA Nyelvtudományi Intézete, 1991-től pedig a külföldi kutatókat fogadó Collegium Budapest használta."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Szentháromság utca 2. – Városháza, Collegium Budapest (Budavár, BTK)",
+          "url": "http://budavar.btk.mta.hu/hu/utcak-terek-epuletek/szentharomsag-utca/91-szentharomsag-utca-2-varoshaza-collegium-budapest.html",
+          "language": "hu",
+          "accessedOn": "2026-12-16",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "Régi budai városháza (Wikipedia)",
+          "url": "https://hu.wikipedia.org/wiki/R%C3%A9gi_budai_v%C3%A1rosh%C3%A1za",
+          "language": "hu",
+          "accessedOn": "2026-12-16",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        }
+      ]
+    },
+    {
+      "id": "i-castle-lutheran-church",
+      "category": "church",
+      "location": { "type": "Point", "coordinates": [19.030742, 47.504649] },
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Lutheran church on Bécsi kapu tér",
+          "whatToLookFor": "A slender tower with a copper-covered helmet in three tiers rises in the middle of the baroque-style front. On the side of the church a bronze plaque remembers the Lutheran pastor Gábor Sztehlo, who saved some two thousand persecuted children during the Second World War; a mosaic above the glass entrance door also honours him.",
+          "whyItMatters": "The Buda Lutheran congregation was founded in 1844 thanks to Maria Dorothea, the Lutheran wife of Palatine Joseph. Its first church on Dísz tér made way for the army headquarters, and Mór Kallina's new church here was consecrated in 1895. On 31 December 1944 the siege destroyed the school and the parsonage and wrecked the church. It was rebuilt with nearly the same outside and consecrated again in 1948."
+        },
+        "hu": {
+          "title": "Az evangélikus templom a Bécsi kapu téren",
+          "whatToLookFor": "A barokkos homlokzat tengelyében karcsú torony emelkedik, háromtagú, vörösréz fedésű sisakkal. A templom oldalán bronztábla őrzi Sztehlo Gábor evangélikus lelkész emlékét, aki a második világháborúban mintegy kétezer üldözött gyermeket mentett meg; a bejárati üvegajtó fölötti mozaik is rá emlékezik.",
+          "whyItMatters": "A budai evangélikus gyülekezet 1844-ben Mária Dorottyának, József nádor evangélikus feleségének köszönhetően jött létre. Első, Dísz téri templomuk helyére a Honvéd Főparancsnokság épült, az itteni új templomot Kallina Mór tervezte, és 1895-ben avatták fel. 1944. december 31-én az ostromban az iskola és a parókia elpusztult, a templom súlyosan megsérült. Kívülről csaknem pontosan visszaállították, és 1948-ban újra felszentelték."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Bécsi kapu tér – evangélikus templom (Budavár, BTK)",
+          "url": "http://budavar.btk.mta.hu/hu/utcak-terek-epuletek/becsi-kapu/172-becsi-kapu-ter-evangelikus-templom.html",
+          "language": "hu",
+          "accessedOn": "2026-12-16",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "Budavári evangélikus templom (Wikipedia)",
+          "url": "https://hu.wikipedia.org/wiki/Budav%C3%A1ri_evang%C3%A9likus_templom",
+          "language": "hu",
+          "accessedOn": "2026-12-16",
+          "supports": ["whyItMatters"]
+        }
+      ]
+    },
+    {
+      "id": "i-fishermens-bastion",
+      "category": "monument",
+      "location": { "type": "Point", "coordinates": [19.03444444, 47.50277778] },
+      "visitMinutes": 10,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Fishermen's Bastion",
+          "whatToLookFor": "Frigyes Schulek wrapped a plain brick stretch of the town wall in arcades like a Romanesque cloister, with cone-roofed turrets, look-outs and open stairs, curving round the Mátyás church. Statues of warriors of the Árpád age stand in niches beside the wide stair that comes up from the Danube side, and the chieftains Előd and Álmos guard the northern towers.",
+          "whyItMatters": "This was a defensive stretch of the town wall, modernised by the Austrian army in the early 18th century. It is named after the fishermen, either because their guild defended it or after the Fishermen's Town (Halászváros) below; sources differ. Schulek designed the new bastion as a setting for the church he had restored. Building began in 1895 or 1899, depending on the source, and it was inaugurated on 9 October 1905."
+        },
+        "hu": {
+          "title": "A Halászbástya",
+          "whatToLookFor": "Schulek Frigyes a városfal egyszerű, téglából épült szakaszát román kori kerengőt idéző árkádsorokkal, kúpos fedelű bástyákkal, kilátókkal és nyílt lépcsőkkel vette körül, amelyek karéjban ölelik a Mátyás-templomot. A Duna felől felvezető széles lépcső melletti fülkékben Árpád-kori harcosok szobrai állnak, az északi tornyok előtt Előd és Álmos vezér őrködik.",
+          "whyItMatters": "A városfal egyik védelmi szakasza volt, amelyet a 18. század első felében az osztrák katonai igazgatás korszerűsített. Nevét a halászokról kapta: vagy azért, mert céhük védte, vagy az alatta fekvő Halászvárosról; a források eltérnek. Schulek a helyreállított templom méltó környezetének tervezte. Építése 1895-ben vagy 1899-ben kezdődött a forrástól függően, és 1905. október 9-én avatták fel."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Védőbástyából világörökségi helyszín (Magyar Nemzeti Digitális Archívum)",
+          "url": "http://mandarchiv.hu/cikk/4729/Vedobastyabol_vilagoroksegi_helyszin",
+          "language": "hu",
+          "accessedOn": "2026-12-16",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "Halászbástya (Wikipedia)",
+          "url": "https://hu.wikipedia.org/wiki/Hal%C3%A1szb%C3%A1stya",
+          "language": "hu",
+          "accessedOn": "2026-12-16",
+          "supports": ["whyItMatters"]
+        }
+      ]
+    },
+    {
+      "id": "i-castle-funicular",
+      "category": "public",
+      "location": { "type": "Point", "coordinates": [19.03916667, 47.49777778] },
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Castle Hill funicular (Sikló), Clark Ádám tér",
+          "whatToLookFor": "Two small wood-clad cars, Gellért and Margit, pass each other on a 95-metre track climbing at about 30 degrees between Clark Ádám tér and Szent György tér. They were made in 1986 after the original cars, for 24 passengers each. An electric drive under the upper station has replaced the steam engine that once stood at the bottom.",
+          "whyItMatters": "Opened on 2 March 1870, it was the second funicular in the world. The idea came from Ödön Széchenyi, son of the man behind the Chain Bridge, and in the 19th century it mostly carried civil servants to their offices in the Castle. A bomb hit the engine house during the siege, and it took more than forty years until it ran again, on 4 June 1986."
+        },
+        "hu": {
+          "title": "A Budavári Sikló, Clark Ádám tér",
+          "whatToLookFor": "Két kis, faburkolatú kocsi, a Gellért és a Margit, kerüli ki egymást a Clark Ádám tér és a Szent György tér közötti, mintegy 30 fokos, 95 méteres pályán. 1986-ban készültek az eredetiek mintájára, egyenként 24 utasnak. A régen az alsó állomáson álló gőzgép helyett ma a felső állomás alatti villanymotor hajtja.",
+          "whyItMatters": "1870. március 2-án indult el, a világ második hegyi kötélvasútjaként. Az ötlet Széchenyi Ödöntől, a Lánchíd alkotójának fiától származott, és a 19. században főleg a várbeli hivatalok tisztviselői jártak vele munkába. Az ostromban bombatalálat érte a gépházat, és több mint négy évtizedig kellett várni, hogy 1986. június 4-én újra elinduljon."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Budavári Sikló (Budavár, BTK)",
+          "url": "https://budavar.btk.mta.hu/hu/utcak-terek-epuletek/budavari-siklo.html",
+          "language": "hu",
+          "accessedOn": "2026-12-16",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "Húsz éve nyitották meg újra a Budavári Siklót (BKV)",
+          "url": "https://www.bkv.hu/hu/kozlemenyek/husz_eve_nyitottak_meg_ujra_a_budavari_siklot",
+          "language": "hu",
+          "accessedOn": "2026-12-16",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s3",
+          "title": "Százötven éve visz már sikló a Várhegyre (24.hu, 2020)",
+          "url": "https://24.hu/kultura/2020/03/02/budavari-siklo-150-eve-indult",
+          "language": "hu",
+          "accessedOn": "2026-12-16",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s4",
+          "title": "Budavári Sikló (Wikipedia)",
+          "url": "https://hu.wikipedia.org/wiki/Budav%C3%A1ri_Sikl%C3%B3",
+          "language": "hu",
+          "accessedOn": "2026-12-16",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        }
+      ]
+    },
+    {
+      "id": "i-varkert-bazar",
+      "category": "public",
+      "location": { "type": "Point", "coordinates": [19.04333333, 47.49333333] },
+      "visitMinutes": 10,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Várkert Bazár, Ybl Miklós tér",
+          "whatToLookFor": "Miklós Ybl's group runs for more than 350 metres below the palace. In the middle, double stairs climb in serpentines between two tall pavilions, with a gloriette on the axis; on each side an arcade of ten bays runs out, closed by blocks of flats.",
+          "whyItMatters": "This bank below the royal palace long belonged to the defences, and in the baroque period cannon were cast here. After 1867, when the royal couple came to Buda more often, the palace gardens gained importance, and Elisabeth liked to spend time among their trees. Ybl built the bazaar in 1875–83 to give the slope below the garden its final form. After decades of decay it was fully restored in 2014."
+        },
+        "hu": {
+          "title": "A Várkert Bazár, Ybl Miklós tér",
+          "whatToLookFor": "Ybl Miklós együttese több mint 350 méter hosszan fut a palota alatt. Közepén szimmetrikusan kettőzött, szerpentinszerű díszlépcső kapaszkodik fel két magas pavilon között, a tengelyben egy gloriett-épülettel; két oldalt egy-egy tíztengelyes árkádsor fut, végükön lakóházakkal.",
+          "whyItMatters": "A királyi palota alatti partszakasz sokáig a védelmi zónához tartozott, a barokk korban ágyúöntő műhelyek működtek itt. 1867 után, amikor az uralkodópár gyakrabban látogatott Budára, a palotakertek felértékelődtek; Erzsébet királyné különösen szeretett a kert fái között időzni. Ybl 1875–83-ban építette fel a bazárt, végleges formát adva a kert alatti lejtőnek. Évtizedes pusztulás után 2014-ben teljesen felújították."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Várbazár / Várkert (Budavár, BTK)",
+          "url": "http://budavar.btk.mta.hu/hu/utcak-terek-epuletek/varbazar-varkert.html",
+          "language": "hu",
+          "accessedOn": "2026-12-16",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "Várkert Bazár (Wikipedia)",
+          "url": "https://hu.wikipedia.org/wiki/V%C3%A1rkert_Baz%C3%A1r",
+          "language": "hu",
+          "accessedOn": "2026-12-16",
+          "supports": ["whyItMatters"]
+        }
+      ]
+    },
+    {
+      "id": "i-rudas-baths",
+      "category": "public",
+      "location": { "type": "Point", "coordinates": [19.04786667, 47.48909167] },
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Rudas Baths, below Gellért-hegy",
+          "whatToLookFor": "From outside you see a long row of buildings under Gellért-hegy, more the remains of an old street front than one building. Inside, the Turkish bath still works: an eight-sided pool under a dome resting on eight columns. Since 2014 a wellness wing and a rooftop panorama pool have been added on the south side.",
+          "whyItMatters": "There was already a bath here in the Middle Ages; in the 16th century Mustafa Sokollu, pasha of Buda, rebuilt it with the domed pool, the 'green-columned bath'. After 1686 the town leased it out, and wings with many tub baths were added in the early 1800s. People have bathed in the Turkish bath for some 450 years, and on weekday mornings it is still for men or women only."
+        },
+        "hu": {
+          "title": "Rudas fürdő, a Gellért-hegy alatt",
+          "whatToLookFor": "Kívülről a Gellért-hegy alatt húzódó hosszú épületsort látod, amely inkább egy egykori utcakép maradványa, mint egyetlen épület. Bent ma is működik a török fürdő: nyolc oszlop tartotta kupola alatt nyolcszögletes medence. 2014 óta a déli oldalon wellnessrészleg és tetőn álló panorámamedence is van.",
+          "whyItMatters": "Már a középkorban is fürdő állt itt; a 16. században Szokollu Musztafa budai pasa építtette újjá a kupolás medencével, a „Zöld oszlopos fürdővel”. 1686 után a város bérbe adta, és az 1800-as évek elején sok kádfürdővel bővítették. A török fürdőben mintegy 450 éve fürdenek, és hétköznap délelőtt ma is külön a férfiak és a nők."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "A Rudas fürdő első dunai szárnya (Magyar Nemzeti Levéltár)",
+          "url": "https://mnl.gov.hu/mnl/ol/hirek/a_rudas_furdo_elso_dunai_szarnya",
+          "language": "hu",
+          "accessedOn": "2026-12-16",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "Városnézés fürdőruhában – Rudas fürdő déli szárny átépítése (Építészfórum)",
+          "url": "https://epiteszforum.hu/varosnezes-furdoruhaban-rudas-furdo-deli-szarny-atepitese",
+          "language": "hu",
+          "accessedOn": "2026-12-16",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s3",
+          "title": "Kedden bezár, de csak egy évvel később kezdődik meg a Gellért fürdő felújítása (Telex, 2025)",
+          "url": "https://telex.hu/belfold/2025/09/25/2028-ban-nyit-meg-ujra-a-gellert-furdo-bezar-20-milliard-forint",
+          "language": "hu",
+          "accessedOn": "2026-12-16",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s4",
+          "title": "Rudas Gyógyfürdő és Uszoda",
+          "url": "http://www.rudasfurdo.hu/",
+          "language": "hu",
+          "accessedOn": "2026-12-16",
+          "supports": ["whyItMatters"]
+        }
+      ]
+    }
+  ]
+}
