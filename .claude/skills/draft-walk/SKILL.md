@@ -11,6 +11,8 @@ The result is one JSON file in the format of section 4 of `docs/PLAN.md`. Read t
 
 Save drafts as `content/drafts/<walk-id>.json`. `npm run build-catalogue` builds every valid file there into the app, marked as not checked: its stops show on the map, and its walk is listed under My walks → Walks in the app. Run the command after adding or changing a file, and tell the user which files it left out. A file can also be imported by hand with My walks → Import a walk.
 
+The same command writes `StoryWatch-places.md` in the project folder: every place of the app as tables by district, with contents, for the user to give to another AI that looks for missing places. It also lists the notes under "Looked at but not written" in `content/candidates.md` and the drafts left out, so write those notes for any reader: no "I", and say why the place is not written. Never edit the list by hand; run the command again.
+
 To add stops to a walk the user already has, write only the stops: `{ "format": "storywatch.stops", "schemaVersion": 1, "illustrative": false, "stops": [ … ] }`, with each stop as in a walk file. Save it as `content/drafts/<name>-stops.json`. The user imports it with Stops → Import stops.
 
 New stops for the planner start in `content/candidates.md`: a list of places with links that were really opened. Write only the places the user marked with `[x]`, 4 to 5 at a time, and look for a second source before writing each one. Keep `reviewStatus` at `draft`: in the app, only the user taps `Mark as checked`. Never set anything in a file that ticks `Use in planned walks`; that is the user's choice at import.

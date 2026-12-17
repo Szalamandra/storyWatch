@@ -119,7 +119,7 @@ Most of these come from the researchers' Castle site (budavar.btk.mta.hu, now bu
 ### Looked at but not written
 
 - **Béla király kútja and the Virányos civil servants' estate (XII):** the only second source was on Hungaricana.
-- **Normafa (XII):** I could not get its page.
+- **Normafa (XII):** its page could not be opened.
 - **Lazarist chapel, Ménesi út (XI):** Wikipedia copies the Vincentian page almost word for word, and that page does not describe the chapel. No independent second source yet.
-- **Kochmeister villa (II):** the article I found seems to describe a different villa.
+- **Kochmeister villa (II):** the article found seems to describe a different villa.
 - **Regent-ház (II):** its sources no longer open.

@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import { buildCatalogue } from '../../scripts/catalogue.js';
+import { lookedAtIn, placesList, stopsIn } from '../../scripts/places-list.js';
 import { addressesIn, buildPlaces, districtAround, districtOf, nearestHouse, readAllHouses } from '../../scripts/places.js';
 import { splitUncertain } from '../../src/components/uncertain.js';
 import { packAddresses } from '../../src/formats/address.js';
@@ -118,6 +119,43 @@ const places = [
   { id: 'test-corner', file: 'one', title: { en: 'Test corner', hu: 'Próba sarok' }, category: 'residential', coordinates: [19.0301, 47.4982], draft: true, street: 'Próba utca', number: '1', near: true, district: 1 },
   { id: 'test-square', file: 'two', title: { en: 'Test square' }, category: 'square', coordinates: [19.0322, 47.4969], draft: true, street: 'Próba utca', number: '11', near: false, district: 1 },
 ];
+
+test('the list for checking has contents, a table per district, the walks and what was looked at', () => {
+  const index = { files: [{ name: 'one', kind: 'walk', title: { en: 'Test walk', hu: 'Próbaséta' }, stops: 2 }, { name: 'two', kind: 'stops', stops: 1 }] };
+  const candidates = '# Places\n\n### Looked at but not written\n\n- **Test villa (XII):** no second source.\n\n## Later\n\n- not this\n';
+  const list = placesList({
+    places: { places: [...places, { ...places[2], id: 'test-far', title: { hu: 'Messzi' }, street: undefined, district: null, draft: false }] },
+    index,
+    lookedAt: lookedAtIn(candidates.replace(/\n/g, '\r\n')),
+    leftOut: [
+      { name: 'made-up', stops: stopsIn(JSON.stringify(walkFile())), reasons: ['made-up content (illustrative: true)'] },
+      { name: 'broken', stops: stopsIn('{ not json'), reasons: ['unreadable'] },
+    ],
+    today: new Date(2026, 11, 17),
+  });
+  expect(list).not.toMatch(/[^\r]\n/); // Windows line endings, like the other files
+  const lines = list.split('\r\n');
+  expect(lines).toContain('Made on 17 December 2026 by `npm run build-catalogue`, from the list the app itself uses (public/catalogue/places.json): 4 places. Do not edit it by hand: the next build writes it again.');
+  expect(lines).toContain('- [District I (I. kerület)](#district-1): 2 places');
+  expect(lines).toContain('  - Streets: Próba utca');
+  expect(lines).toContain('- [District XII (XII. kerület)](#district-12): 1 place');
+  expect(lines).toContain('- [No district](#no-district): 1 place');
+  expect(lines).toContain('  - Without an address: 1');
+  expect(lines).toContain('<a id="district-12"></a>');
+  // By district, then street and house number.
+  const rows = lines.filter((line) => line.startsWith('| ') && !line.startsWith('| Address'));
+  expect(rows).toEqual([
+    '| near Próba utca 1 | Test corner | Próba sarok | Residential building, draft | 47.49820, 19.03010 |',
+    '| Próba utca 11 | Test square |  | Square, draft | 47.49690, 19.03220 |',
+    '| near Teszt tér 2 | Test church | Próba templom | Church, draft | 47.49580, 19.03450 |',
+    '| (none found) |  | Messzi | Square | 47.49690, 19.03220 |',
+  ]);
+  expect(lines).toContain('- Test walk (Próbaséta), 2 stops');
+  expect(lines).toContain('- Test villa (XII): no second source.');
+  expect(lines).not.toContain('- not this');
+  expect(lines).toContain('- Test corner: written, but left out of the app: made-up content (illustrative: true)');
+  expect(lines).toContain('- The draft broken: written, but left out of the app: unreadable');
+});
 
 test('the list shows edited titles, then the own stops, never made-up ones', () => {
   const entries = sortEntries(placeEntries(places, library), 'en');

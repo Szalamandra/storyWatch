@@ -3,12 +3,16 @@
 // Writes public/catalogue/: index.json, places.json (every stop with its address, for the Places
 // screen) and one file per walk or stops file, with coordinates in place of addresses. Never edit that
 // folder by hand. A file that does not pass the import check is left out.
-import { mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+// Also writes StoryWatch-places.md in the project folder: the same places as tables, for checking.
+import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { buildCatalogue } from './catalogue.js';
+import { lookedAtIn, placesList, stopsIn } from './places-list.js';
 import { readAddressFile } from './readContent.js';
 
 const source = new URL('../content/drafts/', import.meta.url);
 const target = new URL('../public/catalogue/', import.meta.url);
+const candidates = new URL('../content/candidates.md', import.meta.url);
+const list = new URL('../StoryWatch-places.md', import.meta.url);
 
 const entries = readdirSync(source)
   .filter((name) => name.endsWith('.json'))
@@ -24,9 +28,22 @@ writeFileSync(new URL('index.json', target), `${JSON.stringify(index)}\n`);
 writeFileSync(new URL('places.json', target), `${JSON.stringify(places)}\n`);
 for (const [name, file] of Object.entries(files)) writeFileSync(new URL(`${name}.json`, target), `${JSON.stringify(file)}\n`);
 
+const texts = Object.fromEntries(entries.map(({ name, text }) => [name, text]));
+writeFileSync(
+  list,
+  placesList({
+    places,
+    index,
+    lookedAt: existsSync(candidates) ? lookedAtIn(readFileSync(candidates, 'utf8')) : [],
+    leftOut: skipped.map(({ name, reasons }) => ({ name, stops: stopsIn(texts[name]), reasons })),
+    today: new Date(),
+  }),
+);
+
 for (const { name, kind, stops, reviewed } of index.files) console.log(`In the app: ${name} (${kind}, ${stops} stops, ${reviewed} checked)`);
 const placed = places.places.filter(({ street }) => street);
 console.log(`Places: ${places.places.length} stops, ${placed.length} with an address (${placed.filter(({ near }) => near).length} of them only near one)`);
+console.log('The list for checking: StoryWatch-places.md');
 for (const { name, reasons } of skipped) {
   console.log(`LEFT OUT: ${name}`);
   for (const reason of reasons) console.log(`  - ${reason}`);

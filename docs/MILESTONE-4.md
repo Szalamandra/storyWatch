@@ -118,6 +118,7 @@ You asked for more work on Places: street names, a filter, the nearest places fi
 | `src/map/MapView.jsx`, `src/components/StopPin.jsx`, `src/app/app.css` | `OtherPin`, `other-host`, the zoom class `is-close` |
 | `src/components/panels.jsx`, `Library.jsx`, `PlanWalk.jsx`, `PlannedWalk.jsx`, `src/app/App.jsx`, `walkState.js` | Card, delete choice, walks in the app, the offer near the start, Another and Previous |
 | `scripts/places.js`, `src/library/places.js`, `src/components/Places.jsx`, `Header.jsx`, `icons.jsx` | M4d: the list of places, the search, the screen and its button |
+| `scripts/places-list.js` | `StoryWatch-places.md`, the same places as tables with contents, written by `build-catalogue` for checking. The app does not use it |
 | `src/components/uncertain.js` | M4d: the `(or …)` brackets in italics |
 | `src/library/places.js`, `src/components/Places.jsx`, `src/map/useLocation.js`, `src/formats/address.js` | M4e: streets, the filter, the nearest first; `plainKey()` and `districtOf()` |
 | `src/formats/walk.js`, `src/formats/backup.js`, `src/components/icons.jsx`, `src/library/planSettings.js`, `tests/fixtures/backup-v3.json` | M4e: parks, backup version 3 |
