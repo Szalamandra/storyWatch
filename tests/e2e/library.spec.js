@@ -57,6 +57,12 @@ test('something that is not a walk is refused', async ({ page }) => {
   await expect(page.getByText('not readable JSON')).toBeVisible();
 });
 
+/**
+ * Views of the same walk. The view leaves room for the notices above the panel, and the one at the
+ * start is fitted before `Schematic map` takes the place of the shorter `Demo` notice.
+ */
+const sameView = (a, b) => Math.abs(a.lng - b.lng) < 0.0005 && Math.abs(a.lat - b.lat) < 0.0005 && Math.abs(a.zoom - b.zoom) < 0.15;
+
 test('an imported walk opens, with its own pins, route and view, and is there after a restart', async ({ page }) => {
   const sampleView = (await mapState(page)).camera;
   await importWalk(page, walkFile());
@@ -66,7 +72,7 @@ test('an imported walk opens, with its own pins, route and view, and is there af
     expect((await mapState(page)).routePoints).toBe(2);
   };
   await check();
-  expect((await mapState(page)).camera).not.toEqual(sampleView);
+  expect(sameView((await mapState(page)).camera, sampleView)).toBe(false);
   await expect(page.getByText('Draft', { exact: true })).toBeVisible();
   await expect(page.getByText('not for navigation')).toHaveText('Schematic map, not for navigation');
 
@@ -77,7 +83,7 @@ test('an imported walk opens, with its own pins, route and view, and is there af
   await page.getByRole('button', { name: /^Krisztinaváros sample walk/ }).click();
   await expect(page.locator('.pin')).toHaveCount(5);
   await mapSettled(page);
-  expect((await mapState(page)).camera).toEqual(sampleView);
+  expect(sameView((await mapState(page)).camera, sampleView)).toBe(true);
 });
 
 test('updating a shared stop says where else it is used, and deleting asks first', async ({ page }) => {

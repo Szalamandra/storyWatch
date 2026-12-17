@@ -6,6 +6,13 @@
     {
       "id": "kv-greguss-4",
       "category": "residential",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.02307,
+          47.498865
+        ]
+      },
       "address": "Budapest, Greguss utca 4, 1123",
       "visitMinutes": 4,
       "reviewStatus": "draft",

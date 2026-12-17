@@ -1,6 +1,6 @@
 # StoryWatch: the places already in the app
 
-Made on 17 December 2026 by `npm run build-catalogue`, from the list the app itself uses (public/catalogue/places.json): 79 places. Do not edit it by hand: the next build writes it again.
+Made on 17 December 2026 by `npm run build-catalogue`, from the list the app itself uses (public/catalogue/places.json): 80 places. Do not edit it by hand: the next build writes it again.
 
 ## Contents
 
@@ -13,8 +13,8 @@ Made on 17 December 2026 by `npm run build-catalogue`, from the list the app its
 - [District XI (XI. kerület)](#district-11): 9 places
   - Streets: Bartók Béla út, Citadella sétány, Kelenhegyi út, Kosztolányi Dezső tér, Műegyetem rakpart, Október huszonharmadika utca, Villányi út
   - Without an address: 1
-- [District XII (XII. kerület)](#district-12): 15 places
-  - Streets: Budakeszi út, Csaba utca, Hegyalja út, Kék Golyó utca, Krisztina körút, Maros utca, Németvölgyi út, Schwartzer Ferenc utca, Szarvas Gábor út, Szilassy út, Városmajor utca
+- [District XII (XII. kerület)](#district-12): 16 places
+  - Streets: Budakeszi út, Csaba utca, Greguss utca, Hegyalja út, Kék Golyó utca, Krisztina körút, Maros utca, Németvölgyi út, Schwartzer Ferenc utca, Szarvas Gábor út, Szilassy út, Városmajor utca
   - Without an address: 1
 - [Walks in the app](#walks)
 - [Already looked at](#looked-at)
@@ -130,12 +130,13 @@ Please also say if an address or a name in the list looks wrong. Leave out the p
 
 <a id="district-12"></a>
 
-## District XII (XII. kerület), 15 places
+## District XII (XII. kerület), 16 places
 
 | Address | English name | Hungarian name | Kind | Coordinates |
 |---|---|---|---|---|
 | near Budakeszi út 48 | Gaudiopolis, the children's republic, Budakeszi út 48 | Gaudiopolis, a gyerekköztársaság, Budakeszi út 48. | Public building, draft | 47.51976, 18.97216 |
 | Csaba utca 5 | The two Városmajor churches, Csaba utca | A két városmajori templom, Csaba utca | Church, draft | 47.50623, 19.02093 |
+| Greguss utca 4 | The former Gulden house, Greguss utca 4 | A hajdani Gulden-ház, Greguss utca 4. | Residential building, draft | 47.49887, 19.02307 |
 | near Hegyalja út 139 | All Saints church, Farkasrét | A Mindenszentek-templom, Farkasrét | Church, draft | 47.48390, 19.00627 |
 | Kék Golyó utca 26 | The passage between Nagyenyed and Kék Golyó utca | A Nagyenyed és a Kék Golyó utcát összekötő átjáró | Residential building, draft | 47.49877, 19.02158 |
 | Krisztina körút 6 | The Buda Post Palace, Széll Kálmán tér | A budai Postapalota, Széll Kálmán tér | Public building, draft | 47.50630, 19.02337 |
@@ -175,4 +176,3 @@ These were looked at but are not in the app yet, mostly because a second source 
 - Lazarist chapel, Ménesi út (XI): Wikipedia copies the Vincentian page almost word for word, and that page does not describe the chapel. No independent second source yet.
 - Kochmeister villa (II): the article found seems to describe a different villa.
 - Regent-ház (II): its sources no longer open.
-- The former Gulden house, Greguss utca 4 (Budapest, Greguss utca 4, 1123): written, but left out of the app: Stop 1 → address: not found among the addresses of Budapest. Check the spelling, or give the coordinates

@@ -17,6 +17,8 @@ const FOLLOW_ZOOM = 15.5;
 const CLOSEST_OVERVIEW = 17; // for a walk with one stop, or stops side by side
 const PIN_HEIGHT = 56;
 const HIGHEST_PANEL = 0.62; // matches .dock in app.css
+const BOTTOM_MARGIN = 16; // between the walk and the notices above the panel
+const MOST_PADDING = 0.85; // of the map's height, so some map is left for the walk
 const WIDE_LAYOUT = '(min-width: 800px)'; // matches app.css
 export const CLOSE_ZOOM = 14; // from here on, stops beside the walk show (app.css)
 
@@ -335,9 +337,13 @@ function overviewPadding(container, sheet) {
   // Pins stand above their point, and the map credit can take two lines, so the top needs extra room.
   const padding = { top: PIN_HEIGHT + 60, right: 40, bottom: 72, left: 40 };
   if (matchMedia(WIDE_LAYOUT).matches) padding.left += sheet.offsetWidth;
-  else padding.bottom += Math.min(sheet.offsetHeight, container.offsetHeight / 2);
-  // On a phone held sideways the padding can be as high as the map, and MapLibre then fails.
-  const shrink = Math.min(1, (container.offsetHeight * 0.7) / (padding.top + padding.bottom));
+  // The panel with the notices and the location button above it (.dock), as high as it can grow.
+  else padding.bottom = BOTTOM_MARGIN + Math.min(sheet.parentElement.offsetHeight, container.offsetHeight * HIGHEST_PANEL);
+  // MapLibre fails when the padding is as high as the map, as on a phone held sideways. The top gives
+  // way first, down to the height of a pin, so the walk stays out from under the panel.
+  const most = container.offsetHeight * MOST_PADDING;
+  padding.top = Math.max(PIN_HEIGHT + 8, Math.min(padding.top, most - padding.bottom));
+  const shrink = Math.min(1, most / (padding.top + padding.bottom));
   return { ...padding, top: padding.top * shrink, bottom: padding.bottom * shrink };
 }
 

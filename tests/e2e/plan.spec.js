@@ -96,6 +96,32 @@ test('a walk is planned from a chosen start, changed, saved, and still there aft
   expect(Object.keys(saved.start)).toEqual(['coordinates', 'avoidSteps']);
 });
 
+// The emulator's screen, a small phone, and a phone held sideways.
+for (const viewport of [{ width: 411, height: 914 }, { width: 360, height: 640 }, { width: 640, height: 360 }]) {
+  test.describe(`at ${viewport.width} × ${viewport.height}`, () => {
+    test.use({ viewport });
+
+    test('a planned walk fits above the panel and the map notice', async ({ page }) => {
+      await importForPlans(page);
+      await openPlanner(page);
+      await page.getByRole('checkbox', { name: /Also use drafts/ }).check();
+      await button(page, 'Choose on the map').click();
+      await button(page, 'Put it here').click();
+      await button(page, 'Find a walk').click();
+      await expect(page.locator('.pin')).toHaveCount(3);
+      await expect(page.getByText('Schematic map, not for navigation')).toBeVisible();
+      await mapSettled(page);
+      const dock = await page.locator('.dock').boundingBox();
+      const header = await page.locator('.header').boundingBox();
+      for (const pin of await page.locator('.pin').all()) {
+        const box = await pin.boundingBox();
+        expect(box.y).toBeGreaterThanOrEqual(header.y + header.height);
+        expect(box.y + box.height).toBeLessThan(dock.y);
+      }
+    });
+  });
+}
+
 test('when nothing fits, the planner says what may help and makes no walk', async ({ page }) => {
   await importForPlans(page);
   await openPlanner(page);
