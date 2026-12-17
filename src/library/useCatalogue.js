@@ -3,9 +3,10 @@ import { loadCatalogueFile, loadCatalogueIndex, overlaps } from './catalogue.js'
 
 /**
  * The catalogue of the app. Files are read when their area comes into `view` ([west, south, east,
- * north] or null), so a growing catalogue does not slow down the start.
+ * north] or null), so a growing catalogue does not slow down the start. `reach` is another such box or
+ * null: the planner's, whose stops must all be read wherever the map is.
  */
-export function useCatalogue(view) {
+export function useCatalogue(view, reach = null) {
   const [index, setIndex] = useState([]);
   const [files, setFiles] = useState({}); // name → checked file
   const asked = useRef(new Set()); // each file is read once
@@ -35,9 +36,9 @@ export function useCatalogue(view) {
   );
 
   useEffect(() => {
-    if (!view) return;
-    for (const { name, bounds } of index) if (overlaps(bounds, view)) load(name);
-  }, [index, view, load]);
+    const areas = [view, reach].filter(Boolean);
+    for (const { name, bounds } of index) if (areas.some((area) => overlaps(bounds, area))) load(name);
+  }, [index, view, reach, load]);
 
   const stops = useMemo(() => {
     const seen = new Set();

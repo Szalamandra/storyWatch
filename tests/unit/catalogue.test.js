@@ -83,3 +83,15 @@ test('the planner remembers its choices, but not the start, and ignores what it 
   storage.set(PLAN_SETTINGS_KEY, '{ broken');
   expect(loadPlanSettings(local).budget).toBe('minutes-60');
 });
+
+test('choices saved before parks existed keep parks where they kept squares; later choices are kept as they are', () => {
+  const storage = new Map();
+  const local = { getItem: (key) => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) };
+  storage.set(PLAN_SETTINGS_KEY, JSON.stringify({ categories: ['church', 'square'] }));
+  expect(loadPlanSettings(local).categories).toEqual(['church', 'square', 'park']);
+  storage.set(PLAN_SETTINGS_KEY, JSON.stringify({ categories: ['church'] }));
+  expect(loadPlanSettings(local).categories).toEqual(['church']);
+  savePlanSettings(local, { ...loadPlanSettings(local), categories: ['square'] });
+  expect(loadPlanSettings(local).categories).toEqual(['square']);
+  expect(loadPlanSettings({ getItem: () => null }).categories).toContain('park');
+});

@@ -11,6 +11,14 @@ const SHORT = { u: 'utca', krt: 'korut', rkp: 'rakpart', stny: 'setany', sgt: 's
 
 /** Lower case, no accents, no dots, short forms written out: "Tigris u." and "tigris utca" are one street. */
 export function streetKey(name) {
+  return plainKey(name)
+    .split(' ')
+    .map((word) => SHORT[word] ?? word)
+    .join(' ');
+}
+
+/** Like streetKey(), but short forms stay as they are: for a word that is still being typed. */
+export function plainKey(name) {
   return name
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
@@ -18,8 +26,14 @@ export function streetKey(name) {
     .replace(/\./g, ' ')
     .split(/\s+/)
     .filter(Boolean)
-    .map((word) => SHORT[word] ?? word)
     .join(' ');
+}
+
+/** The district of a Budapest postcode: 1123 → 12. Null for any other postcode. */
+export function districtOf(postcode) {
+  const match = /^1(\d\d)\d$/.exec(postcode ?? '');
+  const district = match && Number(match[1]);
+  return district >= 1 && district <= 23 ? district : null;
 }
 
 /** "8/a", "8 A" and "8a." are one house number. */

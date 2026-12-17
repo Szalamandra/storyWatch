@@ -1,4 +1,4 @@
-// The backup of a whole library, version 2. docs/PLAN.md section 5 describes it for people.
+// The backup of a whole library, version 3. docs/PLAN.md section 5 describes it for people.
 // Before changing anything here, read the skill `change-backup-format`: files people already
 // have must stay readable.
 import { z } from 'zod';
@@ -9,13 +9,16 @@ import { PREFERENCES } from '../theme/appearance.js';
 import { check, failed, itemId, noRepeatedIds, position, readJson, routeLine, stopContent, STOP_TEXTS, storyText, walkContent } from './walk.js';
 
 export const BACKUP_FORMAT = 'storywatch.library-backup';
-export const BACKUP_VERSION = 2;
+export const BACKUP_VERSION = 3;
 export const MAX_BACKUP_BYTES = 100 * 1024 * 1024;
 
 /** UPGRADES[1] turns a version 1 backup into version 2, and so on. */
 const UPGRADES = {
   // Version 2 allows walks without an overview. An older app cannot show those and refuses the file.
   1: (backup) => ({ ...backup, backupVersion: 2 }),
+  // Version 3 allows the category `park`; parks used to be `square`. An older app refuses the file
+  // as newer instead of failing on a category it does not know. Older content stays as it was.
+  2: (backup) => ({ ...backup, backupVersion: 3 }),
 };
 
 const editedTexts = z.object(Object.fromEntries(STOP_TEXTS.map((name) => [name, storyText(name).optional()])));

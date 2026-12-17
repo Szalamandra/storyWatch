@@ -51,7 +51,7 @@ export const routeLine = z.object({ type: z.literal('LineString'), coordinates: 
 
 /** What a stop says, without its ID. Stored as `base` in the library. */
 export const stopContent = z.object({
-  category: z.enum(['residential', 'church', 'public', 'square', 'monument']),
+  category: z.enum(['residential', 'church', 'public', 'square', 'park', 'monument']), // `park` needs backup version 3
   location: z.object({ type: z.literal('Point'), coordinates: position }),
   visitMinutes: z.number().int().min(0).max(600),
   reviewStatus: z.enum(['draft', 'reviewed']),

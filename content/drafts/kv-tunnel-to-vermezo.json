@@ -454,7 +454,7 @@
       },
       {
         "id": "kv-horvath-kert",
-        "category": "square",
+        "category": "park",
         "location": {
           "type": "Point",
           "coordinates": [
@@ -572,7 +572,7 @@
       },
       {
         "id": "kv-vermezo",
-        "category": "square",
+        "category": "park",
         "location": {
           "type": "Point",
           "coordinates": [

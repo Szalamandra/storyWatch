@@ -1050,6 +1050,18 @@ a {
   font-weight: 600;
 }
 
+.places-tools .button {
+  flex: 1 1 0;
+}
+
+.places-tools-mark {
+  margin-left: 6px;
+}
+
+#places-filters .choices {
+  margin-top: 16px;
+}
+
 .places-count {
   margin-top: 12px;
   color: var(--sw-text-secondary);

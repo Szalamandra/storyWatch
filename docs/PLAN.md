@@ -217,7 +217,7 @@ For adding stops to a walk you already have. Each stop is the same as in a walk 
 
 In a walk file or a stops file, a stop may give `"address": "1016 Budapest, Tigris utca 42"` instead of `location`. The postcode and the town are optional; `u.`, `krt.` and missing accents are understood. The app finds the address in a list that comes with it (`public/addresses/`, made from OpenStreetMap by `npm run build-paths`), puts the pin in the middle of the building, and says so in the import preview. A house written in OpenStreetMap as `42-46` is found for 42, 44 and 46. If the address is not found, or the street is in several districts and there is no postcode, the preview names the stop and nothing is saved. If a stop has both, the coordinates are used and the address only checks them (a warning above 100 m). Only coordinates are stored, so the library and backups do not change. `npm run check-walk` does the same.
 
-In files, `"category": "house"` is another name for `residential` (shown as Residential building); the app stores `residential`. `"location": null` counts as a missing location.
+A stop's `category` is `residential`, `church`, `public`, `square`, `park` or `monument`. `park` came in M4, with backup version 3; before, parks were `square`. In files, `"category": "house"` is another name for `residential` (shown as Residential building); the app stores `residential`. `"location": null` counts as a missing location.
 
 ### IDs, duplicates, reimport, edits
 
@@ -232,14 +232,14 @@ In files, `"category": "house"` is another name for `residential` (shown as Resi
 
 ---
 
-## 5. Backup and restore (built in M2d, version 2 in M3)
+## 5. Backup and restore (built in M2d, version 2 in M3, version 3 in M4)
 
 Separate format: one walk is for sharing, a backup is for moving the whole library.
 
 ```json
 {
   "format": "storywatch.library-backup",
-  "backupVersion": 2,
+  "backupVersion": 3,
   "exportedAt": "2026-12-13T18:00:00Z",
   "appVersion": "informational only",
   "counts": { "walks": 2, "stops": 9 },
@@ -250,6 +250,7 @@ Separate format: one walk is for sharing, a backup is for moving the whole libra
 
 - **Three independent versions:** backup format, internal database, app release.
 - **Version 2** (M3) allows walks without an overview: a walk planned in the app has none. New optional fields: `start` and `ownRoute` on a walk, `reviewStatus` in a stop's `overrides`. A version 1 backup is read as version 2 unchanged. An app that only knows version 1 refuses a version 2 file with "made for a newer version". Walk and stops files are still version 1.
+- **Version 3** (M4) allows the category `park`; parks were `square` before. Nothing else changed, so version 1 and 2 backups are read unchanged. An app that only knows version 2 refuses a version 3 file with "made for a newer version" instead of failing on the unknown category. Walk and stops files stay version 1: an older app refuses one with a park and names the category. Samples of every version are in `tests/fixtures/backup-v*.json`, and the tests restore each.
 - **Included:** stops with `base`, `overrides`, review status, suggestion flag and sources; walks with stop order, geometry, calculated route, start and overviews; preferences (`system` stays `system`). **Excluded:** secrets, permissions, caches, audio, tiles, the path data of the app, the live position.
 - **Restore order:** read → check format and version → migrate in memory (`v1→v2→…`) → validate fields *and* relationships → preview (date, counts, what is replaced) → confirm → replace everything in one transaction. Failure at any step leaves the library untouched. Preferences are written in the same transaction and applied afterwards.
 - A newer, unsupported version is rejected with a clear message. Merging is deferred.

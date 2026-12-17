@@ -4,7 +4,7 @@ How Milestone 4 is built. The whole project is in [PLAN.md](PLAN.md); where the 
 
 > **Status, 2026-12-15:** Built and checked in a desktop browser (unit and browser tests). Not yet on a real phone: see [Phone checklist](#phone-checklist).
 >
-> **2026-12-16:** M4d added: the Places screen, and disagreeing sources shown in italics. Checked in a desktop browser only.
+> **2026-12-16:** M4d added: the Places screen, and disagreeing sources shown in italics. Then M4e: streets, a filter and `Nearest to me` in Places, and parks as a kind of their own (backup version 3). Checked in a desktop browser only.
 
 ## Context
 
@@ -46,7 +46,7 @@ You had four ideas:
   - A stop already in your library shows once, with your edits.
 - **Adding:**
   - A stop's card has `Add for planning`.
-  - The planner form, once the start is chosen, says `The app has 9 more stops within reach of the start` with `Add them for planning`. "Within reach" is as the crow flies, there and back for a loop, with the time at the stop.
+  - The planner form, once the start is chosen, says `The app has 9 more stops within reach of the start` with `Add them for planning`. "Within reach" is as the crow flies, there and back for a loop, with the time at the stop. The files of the app's stops in that area are read for it (`reachBox()`), wherever the map is: before, only the files whose area the map had shown were counted.
   - Both tap-only actions add the stops to your library and switch on `Use in planned walks`. The plan is the same kind as an import (`compareStop`), so IDs, reimport and edits follow the usual rules.
   - **Changed from the plan:** the offer was first a bar over the map. It covered pins, and in the walk panel it made the panel grow after the map had fitted the walk. It is in the planner form instead, where you pick from those stops next anyway.
 - **Walks in the app:** `My walks` lists the walks of the app that are not in your library. Choosing one opens the usual import preview.
@@ -82,6 +82,30 @@ You asked for a table of contents with a search, reachable from the menu, search
 - **Opening a stop:** the screen closes. A stop of the open walk opens as usual. Any other stop opens as a stop beside the walk, after its catalogue file is read (`useCatalogue().load(name)`). The map then zooms in to at least 15, so its pin shows.
 - **Disagreements:** a story gives the stronger source's value first, and the other in brackets that start with `or` or `vagy`: `527 m (or 529 m)`. The app shows those brackets in italics (`src/components/uncertain.js`); the voice reads them as written. The rule is in the `draft-walk` skill. All drafts were rewritten this way, and the values that had been left out were put back after checking each one in its source again.
 
+## M4e: Streets, a filter, the nearest first, and parks
+
+You asked for more work on Places: street names, a filter, the nearest places first, and parks as a kind of their own.
+
+- **Street names** (`lookUpTyped()` in `src/library/places.js`):
+  - **Suggestions:** from 3 letters on, a search without a house number suggests up to 5 streets of the address list whose names start with it, each with its districts (`Attila út, Districts I, XII`). A tap puts the name in the field.
+  - **Unfinished words:** the last word is not read as a short form until a space or a dot follows it, so `Attila u` still finds `Attila út`. The word search works the same way.
+  - **A whole street name:** lists the stops on that street by house number (`On and near Attila út`), then those within 80 m of one of its houses, with their distance.
+  - **Repeats and memory:** the matching names and addresses below no longer repeat what is listed above. The last 3 files of the address list stay in memory while typing.
+  - **Limit:** a street is suggested only by the start of its name: `Gellért` does not suggest `Szent Gellért tér`, but the word search still finds the stops there.
+- **Filter:**
+  - Tick boxes as in the planner: the six kinds, then `Drafts` and `Checked`. What is unticked is hidden from the list, the search and the nearest.
+  - While anything is unticked, a line says `12 of 79 places`. The filter resets when Places closes.
+- **Nearest to me:**
+  - The tap turns the position on, as the location button does, but the map does not move. The list is then ordered by distance, with `N m away`, and the button reads `By district`.
+  - While the position is coming: `Finding where you are…`. If it is not allowed or not found, the location messages show in Places too.
+  - The position stays in memory, and the dot stays on the map until the location button turns it off (`turnOn()` in `useLocation`).
+- **Parks:**
+  - The new category `park` has the tree pictogram. `square` now means a square and has a fountain.
+  - The four real squares were all parks and are `park` now: Horváth-kert, Vérmező, Tabán park and Feneketlen-tó. The sample walk's small park is too.
+  - Stops already in the library stay `square` until their file is imported again.
+  - The planner's choices saved before parks existed get parks where they had squares (`offered` in `storywatch.planSettings`).
+  - Backups are version 3 (see section 5 of [PLAN.md](PLAN.md)). Walk and stops files stay version 1.
+
 ## Files
 
 | File | Work |
@@ -95,6 +119,8 @@ You asked for a table of contents with a search, reachable from the menu, search
 | `src/components/panels.jsx`, `Library.jsx`, `PlanWalk.jsx`, `PlannedWalk.jsx`, `src/app/App.jsx`, `walkState.js` | Card, delete choice, walks in the app, the offer near the start, Another and Previous |
 | `scripts/places.js`, `src/library/places.js`, `src/components/Places.jsx`, `Header.jsx`, `icons.jsx` | M4d: the list of places, the search, the screen and its button |
 | `src/components/uncertain.js` | M4d: the `(or …)` brackets in italics |
+| `src/library/places.js`, `src/components/Places.jsx`, `src/map/useLocation.js`, `src/formats/address.js` | M4e: streets, the filter, the nearest first; `plainKey()` and `districtOf()` |
+| `src/formats/walk.js`, `src/formats/backup.js`, `src/components/icons.jsx`, `src/library/planSettings.js`, `tests/fixtures/backup-v3.json` | M4e: parks, backup version 3 |
 
 ## Checks
 
@@ -102,6 +128,8 @@ You asked for a table of contents with a search, reachable from the menu, search
 - `npm run test:e2e`, new `tests/e2e/beside.spec.js` with a made-up catalogue: pins and their draft look, the card, adding for planning, the offer near the start, walks in the app, removing and adding back, deleting with both choices, Another and Previous, remembered choices.
 - The start-up helper of the browser tests now waits up to 15 seconds for the first page: a fresh browser on this PC took 6 seconds to load the app's code.
 - M4d: `tests/unit/places.test.js` (the brackets, districts, the nearest house, the build of the list, edited titles and own stops, the search, an address typed in) and `tests/e2e/places.spec.js` (the list, a title and an address search, a stop far from the map opening with its pin, italics, the button hidden while planning).
+- M4e: unit tests for street suggestions and the street section, unfinished words, the filter, the order by distance, parks in the planner's saved choices, the version 3 backup and every backup sample restoring; browser tests for a suggested street, the filter, `Nearest to me` with a made-up position, and a park pin. On the emulator, `npx playwright test -c tests/android backup` passed with backup version 3.
+- The planner's offer: a unit test that `reachBox()` holds every stop within reach, and a browser test with a file of stops out of the map's view but within reach. From Krisztina tér with 60 minutes, the real catalogue gave 40 stops before the fix and 61 after.
 
 ## Phone checklist
 
@@ -117,3 +145,7 @@ Put the app on the phone as in [Milestone 2](MILESTONE-2.md#phone-checklist). Th
 - [ ] In both themes and in daylight: can you tell a draft pin from a checked one?
 - [ ] M4d: the magnifier in the header opens `Places`. The header fits in one line. Type a street and house number: the stops around it are listed. Open one far from the map: its card and pin show. Back closes the screen
 - [ ] M4d: open a stop whose text says `(or …)`, such as the Erzsébet lookout: the bracket is in italics, and Listen reads it
+- [ ] M4e: in `Places`, type `Attila` and tap the suggested street: the stops along it are listed. The keyboard stays open
+- [ ] M4e: tap `Nearest to me`: Android asks for the location only now (if not allowed yet), and the nearest places come first. Close Places: the dot is on the map, and the location button turns it off
+- [ ] M4e: `Filter`, untick a kind: the line says how many of all are shown. Close and open Places again: everything is ticked
+- [ ] M4e: Vérmező and Feneketlen-tó show the tree; after importing their files again, if they were imported before

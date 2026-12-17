@@ -40,7 +40,7 @@ test('all errors are listed at once', () => {
     }),
   ).toEqual([
     'route → point 2: longitude and latitude look swapped. Longitude comes first',
-    'Stop 1 → category: must be residential, house, church, public, square, monument',
+    'Stop 1 → category: must be residential, house, church, public, square, park, monument',
     'Stop 1 → English → Why it matters: empty',
     'Stop 2 → visit minutes: wrong kind of value',
     'Stop 2 → Source 1 → link: must be a web address starting with http:// or https://',

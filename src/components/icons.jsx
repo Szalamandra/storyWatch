@@ -2,7 +2,11 @@ const PICTOGRAMS = {
   residential: 'M4 20V9l8-6 8 6v11h-6v-6h-4v6z',
   church: 'M11 2h2v2h2v2h-2v3l6 5v7h-5v-4a2 2 0 0 0-4 0v4H5v-7l6-5V6H9V4h2z',
   public: 'M12 3 3 8v2h18V8zM5 11v7h3v-7zm5.5 0v7h3v-7zM16 11v7h3v-7zM3 19v2h18v-2z',
-  square: 'M12 2a6 6 0 0 0-5.6 8A5 5 0 0 0 8 19h3v3h2v-3h3a5 5 0 0 0 1.6-9A6 6 0 0 0 12 2z',
+  // A fountain on paving
+  square:
+    'M12 2c-1 1.5-1.5 2.6-1.5 3.5a1.5 1.5 0 0 0 3 0c0-.9-.5-2-1.5-3.5zM6 8.5h12a6 3.4 0 0 1-12 0zM11 11.5h2v4.5h-2zM3 16h18v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5zM2 21h20v1H2z',
+  // A tree
+  park: 'M12 2a6 6 0 0 0-5.6 8A5 5 0 0 0 8 19h3v3h2v-3h3a5 5 0 0 0 1.6-9A6 6 0 0 0 12 2z',
   monument: 'M12 2 9.5 5v11h5V5zM7 17v2h10v-2zM5 20v2h14v-2z',
 };
 

@@ -1,7 +1,9 @@
 // The list of places that `npm run build-catalogue` writes to public/catalogue/places.json: every stop
 // of the app with its address and district, so the Places screen can list and search them without
 // reading every catalogue file. Works out addresses only from public/addresses/; nothing goes online.
-import { fileOf, findAddress, housesOf, metersBetween, readAddress, streetKey } from '../src/formats/address.js';
+import { districtOf, fileOf, findAddress, housesOf, metersBetween, readAddress, streetKey } from '../src/formats/address.js';
+
+export { districtOf };
 
 export const PLACES_FORMAT = 'storywatch.places';
 export const PLACES_VERSION = 1;
@@ -9,13 +11,6 @@ export const NEAR_HOUSE_M = 60; // a stop without an address is shown "near" a h
 const DISTRICT_HOUSE_M = 150; // its district comes from the nearest house with a postcode, this close,
 const DISTRICT_AREA_M = 600; // or else from all the houses this close, if they agree
 const ADDRESS_FILES = ['0', ...'abcdefghijklmnopqrstuvwxyz'];
-
-/** 1123 → 12, the district of a Budapest postcode. Null for anything else. */
-export function districtOf(postcode) {
-  const match = /^1(\d\d)\d$/.exec(postcode ?? '');
-  const district = match && Number(match[1]);
-  return district >= 1 && district <= 23 ? district : null;
-}
 
 /** Every house of the address list, decoded once. Files that cannot be read are left out. */
 export async function readAllHouses(readAddresses) {

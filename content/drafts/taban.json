@@ -94,7 +94,7 @@
     "stops": [
       {
         "id": "taban-park-cross",
-        "category": "square",
+        "category": "park",
         "location": {
           "type": "Point",
           "coordinates": [

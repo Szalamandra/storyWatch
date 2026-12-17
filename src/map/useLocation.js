@@ -3,7 +3,8 @@ import { useCallback, useEffect, useState } from 'react';
 const DENIED = 1; // GeolocationPositionError.PERMISSION_DENIED
 
 /**
- * The device's position, from the first tap on the location button until it is turned off.
+ * The device's position, from the first tap on the location button (or on `Nearest to me` in
+ * Places) until it is turned off.
  * It stays in memory: it is never stored and never sent anywhere.
  *
  * mode: 'off', 'on' (shown), or 'following' (the map also stays centred on it)
@@ -57,9 +58,16 @@ export function useLocation() {
     else setMode(mode === 'following' ? 'off' : 'following');
   };
 
+  /** Shows the position without moving the map: for `Nearest to me` on the Places screen. */
+  const turnOn = () => {
+    setProblem(null);
+    if (!navigator.geolocation) setProblem('unavailable');
+    else setMode((now) => (now === 'off' ? 'on' : now));
+  };
+
   /** The map moved somewhere else on purpose. */
   const stopFollowing = useCallback(() => setMode((now) => (now === 'following' ? 'on' : now)), []);
   const dismiss = () => setProblem(null);
 
-  return { mode, position, problem, press, stopFollowing, dismiss };
+  return { mode, position, problem, press, turnOn, stopFollowing, dismiss };
 }

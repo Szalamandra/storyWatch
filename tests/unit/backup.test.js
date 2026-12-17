@@ -1,14 +1,14 @@
 import 'fake-indexeddb/auto';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { beforeEach, expect, test } from 'vitest';
-import { readBackup, writeBackup } from '../../src/formats/backup.js';
+import { BACKUP_VERSION, readBackup, writeBackup } from '../../src/formats/backup.js';
 import { describeProblem } from '../../src/formats/describeProblem.js';
 import { readWalk } from '../../src/formats/walk.js';
 import { strings } from '../../src/i18n/strings.js';
 import { planImport } from '../../src/library/importPlan.js';
 import { showWalk } from '../../src/library/library.js';
 import { openLibraryStore } from '../../src/library/libraryStore.js';
-import { church, square, walkFile } from '../fixtures/walks.js';
+import { church, park, square, walkFile } from '../fixtures/walks.js';
 
 const PREFERENCES = { appearance: 'system', uiLanguage: 'hu', storyLanguage: 'en' };
 
@@ -95,6 +95,39 @@ test('the version 1 sample still restores', async () => {
   expect(library.newPreferences).toEqual(PREFERENCES);
 });
 
+/** Version 3: a park, in a walk without a route that shares a stop with another walk, with a local edit. */
+test('backup version 3 keeps parks', async () => {
+  await save(walkFile());
+  await save(walkFile({ id: 'park-walk', title: { en: 'Park walk', hu: 'Parkséta' }, stops: [park(), square()], route: undefined }));
+  const { stops, walks } = await store.read();
+  stops.find(({ id }) => id === 'test-park').overrides = { story: { hu: { title: 'Saját park' } } };
+  await store.restore({ library: { stops, walks }, preferences: PREFERENCES });
+  const library = await store.read();
+  const text = writeBackup(library, PREFERENCES, new Date('2026-12-16T10:00:00Z'));
+  if (process.env.WRITE_SAMPLE) writeFileSync('tests/fixtures/backup-v3.json', `${text}\n`);
+  const { file, problems: found } = readBackup(text);
+  expect(found).toEqual([]);
+  expect(file.backupVersion).toBe(3);
+  expect(file.library).toEqual({ walks: library.walks, stops: library.stops });
+});
+
+// Never change these files. People have backups like them.
+test('every backup sample still restores', async () => {
+  const samples = readdirSync('tests/fixtures').filter((name) => /^backup-v\d+\.json$/.test(name));
+  expect(samples).toHaveLength(BACKUP_VERSION);
+  for (const name of samples) {
+    const { file, problems: found } = readBackup(readFileSync(`tests/fixtures/${name}`, 'utf8'));
+    expect(found, name).toEqual([]);
+    store = await newStore();
+    await store.restore(file);
+    const library = await store.read();
+    expect(library.walks.length, name).toBe(file.counts.walks);
+    expect(library.stops.length, name).toBe(file.counts.stops);
+  }
+  const library = await store.read(); // the last one, version 3
+  expect(showWalk(library, 'park-walk').stops[0]).toMatchObject({ category: 'park', story: { hu: { title: 'Saját park' } } });
+});
+
 test('damaged, newer, inconsistent and wrong files are refused with a reason', async () => {
   await fillLibrary();
   const text = await backupNow();
@@ -106,7 +139,7 @@ test('damaged, newer, inconsistent and wrong files are refused with a reason', a
   expect(problems(text.slice(0, -40))).toEqual([strings.en.problem.notJson]);
   expect(problems('null')).toEqual([strings.en.problem.notABackup]);
   expect(problems(walkFile())).toEqual([strings.en.problem.isWalk]);
-  expect(changed((backup) => (backup.backupVersion = 3))).toEqual([strings.en.problem.newerVersion]);
+  expect(changed((backup) => (backup.backupVersion = BACKUP_VERSION + 1))).toEqual([strings.en.problem.newerVersion]);
   expect(changed((backup) => (backup.backupVersion = 'one'))).toEqual([strings.en.problem.notABackup]);
   expect(changed((backup) => (backup.counts.stops = 7))).toEqual([strings.en.problem.countsDiffer]);
   expect(

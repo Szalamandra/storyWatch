@@ -217,7 +217,7 @@
     },
     {
       "id": "xi-feneketlen-to",
-      "category": "square",
+      "category": "park",
       "location": { "type": "Point", "coordinates": [19.04138889, 47.47638889] },
       "visitMinutes": 10,
       "reviewStatus": "draft",

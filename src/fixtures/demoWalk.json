@@ -176,7 +176,7 @@
       },
       {
         "id": "sample-stop-small-park",
-        "category": "square",
+        "category": "park",
         "location": {
           "type": "Point",
           "coordinates": [

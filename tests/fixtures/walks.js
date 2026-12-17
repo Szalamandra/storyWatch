@@ -18,6 +18,7 @@ const stop = (id, name, coordinates, more = {}) => ({
 export const corner = () => stop('test-corner', 'corner', [19.0301, 47.4982]);
 export const square = () => stop('test-square', 'square', [19.0322, 47.4969], { category: 'square' });
 export const church = () => stop('test-church', 'church', [19.0345, 47.4958], { category: 'church' });
+export const park = () => stop('test-park', 'park', [19.0334, 47.4975], { category: 'park' });
 
 export function walkFile({ id = 'test-walk', title = { en: 'Test walk', hu: 'Próbaséta' }, stops = [corner(), square()], ...more } = {}) {
   return {

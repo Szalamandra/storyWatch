@@ -47,7 +47,7 @@ Always write it the same way, so the app can show it and the user can spot it:
 ## Fields
 
 - `id`: lower-case words with hyphens, such as `kv-example-house`. Never change the ID of an existing stop.
-- `category`: `residential` (or `house`, read as residential), `church`, `public`, `square` or `monument`. The app has pictograms only for these.
+- `category`: `residential` (or `house`, read as residential), `church`, `public`, `square`, `park` or `monument`. The app has pictograms only for these. A park, garden or green space is `park`, a paved square is `square`.
 - `coordinates`: `[longitude, latitude]`. Around Krisztinaváros that is about `[19.03, 47.50]`.
 - `address` instead of `location`, such as `"1016 Budapest, Tigris utca 42"`: the app finds it in its address list. Use it when the address is certain and coordinates are not. `npm run check-walk` says which house it found (`Tigris utca 42-46, 1016`): compare that with the source. An old or changed house number gives the wrong house. If a source gives coordinates, keep them in `location` and add the address too: the check then warns if the two are more than 100 m apart.
 - `reviewStatus`: always `draft`. Only the user marks a stop as reviewed.

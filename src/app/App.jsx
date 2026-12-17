@@ -16,7 +16,7 @@ import { loadStoryLanguage, pickText, saveStoryLanguage } from '../i18n/story.js
 import { loadLanguage, saveLanguage, strings } from '../i18n/strings.js';
 import { choiceOf, planAddForPlanning, stopsBeside } from '../library/catalogue.js';
 import { budgetOf, loadPlanSettings, savePlanSettings } from '../library/planSettings.js';
-import { planSavePlanned, showPlanned } from '../library/plannedWalk.js';
+import { planSavePlanned, reachBox, showPlanned } from '../library/plannedWalk.js';
 import { useCatalogue } from '../library/useCatalogue.js';
 import { useLibrary } from '../library/useLibrary.js';
 import {
@@ -81,7 +81,6 @@ export default function App({ openedLibrary }) {
   const [loading, setLoading] = useState(true);
   const sheetRef = useRef(null);
   const placeRef = useRef(null); // returns the coordinates under the pin for a new stop
-  const catalogue = useCatalogue(view?.bounds ?? null);
 
   const text = strings[language];
   const storyLanguage = storyChoice === 'same-as-ui' ? language : storyChoice;
@@ -89,6 +88,12 @@ export default function App({ openedLibrary }) {
   const stopDraft = savedDraft?.walkId === walk.id ? savedDraft : null;
   const routeProblem = savedProblem?.walkId === walk.id ? savedProblem : null;
   const { panel, stopId, otherId, walking } = state;
+  // The planner offers every stop of the app within reach of its start, not only those the map has shown.
+  const reach = useMemo(
+    () => (panel === 'plan' && planDraft.start ? reachBox(planDraft.start, budgetOf(planDraft.budget), planDraft.loop) : null),
+    [panel, planDraft.start, planDraft.budget, planDraft.loop],
+  );
+  const catalogue = useCatalogue(view?.bounds ?? null, reach);
   const planResult = plans.list[plans.at] ?? null;
   const editDraft = savedEdit?.walkId === walk.id && savedEdit.stopId === stopId ? savedEdit.texts : null;
   // Removing the last stop shortens the walk a moment before the state follows.
@@ -654,6 +659,9 @@ export default function App({ openedLibrary }) {
           library={library.data}
           text={text}
           storyLanguage={storyLanguage}
+          position={location.position}
+          locationProblem={location.problem}
+          onNearest={location.turnOn}
           onOpen={openFromPlaces}
           onClose={() => setDialog(null)}
         />

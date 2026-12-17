@@ -79,6 +79,32 @@ test('stops of the app show beside the sample, drafts lighter, and can be added 
   await expect(page.locator('.other-pin')).toHaveCount(2); // now the person's own
 });
 
+test('the planner offers the stops of the app within reach of the start, also where the map has not been', async ({ page }) => {
+  // A file about 1.3 km east of the sample: out of view, but within a 60-minute loop.
+  const tower = { ...church(), id: 'app-far-tower', category: 'public', location: { type: 'Point', coordinates: [19.05, 47.497] } };
+  const files = [
+    { name: 'app-walk', kind: 'walk', id: 'app-walk', title: appWalk().walk.title, bounds: [19.0312, 47.4958, 19.0345, 47.4976], stops: 2, reviewed: 1 },
+    { name: 'app-far', kind: 'stops', bounds: [19.05, 47.497, 19.05, 47.497], stops: 1, reviewed: 0 },
+  ];
+  await page.route('**/catalogue/index.json', (route) => route.fulfill({ json: { format: 'storywatch.catalogue', version: 1, files } }));
+  await page.route('**/catalogue/app-far.json', (route) =>
+    route.fulfill({ json: { format: 'storywatch.stops', schemaVersion: 1, illustrative: false, stops: [tower] } }),
+  );
+  await openApp(page);
+  await expect(page.locator('.other-pin')).toHaveCount(2);
+  await expect(page.locator('#other-app-far-tower')).toHaveCount(0); // its file is not read yet
+
+  await button(page, 'My walks').click();
+  await button(page, 'Plan a walk').click();
+  await button(page, 'Choose on the map').click();
+  await button(page, 'Put it here').click();
+  await expect(page.getByText('The app has 3 more stops within reach of the start.')).toBeVisible();
+  await button(page, 'Add them for planning').click();
+  await expect(page.getByText(/more stops? within reach/)).toHaveCount(0);
+  await page.getByRole('checkbox', { name: /Also use drafts/ }).check();
+  await expect(page.getByText('3 stops to choose from')).toBeVisible();
+});
+
 test('a walk of the app is added through the import preview', async ({ page }) => {
   await button(page, 'My walks').click();
   await expect(page.getByRole('heading', { name: 'Walks in the app' })).toBeVisible();

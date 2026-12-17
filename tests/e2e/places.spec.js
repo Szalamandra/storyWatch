@@ -1,4 +1,5 @@
-// The Places screen: every stop by district and street, with a search for titles and addresses.
+// The Places screen: every stop by district and street, with a search for titles, streets and
+// addresses, a filter, and the nearest first.
 // The catalogue, its list of places and the address list are made up, so nothing depends on real content.
 import { expect, test } from '@playwright/test';
 import { packAddresses } from '../../src/formats/address.js';
@@ -82,6 +83,61 @@ test('Places lists the stops by district and finds titles and addresses', async 
   await expect(search).toHaveValue('');
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
+});
+
+test('a street is suggested while typing and lists the stops beside it', async ({ page }) => {
+  await button(page, 'Find a place').click();
+  const dialog = page.locator('dialog');
+  await dialog.getByRole('searchbox').fill('Prób');
+  await expect(dialog.getByRole('heading', { name: 'Streets' })).toBeVisible();
+  await dialog.getByRole('button', { name: 'Próba utca District I' }).click();
+  await expect(dialog.getByRole('searchbox')).toHaveValue('Próba utca');
+  await expect(dialog.getByRole('searchbox')).toBeFocused();
+  await expect(dialog.getByRole('heading', { name: 'On and near Próba utca' })).toBeVisible();
+  await expect(dialog.getByRole('button', { name: /Test church.*m away/ })).toBeVisible();
+  await expect(dialog.getByRole('button', { name: /Test far statue/ })).toHaveCount(0);
+  await expect(dialog.getByText('1 place', { exact: true })).toBeVisible();
+});
+
+test('the filter hides a kind of place and says how many are shown', async ({ page }) => {
+  await button(page, 'Find a place').click();
+  const dialog = page.locator('dialog');
+  const filter = dialog.getByRole('button', { name: 'Filter' });
+  await expect(filter).toHaveAttribute('aria-expanded', 'false');
+  await filter.click();
+  await expect(filter).toHaveAttribute('aria-expanded', 'true');
+  await dialog.getByRole('checkbox', { name: 'Monument' }).uncheck();
+  await expect(dialog.getByText('1 of 2 places')).toBeVisible();
+  await expect(dialog.getByRole('button', { name: /Test far statue/ })).toHaveCount(0);
+  await expect(dialog.getByRole('heading', { name: 'District XIII' })).toHaveCount(0);
+  await dialog.getByRole('checkbox', { name: 'Drafts' }).uncheck();
+  await expect(dialog.getByText('No place fits what is ticked. Tick more under Filter.')).toBeVisible();
+});
+
+test('Nearest to me orders the places by distance from the position, only after the tap', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ longitude: 19.0601, latitude: 47.5208 }); // beside the far statue
+  await button(page, 'Find a place').click();
+  const dialog = page.locator('dialog');
+  await expect(dialog.getByRole('heading', { name: 'District I', exact: true })).toBeVisible();
+  await expect(page.locator('.location')).toBeHidden(); // the position is not read before the tap
+  await dialog.getByRole('button', { name: 'Nearest to me' }).click();
+  await expect(dialog.getByRole('heading', { name: 'Nearest to you' })).toBeVisible();
+  await expect(page.locator('.location')).toBeAttached(); // the dot on the map, as after the location button
+  await expect(page.locator('.location')).not.toHaveAttribute('hidden');
+  const rows = dialog.locator('.rows li');
+  await expect(rows).toHaveCount(2);
+  await expect(rows.first()).toContainText('Test far statue');
+  await expect(rows.first()).toContainText('8 m away');
+  await expect(rows.last()).toContainText('Test church');
+  // Back to the districts; the position stays on, as after the location button.
+  await dialog.getByRole('button', { name: 'By district' }).click();
+  await expect(dialog.getByRole('heading', { name: 'District I', exact: true })).toBeVisible();
+  await expect(dialog.getByRole('button', { name: 'Nearest to me' })).toBeVisible();
+});
+
+test('a park has its own kind and pictogram', async ({ page }) => {
+  await expect(page.getByRole('button', { name: 'Stop 3, Sample small park, Park' })).toBeVisible();
 });
 
 test('a stop chosen far from the map opens with its pin, and disagreements show in italics', async ({ page }) => {

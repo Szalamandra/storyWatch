@@ -4,9 +4,12 @@ import { addressesIn, buildPlaces, districtAround, districtOf, nearestHouse, rea
 import { splitUncertain } from '../../src/components/uncertain.js';
 import { packAddresses } from '../../src/formats/address.js';
 import {
+  byDistance,
   entriesNear,
-  findTypedAddress,
+  entriesOnStreet,
+  filterEntries,
   groupByDistrict,
+  lookUpTyped,
   matchEntries,
   placeEntries,
   roman,
@@ -148,17 +151,53 @@ test('a search matches word starts in titles and addresses, without accents', ()
   expect(ids('12. ker')).toEqual(['test-church']);
   expect(ids('District I')).toEqual(['test-corner', 'test-square']);
   expect(ids('I. kerület próba')).toEqual(['test-corner', 'test-square']);
+  // The last word may still be being typed, so "u" is not yet read as "utca"; "u." is.
+  const onAttila = [{ ...entries[0], titles: { hu: 'Attila út 10' } }];
+  expect(matchEntries(onAttila, 'attila u')).toHaveLength(1);
+  expect(matchEntries(onAttila, 'attila u.')).toHaveLength(0);
 });
 
 test('an address typed in is found in the list of the app, and the stops around it', async () => {
-  const found = await findTypedAddress('Próba utca 3', readAddresses);
+  const { address: found, street, streets } = await lookUpTyped('Próba utca 3', readAddresses);
   expect(found).toEqual({ coordinates: [19.031, 47.4975], label: 'Próba utca 3, 1016' });
-  expect(await findTypedAddress('Próba utca', readAddresses)).toBeNull();
-  expect(await findTypedAddress('Nincs utca 4', readAddresses)).toBeNull();
-  expect(await findTypedAddress('Próba utca 3', async () => Promise.reject(new Error('offline')))).toBeNull();
+  expect([street, streets]).toEqual([null, []]);
+  expect((await lookUpTyped('Nincs utca 4', readAddresses)).address).toBeNull();
+  const offline = async () => Promise.reject(new Error('offline'));
+  expect(await lookUpTyped('Próba utca 3', offline)).toEqual({ address: null, street: null, streets: [] });
   const near = entriesNear(placeEntries(places, library), found.coordinates, 250);
   expect(near.map(({ id, meters }) => [id, meters])).toEqual([
     ['test-corner', 103],
     ['test-square', 112],
   ]);
+});
+
+test('a street typed without a number lists the stops on it, then those beside it; part of a name suggests streets', async () => {
+  const { street } = await lookUpTyped('proba u.', readAddresses);
+  expect(street).toMatchObject({ key: 'proba utca', name: 'Próba utca', districts: [1] });
+  const entries = placeEntries(places, library);
+  // The square has its own address there; the corner is only near house 1, 8 m away.
+  expect(entriesOnStreet(entries, street).map(({ id, meters }) => [id, meters])).toEqual([
+    ['test-square', undefined],
+    ['test-corner', 8],
+  ]);
+  const names = async (query) => (await lookUpTyped(query, readAddresses)).streets.map(({ name }) => name);
+  expect(await names('Prób')).toEqual(['Próba utca']);
+  expect(await names('proba ut')).toEqual(['Próba utca']);
+  expect(await names('ekez')).toEqual(['Ékezet köz']);
+  expect((await lookUpTyped('ekez', readAddresses)).streets[0].districts).toEqual([]); // no postcode
+  expect(await names('pr')).toEqual([]); // too short to suggest
+  expect(await names('Nincs')).toEqual([]);
+});
+
+test('the filter hides kinds of place, drafts or checked stops; the nearest come first when asked', () => {
+  const entries = placeEntries(places, library);
+  const ids = (choice) => filterEntries(entries, choice).map(({ id }) => id);
+  expect(ids()).toEqual(['test-church', 'test-corner', 'test-square', 'test-own']);
+  expect(ids({ kinds: ['church', 'square'] })).toEqual(['test-church', 'test-square', 'test-own']);
+  expect(ids({ states: ['checked'] })).toEqual(['test-corner']); // marked as checked in the library
+  expect(ids({ kinds: ['residential'], states: ['draft'] })).toEqual([]);
+  const sorted = byDistance(entries, corner().location.coordinates);
+  expect(sorted.map(({ id }) => id)).toEqual(['test-corner', 'test-square', 'test-church', 'test-own']);
+  expect(sorted[0].meters).toBe(0);
+  expect(sorted[1].meters).toBeLessThan(sorted[2].meters);
 });

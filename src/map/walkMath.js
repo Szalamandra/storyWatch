@@ -5,6 +5,12 @@ const CLIMB_M_PER_MINUTE = 10; // on top of that, uphill
 /** `climb` in metres, or null if it is not known. */
 export const walkingMinutes = (meters, climb) => meters / WALKING_M_PER_MINUTE + (climb ?? 0) / CLIMB_M_PER_MINUTE;
 
+/** How far `minutes` of walking on level ground go, in metres. */
+export const walkableMeters = (minutes) => minutes * WALKING_M_PER_MINUTE;
+
+/** Metres in one degree of latitude, on the sphere distanceMeters() uses. */
+export const METERS_PER_DEGREE = (EARTH_RADIUS_M * Math.PI) / 180;
+
 export function lineLengthMeters(coordinates) {
   let total = 0;
   for (let i = 1; i < coordinates.length; i += 1) {

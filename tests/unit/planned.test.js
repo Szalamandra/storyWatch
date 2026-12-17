@@ -1,13 +1,13 @@
 // Checked stops, routes calculated in the app, planned walks, and backup version 2.
 import 'fake-indexeddb/auto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { beforeEach, expect, test } from 'vitest';
-import { readBackup, writeBackup } from '../../src/formats/backup.js';
+import { BACKUP_VERSION, readBackup, writeBackup } from '../../src/formats/backup.js';
 import { readWalk } from '../../src/formats/walk.js';
 import { planImport } from '../../src/library/importPlan.js';
 import { showWalk } from '../../src/library/library.js';
 import { openLibraryStore } from '../../src/library/libraryStore.js';
-import { planSavePlanned, showPlanned, stopsToPlanWith, withinReach } from '../../src/library/plannedWalk.js';
+import { planSavePlanned, reachBox, showPlanned, stopsToPlanWith, withinReach } from '../../src/library/plannedWalk.js';
 import { newStop, planAddStops, planEditStop, planMarkStop, planMoveStop } from '../../src/library/walkStops.js';
 import { walkTotals } from '../../src/map/walkMath.js';
 import { withRoute } from '../../src/routing/withRoute.js';
@@ -167,11 +167,10 @@ test('backup version 2 keeps marks, calculated routes and planned walks', async 
   await fillVersionTwo();
   const { walks, stops } = await store.read();
   const text = writeBackup({ walks, stops }, PREFERENCES, new Date('2026-12-15T10:00:00Z'));
-  if (process.env.WRITE_SAMPLE) writeFileSync('tests/fixtures/backup-v2.json', `${text}\n`);
   const { file, problems } = readBackup(text);
   expect(problems).toEqual([]);
   expect(file.library).toEqual({ walks, stops });
-  expect(file.backupVersion).toBe(2);
+  expect(file.backupVersion).toBe(BACKUP_VERSION);
 });
 
 // Never change this file. People have backups like it.
@@ -186,10 +185,10 @@ test('the version 2 sample still restores', async () => {
   expect(showWalk(library, 'second-walk').stops[0].story.hu.title).toBe('Saját cím');
 });
 
-test('a version 1 backup becomes version 2 without changes to its walks', () => {
+test('a version 1 backup becomes the current version without changes to its walks', () => {
   const v1 = JSON.parse(readFileSync('tests/fixtures/backup-v1.json', 'utf8'));
   const { file } = readBackup(JSON.stringify(v1));
-  expect(file.backupVersion).toBe(2);
+  expect(file.backupVersion).toBe(BACKUP_VERSION);
   expect(file.library).toEqual(v1.library);
 });
 
@@ -199,4 +198,28 @@ test('stops within reach of the start: there and back for a loop, with the time 
   expect(withinReach(start, stops, { meters: 500 }, false).map(({ id }) => id)).toEqual(['test-corner', 'test-church']);
   expect(withinReach(start, stops, { meters: 500 }, true).map(({ id }) => id)).toEqual(['test-corner']);
   expect(withinReach(start, stops, { minutes: 6 }, false).map(({ id }) => id)).toEqual(['test-corner']);
+});
+
+test('the box around the start holds every stop within reach, in all directions', () => {
+  const start = [19.03, 47.4982];
+  // Stops on circles of 990 m and 1,100 m around the start, every 10 degrees.
+  const around = (meters) =>
+    Array.from({ length: 36 }, (_, step) => {
+      const angle = (step * 10 * Math.PI) / 180;
+      const lat = start[1] + (Math.sin(angle) * meters) / 111195;
+      const lng = start[0] + (Math.cos(angle) * meters) / (111195 * Math.cos((start[1] * Math.PI) / 180));
+      return { ...corner(), id: `${meters}-${step}`, location: { type: 'Point', coordinates: [lng, lat] }, visitMinutes: 0 };
+    });
+  const stops = [...around(990), ...around(1100)];
+  const inBox = ([west, south, east, north]) => (stop) => {
+    const [lng, lat] = stop.location.coordinates;
+    return west <= lng && lng <= east && south <= lat && lat <= north;
+  };
+  for (const [budget, loop] of [[{ meters: 1000 }, false], [{ meters: 2000 }, true], [{ minutes: 14 }, false]]) {
+    const reachable = withinReach(start, stops, budget, loop);
+    expect(reachable.length).toBe(36); // the inner circle: 14 minutes go 1,050 m
+    expect(reachable.every(inBox(reachBox(start, budget, loop)))).toBe(true);
+  }
+  expect(around(1100).some(inBox(reachBox(start, { meters: 1000 }, false)))).toBe(true); // corners of the box
+  expect(around(1100).every(inBox(reachBox(start, { meters: 1000 }, false)))).toBe(false);
 });

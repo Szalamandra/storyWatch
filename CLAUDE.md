@@ -58,11 +58,11 @@ After a map or theme change, use the `verify-app` skill. The fake map server can
 - A later import of the walk file must keep what was changed in the app: added stops (`addedStopIds`), the order (`ownOrder`) and edited texts (`overrides`). Never write an edit into `base`.
 - The built-in sample walk cannot be changed.
 - Removing a stop from a walk keeps it in the library and on the map; deleting a walk keeps its stops unless the person ticks otherwise. Only made-up stops go when no walk has them, and they never show beside a walk.
-- The Places screen (`src/components/Places.jsx`, behind the magnifier in the header) lists every stop of the app by district and street from `public/catalogue/places.json`, and finds a typed address in `public/addresses/`. It never searches online. Its button hides during the steps that opening a stop would break.
+- The Places screen (`src/components/Places.jsx`, behind the magnifier in the header) lists every stop of the app by district and street from `public/catalogue/places.json`, and finds typed streets and addresses in `public/addresses/`. It never searches online. Its button hides during the steps that opening a stop would break.
 - Stops of the app (`public/catalogue/`) are not in the library until the person adds one: with `Add to this walk`, `Add for planning`, `Add them for planning` or a walk of the app through the import preview. Adding uses the same plans as an import.
 - `Mark as checked` (`overrides.reviewStatus`) and `Use in planned walks` (`suggested`) are set only by a tap of the person, never from a file.
 - Stories may lack a language. Read them only through `pickText()`, and set `lang` to the language it returns.
-- The position stays in memory. Never store or send it, and never ask for it before the location button is tapped.
+- The position stays in memory. Never store or send it, and never ask for it before the location button or `Nearest to me` in Places is tapped.
 
 **Listen**
 - The voice follows the language of the text shown. Never an English voice for Hungarian.
