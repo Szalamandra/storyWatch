@@ -1,5 +1,5 @@
 // Walks that the app puts together from stops of the library. ../routing/planWalk.js chooses the stops.
-import { distanceMeters, METERS_PER_DEGREE, walkableMeters, walkingMinutes } from '../map/walkMath.js';
+import { boxAround, distanceMeters, walkableMeters, walkingMinutes } from '../map/walkMath.js';
 import { showStop } from './library.js';
 
 /** The stops that may be used: switched on by the person, and drafts only if that was asked for. */
@@ -25,11 +25,9 @@ export function withinReach(start, stops, budget, loop) {
  * The box [west, south, east, north] around `start` that holds every stop withinReach() can give. The
  * stops of the app in it are read wherever the map is, so the planner offers all of them.
  */
-export function reachBox([lng, lat], budget, loop) {
-  const meters = (budget.minutes === undefined ? budget.meters : walkableMeters(budget.minutes)) / (loop ? 2 : 1);
-  const latitude = meters / METERS_PER_DEGREE;
-  const longitude = latitude / Math.cos((lat * Math.PI) / 180);
-  return [lng - longitude, lat - latitude, lng + longitude, lat + latitude];
+export function reachBox(start, budget, loop) {
+  const meters = budget.minutes === undefined ? budget.meters : walkableMeters(budget.minutes);
+  return boxAround(start, meters / (loop ? 2 : 1));
 }
 
 /** The result of the planner, in the same shape as showWalk() gives, so the map can show it unsaved. */

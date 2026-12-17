@@ -7,9 +7,14 @@ import { distanceMeters } from '../map/walkMath.js';
 
 export const RADII = [250, 500, 1000];
 export const DEFAULT_RADIUS = 500;
+// Wikipedia is asked once, for the farthest. It gives the nearest places first, so the places within
+// a smaller radius are all in that answer, and choosing another radius sends nothing.
+export const SEARCH_RADIUS = RADII[RADII.length - 1];
 export const SAME_PLACE_M = 30; // closer than this, a similar name may be the same place
-const LANGUAGES = ['hu', 'en'];
-const MOST_PER_LANGUAGE = 50;
+export const LANGUAGES = ['hu', 'en'];
+// Where articles are dense, as around the Castle District, even 100 do not reach 1 km. The answer then
+// says how far they reach.
+export const MOST_PER_LANGUAGE = 100;
 const WAIT_MS = 15_000;
 const SHORTEST_TELLING_WORD = 5;
 // Words in many names, which say nothing about whether two names mean the same place.
@@ -22,7 +27,10 @@ const otherLanguage = (language) => (language === 'hu' ? 'en' : 'hu');
 const isWikidata = (value) => typeof value === 'string' && /^Q[1-9]\d*$/.test(value);
 const round = (degrees) => Number(degrees.toFixed(6));
 
-/** The request for one language. Only the point, rounded to about a metre, and the radius. */
+/**
+ * The request for one language. Only the point and the radius. The point is rounded to about 10 m, which
+ * hardly changes the answer at 250 m or more, so a point chosen at the person's own position does not give it exactly.
+ */
 export function searchUrl(language, [lng, lat], radius) {
   const query = new URLSearchParams({
     action: 'query',
@@ -30,7 +38,7 @@ export function searchUrl(language, [lng, lat], radius) {
     formatversion: '2',
     origin: '*', // an anonymous request, allowed from any page
     generator: 'geosearch',
-    ggscoord: `${lat.toFixed(5)}|${lng.toFixed(5)}`,
+    ggscoord: `${lat.toFixed(4)}|${lng.toFixed(4)}`,
     ggsradius: String(radius),
     ggslimit: String(MOST_PER_LANGUAGE),
     prop: 'coordinates|pageprops|description|langlinks|info',
@@ -99,8 +107,9 @@ export function mergeFound(lists, center) {
 }
 
 /**
- * Asks both Wikipedias. Gives the places, or throws when neither answered within 15 seconds.
- * One language that fails is left out.
+ * Asks both Wikipedias. Gives { places, reach, missing }, or throws when neither answered within 15
+ * seconds. `reach`: up to here the places are complete; an answer with the most places Wikipedia gives
+ * at once ends at its farthest place. `missing`: the languages that did not answer.
  */
 export async function lookAround(point, radius, request = fetch) {
   const controller = new AbortController();
@@ -112,26 +121,35 @@ export async function lookAround(point, radius, request = fetch) {
         if (!reply.ok) throw new Error(`${language}.wikipedia.org: ${reply.status}`);
         const answer = await reply.json();
         if (answer?.error) throw new Error(`${language}.wikipedia.org: ${answer.error.code}`);
-        return readFound(answer, language);
+        const found = readFound(answer, language);
+        const full = (answer.query?.pages?.length ?? 0) >= MOST_PER_LANGUAGE;
+        return { found, reach: full ? Math.max(0, ...found.map((place) => Math.floor(distanceMeters(point, place.coordinates)))) : radius };
       }),
     );
     const read = answers.filter(({ status }) => status === 'fulfilled').map(({ value }) => value);
     if (!read.length) throw answers[0].reason;
-    return mergeFound(read, point);
+    return {
+      places: mergeFound(read.map(({ found }) => found), point),
+      reach: Math.min(radius, ...read.map(({ reach }) => reach)),
+      missing: LANGUAGES.filter((language, index) => answers[index].status === 'rejected'),
+    };
   } finally {
     clearTimeout(timer);
   }
 }
 
+/** The found places within `radius` metres of the point. */
+export const within = (places, radius) => places.filter(({ meters }) => meters <= radius);
+
 const tellingWords = (title) =>
   plainKey(title)
-    .split(' ')
+    .split(/[^a-z0-9]+/)
     .filter((word) => word.length >= SHORTEST_TELLING_WORD && !COMMON_WORDS.has(word));
 
 /** Names that may mean the same place: one holds the other, or they share a telling word. */
 export function similarNames(a, b) {
   const [x, y] = [plainKey(a), plainKey(b)];
-  if (!x || !y) return false;
+  if (Math.min(x.length, y.length) < SHORTEST_TELLING_WORD) return false;
   if (x.includes(y) || y.includes(x)) return true;
   const words = new Set(tellingWords(a));
   return tellingWords(b).some((word) => words.has(word));

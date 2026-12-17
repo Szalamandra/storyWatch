@@ -10,11 +10,11 @@ import { ImportPreview, ImportProblems } from './Import.jsx';
 import WalkTag from './WalkTag.jsx';
 
 /**
- * The list of walks, and importing one. Only `Save` in the preview changes the library. `onPlan` is
- * null when the map cannot be shown, because the start is chosen on it. `catalogue` has the walks
+ * The list of walks, and importing one. Only `Save` in the preview changes the library. `onPlan` and
+ * `onDiscover` are null when the map cannot be shown, because their point is chosen on it. `catalogue` has the walks
  * that come with the app: adding one is importing its file.
  */
-export default function Library({ library, catalogue, text, storyLanguage, onOpen, onSave, onDelete, onPlan, onClose }) {
+export default function Library({ library, catalogue, text, storyLanguage, onOpen, onSave, onDelete, onPlan, onDiscover, onClose }) {
   const [chosenFile, setChosenFile] = useState(null); // what readWalk() returned
   const fileInput = useRef(null);
 
@@ -63,6 +63,7 @@ export default function Library({ library, catalogue, text, storyLanguage, onOpe
           onDelete={onDelete}
           onImport={chooseFile}
           onPlan={onPlan}
+          onDiscover={onDiscover}
         />
       )}
       {!chosenFile && library.available && (
@@ -100,7 +101,7 @@ async function readFile(file) {
   }
 }
 
-function WalkList({ library, text, storyLanguage, onOpen, onDelete, onImport, onPlan }) {
+function WalkList({ library, text, storyLanguage, onOpen, onDelete, onImport, onPlan, onDiscover }) {
   const { data, available, walk: openWalk } = library;
   const [toDelete, setToDelete] = useState(null);
   const [withStops, setWithStops] = useState(false);
@@ -148,10 +149,15 @@ function WalkList({ library, text, storyLanguage, onOpen, onDelete, onImport, on
         </li>
       </ul>
       {available && (
-        <div className="actions">
+        <div className="actions actions-wrap">
           {onPlan && (
             <button type="button" className="button" onClick={onPlan}>
               {text.planWalk}
+            </button>
+          )}
+          {onDiscover && (
+            <button type="button" className="button" onClick={onDiscover}>
+              {text.discoverPlaces}
             </button>
           )}
           <button type="button" className="button button-primary" onClick={onImport}>

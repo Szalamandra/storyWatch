@@ -9,7 +9,14 @@ export const walkingMinutes = (meters, climb) => meters / WALKING_M_PER_MINUTE +
 export const walkableMeters = (minutes) => minutes * WALKING_M_PER_MINUTE;
 
 /** Metres in one degree of latitude, on the sphere distanceMeters() uses. */
-export const METERS_PER_DEGREE = (EARTH_RADIUS_M * Math.PI) / 180;
+const METERS_PER_DEGREE = (EARTH_RADIUS_M * Math.PI) / 180;
+
+/** The box [west, south, east, north] that holds every point within `meters` of `center`. */
+export function boxAround([lng, lat], meters) {
+  const latitude = meters / METERS_PER_DEGREE;
+  const longitude = latitude / Math.cos((lat * Math.PI) / 180);
+  return [lng - longitude, lat - latitude, lng + longitude, lat + latitude];
+}
 
 export function lineLengthMeters(coordinates) {
   let total = 0;

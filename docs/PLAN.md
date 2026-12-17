@@ -274,7 +274,7 @@ Separate format: one walk is for sharing, a backup is for moving the whole libra
 | **M2d Backup and restore** | Section 5 | Merge, live use of an external folder |
 | **M3 Reusable stops and planning** | Suggestions, real pedestrian legs, time/distance budget, loop or point-to-point | Research, LLM |
 | **M4 Stops on the map** | Stops beside the walk, stops that come with the app (`npm run build-catalogue`), remembered planner choices, Another walk. See [MILESTONE-4.md](MILESTONE-4.md) | Research in the app, a catalogue online |
-| **M5 Discover** | Wikipedia search, Wikidata matching, drafts with sources | Automatic publishing, shared catalogue |
+| **M5 Discover** | Wikipedia search, Wikidata matching, drafts with sources, without AI. See [MILESTONE-5.md](MILESTONE-5.md) | AI writing (a later M5b), automatic publishing, shared catalogue |
 
 **M2c notes.** Split long text into sentences (Android limits input length). Choose the voice from the language shown. Stop speech on closing the card, changing stop, walk or story language, but not on theme change. Reading goes on when the app is left (changed in M2). The plugin's `localService` flag hints that a voice is offline; only an airplane-mode test proves it.
 
@@ -282,7 +282,7 @@ Separate format: one walk is for sharing, a backup is for moving the whole libra
 
 **Offline map.** OpenFreeMap's terms allow user-started downloads up to 3,000 tiles and 50 MB, with limits on parallel requests and a required app identifier. A neighbourhood should fit easily. Schedule after M2d.
 
-**M5 notes.** Wikipedia Geosearch allows up to 10 km radius and 500 results. Hungaricana's FAQ blocked my automated read; a search excerpt says commercial use is forbidden, so link to it only until you have confirmed terms. The Worker holds keys, treats fetched pages as data, validates output, links only to pages actually retrieved, and receives no private walks or live GPS. Everything stays a draft until accepted.
+**M5 notes.** Built without AI and without a Worker: the app asks Wikipedia itself, see [MILESTONE-5.md](MILESTONE-5.md). The rest of this note is for an AI step later. Wikipedia Geosearch allows up to 10 km radius and 500 results. Hungaricana's FAQ blocked my automated read; a search excerpt says commercial use is forbidden, so link to it only until you have confirmed terms. The Worker holds keys, treats fetched pages as data, validates output, links only to pages actually retrieved, and receives no private walks or live GPS. Everything stays a draft until accepted.
 
 ---
 

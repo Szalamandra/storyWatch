@@ -4,9 +4,9 @@ The name is written `StoryWatch` in every text people see. File formats, storage
 
 Bilingual (English and Hungarian) app for self-guided architecture and history walks, starting with Krisztinaváros in Budapest. Local-first: no account, no required server.
 
-React, Vite, plain JavaScript, npm, MapLibre GL JS 6, Capacitor 9 for Android. The full plan, the JSON formats and the milestones are in [docs/PLAN.md](docs/PLAN.md). Milestones 2, 3 and 4 have their own files, [docs/MILESTONE-2.md](docs/MILESTONE-2.md), [docs/MILESTONE-3.md](docs/MILESTONE-3.md) and [docs/MILESTONE-4.md](docs/MILESTONE-4.md), which are newer where they differ. Read the relevant section before starting a milestone, and do not build ahead of it.
+React, Vite, plain JavaScript, npm, MapLibre GL JS 6, Capacitor 9 for Android. The full plan, the JSON formats and the milestones are in [docs/PLAN.md](docs/PLAN.md). Milestones 2 to 5 have their own files, [docs/MILESTONE-2.md](docs/MILESTONE-2.md), [docs/MILESTONE-3.md](docs/MILESTONE-3.md), [docs/MILESTONE-4.md](docs/MILESTONE-4.md) and [docs/MILESTONE-5.md](docs/MILESTONE-5.md), which are newer where they differ. Read the relevant section before starting a milestone, and do not build ahead of it.
 
-**Status:** Milestones 1 to 4 are built in the app. The stops of `content/candidates.md` are written; all are drafts until the user checks them. Milestones 1 to 3 are checked on the emulator only, Milestone 4 in the browser; the user goes through the phone checklists in the milestone files. Milestone 5 (Discover) is next.
+**Status:** Milestones 1 to 5 are built in the app. Milestone 5 (Discover) is without AI, by the user's choice; AI writing would be a later step. The stops of `content/candidates.md` are written; all are drafts until the user checks them. Milestones 1 to 3 are checked on the emulator only, Milestones 4 and 5 in the browser; the user goes through the phone checklists in the milestone files.
 
 ## Commands
 
@@ -63,6 +63,11 @@ After a map or theme change, use the `verify-app` skill. The fake map server can
 - `Mark as checked` (`overrides.reviewStatus`) and `Use in planned walks` (`suggested`) are set only by a tap of the person, never from a file.
 - Stories may lack a language. Read them only through `pickText()`, and set `lang` to the language it returns.
 - The position stays in memory. Never store or send it, and never ask for it before the location button or `Nearest to me` in Places is tapped.
+
+**Discover**
+- `src/discover/wikipedia.js` is the only place the app goes online for content. Wikipedia gets only the point under the pin, rounded to about 10 m, and the radius, and only after `Look here` or `Try again` is tapped. Never the live position, a stop or a walk. Another radius is chosen from the same answer, without a request.
+- Never copy article text into a stop: only the title, the coordinates and the Wikidata ID, with the article as the source of the title. The short description is shown, never stored.
+- A stop from Discover is a draft in no walk. `Use in planned walks` is only ticked by the person. `You have this stop` and `Maybe already a stop` are only said, never merged.
 
 **Listen**
 - The voice follows the language of the text shown. Never an English voice for Hungarian.

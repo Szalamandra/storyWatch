@@ -1,9 +1,12 @@
 export const initialWalkState = {
   // 'summary', 'stop', 'stops', 'overview', 'place' and 'newStop' to add a stop, 'editStop',
-  // 'other' for a stop beside the walk, or 'plan', 'planPlace' and 'planned' to plan a walk
+  // 'other' for a stop beside the walk, 'plan', 'planPlace' and 'planned' to plan a walk, or
+  // 'discoverPlace', 'discover', 'found' and 'foundStop' to find places on Wikipedia
   panel: 'summary',
   stopId: null,
   otherId: null, // the stop beside the walk that is open
+  foundId: null, // the place found on Wikipedia that is open
+  searched: false, // whether Discover has results to go back to
   walking: false,
   stopIndex: 0,
 };
@@ -34,6 +37,14 @@ export function walkReducer(state, action) {
       return { ...state, panel: 'planPlace', stopId: null };
     case 'openPlanned':
       return { ...state, panel: 'planned', stopId: null };
+    case 'openDiscoverPlace':
+      return { ...state, panel: 'discoverPlace', stopId: null, otherId: null, foundId: null, searched: action.searched };
+    case 'openDiscover':
+      return { ...state, panel: 'discover', stopId: null, otherId: null, foundId: null, searched: true };
+    case 'openFound':
+      return { ...state, panel: 'found', stopId: null, otherId: null, foundId: action.foundId };
+    case 'openFoundStop':
+      return { ...state, panel: 'foundStop' };
     // The stop stays selected, and closing goes back to it.
     case 'openEdit':
       return { ...state, panel: 'editStop' };
@@ -49,7 +60,11 @@ export function walkReducer(state, action) {
       if (['place', 'newStop'].includes(state.panel)) return { ...state, panel: 'stops' };
       if (state.panel === 'editStop') return { ...state, panel: 'stop' };
       if (['planPlace', 'planned'].includes(state.panel)) return { ...state, panel: 'plan' };
-      return { ...state, panel: 'summary', stopId: null, otherId: null };
+      if (state.panel === 'foundStop') return { ...state, panel: 'found' };
+      if (state.panel === 'found' || (state.panel === 'discoverPlace' && state.searched)) {
+        return { ...state, panel: 'discover', foundId: null };
+      }
+      return { ...state, panel: 'summary', stopId: null, otherId: null, foundId: null };
     case 'startWalk':
       return { ...initialWalkState, walking: true };
     case 'endWalk':

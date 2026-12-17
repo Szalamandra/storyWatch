@@ -846,9 +846,79 @@ a {
   color: var(--sw-text-secondary);
 }
 
-/* Further out, stops beside the walk would cover the walk. The stops the planner left out stay. */
-.map:not(.is-close) .other-host:not(.is-left-out) {
+/* Further out, stops beside the walk would cover the walk. The stops the planner left out and the
+   places found on Wikipedia stay. */
+.map:not(.is-close) .other-host:not(.is-always) {
   visibility: hidden;
+}
+
+/* A place found on Wikipedia is not a stop: round, not a doorway, dashed, with a magnifier. */
+.found-pin {
+  display: grid;
+  place-items: end center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+
+.found-mark {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px dashed var(--sw-action);
+  border-radius: 50%;
+  background: var(--sw-surface);
+  color: var(--sw-action);
+}
+
+.found-mark .icon {
+  width: 16px;
+  height: 16px;
+  stroke-width: 2.5;
+}
+
+.found-mark-selected {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
+  border: 3px solid var(--sw-on-selected);
+  background: var(--sw-selected);
+  box-shadow: 0 0 0 3px var(--sw-selected);
+  color: var(--sw-on-selected);
+}
+
+.found-mark-selected .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.found-mark-selected::after {
+  position: absolute;
+  bottom: -16px;
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 10px;
+  background: var(--sw-selected);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  content: '';
+}
+
+/* The details to copy, when the clipboard refused them */
+.details-text {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--sw-border);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  user-select: text;
 }
 
 /* The pin for a new stop has a plus instead of a pictogram and a number. */

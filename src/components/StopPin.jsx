@@ -1,5 +1,5 @@
 import { pickText } from '../i18n/story.js';
-import { Pictogram } from './icons.jsx';
+import { Pictogram, SearchIcon } from './icons.jsx';
 
 /** A doorway-shaped pin. The selected one is larger, filled, ringed and has a pointer. */
 export default function StopPin({ stop, number, selected, text, storyLanguage, onSelect }) {
@@ -44,5 +44,33 @@ export function OtherPin({ stop, selected, text, storyLanguage, onSelect }) {
         <Pictogram category={stop.category} />
       </span>
     </button>
+  );
+}
+
+/**
+ * A place found on Wikipedia, which is not a stop: round instead of a doorway, small, with a dashed
+ * outline and a magnifier. The selected one is larger, filled and ringed, like a selected stop.
+ */
+export function FoundPin({ id, name, selected, text, onSelect }) {
+  return (
+    <button
+      type="button"
+      id={`found-${id}`}
+      className="found-pin"
+      aria-label={text.foundPin(name.text)}
+      aria-pressed={selected}
+      onClick={() => onSelect(id)}
+    >
+      <FoundMark selected={selected} />
+    </button>
+  );
+}
+
+/** The mark of a found place, also beside it in the list. */
+export function FoundMark({ selected = false }) {
+  return (
+    <span className={selected ? 'found-mark found-mark-selected' : 'found-mark'} aria-hidden="true">
+      <SearchIcon />
+    </span>
   );
 }

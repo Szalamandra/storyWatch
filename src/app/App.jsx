@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'r
 import { RestorePreview } from '../components/Backup.jsx';
 import ChooseStops, { readStopsFile } from '../components/ChooseStops.jsx';
 import Dialog from '../components/Dialog.jsx';
+import { DiscoverResults, FoundPlace, foundStopDraft, FoundStop } from '../components/Discover.jsx';
 import EditStop, { editableStory } from '../components/EditStop.jsx';
 import Header from '../components/Header.jsx';
 import Library from '../components/Library.jsx';
@@ -12,9 +13,12 @@ import { PlanWalk } from '../components/PlanWalk.jsx';
 import { PlannedWalk } from '../components/PlannedWalk.jsx';
 import Settings from '../components/Settings.jsx';
 import { OtherStop, Overview, StopDetail, StopList, WalkProgress, WalkSummary } from '../components/panels.jsx';
+import { DEFAULT_RADIUS, knownAs, lookAround, SEARCH_RADIUS, within } from '../discover/wikipedia.js';
 import { loadStoryLanguage, pickText, saveStoryLanguage } from '../i18n/story.js';
 import { loadLanguage, saveLanguage, strings } from '../i18n/strings.js';
 import { choiceOf, planAddForPlanning, stopsBeside } from '../library/catalogue.js';
+import { isMadeUp, showStop } from '../library/library.js';
+import { loadPlaces } from '../library/places.js';
 import { budgetOf, loadPlanSettings, savePlanSettings } from '../library/planSettings.js';
 import { planSavePlanned, reachBox, showPlanned } from '../library/plannedWalk.js';
 import { useCatalogue } from '../library/useCatalogue.js';
@@ -32,7 +36,7 @@ import {
 import MapView from '../map/MapView.jsx';
 import { useLocation } from '../map/useLocation.js';
 import { removeMap } from '../map/offlineMap.js';
-import { distanceToWalk } from '../map/walkMath.js';
+import { boxAround, distanceToWalk } from '../map/walkMath.js';
 import { onBack, setSystemBars } from '../platform/android.js';
 import { askPlan, askRoute } from '../routing/router.js';
 import { withRoute } from '../routing/withRoute.js';
@@ -55,7 +59,9 @@ const NO_STOPS = [];
 /** While these panels are open, the map also shows the stops beside the walk. */
 const SHOWS_OTHERS = ['summary', 'stop', 'stops', 'overview', 'other'];
 // Steps that opening a stop from the Places screen would break, so its button hides meanwhile.
-const KEEPS_PLACES_CLOSED = ['place', 'newStop', 'editStop', 'plan', 'planPlace', 'planned'];
+const KEEPS_PLACES_CLOSED = ['place', 'newStop', 'editStop', 'plan', 'planPlace', 'planned', 'discoverPlace', 'foundStop'];
+// While these panels are open, the map shows the places found on Wikipedia instead.
+const SHOWS_FOUND = ['discover', 'found', 'foundStop'];
 
 export default function App({ openedLibrary }) {
   const { preference, choosePreference, theme } = useAppearance();
@@ -74,6 +80,12 @@ export default function App({ openedLibrary }) {
   const [view, setView] = useState(null); // what the map shows: { bounds, zoom }
   const [planBusy, setPlanBusy] = useState(false);
   const [planProblem, setPlanProblem] = useState(null);
+  // The last search of Discover: { point, radius, places, reach, missing, problem }. `places` is null while
+  // Wikipedia is asked; `reach` and `missing` are what lookAround() says about its answer.
+  const [search, setSearch] = useState(null);
+  const searchCount = useRef(0); // an answer to an older search is not shown
+  const [savedFoundDraft, setFoundDraft] = useState(null); // a stop from a found place that is not saved yet
+  const [appPlaces, setAppPlaces] = useState(NO_STOPS); // the stops of the app, to say which found places may be stops
   const [savedProblem, setRouteProblem] = useState(null); // why the walk has no calculated route
   const [basemap, setBasemap] = useState('loading');
   const [basemapAttempt, setBasemapAttempt] = useState(0);
@@ -87,7 +99,7 @@ export default function App({ openedLibrary }) {
   const { walk } = library;
   const stopDraft = savedDraft?.walkId === walk.id ? savedDraft : null;
   const routeProblem = savedProblem?.walkId === walk.id ? savedProblem : null;
-  const { panel, stopId, otherId, walking } = state;
+  const { panel, stopId, otherId, foundId, walking } = state;
   // The planner offers every stop of the app within reach of its start, not only those the map has shown.
   const reach = useMemo(
     () => (panel === 'plan' && planDraft.start ? reachBox(planDraft.start, budgetOf(planDraft.budget), planDraft.loop) : null),
@@ -101,9 +113,12 @@ export default function App({ openedLibrary }) {
   const planned = panel === 'planned' ? planResult?.walk : null;
   const highlightedStopId = planned ? null : (stopId ?? (walking ? walk.stops[stopIndex].id : null));
   const choosingStart = useMemo(() => (planDraft.start ? { coordinates: planDraft.start } : NO_PLACE_YET), [planDraft.start]);
+  const lookedAt = search?.point;
+  const choosingLook = useMemo(() => (lookedAt ? { coordinates: lookedAt } : NO_PLACE_YET), [lookedAt]);
   let choosingPlace = null;
   if (panel === 'place') choosingPlace = stopDraft ?? NO_PLACE_YET;
   if (panel === 'planPlace') choosingPlace = choosingStart;
+  if (panel === 'discoverPlace') choosingPlace = choosingLook;
   const schematic = mapAvailable && basemap === 'schematic';
   const reader = useReader(['stop', 'overview', 'other'].includes(panel));
 
@@ -118,9 +133,35 @@ export default function App({ openedLibrary }) {
         : NO_STOPS,
     [planResult],
   );
+
+  // Places found on Wikipedia, within the radius chosen, each with what the person or the app already has.
+  const myStops = useMemo(
+    () => library.data.stops.filter(({ id }) => !isMadeUp(library.data, id)).map(showStop),
+    [library.data],
+  );
+  const found = useMemo(
+    () =>
+      search?.places
+        ? within(search.places, search.radius).map((place) => ({ ...place, known: knownAs(place, myStops, appPlaces) }))
+        : NO_STOPS,
+    [search, myStops, appPlaces],
+  );
+  const foundPins = useMemo(
+    () => found.map((place) => ({ stop: { id: place.id, location: { type: 'Point', coordinates: place.coordinates } }, kind: 'found', place })),
+    [found],
+  );
+  const foundPlace = ['found', 'foundStop'].includes(panel) ? found.find(({ id }) => id === foundId) : null;
+  const foundDraft = savedFoundDraft?.placeId === foundId ? savedFoundDraft : null;
+  // The map shows where Discover looked once the answer is there, so the panel has its full height.
+  const searchArea = useMemo(
+    () => (search?.places ? boxAround(search.point, search.radius) : null),
+    [search?.places, search?.point, search?.radius],
+  );
+
   let otherStops = NO_STOPS;
   if (planned) otherStops = leftOut;
   else if (SHOWS_OTHERS.includes(panel)) otherStops = beside;
+  else if (SHOWS_FOUND.includes(panel)) otherStops = foundPins;
   const appStops = useMemo(() => beside.filter(({ kind }) => kind === 'app').map(({ stop }) => stop), [beside]);
 
   const metersAway = location.position ? distanceToWalk(walk, location.position) : 0;
@@ -142,11 +183,11 @@ export default function App({ openedLibrary }) {
   useEffect(() => setSystemBars(loading ? 'dark' : theme), [loading, theme]);
 
   // Focus moves into a panel when it opens and back to what opened it when it closes.
-  const lastView = useRef({ panel, stopId, otherId });
+  const lastView = useRef({ panel, stopId, otherId, foundId });
   useEffect(() => {
     const last = lastView.current;
-    if (panel === last.panel && stopId === last.stopId && otherId === last.otherId) return;
-    lastView.current = { panel, stopId, otherId };
+    if (panel === last.panel && stopId === last.stopId && otherId === last.otherId && foundId === last.foundId) return;
+    lastView.current = { panel, stopId, otherId, foundId };
 
     let target = 'panel-title';
     if (panel === 'summary') {
@@ -154,14 +195,30 @@ export default function App({ openedLibrary }) {
       if (last.stopId) target = `pin-${last.stopId}`;
       if (last.otherId) target = `other-${last.otherId}`;
     }
-    document.getElementById(target)?.focus({ preventScroll: true });
     sheetRef.current.scrollTop = 0;
-  }, [panel, stopId, otherId]);
+    // Back from a found place, the list shows it again where it was.
+    const row = panel === 'discover' && last.panel === 'found' && document.getElementById(`found-row-${last.foundId}`);
+    if (row) {
+      row.focus({ preventScroll: true });
+      row.scrollIntoView({ block: 'nearest' });
+      return;
+    }
+    document.getElementById(target)?.focus({ preventScroll: true });
+  }, [panel, stopId, otherId, foundId]);
 
   // A stop beside the walk that is gone, such as after another walk was opened, has nothing to show.
   useEffect(() => {
     if (panel === 'other' && !other) dispatch({ type: 'closePanel' });
   }, [panel, other]);
+  useEffect(() => {
+    if (['found', 'foundStop'].includes(panel) && !foundPlace) dispatch({ type: 'closePanel' });
+  }, [panel, foundPlace]);
+
+  // The stops of the app, read once there are found places to compare them with.
+  const hasFound = Boolean(search?.places?.length);
+  useEffect(() => {
+    if (hasFound) loadPlaces().then(setAppPlaces);
+  }, [hasFound]);
 
   useEffect(() => {
     if (panel === 'summary' || dialog) return undefined;
@@ -196,6 +253,7 @@ export default function App({ openedLibrary }) {
     [walk],
   );
   const openOther = useCallback((id) => dispatch({ type: 'openOther', stopId: id }), []);
+  const openFound = useCallback((id) => dispatch({ type: 'openFound', foundId: id }), []);
 
   // A stop chosen on the Places screen. One of the app may be in a file not read yet: it opens once
   // the file is there, because a panel for a stop that is not beside the walk closes at once.
@@ -370,6 +428,41 @@ export default function App({ openedLibrary }) {
     dispatch({ type: 'changeWalk' });
   };
 
+  /**
+   * Discover. Wikipedia gets only the point chosen on the map, and only after `Look here` or
+   * `Try again` is tapped. Another radius is chosen from the same answer.
+   */
+  const lookAt = async (point) => {
+    searchCount.current += 1;
+    const count = searchCount.current;
+    setSearch((last) => ({ point, radius: last?.radius ?? DEFAULT_RADIUS, places: null, problem: null }));
+    dispatch({ type: 'openDiscover' });
+    try {
+      const answer = await lookAround(point, SEARCH_RADIUS);
+      if (count === searchCount.current) setSearch((last) => ({ ...last, ...answer }));
+    } catch (error) {
+      console.warn('Wikipedia could not be reached.', error);
+      if (count === searchCount.current) setSearch((last) => ({ ...last, problem: 'unreachable' }));
+    }
+  };
+  const startDiscover = () => {
+    searchCount.current += 1;
+    setSearch(null);
+    setFoundDraft(null);
+    setDialog(null);
+    dispatch({ type: 'openDiscoverPlace', searched: false });
+  };
+  // A stop made from a found place is in no walk, like one added for planning. Its card opens.
+  const saveFoundStop = async (record) => {
+    await library.saveImport({ walk: null, stops: [record], removedStopIds: [] });
+    setFoundDraft(null);
+    openOther(record.id);
+  };
+
+  let selectOther = openOther;
+  if (planned) selectOther = (id) => document.getElementById(`left-${id}`)?.focus();
+  else if (SHOWS_FOUND.includes(panel)) selectOther = openFound;
+
   const restore = async (backup) => {
     reader.stop(); // The voice belongs to the phone and would go on while the app starts again.
     await library.restore(backup);
@@ -405,9 +498,10 @@ export default function App({ openedLibrary }) {
             sheetRef={sheetRef}
             basemapAttempt={basemapAttempt}
             otherStops={otherStops}
-            selectedOtherId={other ? otherId : null}
+            selectedOtherId={(other && otherId) || (foundPlace && foundId) || null}
+            area={SHOWS_FOUND.includes(panel) ? searchArea : null}
             onSelectStop={planned ? (id) => document.getElementById(`planned-${id}`)?.focus() : openStop}
-            onSelectOther={planned ? (id) => document.getElementById(`left-${id}`)?.focus() : openOther}
+            onSelectOther={selectOther}
             onView={setView}
             onUserMove={stopFollowing}
             onBasemapChange={setBasemap}
@@ -420,7 +514,7 @@ export default function App({ openedLibrary }) {
         ) : (
           <MapUnavailable walk={walk} text={text} storyLanguage={storyLanguage} onSelectStop={openStop} />
         )}
-        <div className={['newStop', 'editStop', 'plan'].includes(panel) ? 'dock dock-form' : 'dock'}>
+        <div className={['newStop', 'editStop', 'plan', 'foundStop'].includes(panel) ? 'dock dock-form' : 'dock'}>
           <div className="dock-top">
             <div className="notices" aria-live="polite">
               {(schematic || walk.illustrative) && (
@@ -556,6 +650,48 @@ export default function App({ openedLibrary }) {
                 onCancel={closePanel}
               />
             )}
+            {panel === 'discoverPlace' && (
+              <ChoosePlace
+                text={{ ...text, placeTitle: text.discoverTitle, placeHint: text.discoverHint, placeHere: text.lookHere }}
+                onChoose={() => lookAt(placeRef.current())}
+                onCancel={closePanel}
+              />
+            )}
+            {panel === 'discover' && search && (
+              <DiscoverResults
+                search={search}
+                found={found}
+                text={text}
+                language={language}
+                storyLanguage={storyLanguage}
+                onRadius={(radius) => setSearch((last) => ({ ...last, radius }))}
+                onOpen={openFound}
+                onRetry={() => lookAt(search.point)}
+                onElsewhere={() => dispatch({ type: 'openDiscoverPlace', searched: true })}
+                onClose={closePanel}
+              />
+            )}
+            {panel === 'found' && foundPlace && (
+              <FoundPlace
+                key={foundPlace.id}
+                place={foundPlace}
+                text={text}
+                language={language}
+                storyLanguage={storyLanguage}
+                onMakeStop={library.available ? () => dispatch({ type: 'openFoundStop' }) : null}
+                onClose={closePanel}
+              />
+            )}
+            {panel === 'foundStop' && foundPlace && (
+              <FoundStop
+                place={foundPlace}
+                draft={foundDraft ?? foundStopDraft(foundPlace, storyLanguage)}
+                onDraft={setFoundDraft}
+                text={text}
+                onSave={saveFoundStop}
+                onCancel={closePanel}
+              />
+            )}
             {planned && (
               <PlannedWalk
                 walk={planned}
@@ -686,6 +822,7 @@ export default function App({ openedLibrary }) {
                 }
               : null
           }
+          onDiscover={mapAvailable ? startDiscover : null}
           onClose={() => setDialog(null)}
         />
       )}

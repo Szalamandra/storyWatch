@@ -2,7 +2,8 @@ import { AttributionControl, Map as MapLibreMap, Marker, setWorkerUrl } from 'ma
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import StopPin, { OtherPin } from '../components/StopPin.jsx';
+import StopPin, { FoundPin, OtherPin } from '../components/StopPin.jsx';
+import { pickText } from '../i18n/story.js';
 import { readMapTokens } from '../theme/appearance.js';
 import { loadBasemapStyles, TILE_SOURCE } from './basemap.js';
 import { composeStyle } from './composeStyle.js';
@@ -40,6 +41,7 @@ export default function MapView({
   basemapAttempt,
   otherStops = [],
   selectedOtherId = null,
+  area = null,
   onSelectStop,
   onSelectOther,
   onView,
@@ -55,7 +57,7 @@ export default function MapView({
   const showLocation = useRef(null);
   const [pinTip, setPinTip] = useState(null); // where the pin for a new stop points, in pixels
   const [pins, setPins] = useState([]); // { stop, host }
-  const [otherPins, setOtherPins] = useState([]); // { stop, host }
+  const [otherPins, setOtherPins] = useState([]); // { stop, kind, place, host }
   const reportView = useRef(onView);
   reportView.current = onView;
   // 'loading', 'schematic', or { dark, light } street map styles
@@ -131,17 +133,19 @@ export default function MapView({
     return () => placed.forEach(({ marker }) => marker.remove());
   }, [walk]);
 
-  // Stops beside the walk. Added after the pins of the walk; those are drawn above them (zIndex below).
+  // Stops beside the walk, or places found on Wikipedia (kind 'found', with `place`). Added after the
+  // pins of the walk; those are drawn above them (zIndex below). The stops the planner left out and
+  // the found places show at every zoom (app.css).
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return undefined;
-    const placed = otherStops.map(({ stop, kind }) => {
+    const placed = otherStops.map(({ stop, kind, place }) => {
       const host = document.createElement('div');
       host.setAttribute('role', 'none');
-      host.className = kind === 'leftOut' ? 'other-host is-left-out' : 'other-host';
+      host.className = ['leftOut', 'found'].includes(kind) ? 'other-host is-always' : 'other-host';
       const marker = new Marker({ element: host, anchor: 'bottom' });
       marker.setLngLat(stop.location.coordinates).addTo(map);
-      return { stop, host, marker };
+      return { stop, kind, place, host, marker };
     });
     setOtherPins(placed);
     return () => placed.forEach(({ marker }) => marker.remove());
@@ -175,6 +179,13 @@ export default function MapView({
     cameraBeforeStop.current = null;
     map.fitBounds(walkBounds(walk), { ...view, linear: true, animate: motionAllowed() });
   }, [walk, highlightedStopId, sheetRef]);
+
+  // An area to look at, such as where Discover looked: shown whole, once each time it changes.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !area) return;
+    map.fitBounds(area, { padding: overviewPadding(containerRef.current, sheetRef.current), animate: motionAllowed() });
+  }, [area, sheetRef]);
 
   useEffect(() => {
     let current = true;
@@ -314,17 +325,27 @@ export default function MapView({
           stop.id,
         ),
       )}
-      {otherPins.map(({ stop, host }) =>
+      {otherPins.map(({ stop, kind, place, host }) =>
         createPortal(
-          <OtherPin
-            stop={stop}
-            selected={stop.id === selectedOtherId}
-            text={text}
-            storyLanguage={storyLanguage}
-            onSelect={onSelectOther}
-          />,
+          kind === 'found' ? (
+            <FoundPin
+              id={stop.id}
+              name={pickText(place.titles, storyLanguage)}
+              selected={stop.id === selectedOtherId}
+              text={text}
+              onSelect={onSelectOther}
+            />
+          ) : (
+            <OtherPin
+              stop={stop}
+              selected={stop.id === selectedOtherId}
+              text={text}
+              storyLanguage={storyLanguage}
+              onSelect={onSelectOther}
+            />
+          ),
           host,
-          `other-${stop.id}`,
+          `${kind}-${stop.id}`,
         ),
       )}
     </>
