@@ -80,6 +80,19 @@ export const walkContent = z.object({
     .optional(),
 });
 
+/**
+ * The opening of a Wikipedia article about the area of a walk, copied under the article's licence:
+ * `sources` names the article in each language, `shortened` the languages where paragraphs were left
+ * out. Only walks in the library have it, never a walk file.
+ */
+export const AREA_LICENCE = 'CC BY-SA 4.0';
+export const areaText = z.object({
+  text: inLanguages(passage),
+  sources: sources(['text']).min(1).max(2),
+  shortened: z.array(z.enum(['en', 'hu'])).max(2),
+  licence: z.literal(AREA_LICENCE),
+});
+
 export const itemId = id;
 
 /** Reports every ID that was already used earlier in the list. */

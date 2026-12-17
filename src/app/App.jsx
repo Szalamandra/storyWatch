@@ -13,7 +13,7 @@ import { PlanWalk } from '../components/PlanWalk.jsx';
 import { PlannedWalk } from '../components/PlannedWalk.jsx';
 import Settings from '../components/Settings.jsx';
 import { OtherStop, Overview, StopDetail, StopList, WalkProgress, WalkSummary } from '../components/panels.jsx';
-import { DEFAULT_RADIUS, knownAs, lookAround, SEARCH_RADIUS, within } from '../discover/wikipedia.js';
+import { areasNear, DEFAULT_RADIUS, knownAs, lookAround, lookUpOpening, SEARCH_RADIUS, within } from '../discover/wikipedia.js';
 import { loadStoryLanguage, pickText, saveStoryLanguage } from '../i18n/story.js';
 import { loadLanguage, saveLanguage, strings } from '../i18n/strings.js';
 import { choiceOf, planAddForPlanning, stopsBeside } from '../library/catalogue.js';
@@ -62,6 +62,8 @@ const SHOWS_OTHERS = ['summary', 'stop', 'stops', 'overview', 'other'];
 const KEEPS_PLACES_CLOSED = ['place', 'newStop', 'editStop', 'plan', 'planPlace', 'planned', 'discoverPlace', 'foundStop'];
 // While these panels are open, the map shows the places found on Wikipedia instead.
 const SHOWS_FOUND = ['discover', 'found', 'foundStop'];
+// Two points the same to Wikipedia, which gets them rounded to about 10 m.
+const sameSpot = (a, b) => Boolean(a && b) && a.every((value, index) => value.toFixed(4) === b[index].toFixed(4));
 
 export default function App({ openedLibrary }) {
   const { preference, choosePreference, theme } = useAppearance();
@@ -84,6 +86,10 @@ export default function App({ openedLibrary }) {
   // Wikipedia is asked; `reach` and `missing` are what lookAround() says about its answer.
   const [search, setSearch] = useState(null);
   const searchCount = useRef(0); // an answer to an older search is not shown
+  // Areas on Wikipedia around the planner's start, for `About the area`:
+  // { start, status, areas, chosenId, opening: { status, area } }. Only for the start it was asked for.
+  const [areaSearch, setAreaSearch] = useState(null);
+  const areaCount = useRef(0);
   const [savedFoundDraft, setFoundDraft] = useState(null); // a stop from a found place that is not saved yet
   const [appPlaces, setAppPlaces] = useState(NO_STOPS); // the stops of the app, to say which found places may be stops
   const [savedProblem, setRouteProblem] = useState(null); // why the walk has no calculated route
@@ -142,12 +148,15 @@ export default function App({ openedLibrary }) {
   const found = useMemo(
     () =>
       search?.places
-        ? within(search.places, search.radius).map((place) => ({ ...place, known: knownAs(place, myStops, appPlaces) }))
+        ? within(search.places, search.radius).map((place) => ({ ...place, known: place.isArea ? {} : knownAs(place, myStops, appPlaces) }))
         : NO_STOPS,
     [search, myStops, appPlaces],
   );
   const foundPins = useMemo(
-    () => found.map((place) => ({ stop: { id: place.id, location: { type: 'Point', coordinates: place.coordinates } }, kind: 'found', place })),
+    () =>
+      found
+        .filter(({ isArea }) => !isArea) // the point of an area is only its middle
+        .map((place) => ({ stop: { id: place.id, location: { type: 'Point', coordinates: place.coordinates } }, kind: 'found', place })),
     [found],
   );
   const foundPlace = ['found', 'foundStop'].includes(panel) ? found.find(({ id }) => id === foundId) : null;
@@ -421,9 +430,43 @@ export default function App({ openedLibrary }) {
     setPlanDraft(draft);
     savePlanSettings(localStorage, draft);
   };
+  /**
+   * `About the area` of a planned walk. Wikipedia gets only the start chosen on the map, then the title
+   * of the area chosen, and only after a tap. Another walk from the same start keeps the choice: the
+   * same within the 10 m that Wikipedia gets.
+   */
+  const areaHere = areaSearch && sameSpot(areaSearch.start, planDraft.start) ? areaSearch : null;
+  const lookForAreas = async () => {
+    const { start } = planDraft;
+    areaCount.current += 1;
+    const count = areaCount.current;
+    setAreaSearch({ start, status: 'looking', areas: [], chosenId: null, opening: null });
+    try {
+      const { places } = await lookAround(start, SEARCH_RADIUS);
+      if (count === areaCount.current) setAreaSearch((last) => ({ ...last, status: 'found', areas: areasNear(places) }));
+    } catch (error) {
+      console.warn('Wikipedia could not be reached.', error);
+      if (count === areaCount.current) setAreaSearch((last) => ({ ...last, status: 'failed' }));
+    }
+  };
+  const chooseArea = async (place) => {
+    const chosen = (opening) => (last) => (last?.chosenId === place.id ? { ...last, opening } : last);
+    setAreaSearch((last) => ({ ...last, chosenId: place.id, opening: { status: 'looking' } }));
+    try {
+      const area = await lookUpOpening(place);
+      setAreaSearch(chosen(area ? { status: 'found', area } : { status: 'none' }));
+    } catch (error) {
+      console.warn('The opening could not be read.', error);
+      setAreaSearch(chosen({ status: 'failed' }));
+    }
+  };
+  const leaveOutArea = () => setAreaSearch((last) => ({ ...last, chosenId: null, opening: null }));
+
   const savePlanned = async (title) => {
-    await library.saveImport(planSavePlanned(planResult.walk, title));
+    const area = areaHere?.opening?.status === 'found' ? areaHere.opening.area : null;
+    await library.saveImport(planSavePlanned(area ? { ...planResult.walk, area } : planResult.walk, title));
     setPlans({ list: [], at: 0 });
+    setAreaSearch(null);
     setPlanDraft((draft) => ({ ...draft, start: null })); // the other choices are remembered
     dispatch({ type: 'changeWalk' });
   };
@@ -712,6 +755,10 @@ export default function App({ openedLibrary }) {
                       }
                     : null
                 }
+                area={areaHere}
+                onLookForAreas={lookForAreas}
+                onChooseArea={chooseArea}
+                onLeaveOutArea={leaveOutArea}
                 onSave={savePlanned}
                 onBack={closePanel}
                 onClose={closePanel}

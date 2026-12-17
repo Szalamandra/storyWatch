@@ -47,7 +47,10 @@ export function showPlanned(library, { start, loop, avoidSteps }, { stopIds, rou
   };
 }
 
-/** What saveImport() stores for it. It has no overview: nobody has written one. */
+/**
+ * What saveImport() stores for it. It has no overview: nobody has written one. `planned.area`, the opening
+ * of a Wikipedia article about the area that the person chose, is kept with it.
+ */
 export function planSavePlanned(planned, title, now = new Date(), id = crypto.randomUUID()) {
   const { geometry, climb } = planned.route;
   const stopIds = planned.stops.map((stop) => stop.id);
@@ -58,6 +61,7 @@ export function planSavePlanned(planned, title, now = new Date(), id = crypto.ra
       title,
       shape: planned.shape,
       start: planned.start,
+      ...(planned.area && { area: planned.area }),
       stopIds,
       ownRoute: { geometry, stopIds, ...(climb !== undefined && { climb }) },
       savedAt: now.toISOString(),

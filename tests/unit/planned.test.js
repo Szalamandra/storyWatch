@@ -147,6 +147,39 @@ test('a planned walk starts at its start, comes back for a loop, and has no over
   expect(calls[0]).toEqual({ points: [start, corner().location.coordinates, church().location.coordinates, start], avoidSteps: true });
 });
 
+// The opening of a made-up Wikipedia article, as lookUpOpening() gives it.
+const AREA = {
+  text: { hu: 'Kitalált városrész nyitó bekezdése.', en: 'The opening of a made-up quarter.' },
+  sources: [
+    { id: 'w1', title: 'Wikipedia: Kitalált városrész', url: 'https://hu.wikipedia.org/wiki/Kital%C3%A1lt_v%C3%A1rosr%C3%A9sz', language: 'hu', accessedOn: '2026-12-17' },
+    { id: 'w2', title: 'Wikipedia: Made-up quarter', url: 'https://en.wikipedia.org/wiki/Made-up_quarter', language: 'en', accessedOn: '2026-12-17' },
+  ],
+  shortened: ['en'],
+  licence: 'CC BY-SA 4.0',
+};
+
+test('a planned walk keeps the area chosen for it, through changes and a backup', async () => {
+  await mark('test-corner', { isChecked: true });
+  const start = [19.029, 47.4985];
+  const found = { stopIds: ['test-corner'], route: { coordinates: [start, corner().location.coordinates], climb: null } };
+  const planned = showPlanned(await store.read(), { start, loop: false, avoidSteps: false }, found);
+  await store.saveImport(planSavePlanned({ ...planned, area: AREA }, { en: 'With its area' }, new Date('2026-12-17T10:00:00Z'), 'with-area'));
+  expect(showWalk(await store.read(), 'with-area').area).toEqual(AREA);
+
+  const { id: _, ...content } = church();
+  await saveWithRoute(planAddStops(await store.read(), 'with-area', [newStop(content, 'own-two')]));
+  const { walks, stops } = await store.read();
+  expect(walks.find(({ id }) => id === 'with-area').area).toEqual(AREA);
+
+  const { file, problems } = readBackup(writeBackup({ walks, stops }, PREFERENCES, new Date('2026-12-17T10:00:00Z')));
+  expect(problems).toEqual([]);
+  expect(file.backupVersion).toBe(BACKUP_VERSION);
+  expect(file.library.walks.find(({ id }) => id === 'with-area').area).toEqual(AREA);
+  // A planned walk without one stays without one.
+  const plain = planSavePlanned(planned, { en: 'Without' }, new Date('2026-12-17T10:00:00Z'), 'without-area');
+  expect(plain.walk).not.toHaveProperty('area');
+});
+
 const PREFERENCES = { appearance: 'dark', uiLanguage: 'en', storyLanguage: 'same-as-ui' };
 
 /** Everything new in version 2: a mark, a calculated route, and a planned walk without an overview. */

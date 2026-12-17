@@ -4,6 +4,7 @@ import { check, stopContent } from '../formats/walk.js';
 import { pickText } from '../i18n/story.js';
 import { LANGUAGES } from '../i18n/strings.js';
 import { newStop } from '../library/walkStops.js';
+import { OpeningOf } from './AreaText.jsx';
 import { ProblemList } from './Import.jsx';
 import { emptyStop } from './NewStop.jsx';
 import { PanelTop } from './panels.jsx';
@@ -11,7 +12,8 @@ import StoryFields, { Field } from './StoryFields.jsx';
 import { FoundMark } from './StopPin.jsx';
 
 // Discover: places that have a Wikipedia article, around a point chosen on the map. Each found place
-// is { id, wikidata, coordinates, titles, urls, descriptions, meters, known } (src/discover/wikipedia.js).
+// is { id, wikidata, coordinates, titles, urls, descriptions, isArea, meters, known } (src/discover/wikipedia.js).
+// Articles about a whole area are listed apart: they are not stops, and have no pin.
 
 /** 320 → '320 m', 1000 → '1 km', in the number style of the language. */
 export function distanceText(meters, language) {
@@ -35,10 +37,13 @@ export const foundStopDraft = (place, storyLanguage) => ({
  */
 export function DiscoverResults({ search, found, text, language, storyLanguage, onRadius, onOpen, onRetry, onElsewhere, onClose }) {
   const radius = distanceText(search.radius, language);
-  const known = found.filter(({ known: { have, maybe } }) => have || maybe).length;
+  const places = found.filter(({ isArea }) => !isArea);
+  const areas = found.filter(({ isArea }) => isArea);
+  const known = places.filter(({ known: { have, maybe } }) => have || maybe).length;
   let status = text.looking;
   if (search.problem) status = '';
-  else if (search.places) status = found.length ? text.foundCount(found.length, radius, known) : text.nothingFound(radius);
+  else if (search.places) status = places.length ? text.foundCount(places.length, radius, known) : text.nothingFound(radius);
+  const row = (place) => <FoundRow key={place.id} place={place} text={text} language={language} storyLanguage={storyLanguage} onOpen={onOpen} />;
 
   return (
     <>
@@ -74,51 +79,73 @@ export function DiscoverResults({ search, found, text, language, storyLanguage, 
           </button>
         )}
       </div>
-      {found.length > 0 && (
-        <ul className="rows">
-          {found.map((place) => {
-            const name = nameOf(place, storyLanguage);
-            const description = pickText(place.descriptions, storyLanguage);
-            return (
-              <li key={place.id}>
-                <button type="button" id={`found-row-${place.id}`} className="row-main row-stop" onClick={() => onOpen(place.id)}>
-                  <FoundMark />
-                  <span>
-                    <span className="row-title" lang={name.language}>
-                      {name.text}
-                    </span>
-                    <span className="row-detail">
-                      {description.text && (
-                        <>
-                          <span lang={description.language}>{description.text}</span>,{' '}
-                        </>
-                      )}
-                      {distanceText(place.meters, language)}
-                      {place.known.have && (
-                        <>
-                          , <strong>{text.youHaveIt}</strong>
-                        </>
-                      )}
-                      {place.known.maybe && (
-                        <>
-                          , <strong>{text.maybeAStop}</strong>
-                        </>
-                      )}
-                    </span>
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+      {places.length > 0 && <ul className="rows">{places.map(row)}</ul>}
+      {areas.length > 0 && (
+        <section className="passage">
+          <h3>{text.areasAround}</h3>
+          <p className="subtitle">{text.areasHint}</p>
+          <ul className="rows">{areas.map(row)}</ul>
+        </section>
       )}
     </>
   );
 }
 
+/** A row of the list. A place has the mark of its pin and what the person already has; an area has neither. */
+function FoundRow({ place, text, language, storyLanguage, onOpen }) {
+  const name = nameOf(place, storyLanguage);
+  const description = pickText(place.descriptions, storyLanguage);
+  const title = (
+    <span className="row-title" lang={name.language}>
+      {name.text}
+    </span>
+  );
+  const detail = (
+    <span className="row-detail">
+      {description.text && (
+        <>
+          <span lang={description.language}>{description.text}</span>,{' '}
+        </>
+      )}
+      {distanceText(place.meters, language)}
+      {place.known.have && (
+        <>
+          , <strong>{text.youHaveIt}</strong>
+        </>
+      )}
+      {place.known.maybe && (
+        <>
+          , <strong>{text.maybeAStop}</strong>
+        </>
+      )}
+    </span>
+  );
+  return (
+    <li>
+      <button type="button" id={`found-row-${place.id}`} className={place.isArea ? 'row-main row-area' : 'row-main row-stop'} onClick={() => onOpen(place.id)}>
+        {place.isArea ? (
+          <>
+            {title}
+            {detail}
+          </>
+        ) : (
+          <>
+            <FoundMark />
+            <span>
+              {title}
+              {detail}
+            </span>
+          </>
+        )}
+      </button>
+    </li>
+  );
+}
+
 /**
  * One found place: its names, what Wikipedia says it is, its articles. `onMakeStop` is null when the
- * library cannot be saved to. The description is shown, never stored.
+ * library cannot be saved to. The description is shown, never stored. An area is no stop: its card
+ * shows the opening of its article instead.
  */
 export function FoundPlace({ place, text, language, storyLanguage, onMakeStop, onClose }) {
   const [copy, setCopy] = useState(null); // null, 'copied' or 'failed'
@@ -154,6 +181,12 @@ export function FoundPlace({ place, text, language, storyLanguage, onMakeStop, o
       <p className="subtitle">{text.fromPoint(distanceText(place.meters, language))}</p>
       {have && <p className="message">{text.youHaveStop(pickText(have.title, storyLanguage).text)}</p>}
       {maybe && <p className="message">{text.maybeStop(pickText(maybe.title, storyLanguage).text)}</p>}
+      {place.isArea && (
+        <section className="passage">
+          <h3>{text.theArea}</h3>
+          <OpeningOf place={place} text={text} storyLanguage={storyLanguage} />
+        </section>
+      )}
       <section className="passage">
         <h3>{text.onWikipedia}</h3>
         <ul className="sources">
@@ -170,7 +203,7 @@ export function FoundPlace({ place, text, language, storyLanguage, onMakeStop, o
         <button type="button" className="button" onClick={copyDetails}>
           {text.copyDetails}
         </button>
-        {onMakeStop && !have && (
+        {onMakeStop && !have && !place.isArea && (
           <button type="button" className="button button-primary" onClick={onMakeStop}>
             {text.makeStop}
           </button>

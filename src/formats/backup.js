@@ -6,7 +6,20 @@ import { version as appVersion } from '../../package.json';
 import { STORY_LANGUAGES } from '../i18n/story.js';
 import { LANGUAGES } from '../i18n/strings.js';
 import { PREFERENCES } from '../theme/appearance.js';
-import { check, failed, itemId, noRepeatedIds, position, readJson, routeLine, stopContent, STOP_TEXTS, storyText, walkContent } from './walk.js';
+import {
+  areaText,
+  check,
+  failed,
+  itemId,
+  noRepeatedIds,
+  position,
+  readJson,
+  routeLine,
+  stopContent,
+  STOP_TEXTS,
+  storyText,
+  walkContent,
+} from './walk.js';
 
 export const BACKUP_FORMAT = 'storywatch.library-backup';
 export const BACKUP_VERSION = 3;
@@ -45,6 +58,9 @@ const library = z
           illustrative: z.boolean(),
           ...walkContent.shape,
           overview: walkContent.shape.overview.optional(), // a walk planned in the app has none
+          // The opening of a Wikipedia article about the area, chosen for a planned walk. New in version 3
+          // without raising it: an older app restores the walk without it.
+          area: areaText.optional(),
           stopIds: z.array(itemId).min(1).max(200), // up to 100 from a file and 100 added in the app
           addedStopIds: z.array(itemId).max(100).optional(),
           ownOrder: z.literal(true).optional(),

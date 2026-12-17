@@ -630,7 +630,13 @@ a {
   color: var(--sw-text);
 }
 
-.row-stop .row-detail {
+/* An article about an area, found on Wikipedia: a row without a mark. */
+.row-area {
+  width: 100%;
+}
+
+.row-stop .row-detail,
+.row-area .row-detail {
   display: block;
 }
 
@@ -919,6 +925,45 @@ a {
   overflow-wrap: anywhere;
   white-space: pre-line;
   user-select: text;
+}
+
+/* A choice of one among a few, such as the area of a planned walk. The chosen one is filled and has
+   a tick, not only another colour. */
+.pick-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pick {
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--sw-border);
+  border-radius: 24px;
+  background: none;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.pick[aria-pressed='true'] {
+  border-color: var(--sw-action);
+  background: var(--sw-action);
+  color: var(--sw-on-action);
+}
+
+.pick[aria-pressed='true']::before {
+  content: '✓ ' / '';
+}
+
+/* A text copied from Wikipedia, and its credit line. */
+.area-text p {
+  margin-top: 8px;
+}
+
+.credit {
+  color: var(--sw-text-secondary);
+  font-size: 0.875rem;
 }
 
 /* The pin for a new stop has a plus instead of a pictogram and a number. */

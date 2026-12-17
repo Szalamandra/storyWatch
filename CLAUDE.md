@@ -50,7 +50,7 @@ After a map or theme change, use the `verify-app` skill. The fake map server can
 - A stop in a file may give `address` instead of `location`. `placeAddresses()` finds the coordinates after `readWalk()` / `readStops()`, from the list that comes with the app; nothing is asked online. Only coordinates are stored.
 - The planner's choices (not the start) are kept in `storywatch.planSettings`, like the theme. Backups do not carry them.
 - The route of a walk file stays in `route`. A calculated one goes to `ownRoute`, with the stop order it was made for; `showWalk()` uses it only while that order fits. Never join stops with a straight line.
-- A planned walk has no overview, so it has no `About this walk`. Its start is a place chosen on the map, never the live position.
+- A planned walk has no overview, so it has no `About this walk` unless the person added `The area`. Its start is a place chosen on the map, never the live position.
 
 **Library**
 - Only `src/library/libraryStore.js` touches IndexedDB, and each change is one transaction.
@@ -65,8 +65,9 @@ After a map or theme change, use the `verify-app` skill. The fake map server can
 - The position stays in memory. Never store or send it, and never ask for it before the location button or `Nearest to me` in Places is tapped.
 
 **Discover**
-- `src/discover/wikipedia.js` is the only place the app goes online for content. Wikipedia gets only the point under the pin, rounded to about 10 m, and the radius, and only after `Look here` or `Try again` is tapped. Never the live position, a stop or a walk. Another radius is chosen from the same answer, without a request.
+- `src/discover/wikipedia.js` is the only place the app goes online for content. Wikipedia gets only the point under the pin, rounded to about 10 m, and the radius, and only after `Look here` or `Try again` is tapped. `Look on Wikipedia` in a planned walk sends the planner's start the same way. Opening an area, in Discover or in the planner, sends only the article's title. Never the live position, a stop or a walk. Another radius is chosen from the same answer, without a request.
 - Never copy article text into a stop: only the title, the coordinates and the Wikidata ID, with the article as the source of the title. The short description is shown, never stored.
+- The only text copied from Wikipedia is the opening of an area article (its coordinates typed `city`, `adm1st`… in either language), into a planned walk's `area`, chosen by the person. Whole paragraphs up to 700 characters, never a cut sentence. Wherever it shows, the credit line names the article, says `shortened` when paragraphs were left out, and links the licence, CC BY-SA 4.0. Areas have no pin and no `Make a stop`.
 - A stop from Discover is a draft in no walk. `Use in planned walks` is only ticked by the person. `You have this stop` and `Maybe already a stop` are only said, never merged.
 
 **Listen**

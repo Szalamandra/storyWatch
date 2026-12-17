@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { check, walkContent } from '../formats/walk.js';
 import { pickText } from '../i18n/story.js';
 import { walkTotals } from '../map/walkMath.js';
+import { AreaText } from './AreaText.jsx';
 import { Pictogram } from './icons.jsx';
 import { PanelTop } from './panels.jsx';
 import { Field } from './StoryFields.jsx';
@@ -9,7 +10,8 @@ import { Field } from './StoryFields.jsx';
 /**
  * The walk the planner found, shown on the map and not saved yet. `result` has `leftOut` and
  * `budget`; `walk` is in the shape of showWalk(). `onAnother` asks for another mix of stops, and
- * `onPrevious` goes back to the walk found before; it is null for the first one.
+ * `onPrevious` goes back to the walk found before; it is null for the first one. `area` is what
+ * Wikipedia was asked about the area of the start, or null (App.jsx, areaSearch).
  */
 export function PlannedWalk({
   walk,
@@ -23,6 +25,10 @@ export function PlannedWalk({
   onChange,
   onAnother,
   onPrevious,
+  area,
+  onLookForAreas,
+  onChooseArea,
+  onLeaveOutArea,
   onSave,
   onBack,
   onClose,
@@ -150,6 +156,14 @@ export function PlannedWalk({
           </ul>
         </section>
       )}
+      <AboutArea
+        area={area}
+        text={text}
+        storyLanguage={storyLanguage}
+        onLook={onLookForAreas}
+        onChoose={onChooseArea}
+        onLeaveOut={onLeaveOutArea}
+      />
       <Field id="planned-title" label={text.walkTitle}>
         <input id="planned-title" type="text" maxLength={200} lang={language} value={title} onChange={(event) => setTitle(event.target.value)} />
       </Field>
@@ -166,6 +180,77 @@ export function PlannedWalk({
         </button>
       </div>
     </>
+  );
+}
+
+/**
+ * `About the area`: after a tap, the Wikipedia articles about areas near the start, to choose one
+ * whose opening is saved with the walk. Nothing is asked before the tap.
+ */
+function AboutArea({ area, text, storyLanguage, onLook, onChoose, onLeaveOut }) {
+  const status = area?.status;
+  const opening = area?.opening;
+  const chosen = area?.areas.find(({ id }) => id === area.chosenId);
+  return (
+    <section className="passage" aria-labelledby="about-area-title">
+      <h3 id="about-area-title">{text.aboutArea}</h3>
+      {status !== 'found' && <p className="subtitle">{text.aboutAreaHint}</p>}
+      <div role="status">
+        {status === 'looking' && <p className="subtitle">{text.looking}</p>}
+        {status === 'found' && area.areas.length === 0 && <p className="subtitle">{text.noAreas}</p>}
+      </div>
+      <div role="alert">{status === 'failed' && <p className="message">{text.wikipediaUnreachable}</p>}</div>
+      {(!status || status === 'failed') && (
+        <div className="actions">
+          <button type="button" className="button" onClick={onLook}>
+            {status === 'failed' ? text.tryAgain : text.lookOnWikipedia}
+          </button>
+        </div>
+      )}
+      {status === 'found' && area.areas.length > 0 && (
+        <>
+          <p className="subtitle">{text.areaChoiceHint}</p>
+          <div className="pick-list">
+            {area.areas.map((place) => {
+              const name = pickText(place.titles, storyLanguage);
+              const pressed = place.id === area.chosenId;
+              return (
+                <button
+                  key={place.id}
+                  type="button"
+                  className="pick"
+                  aria-pressed={pressed}
+                  lang={name.language}
+                  onClick={() => (pressed ? onLeaveOut() : onChoose(place))}
+                >
+                  {name.text}
+                </button>
+              );
+            })}
+          </div>
+        </>
+      )}
+      {chosen && (
+        <>
+          <div role="status">
+            {opening.status === 'looking' && <p className="subtitle">{text.looking}</p>}
+            {opening.status === 'none' && <p className="subtitle">{text.openingMissing}</p>}
+          </div>
+          <div role="alert">{opening.status === 'failed' && <p className="message">{text.wikipediaUnreachable}</p>}</div>
+          {opening.status === 'found' && <AreaText area={opening.area} text={text} storyLanguage={storyLanguage} />}
+          <div className="actions">
+            {opening.status === 'failed' && (
+              <button type="button" className="button" onClick={() => onChoose(chosen)}>
+                {text.tryAgain}
+              </button>
+            )}
+            <button type="button" className="button" onClick={onLeaveOut}>
+              {text.leaveOut}
+            </button>
+          </div>
+        </>
+      )}
+    </section>
   );
 }
 

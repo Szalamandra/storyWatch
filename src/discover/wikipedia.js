@@ -1,8 +1,10 @@
 // Discover: articles of the Hungarian and English Wikipedia about places around a point chosen on the
-// map. Wikipedia is asked only after a tap, and gets only that point and the radius: never the live
-// position, a stop or a walk. Article text is never copied into a stop; only the title, the place and
-// the Wikidata ID are taken, with the article as the source.
+// map. Wikipedia is asked only after a tap, and gets only that point and the radius, or the title of an
+// article: never the live position, a stop or a walk. Article text is never copied into a stop; only
+// the title, the place and the Wikidata ID are taken, with the article as the source. Only the opening
+// of an article about an area may be copied, into a walk's `area`, with the article and its licence.
 import { plainKey } from '../formats/address.js';
+import { AREA_LICENCE } from '../formats/walk.js';
 import { distanceMeters } from '../map/walkMath.js';
 
 export const RADII = [250, 500, 1000];
@@ -16,6 +18,14 @@ export const LANGUAGES = ['hu', 'en'];
 // says how far they reach.
 export const MOST_PER_LANGUAGE = 100;
 const WAIT_MS = 15_000;
+// Articles about a whole area, such as a part of town, a district or a county. Wikipedia's type is set
+// by hand and is often missing or wrong, mostly in English, so one language saying so is enough. A
+// wrong type only moves an article to the other list; the person chooses the area.
+const AREA_TYPES = new Set(['city', 'country', 'state', 'adm1st', 'adm2nd', 'adm3rd']);
+export const MOST_AREAS = 6;
+export const LICENCE_URL = 'https://creativecommons.org/licenses/by-sa/4.0/';
+const OPENING_CHARACTERS = 700; // whole paragraphs of an opening are kept up to this, the first always
+const LONGEST_PASSAGE = 5000; // as in the walk format
 const SHORTEST_TELLING_WORD = 5;
 // Words in many names, which say nothing about whether two names mean the same place.
 const COMMON_WORDS = new Set([
@@ -42,6 +52,7 @@ export function searchUrl(language, [lng, lat], radius) {
     ggsradius: String(radius),
     ggslimit: String(MOST_PER_LANGUAGE),
     prop: 'coordinates|pageprops|description|langlinks|info',
+    coprop: 'type',
     inprop: 'url',
     ppprop: 'wikibase_item',
     lllang: otherLanguage(language),
@@ -53,8 +64,8 @@ export function searchUrl(language, [lng, lat], radius) {
 }
 
 /**
- * The places in one answer: { id, wikidata, coordinates, titles, urls, descriptions }, each with the
- * other language where the article links to it. Pages without a place are left out.
+ * The places in one answer: { id, wikidata, coordinates, titles, urls, descriptions, isArea }, each with
+ * the other language where the article links to it. Pages without a place are left out.
  */
 export function readFound(answer, language) {
   const pages = Array.isArray(answer?.query?.pages) ? answer.query.pages : [];
@@ -72,6 +83,7 @@ export function readFound(answer, language) {
         titles: { [language]: page.title, ...(link?.title && { [link.lang]: link.title }) },
         urls: { [language]: page.fullurl ?? articleUrl(language, page.title), ...(link?.url && { [link.lang]: link.url }) },
         descriptions: typeof page.description === 'string' ? { [language]: page.description } : {},
+        isArea: AREA_TYPES.has(point.type),
       },
     ];
   });
@@ -96,6 +108,7 @@ export function mergeFound(lists, center) {
               titles: { ...place.titles, ...known.titles },
               urls: { ...place.urls, ...known.urls },
               descriptions: { ...place.descriptions, ...known.descriptions },
+              isArea: known.isArea || place.isArea,
             }
           : place,
       );
@@ -136,6 +149,107 @@ export async function lookAround(point, radius, request = fetch) {
   } finally {
     clearTimeout(timer);
   }
+}
+
+/** The nearest articles about an area, for a walk's `area`. */
+export const areasNear = (places) => places.filter(({ isArea }) => isArea).slice(0, MOST_AREAS);
+
+/** The request for the opening of one article. Only its title is sent. */
+export function openingUrl(language, title) {
+  const query = new URLSearchParams({
+    action: 'query',
+    format: 'json',
+    formatversion: '2',
+    origin: '*',
+    prop: 'extracts|info',
+    exintro: '1',
+    explaintext: '1',
+    inprop: 'url',
+    redirects: '1',
+    titles: title,
+  });
+  return `https://${language}.wikipedia.org/w/api.php?${query}`;
+}
+
+/**
+ * The opening of the article in an answer: { title, url, text, shortened }, or null when there is
+ * none. Whole paragraphs are kept while they fit in 700 characters, and always the first, so no
+ * sentence is ever cut. `shortened` says that paragraphs were left out.
+ */
+export function readOpening(answer, language) {
+  const page = answer?.query?.pages?.[0];
+  if (!page || page.missing || typeof page.extract !== 'string' || typeof page.title !== 'string') return null;
+  const paragraphs = page.extract
+    .split(/\n+/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+  if (!paragraphs.length || paragraphs[0].length > LONGEST_PASSAGE) return null;
+  const kept = [paragraphs[0]];
+  for (const paragraph of paragraphs.slice(1)) {
+    if ([...kept, paragraph].join('\n\n').length > OPENING_CHARACTERS) break;
+    kept.push(paragraph);
+  }
+  return {
+    title: page.title,
+    url: page.fullurl ?? articleUrl(language, page.title),
+    text: kept.join('\n\n'),
+    shortened: kept.length < paragraphs.length,
+  };
+}
+
+// The openings asked for while the app runs, so a card opened again asks nothing. A failure is forgotten.
+const openings = new Map();
+
+function openingIn(language, title, request) {
+  const key = `${language}:${title}`;
+  if (!openings.has(key)) {
+    const asking = (async () => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), WAIT_MS);
+      try {
+        const reply = await request(openingUrl(language, title), { signal: controller.signal });
+        if (!reply.ok) throw new Error(`${language}.wikipedia.org: ${reply.status}`);
+        const answer = await reply.json();
+        if (answer?.error) throw new Error(`${language}.wikipedia.org: ${answer.error.code}`);
+        return readOpening(answer, language);
+      } finally {
+        clearTimeout(timer);
+      }
+    })();
+    openings.set(key, asking);
+    asking.catch(() => openings.delete(key));
+  }
+  return openings.get(key);
+}
+
+/**
+ * The opening of an area article in each language it has, in the shape a walk's `area` stores: the
+ * text, the articles as sources, the languages shortened, and the licence. null when no language has
+ * an opening; throws when none could be asked.
+ */
+export async function lookUpOpening(place, today = new Date(), request = fetch) {
+  const languages = LANGUAGES.filter((language) => place.titles[language]);
+  const answers = await Promise.allSettled(languages.map((language) => openingIn(language, place.titles[language], request)));
+  const found = languages
+    .map((language, index) => ({ language, opening: answers[index].status === 'fulfilled' ? answers[index].value : null }))
+    .filter(({ opening }) => opening);
+  if (!found.length) {
+    const failure = answers.find(({ status }) => status === 'rejected');
+    if (failure) throw failure.reason;
+    return null;
+  }
+  return {
+    text: Object.fromEntries(found.map(({ language, opening }) => [language, opening.text])),
+    sources: found.map(({ language, opening }, index) => ({
+      id: `w${index + 1}`,
+      title: `Wikipedia: ${opening.title}`.slice(0, 200),
+      url: opening.url,
+      language,
+      accessedOn: dayOf(today),
+    })),
+    shortened: found.filter(({ opening }) => opening.shortened).map(({ language }) => language),
+    licence: AREA_LICENCE,
+  };
 }
 
 /** The found places within `radius` metres of the point. */

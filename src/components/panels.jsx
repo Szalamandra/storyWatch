@@ -4,6 +4,7 @@ import { strings } from '../i18n/strings.js';
 import { MOST_STOPS } from '../library/walkStops.js';
 import { routeMissesStops, walkTotals } from '../map/walkMath.js';
 import { splitUncertain } from './uncertain.js';
+import { AreaText } from './AreaText.jsx';
 import { CloseIcon, MoveIcon, Pictogram } from './icons.jsx';
 import Listen from './Listen.jsx';
 import PlaceInWalk from './PlaceInWalk.jsx';
@@ -59,8 +60,8 @@ export function WalkSummary({
       </dl>
       <RouteState {...{ walk, text, storyLanguage, routeProblem, onCalculate }} />
       <div className="actions">
-        {/* A walk planned in the app has no overview: nobody has written one. */}
-        {walk.overview && (
+        {/* A walk planned in the app has no overview, as nobody has written one, but it may have its area. */}
+        {(walk.overview || walk.area) && (
           <button type="button" className="button" id="about-walk" onClick={onAbout}>
             {text.aboutWalk}
           </button>
@@ -161,7 +162,7 @@ export function WalkProgress({ walk, stopIndex, text, storyLanguage, onStep, onR
         </button>
       </div>
       <div className="actions">
-        {walk.overview && (
+        {(walk.overview || walk.area) && (
           <button type="button" className="button button-quiet" id="about-walk" onClick={onAbout}>
             {text.aboutWalk}
           </button>
@@ -370,10 +371,20 @@ function Marks({ stop, suggested, text, onMark }) {
   );
 }
 
+/**
+ * `About this walk`: the overview written for the walk, the opening of the Wikipedia article about
+ * its area (`walk.area`, chosen for a planned walk), or both. Listen reads the overview, or the area
+ * when there is no overview.
+ */
 export function Overview({ walk, text, storyLanguage, reader, onClose }) {
-  const story = pickText(walk.overview.text, storyLanguage);
-  const spoken = strings[story.language];
+  const story = walk.overview && pickText(walk.overview.text, storyLanguage);
+  const area = walk.area && pickText(walk.area.text, storyLanguage);
+  const read = story ?? area;
+  const spoken = strings[read.language];
   const title = pickText(walk.title, storyLanguage);
+  const parts = story
+    ? [spoken.connection, story.text.connection, spoken.styles, story.text.styles, spoken.people, story.text.people]
+    : [spoken.theArea, area.text];
   return (
     <>
       <PanelTop title={text.aboutWalk} text={text} onClose={onClose}>
@@ -381,26 +392,23 @@ export function Overview({ walk, text, storyLanguage, reader, onClose }) {
           {title.text}
         </p>
       </PanelTop>
-      <OnlyIn story={story} wanted={storyLanguage} text={text} />
-      <Listen
-        key={`${walk.id}-${story.language}`}
-        reader={reader}
-        title={title.text}
-        language={story.language}
-        parts={[
-          spoken.connection,
-          story.text.connection,
-          spoken.styles,
-          story.text.styles,
-          spoken.people,
-          story.text.people,
-        ]}
-        text={text}
-      />
-      <Passage heading={text.connection} body={story.text.connection} language={story.language} />
-      <Passage heading={text.styles} body={story.text.styles} language={story.language} />
-      <Passage heading={text.people} body={story.text.people} language={story.language} />
-      <Sources sources={walk.overview.sources} text={text} />
+      {story && <OnlyIn story={story} wanted={storyLanguage} text={text} />}
+      <Listen key={`${walk.id}-${read.language}`} reader={reader} title={title.text} language={read.language} parts={parts} text={text} />
+      {story && (
+        <>
+          <Passage heading={text.connection} body={story.text.connection} language={story.language} />
+          <Passage heading={text.styles} body={story.text.styles} language={story.language} />
+          <Passage heading={text.people} body={story.text.people} language={story.language} />
+          <Sources sources={walk.overview.sources} text={text} />
+        </>
+      )}
+      {area && (
+        <section className="passage">
+          <h3>{text.theArea}</h3>
+          <p className="message">{text.draftNotice}</p>
+          <AreaText area={walk.area} text={text} storyLanguage={storyLanguage} />
+        </section>
+      )}
     </>
   );
 }

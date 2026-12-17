@@ -1,28 +1,38 @@
 // Discover, with made-up Wikipedia answers in the shape the real API gives. Every place is invented.
 import { expect, test } from '@playwright/test';
-import { corner, square, walkFile } from '../fixtures/walks.js';
-import { blockMapServer, mapSettled, openApp } from './helpers.js';
+import { church, corner, square, walkFile } from '../fixtures/walks.js';
+import { blockMapServer, loadingPage, mapSettled, openApp } from './helpers.js';
 
 const WIKIPEDIA = 'https://*.wikipedia.org/w/api.php**';
 const CORNER = corner().location.coordinates;
 // The parameters of a request. The only numbers in it are the point and the radius.
 const PARAMETERS = [
   'action', 'format', 'formatversion', 'origin', 'generator', 'ggscoord', 'ggsradius', 'ggslimit',
-  'prop', 'inprop', 'ppprop', 'lllang', 'llprop', 'colimit', 'lllimit',
+  'prop', 'coprop', 'inprop', 'ppprop', 'lllang', 'llprop', 'colimit', 'lllimit',
 ];
+// The parameters of a request for the opening of an article: no point, only the title.
+const OPENING_PARAMETERS = ['action', 'format', 'formatversion', 'origin', 'prop', 'exintro', 'explaintext', 'inprop', 'redirects', 'titles'];
+// The made-up openings. The English second paragraph is too long to keep, so the text is shortened.
+const OPENINGS = {
+  hu: { 'Kitalált negyed': 'A Kitalált negyed a tesztek kitalált városrésze.\nIlyen hely nincs.' },
+  en: { 'Made-up quarter': `Made-up quarter is an invented part of town for the tests.\n${'There is no such place. '.repeat(30)}` },
+};
+// The places of the list, not the areas under them.
+const PLACE_ROWS = '.sheet > .rows .row-title';
+const QUARTER_URL = 'https://en.wikipedia.org/wiki/Made-up_quarter';
 
 const button = (page, name, exact = true) => page.getByRole('button', { name, exact });
 const asFile = (content) => ({ name: 'walk.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(content)) });
 
 /** One made-up page. `at` is [east, north] in degrees from the point asked about. */
-function wikiPage(language, { pageid, title, wikidata, at, from, description, other }) {
+function wikiPage(language, { pageid, title, wikidata, at, from, description, other, type }) {
   const [lon, lat] = (from ?? []).length ? [from[0] + at[0], from[1] + at[1]] : at;
   return {
     pageid,
     ns: 0,
     title,
     fullurl: `https://${language}.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`,
-    coordinates: [{ lat, lon, primary: true, globe: 'earth' }],
+    coordinates: [{ lat, lon, primary: true, globe: 'earth', ...(type && { type }) }],
     ...(wikidata && { pageprops: { wikibase_item: wikidata } }),
     ...(description && { description }),
     ...(other && {
@@ -39,6 +49,8 @@ function answer(language, [lng, lat]) {
     wikiPage('hu', { pageid: 2, title: 'Kitalált sarokház', ...near([0, 0.0015]) }),
     wikiPage('hu', { pageid: 3, title: 'Kitalált tér', wikidata: 'Q900002', ...near([0, -0.003]), other: { language: 'en', title: 'Made-up square' } }),
     wikiPage('hu', { pageid: 4, title: 'Kitalált kút', wikidata: 'Q900004', ...near([0, 0.007]), other: { language: 'en', title: 'Made-up fountain' } }),
+    // An article about a whole part of town: not a place, but an area.
+    wikiPage('hu', { pageid: 5, title: 'Kitalált negyed', wikidata: 'Q900006', ...near([0.001, 0.001]), type: 'city', other: { language: 'en', title: 'Made-up quarter' } }),
   ];
   const en = [
     wikiPage('en', { pageid: 11, title: 'Made-up church', wikidata: 'Q900001', ...near([0.0002, 0]), description: 'made-up church', other: { language: 'hu', title: 'Kitalált templom' } }),
@@ -46,8 +58,17 @@ function answer(language, [lng, lat]) {
     wikiPage('en', { pageid: 14, title: 'Made-up fountain', wikidata: 'Q900004', ...near([0, 0.007]), other: { language: 'hu', title: 'Kitalált kút' } }),
     // Beside the person's stop `Test corner`, with a similar name: maybe the same place.
     wikiPage('en', { pageid: 15, title: 'Test corner house', wikidata: 'Q900005', ...near([0.0001, 0]) }),
+    wikiPage('en', { pageid: 16, title: 'Made-up quarter', wikidata: 'Q900006', ...near([0.001, 0.001]), type: 'city', other: { language: 'hu', title: 'Kitalált negyed' } }),
   ];
   return { batchcomplete: true, query: { pages: language === 'hu' ? hu : en } };
+}
+
+/** The answer for the opening of an article, as Wikipedia gives it with formatversion 2. */
+function opening(language, title) {
+  const extract = OPENINGS[language][title];
+  const url = `https://${language}.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`;
+  const page = extract === undefined ? { ns: 0, title, missing: true } : { pageid: 99, ns: 0, title, extract, fullurl: url };
+  return { batchcomplete: true, query: { pages: [page] } };
 }
 
 /**
@@ -61,6 +82,7 @@ async function fakeWikipedia(page, offline = { value: false }) {
     asked.push(url);
     const language = url.hostname.split('.')[0];
     if (offline.value === true || offline.value === language) return route.abort('internetdisconnected');
+    if (url.searchParams.has('titles')) return route.fulfill({ json: opening(language, url.searchParams.get('titles')) });
     const [lat, lng] = url.searchParams.get('ggscoord').split('|').map(Number);
     return route.fulfill({ json: answer(language, [lng, lat]) });
   });
@@ -75,6 +97,24 @@ async function importWalk(page) {
   await button(page, 'Save').click();
   await expect(page.locator('dialog')).toHaveCount(0);
   await mapSettled(page);
+}
+
+/** Three made-up stops for planned walks, and a walk planned from the corner. */
+async function planWalk(page) {
+  await button(page, 'My walks').click();
+  await page.locator('dialog input[type=file]').setInputFiles(asFile(walkFile({ stops: [corner(), square(), church()] })));
+  await page.getByRole('checkbox', { name: /Use these stops in planned walks/ }).check();
+  await button(page, 'Save').click();
+  await expect(page.locator('dialog')).toHaveCount(0);
+  await mapSettled(page);
+  await button(page, 'My walks').click();
+  await button(page, 'Plan a walk').click();
+  await page.getByRole('checkbox', { name: /Also use drafts/ }).check();
+  await button(page, 'Choose on the map').click();
+  await pinOn(page, CORNER);
+  await button(page, 'Put it here').click();
+  await button(page, 'Find a walk').click();
+  await expect(page.getByText('3 of 3 stops fit', { exact: false })).toBeVisible();
 }
 
 async function openDiscover(page) {
@@ -122,12 +162,13 @@ test('Wikipedia is asked only after Look here, with only the chosen point and th
   }
 
   // The list, nearest first, with what the person already has. Another radius asks nothing more.
-  const rows = page.locator('.sheet .rows .row-title');
+  const rows = page.locator(PLACE_ROWS);
   await expect(rows).toHaveText(['Test corner house', 'Made-up church', 'Kitalált sarokház', 'Made-up square']);
   await expect(page.locator('.sheet .rows li', { hasText: 'Test corner house' })).toContainText('Maybe already a stop');
   await expect(page.locator('.sheet .rows li', { hasText: 'Made-up square' })).toContainText('You have this stop');
   await expect(page.locator('.sheet .rows li', { hasText: 'Made-up church' })).toContainText('made-up church, 15 m');
   await expect(page.locator('.found-pin')).toHaveCount(4);
+  await expect(page.locator('.sheet .passage .row-title')).toHaveText(['Made-up quarter']);
   await page.getByLabel('Distance from the point').selectOption({ label: '250 m' });
   await expect(page.getByText('3 places on Wikipedia within 250 m, and 1 of them may already be a stop.')).toBeVisible();
   await expect(page.locator('.found-pin')).toHaveCount(3);
@@ -222,7 +263,7 @@ test('without internet, the list says so and Try again asks again', async ({ pag
   offline.value = 'hu';
   await button(page, 'Try again').click();
   await expect(page.getByRole('alert')).toHaveText('The Hungarian Wikipedia did not answer, so its articles are missing. You can try again.');
-  await expect(page.locator('.sheet .rows .row-title')).toHaveText(['Test corner house', 'Made-up church', 'Made-up square']);
+  await expect(page.locator(PLACE_ROWS)).toHaveText(['Test corner house', 'Made-up church', 'Made-up square']);
   offline.value = false;
   await button(page, 'Try again').click();
   await expect(page.getByText('places on Wikipedia within 500 m', { exact: false })).toBeVisible();
@@ -270,12 +311,138 @@ test('in Hungarian', async ({ page }) => {
   await pinOn(page, CORNER);
   await button(page, 'Itt keress').click();
   await expect(page.getByText('4 hely a Wikipédián 500 m-en belül, ebből 2 talán már megálló.')).toBeVisible();
-  await expect(page.locator('.sheet .rows .row-title')).toHaveText(['Test corner house', 'Kitalált templom', 'Kitalált sarokház', 'Kitalált tér']);
+  await expect(page.locator(PLACE_ROWS)).toHaveText(['Test corner house', 'Kitalált templom', 'Kitalált sarokház', 'Kitalált tér']);
+  await expect(page.getByRole('heading', { name: 'Területek a környéken' })).toBeVisible();
+  await expect(page.locator('.sheet .passage .row-title')).toHaveText(['Kitalált negyed']);
   await expect(page.locator('.sheet .rows li', { hasText: 'Kitalált tér' })).toContainText('Már a megállóid között van');
   await page.locator('.sheet .rows button', { hasText: 'Kitalált templom' }).click();
   await expect(page.getByText('15 m-re a ponttól')).toBeVisible();
   await expect(page.getByRole('link', { name: 'A magyar szócikk' })).toBeVisible();
   await expect(button(page, 'Megálló készítése')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.locator('#found-row-Q900006').click();
+  await expect(page.getByRole('heading', { name: 'A környék' })).toBeVisible();
+  await expect(page.getByText('A Kitalált negyed a tesztek kitalált városrésze.')).toBeVisible();
+  await expect(page.locator('.credit')).toHaveText('A Wikipédia Kitalált negyed szócikkéből. A szöveg licence: CC BY-SA 4.0.');
+});
+
+test('an area is listed apart, without a pin, and its card shows the opening with the credit', async ({ page }) => {
+  const asked = await fakeWikipedia(page);
+  await openDiscover(page);
+  await pinOn(page, CORNER);
+  await button(page, 'Look here').click();
+  // The count is of the places only.
+  await expect(page.getByText('4 places on Wikipedia within 500 m.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Areas around here' })).toBeVisible();
+  await expect(page.locator('.sheet .passage .row-title')).toHaveText(['Made-up quarter']);
+  await expect(page.locator('.found-pin')).toHaveCount(4);
+  await expect(page.getByRole('button', { name: /^Made-up quarter, on Wikipedia/ })).toHaveCount(0);
+  expect(asked).toHaveLength(2);
+
+  await page.locator('#found-row-Q900006').click();
+  await expect(page.getByRole('heading', { name: 'Made-up quarter' })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'The area' })).toBeVisible();
+  await expect(page.getByText('Made-up quarter is an invented part of town for the tests.')).toBeVisible();
+  await expect(page.getByText('There is no such place.', { exact: false })).toHaveCount(0);
+  const credit = page.locator('.credit');
+  await expect(credit).toHaveText('From the Wikipedia article Made-up quarter, shortened. Text under CC BY-SA 4.0.');
+  await expect(credit.getByRole('link', { name: 'Made-up quarter' })).toHaveAttribute('href', QUARTER_URL);
+  await expect(credit.getByRole('link', { name: 'CC BY-SA 4.0' })).toHaveAttribute('href', 'https://creativecommons.org/licenses/by-sa/4.0/');
+  await expect(button(page, 'Copy the details')).toBeVisible();
+  await expect(button(page, 'Make a stop')).toHaveCount(0);
+
+  // Only the title of the article was sent, to each Wikipedia that has it.
+  const openings = asked.slice(2);
+  expect(openings.map(({ hostname }) => hostname).sort()).toEqual(['en.wikipedia.org', 'hu.wikipedia.org']);
+  for (const url of openings) {
+    expect([...url.searchParams.keys()].sort()).toEqual([...OPENING_PARAMETERS].sort());
+    expect(url.searchParams.get('titles')).toBe(url.hostname === 'hu.wikipedia.org' ? 'Kitalált negyed' : 'Made-up quarter');
+    expect(url.search).not.toMatch(/\d+\.\d+/);
+  }
+  // Opened again, it asks nothing.
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#found-row-Q900006')).toBeFocused();
+  await page.locator('#found-row-Q900006').click();
+  await expect(credit).toBeVisible();
+  expect(asked).toHaveLength(4);
+});
+
+test('a planned walk keeps the opening of an area chosen on Wikipedia, under About this walk', async ({ page }) => {
+  const asked = await fakeWikipedia(page);
+  await planWalk(page);
+  await expect(page.getByRole('heading', { name: 'About the area' })).toBeVisible();
+  await expect(page.getByText('Only the start you chose is sent.', { exact: false })).toBeVisible();
+  expect(asked).toHaveLength(0);
+
+  // Only the start is sent, and only areas are offered.
+  await button(page, 'Look on Wikipedia').click();
+  const pick = button(page, 'Made-up quarter');
+  await expect(pick).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.pick')).toHaveCount(1);
+  expect(asked).toHaveLength(2);
+  for (const url of asked) {
+    expect([...url.searchParams.values()].join(' ').match(/\d+\.\d+/g)).toEqual([CORNER[1].toFixed(4), CORNER[0].toFixed(4)]);
+  }
+
+  await pick.click();
+  await expect(pick).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.credit')).toContainText('Made-up quarter, shortened');
+  await button(page, 'Leave out').click();
+  await expect(pick).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('.credit')).toHaveCount(0);
+  await pick.click();
+  await expect(page.locator('.credit')).toBeVisible();
+  expect(asked).toHaveLength(4); // the opening was read once
+
+  // Another mix of stops from the same start keeps it.
+  await button(page, 'Leave out Test church').click();
+  await expect(page.getByText('2 of 3 stops fit', { exact: false })).toBeVisible();
+  await expect(pick).toHaveAttribute('aria-pressed', 'true');
+
+  await page.getByLabel('Name of the walk').fill('My area walk');
+  await button(page, 'Save walk').click();
+  await expect(page.getByRole('heading', { name: 'My area walk' })).toBeVisible();
+  await button(page, 'About this walk').click();
+  await expect(page.getByRole('heading', { name: 'About this walk' })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'The area' })).toBeVisible();
+  await expect(page.getByText('Draft. The facts have not been reviewed yet.')).toBeVisible();
+  await expect(page.getByText('Made-up quarter is an invented part of town for the tests.')).toBeVisible();
+  await expect(page.locator('.credit').getByRole('link', { name: 'Made-up quarter' })).toHaveAttribute('href', QUARTER_URL);
+
+  // After a restart, in Hungarian, without asking Wikipedia.
+  await page.reload();
+  await expect(loadingPage(page)).toBeHidden();
+  await page.getByRole('button', { name: /Magyar/ }).click();
+  await button(page, 'A séta története').click();
+  await expect(page.getByRole('heading', { name: 'A környék' })).toBeVisible();
+  await expect(page.getByText('A Kitalált negyed a tesztek kitalált városrésze.')).toBeVisible();
+  await expect(page.locator('.credit')).toHaveText('A Wikipédia Kitalált negyed szócikkéből. A szöveg licence: CC BY-SA 4.0.');
+  expect(asked).toHaveLength(4);
+});
+
+test('the area of a planned walk: Try again without internet, and a new start asks again', async ({ page }) => {
+  const offline = { value: true };
+  const asked = await fakeWikipedia(page, offline);
+  await planWalk(page);
+  await button(page, 'Look on Wikipedia').click();
+  await expect(page.getByText('Wikipedia could not be reached. Check the internet connection and try again.')).toBeVisible();
+  offline.value = false;
+  await button(page, 'Try again').click();
+  await button(page, 'Made-up quarter').click();
+  await expect(page.locator('.credit')).toBeVisible();
+
+  // Another start forgets the choice.
+  await button(page, 'Change').click();
+  await button(page, 'Change the start').click();
+  await pinOn(page, square().location.coordinates);
+  await button(page, 'Put it here').click();
+  await button(page, 'Find a walk').click();
+  await expect(page.getByRole('heading', { name: 'Your walk' })).toBeVisible();
+  await expect(page.locator('.pick')).toHaveCount(0);
+  await page.getByRole('button', { name: /Magyar/ }).click();
+  await expect(page.getByRole('heading', { name: 'A környékről' })).toBeVisible();
+  await expect(button(page, 'Keresés a Wikipédián')).toBeVisible();
+  expect(asked).toHaveLength(6);
 });
 
 test('with the location on, Wikipedia gets the point under the pin, not the position', async ({ page, context }) => {
