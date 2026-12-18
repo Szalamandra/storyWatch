@@ -1,0 +1,459 @@
+{
+  "format": "storywatch.stops",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "stops": [
+    {
+      "id": "i-royal-palace",
+      "category": "public",
+      "location": { "type": "Point", "coordinates": [19.03972222, 47.49611111] },
+      "visitMinutes": 15,
+      "reviewStatus": "draft",
+      "externalIds": { "wikidata": "Q46313" },
+      "story": {
+        "en": {
+          "title": "The Royal Palace (Budavári Palota)",
+          "whatToLookFor": "The front towards the Danube is a chain of wings 304 m long, with a dome in the middle that was rebuilt taller after the war. The gate of the Lion Courtyard, which is named after them, is guarded by two pairs of stone lions by János Fadrusz, one pair outside and one inside.",
+          "whyItMatters": "Miklós Ybl began enlarging the Habsburg palace in 1890. After his death in 1891 Alajos Hauszmann took over, and the work was finished by 1904 (or 1905). Between the wars Regent Miklós Horthy lived here, from 1921 (or after 1924). Badly damaged in the siege of 1944–45, it was rebuilt for culture: it houses the Hungarian National Gallery, the Budapest History Museum and the National Széchényi Library."
+        },
+        "hu": {
+          "title": "A Budavári Palota",
+          "whatToLookFor": "A Duna felőli homlokzat 304 méter hosszú épületlánc, közepén a háború után magasabbra újjáépített kupolával. Az Oroszlános udvar kapuját – róluk kapta nevét az udvar – kívül és belül egy-egy pár kőoroszlán őrzi, Fadrusz János művei.",
+          "whyItMatters": "A Habsburg-palota bővítését Ybl Miklós kezdte el 1890-ben. 1891-es halála után Hauszmann Alajos vette át, és a munka 1904-re (vagy 1905-re) fejeződött be. A két világháború között, 1921-től (vagy 1924 után) Horthy Miklós kormányzó lakott itt. Az 1944–45-ös ostromban súlyosan megsérült, és kulturális célra épült újjá: ma a Magyar Nemzeti Galéria, a Budapesti Történeti Múzeum és az Országos Széchényi Könyvtár otthona."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Magyar Károly: A budavári királyi palota (Budavár, BTK)",
+          "url": "https://budavar.abtk.hu/hu/muemlekek/a-budavari-kiralyi-palota.html?start=3",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "Budavári Palota (Wikipedia)",
+          "url": "https://hu.wikipedia.org/wiki/Budav%C3%A1ri_Palota",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whatToLookFor", "whyItMatters"]
+        }
+      ]
+    },
+    {
+      "id": "i-matthias-fountain",
+      "category": "monument",
+      "location": { "type": "Point", "coordinates": [19.03907999, 47.49616973] },
+      "visitMinutes": 10,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Matthias Fountain (Mátyás-kút)",
+          "whatToLookFor": "On the palace wall, Alajos Strobl's bronze group shows King Matthias in hunting dress arriving at a spring. On the right, on a base of her own, Szép Ilonka sits by a fawn; on the left is Galeotto with a falcon. In front, a servant blows a horn and the master of the hunt holds the hounds. The middle hound looks different from the other two: it was lost in 1945, and Jenő Grantner's replacement was cast less finely.",
+          "whyItMatters": "The fountain was Strobl's own idea. Captivated by the Matthias of romantic legend, he pressed for the commission and cut his fee almost to a loss, until his friend Alajos Hauszmann agreed. It was set up in 1904, during the rebuilding of the palace, and Prince Pálffy even sent the sculptor a hunting dog to model from."
+        },
+        "hu": {
+          "title": "A Mátyás-kút",
+          "whatToLookFor": "A palota falán Strobl Alajos bronzcsoportja: Mátyás király vadászruhában érkezik a forráshoz. Jobbra, külön talapzaton Szép Ilonka ül egy őzike mellett, balra Galeotto sólyommal. Elöl a király csatlósa kürtöl, a vadászmester a kutyákat tartja. A középső vadászkutya elüt a másik kettőtől: 1945-ben elveszett, és Grantner Jenő pótlását gyengébb minőségben öntötték.",
+          "whyItMatters": "A kút Strobl saját ötlete volt. Rabul ejtette a romantikus legendák Mátyása, ezért addig szorgalmazta a megbízást, és tiszteletdíját szinte ráfizetésig csökkentette, amíg barátja, Hauszmann Alajos rá nem bólintott. 1904-ben állították fel, a palota átépítése idején; Pálffy herceg még vadászkutyát is küldött a szobrásznak modellnek."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Mátyás kútja (Köztérkép)",
+          "url": "https://www.kozterkep.hu/995/matyas-kutja",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "Budavári Palota (Wikipedia)",
+          "url": "https://hu.wikipedia.org/wiki/Budav%C3%A1ri_Palota",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["whyItMatters"]
+        }
+      ]
+    },
+    {
+      "id": "i-st-stephen-statue",
+      "category": "monument",
+      "location": { "type": "Point", "coordinates": [19.03506124, 47.50188329] },
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The equestrian statue of St Stephen",
+          "whatToLookFor": "The bronze king rides a richly decked horse, with the coronation mantle on his shoulders, the crown on his head, a double cross in his hand and a gilded halo above. The reliefs on Frigyes Schulek's limestone pedestal, with its columns and lions, show Stephen's coronation, law-making, church-building and Vienna's homage. Strobl is said to have given the figures his contemporaries' faces: at the coronation, Ferenc Liszt holds the double cross.",
+          "whyItMatters": "The statue of Hungary's founding king, by Alajos Strobl, was set up in 1906 between the Mátyás church and the Fishermen's Bastion, at the state's expense. It was the sculptor's first major historical monument. Strobl had imagined a horseman on a low, intimate base, but Schulek's design raised it on a tall, richly carved pedestal."
+        },
+        "hu": {
+          "title": "Szent István lovasszobra",
+          "whatToLookFor": "A bronz király gazdagon díszített lovon ül, vállán a koronázási palást, fején a korona, kezében kettős kereszt, feje fölött aranyozott glória. Schulek Frigyes oszlopokkal és oroszlánokkal díszített mészkő talapzatának domborművei István koronázását, a törvényhozást, a templomépítést és Bécs hódolatát mutatják. A leírások szerint Strobl kortársairól mintázta az alakokat: a koronázási jeleneten Liszt Ferenc tartja a kettős keresztet.",
+          "whyItMatters": "Az államalapító király szobrát, Strobl Alajos művét 1906-ban, állami költségen állították fel a Mátyás-templom és a Halászbástya között. Ez volt a szobrász első jelentős történelmi emlékmű-megbízása. Strobl alacsony talapzaton álló, bensőséges lovasszobrot képzelt el, Schulek terve azonban magas, gazdagon tagolt talapzatra emelte."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Fónagy Zoltán: Szent István-szobor (Budavár, BTK)",
+          "url": "https://budavar.abtk.hu/hu/utcak-terek-epuletek/szent-istvan-szobor.html",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "Szent István király lovasszobra (Köztérkép)",
+          "url": "https://www.kozterkep.hu/1720/szent-istvan-kiraly-lovasszobra",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whatToLookFor", "whyItMatters"]
+        }
+      ]
+    },
+    {
+      "id": "i-honved-memorial",
+      "category": "monument",
+      "location": { "type": "Point", "coordinates": [19.03518677, 47.49959015] },
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "externalIds": { "wikidata": "Q1054997" },
+      "story": {
+        "en": {
+          "title": "The Honvéd memorial, Dísz tér",
+          "whatToLookFor": "On a tall limestone pedestal, a wounded honvéd officer steps on a cannon barrel, a drawn sword in his right hand and a flag in his left; the flag's ribbon reads 'Szabadság vagy halál' (Liberty or death). A winged angel holds a wreath above his head, and a cannonball sits at each corner of the pedestal. At Dísz tér 3, the Batthyány family's stone coat of arms is above the gate of a baroque palace that Count Lajos Batthyány had built in 1744 (to be checked).",
+          "whyItMatters": "The memorial marks 21 May 1849, when the honvéds of the war of independence retook the castle of Buda. The Honvéd association of Buda and Óbuda first proposed it in 1871, and György Zala's figures were unveiled on the anniversary, 21 May 1893. They were cast in Brussels, from cannon bronze."
+        },
+        "hu": {
+          "title": "A Honvéd-emlékmű, Dísz tér",
+          "whatToLookFor": "Magas mészkő talapzaton sebesült honvédtiszt lép egy ágyúcsőre, jobbjában kivont kard, baljában zászló; a zászló szalagján: „Szabadság vagy halál”. Feje fölé szárnyas angyal tart koszorút, a talapzat négy sarkán egy-egy ágyúgolyó. A Dísz tér 3. alatt álló barokk palotát gróf Batthyány Lajos 1744-ben (ellenőrizendő) emeltette; kapuja fölött a Batthyány család kőcímere látható.",
+          "whyItMatters": "Az emlékmű 1849. május 21-ének állít emléket, amikor a szabadságharc honvédjei visszafoglalták a budai várat. Terve már 1871-ben felmerült a budai és óbudai Honvéd Egyesületben; Zala György szoborcsoportját az évfordulón, 1893. május 21-én avatták fel. Az alakokat Brüsszelben öntötték, ágyúércből."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Magyar Károly: Dísz tér – Honvéd emlékmű (Budavár, BTK)",
+          "url": "https://budavar.abtk.hu/hu/utcak-terek-epuletek/disz-ter/disz-ter-honved-emlekmu.html",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "Honvéd-emlék (Köztérkép)",
+          "url": "https://www.kozterkep.hu/1729/honved-emlek",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s3",
+          "title": "Magyar Károly: Dísz tér 3. – Batthyány-palota (Budavár, BTK)",
+          "url": "https://budavar.abtk.hu/hu/utcak-terek-epuletek/disz-ter/disz-ter-3.html",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["whatToLookFor"]
+        }
+      ]
+    },
+    {
+      "id": "i-sandor-palace",
+      "category": "public",
+      "location": { "type": "Point", "coordinates": [19.0382, 47.4978] },
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "externalIds": { "wikidata": "Q927806" },
+      "story": {
+        "en": {
+          "title": "The Sándor palace, Szent György tér",
+          "whatToLookFor": "A long, restrained classicist front on the east side of Szent György tér, with the year of its completion on it: MDCCCVI, 1806. The palace's own website calls it elegant and puritan; compare it with the grand Royal Palace next door.",
+          "whyItMatters": "Count Vince Sándor had it built by 1806; whether Mihály Pollack or Johann Aman designed it is still debated. From 1867 to 1945 it was the prime minister's residence, and Prime Minister Pál Teleki took his own life here in 1941. Left a ruin by the war, it was restored in 2000–02 and became the seat of the President of the Republic."
+        },
+        "hu": {
+          "title": "A Sándor-palota, Szent György tér",
+          "whatToLookFor": "Hosszú, visszafogott klasszicista homlokzat a Szent György tér keleti oldalán, rajta az elkészülés éve: MDCCCVI, azaz 1806. A palota honlapja elegánsnak és puritánnak nevezi; érdemes összevetni a szomszédos, pompás Királyi Palotával.",
+          "whyItMatters": "Gróf Sándor Vince építtette, 1806-ra készült el; hogy Pollack Mihály vagy Johann Aman tervezte, máig vitatott. 1867 és 1945 között a miniszterelnök lakóhelye volt, Teleki Pál miniszterelnök 1941-ben itt vetett véget életének. A háborúban romba dőlt, 2000–2002-ben állították helyre, és a köztársasági elnök székhelye lett."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Magyar Károly: Szent György tér – Sándor-palota, Hadügyminisztérium, Teleki-palota (Budavár, BTK)",
+          "url": "https://budavar.abtk.hu/hu/utcak-terek-epuletek/szent-gyorgy-ter.html",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "Sándor-palota (Budapest) (Wikipedia)",
+          "url": "https://hu.wikipedia.org/wiki/S%C3%A1ndor-palota_(Budapest)",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s3",
+          "title": "The history of the Sándor Palace (Office of the President of the Republic)",
+          "url": "https://www.sandorpalota.hu/en/node/130",
+          "language": "en",
+          "accessedOn": "2026-12-17",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        }
+      ]
+    },
+    {
+      "id": "i-carmelite-castle-theatre",
+      "category": "public",
+      "location": { "type": "Point", "coordinates": [19.037811, 47.498328] },
+      "address": "1014 Budapest, Színház utca 5",
+      "visitMinutes": 10,
+      "reviewStatus": "draft",
+      "externalIds": { "wikidata": "Q109933478" },
+      "story": {
+        "en": {
+          "title": "The Carmelite monastery and the Castle Theatre, Színház utca",
+          "whatToLookFor": "Two buildings stand side by side. The former Carmelite monastery has a long classicist front of 19 bays, with its gate between two Doric columns. At its south end, the former church was given a front in the late baroque copf style when it became a theatre; a plaque on its wall remembers Beethoven.",
+          "whyItMatters": "The Carmelites built their monastery in the 1720s and 30s, where the palace of the Ottoman pashas of Buda had stood. After Joseph II dissolved the order in 1784, Farkas Kempelen turned the church into a theatre in 1787. The first play in Hungarian was staged here on 5 October 1790 (or 25 October), and Beethoven gave a concert here on 7 May 1800. Once the prime minister's office, the monastery has been open to visitors, with registration, since May 2026."
+        },
+        "hu": {
+          "title": "A Karmelita kolostor és a Várszínház, Színház utca",
+          "whatToLookFor": "Két épület áll egymás mellett. Az egykori karmelita kolostor hosszú, tizenkilenc tengelyes klasszicista homlokzatán a kapu két dór oszlop között nyílik. Déli végén az egykori templom áll, amely színházzá alakításakor copf stílusú homlokzatot kapott; falán Beethoven emléktáblája látható.",
+          "whyItMatters": "A karmeliták az 1720–30-as években építették fel kolostorukat, ott, ahol a török korban a budai pasák palotája állt. Miután II. József 1784-ben feloszlatta a rendet, Kempelen Farkas 1787-ben színházzá alakította a templomot. Itt volt az első magyar nyelvű színielőadás 1790. október 5-én (vagy 25-én), és 1800. május 7-én Beethoven is hangversenyt adott itt. A kolostor a Miniszterelnökség székhelye volt, 2026 májusa óta előzetes regisztrációval látogatható."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Magyar Károly: Színház utca 5-7-9. – Karmelita udvar (Budavár, BTK)",
+          "url": "https://budavar.abtk.hu/hu/utcak-terek-epuletek/szinhaz-utca/szinhaz-utca-5-7-9-karmelita-udvar.html",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "Magyar Károly: Színház utca 1-3. – Várszínház (Budavár, BTK)",
+          "url": "https://budavar.abtk.hu/hu/utcak-terek-epuletek/szinhaz-utca/szinhaz-utca-1-3-varszinhaz.html",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s3",
+          "title": "Karmelita kolostor (Wikipedia)",
+          "url": "https://hu.wikipedia.org/wiki/Karmelita_kolostor",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s4",
+          "title": "Megnyílik a látogatók előtt a Karmelita és a volt Miniszterelnöki Kabinetiroda (Magyarország Kormánya)",
+          "url": "https://kormany.hu/hirek/megnyilik-a-latogatok-elott-a-karmelita-es-a-volt-miniszterelnoki-kabinetiroda",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["whyItMatters"]
+        }
+      ]
+    },
+    {
+      "id": "i-erdody-palace",
+      "category": "public",
+      "address": "1014 Budapest, Táncsics Mihály utca 7",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Erdődy palace, Táncsics Mihály utca 7",
+          "whatToLookFor": "A nine-bay baroque front. Masked pillars on either side of the gate carry a curved balcony; above its door two stone putti flank a vase, and the curved gable at the top holds the Hatvany family's arms. The neo-baroque grilles of the ground-floor windows came from Gyula Jungfer's workshop.",
+          "whyItMatters": "Count György Erdődy, later the country's chief justice, had the palace built from 1750, to plans by Máté Nepauer. In 1912 the sugar manufacturer Baron József Hatvany bought it and had it heavily rebuilt, keeping little more than the main front. Today it houses the Institute of Musicology and the Museum of Music History, with the Bartók Archive."
+        },
+        "hu": {
+          "title": "Az Erdődy-palota, Táncsics Mihály utca 7.",
+          "whatToLookFor": "Kilenctengelyes barokk homlokzat. A kapu két oldalán maszkos díszű pillérek tartják az íves erkélyt; az erkélyajtó fölött két kőputtó között váza áll, fent az íves oromzatban a Hatvany család címere. A földszinti ablakok neobarokk rácsai Jungfer Gyula műhelyéből valók.",
+          "whyItMatters": "Gróf Erdődy György, később országbíró, 1750-től építtette Nepauer Máté tervei szerint. 1912-ben báró Hatvany József cukorgyáros vásárolta meg, és erősen átépíttette: lényegében csak a főhomlokzat maradt meg. Ma a Zenetudományi Intézet és a Zenetörténeti Múzeum működik benne, a Bartók Archívummal együtt."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Magyar Károly: Táncsics Mihály utca 7. (Budavár, BTK)",
+          "url": "https://budavar.abtk.hu/hu/utcak-terek-epuletek/tancsics-mihaly-utca/tancsics-mihaly-utca-7.html",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "Zenetörténeti Múzeum a Várnegyedben (We Love Budapest)",
+          "url": "https://welovebudapest.com/cikk/2024/01/17/latnivalok-es-kultura-zenetorteneti-muzeum-varnegyed-tancsics-mihaly-utca-bartok-bela-dohnanyi-erno/",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whyItMatters"]
+        }
+      ]
+    },
+    {
+      "id": "i-medieval-prayer-house",
+      "category": "church",
+      "location": { "type": "Point", "coordinates": [19.031417, 47.504417] },
+      "address": "1014 Budapest, Táncsics Mihály utca 26",
+      "visitMinutes": 10,
+      "reviewStatus": "draft",
+      "externalIds": { "wikidata": "Q63276326" },
+      "story": {
+        "en": {
+          "title": "The medieval Jewish prayer house, Táncsics Mihály utca 26",
+          "whatToLookFor": "From the street it is a plain one-storey house. In the barrel-vaulted gateway, behind an iron grille on the left, stand medieval and Ottoman-era Jewish gravestones. In the pillared room inside, the vault was painted in the Ottoman era: Hannah's prayer between the arms of a drawn bow, and the priestly blessing in a Star of David.",
+          "whyItMatters": "In the late Middle Ages this was Buda's Jewish street. The room, from around 1400, came to light during monument research after the Second World War, by 1964 (or in 1968); whether it was a prayer house, the rabbi's house or the seat of the community's leaders is still debated. Long a site of the Budapest History Museum, it has also served as a synagogue again since September 2018, at weekends."
+        },
+        "hu": {
+          "title": "A középkori zsidó imaház, Táncsics Mihály utca 26.",
+          "whatToLookFor": "Az utcáról egyszerű, egyemeletes polgárház. A dongaboltozatos kapualjban balra, vasrács mögött középkori és török kori zsidó sírkövek állnak. A belső, pillérekkel tagolt terem boltozatát a török korban festették ki: egy kifeszített íj szárai közt Hanna imája, egy Dávid-csillag mezőiben a papi áldás olvasható.",
+          "whyItMatters": "A késő középkorban ez volt Buda zsidó utcája. A 14–15. század fordulóján épült terem a második világháború utáni műemléki kutatások során, 1964-re (vagy 1968-ban) került elő; hogy imaház, a rabbi háza vagy a közösség vezetőinek székhelye volt-e, ma is vita tárgya. Sokáig a Budapesti Történeti Múzeum kiállítóhelye volt, 2018 szeptembere óta hétvégente ismét zsinagógaként is működik."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Végh András: Táncsics Mihály utca 26. (Budavár, BTK)",
+          "url": "https://budavar.abtk.hu/hu/utcak-terek-epuletek/tancsics-mihaly-utca/tancsics-mihaly-utca-26.html",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "Táncsics Mihály utca 26. [Középkori Zsidó Imaház] (Budapest100)",
+          "url": "https://budapest100.hu/house/tancsics-mihaly-utca-26/",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whyItMatters"]
+        },
+        {
+          "id": "s3",
+          "title": "Egy zsinagóga reneszánsza – középkori imaházat újítottak fel a Várban (We Love Budapest)",
+          "url": "https://welovebudapest.com/cikk/2018/11/12/egy-zsinagoga-reneszansza-kozepkori-imahazat-ujitottak-fel-a-varban/",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s4",
+          "title": "Újraavatták a budavári zsidó imaházat (PestBuda)",
+          "url": "https://pestbuda.hu/cikk/20180907_ujraavattak_a_budavari_zsido_imahazat",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["whyItMatters"]
+        }
+      ]
+    },
+    {
+      "id": "i-military-history-museum",
+      "category": "public",
+      "location": { "type": "Point", "coordinates": [19.02722222, 47.50416667] },
+      "address": "1014 Budapest, Kapisztrán tér 2",
+      "visitMinutes": 10,
+      "reviewStatus": "draft",
+      "externalIds": { "wikidata": "Q1032469" },
+      "story": {
+        "en": {
+          "title": "The Military History Museum (Nándor barracks), Kapisztrán tér",
+          "whatToLookFor": "The long, two-storey classicist barracks runs along Kapisztrán tér and Tóth Árpád sétány. On the sétány side, the wing rebuilt for the museum has an entrance porch on Tuscan columns, and cannonballs from the 1848–49 war of independence are still set in its west wall.",
+          "whyItMatters": "The Nándor barracks was finished in 1847, on the site of older barracks. The army museum, founded in 1918, moved into its rebuilt west wing in 1929 and opened to the public on 29 May 1937. In 2023 the exhibition closed and the Ministry of Defence moved in; in May 2026 the incoming defence minister announced that the museum would return."
+        },
+        "hu": {
+          "title": "A Hadtörténeti Múzeum (Nándor-laktanya), Kapisztrán tér",
+          "whatToLookFor": "A hosszú, kétemeletes klasszicista laktanya a Kapisztrán tér és a Tóth Árpád sétány mentén húzódik. A sétány felőli, a múzeum számára átépített szárny bejárata előtt toszkán oszlopos portikusz áll, nyugati falában pedig ma is ott vannak az 1848–49-es szabadságharc ágyúgolyói.",
+          "whyItMatters": "A Nándor-laktanya 1847-re épült fel, régebbi kaszárnyák helyén. Az 1918-ban alapított Hadimúzeum 1929-ben költözött az átépített nyugati szárnyba, és 1937. május 29-én nyílt meg a nagyközönség előtt. 2023-ban a kiállítás bezárt, és a Honvédelmi Minisztérium költözött be; 2026 májusában a honvédelmi miniszter jelöltje bejelentette, hogy a múzeum visszaköltözik."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Fónagy Zoltán: Kapisztrán tér 2-3-4. – Nándor-laktanya, Hadtörténeti Intézet és Múzeum (Budavár, BTK)",
+          "url": "https://budavar.abtk.hu/hu/utcak-terek-epuletek/kapisztran-ter/kapisztran-ter-2-3-4-nandor-laktanya-hadtorteneti-intezet-es-muzeum.html",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "MúzeumTrip 25. – a Magyar Hadimúzeum (Magyar Múzeumok)",
+          "url": "https://magyarmuzeumok.hu/cikk/muzeumtrip-25-a-magyar-hadimuzeum-hirdetheti-a-magyar-katona-dicso-multjat-emlekeztethet-elodeink-nagy-tetteire",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s3",
+          "title": "Bezárt a Hadtörténeti Múzeum a budai Várban (PestBuda)",
+          "url": "https://pestbuda.hu/cikk/20230525_bezart_a_hadtorteneti_muzeum_a_budai_varban",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s4",
+          "title": "Visszaköltözik a Hadtörténeti Múzeum a Kapisztrán térre (PestBuda)",
+          "url": "https://pestbuda.hu/cikk/20260511_visszakoltozik_a_hadtortenet_muzeum_a_kapisztran_terre",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["whyItMatters"]
+        }
+      ]
+    },
+    {
+      "id": "i-vienna-gate",
+      "category": "monument",
+      "location": { "type": "Point", "coordinates": [19.03055556, 47.505] },
+      "visitMinutes": 10,
+      "reviewStatus": "draft",
+      "externalIds": { "wikidata": "Q389475" },
+      "story": {
+        "en": {
+          "title": "The Vienna Gate (Bécsi kapu)",
+          "whatToLookFor": "A wide basket arch for traffic is flanked by two smaller arches for people on foot, and the walkway along the castle wall crosses the top of the gate, with a view. On the castle side, Béla Ohmann's striding bronze angel holds up a double cross; the Latin inscription on its base celebrates royal Buda, restored from servitude to freedom in 1686.",
+          "whyItMatters": "A town gate has stood here since the Middle Ages, when it was called the Saturday Gate. The 19th-century gate was pulled down at the end of that century, as the city saw the castle gates as obstacles to traffic. In 1936, for the 250th anniversary of Buda's recapture from the Ottomans in 1686, Jenő Kismarty-Lechner rebuilt it on the model of the gate of 1850, but taller and wider."
+        },
+        "hu": {
+          "title": "A Bécsi kapu",
+          "whatToLookFor": "Középen széles kosárív a forgalomnak, két oldalán kisebb gyalogkapuk; a várfal menti sétány a kapu tetején halad át, ahonnan szép a kilátás. A kapu várbeli oldalán Ohmann Béla előrelépő bronz angyala kettős keresztet emel a magasba; talapzatának latin felirata a királyi Buda 1686-os, szolgaságból szabadságba való visszaállítását ünnepli.",
+          "whyItMatters": "Itt már a középkorban is városkapu állt, akkor Szombat kapunak hívták. A 19. századi kaput a század végén lebontották, mert a város a vár kapuit a forgalom akadályának tekintette. Buda 1686-os, töröktől való visszafoglalásának 250. évfordulójára, 1936-ban Kismarty-Lechner Jenő építette újjá, az 1850-es kapu mintájára, de magasabbra és szélesebbre."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Magyar Károly: Bécsi kapu (Budavár, BTK)",
+          "url": "https://budavar.abtk.hu/hu/utcak-terek-epuletek/becsi-kapu/becsi-kapu.html",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "Mesél a Bécsi kapu (Nagyon Vár)",
+          "url": "https://www.nagyonvar.hu/poszt/mesel-a-becsi-kapu",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s3",
+          "title": "Budavár visszavételének emlékműve (Köztérkép)",
+          "url": "https://www.kozterkep.hu/1750/budavar-visszavetelenek-emlekmuve",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        }
+      ]
+    }
+  ]
+}

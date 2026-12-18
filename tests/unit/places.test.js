@@ -48,6 +48,21 @@ test('the other value of a disagreement is cut out, so it can be shown in italic
   expect(splitUncertain(undefined)).toEqual([]);
 });
 
+test('a fact to be checked is followed by a mark in italics, in either language', () => {
+  expect(splitUncertain('It was built in 1924 (to be checked).')).toEqual([
+    { text: 'It was built in 1924 ', uncertain: false },
+    { text: '(to be checked)', uncertain: true },
+    { text: '.', uncertain: false },
+  ]);
+  expect(splitUncertain('1924-ben (ellenőrizendő) épült, 1930-ban (vagy 1931-ben) bővítették.').filter(({ uncertain }) => uncertain)).toEqual([
+    { text: '(ellenőrizendő)', uncertain: true },
+    { text: '(vagy 1931-ben)', uncertain: true },
+  ]);
+  // Only the exact mark: a longer bracket that merely mentions checking stays plain.
+  const plain = 'The gate (checked every night) is closed.';
+  expect(splitUncertain(plain)).toEqual([{ text: plain, uncertain: false }]);
+});
+
 test('districts come from Budapest postcodes', () => {
   expect(districtOf('1016')).toBe(1);
   expect(districtOf('1123')).toBe(12);

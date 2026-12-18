@@ -80,7 +80,7 @@ You asked for a table of contents with a search, reachable from the menu, search
   - `XII. kerület`, `12. ker.` or `District XII` keep only that district.
   - An address with a house number is looked up in the address list of the app (`readAddress()`, `findAddress()`), and the stops within 600 m are listed with their distance. Nothing is sent online.
 - **Opening a stop:** the screen closes. A stop of the open walk opens as usual. Any other stop opens as a stop beside the walk, after its catalogue file is read (`useCatalogue().load(name)`). The map then zooms in to at least 15, so its pin shows.
-- **Disagreements:** a story gives the stronger source's value first, and the other in brackets that start with `or` or `vagy`: `527 m (or 529 m)`. The app shows those brackets in italics (`src/components/uncertain.js`); the voice reads them as written. The rule is in the `draft-walk` skill. All drafts were rewritten this way, and the values that had been left out were put back after checking each one in its source again.
+- **Disagreements:** a story gives the stronger source's value first, and the other in brackets that start with `or` or `vagy`: `527 m (or 529 m)`. The app shows those brackets in italics (`src/components/uncertain.js`); the voice reads them as written. The rule is in the `draft-walk` skill. All drafts were rewritten this way, and the values that had been left out were put back after checking each one in its source again. Since 18 December 2026 a fact that only one source gives is followed by `(to be checked)` or `(ellenőrizendő)`, shown in italics too.
 
 ## M4e: Streets, a filter, the nearest first, and parks
 

@@ -1,0 +1,250 @@
+{
+  "format": "storywatch.stops",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "stops": [
+    {
+      "id": "i-chain-bridge",
+      "category": "monument",
+      "location": { "type": "Point", "coordinates": [19.04361111, 47.49888889] },
+      "visitMinutes": 15,
+      "reviewStatus": "draft",
+      "externalIds": { "wikidata": "Q465534" },
+      "story": {
+        "en": {
+          "title": "The Chain Bridge (Széchenyi lánchíd)",
+          "whatToLookFor": "Iron chains hang from two stone pylons across the Danube, in spans of 88.7, 202.6 and 88.7 m: 380 m in all. János Marschalkó's stone lions, set up in 1850 (or 1852), guard the bridgeheads; the story goes that they have no tongues, but they do, you just cannot see them from the pavement. Since the renovation of 2021–23 the bridge carries buses, taxis, motorbikes, bikes and people on foot, but no private cars.",
+          "whyItMatters": "The first permanent bridge between Pest and Buda was Count István Széchenyi's project, designed by William Tierney Clark and built in 1839–49 under the Scottish engineer Adam Clark. During the siege of Buda in May 1849, Clark saved it from being blown up by flooding the chain chambers. It opened on 20 November 1849; blown up by German troops on 18 January 1945, it reopened on its hundredth birthday, 20 November 1949."
+        },
+        "hu": {
+          "title": "A Lánchíd (Széchenyi lánchíd)",
+          "whatToLookFor": "Két kőpillérről függnek a vasláncok a Duna fölött; a nyílások 88,7, 202,6 és 88,7 méteresek, a teljes hossz 380 méter. A hídfőket Marschalkó János 1850-ben (vagy 1852-ben) felállított kőoroszlánjai őrzik; a mendemonda szerint nincs nyelvük, pedig van, csak a járdáról nem látszik. A 2021–23-as felújítás óta a hídon buszok, taxik, motorok, kerékpárok és gyalogosok járnak, magánautók nem.",
+          "whyItMatters": "Pest és Buda első állandó hídja gróf Széchenyi István kezdeményezésére épült 1839 és 1849 között, William Tierney Clark tervei szerint, a skót Adam Clark irányításával. Buda 1849. májusi ostromakor Clark a lánckamrák elárasztásával mentette meg a felrobbantástól. 1849. november 20-án adták át; 1945. január 18-án a német csapatok felrobbantották, és századik születésnapján, 1949. november 20-án nyílt meg újra."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Fónagy Zoltán: Lánchíd (Budavár, BTK)",
+          "url": "https://budavar.abtk.hu/hu/utcak-terek-epuletek/lanchid.html",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "Széchenyi lánchíd (Wikipedia)",
+          "url": "https://hu.wikipedia.org/wiki/Sz%C3%A9chenyi_l%C3%A1nch%C3%ADd",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s3",
+          "title": "Megújult a Lánchíd, Budapest büszkesége (BKK)",
+          "url": "https://bkk.hu/hirek/2023/08/megujult-a-lanchid-budapest-buszkesege.10639/",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["whatToLookFor"]
+        }
+      ]
+    },
+    {
+      "id": "i-zero-km-stone",
+      "category": "monument",
+      "location": { "type": "Point", "coordinates": [19.04, 47.49805556] },
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "externalIds": { "wikidata": "Q161181" },
+      "story": {
+        "en": {
+          "title": "The Zero Kilometre Stone, Clark Ádám tér",
+          "whatToLookFor": "Miklós Borsos's three-metre oval limestone zero stands in the small park in front of the Sikló, the Castle funicular. Its round base gives the distances and directions of larger Hungarian towns and World Heritage sites. Distances on Hungary's main roads are counted from here.",
+          "whyItMatters": "The first zero point here, a marble Virgin Mary by Jenő Körmendi Frim, was set up in 1932 for the Hungária Automobile Club. It was destroyed in the siege of 1944–45 (or removed by the communists after the war), and in 1953 a worker holding a car wheel took its place. That statue was moved to Rákoshegy railway station in 1974, where it still stands, and Borsos's stone was unveiled in 1975."
+        },
+        "hu": {
+          "title": "A 0 kilométerkő, Clark Ádám tér",
+          "whatToLookFor": "Borsos Miklós háromméteres, ovális mészkő nullája a Sikló előtti kis parkban áll. Kör alakú talapzatán nagyobb magyar városok és világörökségi helyszínek távolsága és iránya olvasható. Innen mérik a magyarországi főutak kilométereit.",
+          "whyItMatters": "Az első nullpont, Körmendi Frim Jenő márvány Szűz Mária-szobra 1932-ben került ide a Hungária Automobil Club megbízásából. Az 1944–45-ös ostromban elpusztult (vagy a háború után a kommunista hatalom távolíttatta el), helyére 1953-ban egy autókereket tartó munkás szobra került. Ezt 1974-ben a rákoshegyi vasútállomáshoz vitték, ma is ott áll; Borsos kövét 1975-ben adták át."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Szobor, réztábla, gyémánt – megoldások nulladik kilométerpontokra (HVG)",
+          "url": "https://hvg.hu/elet/201831_nulladik_kilometerpontok",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "A tér, aminek egyszerre több neve volt és ahol a 0 kilométerkő is áll – A Clark Ádám tér története (We Love Budapest)",
+          "url": "https://welovebudapest.com/cikk/2024/04/18/latnivalok-es-kultura-a-ter-aminek-egyszerre-tobb-neve-is-volt-es-ahonnan-minden-ut-indul-a-clark-adam-ter-tortenete/",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whatToLookFor", "whyItMatters"]
+        }
+      ]
+    },
+    {
+      "id": "i-gellert-statue",
+      "category": "monument",
+      "location": { "type": "Point", "coordinates": [19.04557228, 47.48965172] },
+      "visitMinutes": 10,
+      "reviewStatus": "draft",
+      "externalIds": { "wikidata": "Q20829618" },
+      "story": {
+        "en": {
+          "title": "The statue of St Gellért on Gellért-hegy",
+          "whatToLookFor": "Above the Buda end of Erzsébet híd, Bishop Gellért raises a cross towards the city from the hillside. At his feet is a pagan Hungarian warrior, by Aladár Gárdos. The statue stands at the centre of a semicircular arcade designed by the architect Imre Francsek.",
+          "whyItMatters": "Gellért, a bishop from Venice and by tradition the tutor of Prince Imre, is Hungary's first martyr: pagan rebels killed him in 1046, by the best-known tradition by throwing him from this hill, later named after him. Modern research puts his death on 29 August (to be checked); his feast day is 24 September. Gyula Jankovits's bronze figure was set up in 1904, one of ten statues given to the city by Franz Joseph. It was planned at 3 m but made 7 m tall, so that it would not be lost against the hill."
+        },
+        "hu": {
+          "title": "Szent Gellért szobra a Gellért-hegyen",
+          "whatToLookFor": "Az Erzsébet híd budai hídfője fölött, a hegyoldalban Gellért püspök a város felé emeli a keresztet. Lábánál egy pogány magyar vitéz, Gárdos Aladár műve. A szobor Francsek Imre félköríves, árkádos építményének közepén áll.",
+          "whyItMatters": "A velencei származású Gellért püspök, a hagyomány szerint Imre herceg nevelője, az első magyar vértanú: 1046-ban pogány lázadók ölték meg, a legismertebb hagyomány szerint erről a hegyről, a később róla elnevezett Kelen-hegyről lökték a mélybe. A modern kutatás halálát augusztus 29-ére teszi (ellenőrizendő), ünnepe szeptember 24. Jankovits Gyula bronzszobrát 1904-ben állították fel, a Ferenc József által adományozott tíz szobor egyikeként. Háromméteresre tervezték, de hétméteresre nagyították, hogy ne vesszen el a hegy tömegében."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Szent Gellért szobra (Köztérkép)",
+          "url": "https://www.kozterkep.hu/1395/szent-gellert-szobra",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "Akiről a Gellért-hegyet elnevezték: 975 éve halt mártírhalált Imre herceg tanítója (PestBuda)",
+          "url": "https://pestbuda.hu/cikk/20210924_akirol_a_gellert_hegyet_elneveztek_975_eve_halt_martirhalalt_imre_herceg_tanitoja",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s3",
+          "title": "Szent Gellért (Wikipedia)",
+          "url": "https://hu.wikipedia.org/wiki/Szent_Gell%C3%A9rt",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["whyItMatters"]
+        }
+      ]
+    },
+    {
+      "id": "i-elisabeth-statue",
+      "category": "monument",
+      "location": { "type": "Point", "coordinates": [19.0458833, 47.49064514] },
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The statue of Queen Elisabeth, Döbrentei tér",
+          "whatToLookFor": "In the park by the Buda end of Erzsébet híd, the bridge named after her, György Zala's statue shows Queen Elisabeth seated. It once stood across the river, on Eskü tér (today Március 15. tér), under a domed hall of its own.",
+          "whyItMatters": "Elisabeth, Franz Joseph's wife, was loved in Hungary as nowhere else, and after her murder a memorial was wanted at once. Only the fifth competition chose the sculptor György Zala and the architect Rezső Hikisch, and the memorial was unveiled on 25 September 1932. After the communist takeover the statue was removed and put in storage; it was set up again here, without its domed hall, in 1986."
+        },
+        "hu": {
+          "title": "Erzsébet királyné szobra, Döbrentei tér",
+          "whatToLookFor": "Az Erzsébet híd – a róla elnevezett híd – budai hídfőjénél, a parkban Zala György szobra ülő alakban ábrázolja Erzsébet királynét. Egykor a folyó túlpartján, az Eskü téren (ma Március 15. tér) állt, saját kupolacsarnoka alatt.",
+          "whyItMatters": "Ferenc József feleségét, Erzsébetet sehol sem szerették annyira, mint Magyarországon, és meggyilkolása után azonnal felmerült, hogy emlékművet kapjon. Csak az ötödik pályázaton választották ki Zala György szobrászt és Hikisch Rezső építészt; az emlékművet 1932. szeptember 25-én avatták fel. A kommunista hatalomátvétel után a szobrot eltávolították és raktárba vitték; 1986-ban, kupolacsarnok nélkül, itt állították fel újra."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Egy eltűnt szobor nyomában: Erzsébet királyné emlékműve (We Love Budapest)",
+          "url": "https://welovebudapest.com/cikk/2021/02/12/latnivalok-es-kultura-egy-eltunt-szobor-nyomaban-erzsebet-kiralyne-emlekmuve/",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "Erzsébet királyné szobra (Köztérkép)",
+          "url": "https://www.kozterkep.hu/31/erzsebet-kiralyne-szobra",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whatToLookFor", "whyItMatters"]
+        }
+      ]
+    },
+    {
+      "id": "xi-cave-church",
+      "category": "church",
+      "location": { "type": "Point", "coordinates": [19.052172, 47.484922] },
+      "visitMinutes": 15,
+      "reviewStatus": "draft",
+      "externalIds": { "wikidata": "Q839142" },
+      "story": {
+        "en": {
+          "title": "The Cave Church (Sziklatemplom), Gellért-hegy",
+          "whatToLookFor": "The church is cut into the cliff of Gellért-hegy: its upper part is an old natural cave, the larger lower part was blasted out of the rock. To the right of the entrance, a piece of the concrete wall that sealed it under communism is kept as a reminder. The neo-Romanesque monastery of 1934 is built onto it, on the Danube side of the hill.",
+          "whyItMatters": "The idea came from Hungarian pilgrims at Lourdes in 1924. A small cave chapel was enlarged with 1,228 blasts and finished as a church in 1931; in 1934 Pauline monks, of Hungary's only home-grown order, returned from Poland to serve it. On Easter Monday 1951 the state security police took the monks away in one night, and in 1960 (to be checked) the cave was sealed with a concrete wall 1.5 m thick (or up to 2 m). The Paulines reopened the church on 27 August 1989, and the wall came down in 1992."
+        },
+        "hu": {
+          "title": "A Sziklatemplom, Gellért-hegy",
+          "whatToLookFor": "A templom a Gellért-hegy sziklájába vájva áll: felső része régi, természetes barlang, a nagyobb alsó részt robbantással alakították ki. A bejárat jobb oldalán emlékeztetőül megőrizték annak a betonfalnak egy darabját, amely a kommunizmus alatt elzárta. A hozzá épült, 1934-es neoromán kolostor a hegy Duna felőli oldalán áll.",
+          "whyItMatters": "Az ötlet 1924-ben, Lourdes-ban járt magyar zarándokoktól származik. Az első, kis barlangkápolnát 1228 robbantással bővítették, a templom 1931-re készült el; 1934-ben a pálosok, az egyetlen magyar alapítású szerzetesrend tagjai, Lengyelországból tértek vissza, hogy gondozzák. 1951 húsvéthétfőjén az Államvédelmi Hatóság egyetlen éjszaka alatt elhurcolta a szerzeteseket, a barlangot pedig 1960-ban (ellenőrizendő) másfél méter (vagy akár két méter) vastag betonfallal zárták el. A pálosok 1989. augusztus 27-én nyitották meg újra a templomot, a falat 1992-ben bontották le."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Barlangból imahely – 90 éves a Sziklatemplom (PestBuda)",
+          "url": "https://pestbuda.hu/cikk/20210524_barlangbol_imahely_90_eves_a_sziklatemplom",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "Magyarok Nagyasszonya Sziklatemplom és kolostor, Budapest (A pálos rend építészeti emlékei)",
+          "url": "http://www.palosepiteszet.hu/budapest-es-kornyekenek-palos-kolostorai/budapesti-sziklatemplom-es-kolostor/",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whatToLookFor", "whyItMatters"]
+        }
+      ]
+    },
+    {
+      "id": "xi-liberty-bridge",
+      "category": "monument",
+      "location": { "type": "Point", "coordinates": [19.055, 47.48555556] },
+      "visitMinutes": 10,
+      "reviewStatus": "draft",
+      "externalIds": { "wikidata": "Q915195" },
+      "story": {
+        "en": {
+          "title": "Liberty Bridge (Szabadság híd)",
+          "whatToLookFor": "Turul birds with spread wings perch on top of the ornate iron portals, designed by Virgil Nagy, and the portals carry enamelled historic coats of arms. The green paint matches the original look again: after the war the rebuilt bridge was painted grey, for lack of green paint.",
+          "whyItMatters": "Built to János Feketeházy's prize-winning design, it opened as the Ferenc József bridge on 4 October 1896, during the millennium celebrations; the king himself drove in the last, silver rivet. Retreating German troops blew up its middle in January 1945. It was the first Danube bridge in Budapest to be rebuilt, and reopened on 20 August 1946 under its new name, Liberty Bridge."
+        },
+        "hu": {
+          "title": "A Szabadság híd",
+          "whatToLookFor": "A díszes vas kapuzatok tetején kiterjesztett szárnyú turulmadarak ülnek, Nagy Virgil tervei szerint, a kapuzatokon zománcozott történelmi országcímerek. A híd ma ismét eredeti zöld színében látható: a háború után újjáépítve zöld festék híján szürkére festették.",
+          "whyItMatters": "Feketeházy János díjnyertes terve alapján épült, és Ferenc József hídként 1896. október 4-én, a millenniumi ünnepségek keretében adták át; az utolsó, ezüst szegecset maga az uralkodó ütötte be. A visszavonuló német csapatok 1945 januárjában felrobbantották a középső részét. Budapest első helyreállított Duna-hídjaként 1946. augusztus 20-án nyílt meg újra, új nevén: Szabadság híd."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Szabadság híd (Budapest Főváros Levéltára – Budapest hídjai)",
+          "url": "http://hidak.bparchiv.hu/07_Szabadsag_hid/szabadsaghid.html",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s2",
+          "title": "Nyolcvan éve építették újjá a lerombolt Szabadság hidat (PestBuda)",
+          "url": "https://pestbuda.hu/cikk/20260821_nyolcvan_eve_epitettek_ujja_a_lerombolt_szabadsag_hidat",
+          "language": "hu",
+          "accessedOn": "2026-12-17",
+          "supports": ["title", "whyItMatters"]
+        }
+      ]
+    }
+  ]
+}
