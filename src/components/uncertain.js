@@ -54,6 +54,42 @@ export function withoutMarks(text) {
   return text ? text.replace(/\s*\((?:(?:or|vagy) [^)]+|to be checked|ellenőrizendő)\)/g, '') : text;
 }
 
+/**
+ * The text as parts to show, in order:
+ * - `{ kind: 'text', text }`;
+ * - `{ kind: 'style', text, style }`, the first mention of a style, found by `find(text)`, which
+ *   returns `[{ start, end, style }]` (`findStyles()` of `src/library/styles.js`);
+ * - `{ kind: 'sign', word, sign, after, … }`, the last word of a fact that has a ! sign, with the rest
+ *   of its piece from `storyPieces()`.
+ * Joined again they give `withoutMarks(text)`.
+ */
+export function storyParts(text, find = null) {
+  const parts = [];
+  const seen = new Set();
+  const addText = (segment) => {
+    let from = 0;
+    for (const { start, end, style } of find ? find(segment) : []) {
+      if (seen.has(style.id)) continue;
+      seen.add(style.id);
+      if (start > from) parts.push({ kind: 'text', text: segment.slice(from, start) });
+      parts.push({ kind: 'style', text: segment.slice(start, end), style });
+      from = end;
+    }
+    if (from < segment.length) parts.push({ kind: 'text', text: segment.slice(from) });
+  };
+  for (const piece of storyPieces(text)) {
+    if (!piece.sign) {
+      addText(piece.text);
+      continue;
+    }
+    const { text: fact, ...sign } = piece;
+    const [head, word] = lastWord(fact);
+    addText(head);
+    parts.push({ kind: 'sign', ...sign, word });
+  }
+  return parts;
+}
+
 /** The text cut before its last word, so a sign can stay on the same line as that word. */
 export function lastWord(text) {
   const cut = text.lastIndexOf(' ') + 1;

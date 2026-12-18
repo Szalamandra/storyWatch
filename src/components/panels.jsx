@@ -1,9 +1,10 @@
-import { Fragment, useId, useRef, useState } from 'react';
+import { Fragment, useId, useMemo, useRef, useState } from 'react';
 import { pickText } from '../i18n/story.js';
 import { LANGUAGES, strings } from '../i18n/strings.js';
 import { MOST_STOPS } from '../library/walkStops.js';
 import { routeMissesStops, walkTotals } from '../map/walkMath.js';
-import { lastWord, storyPieces, withoutChecks } from './uncertain.js';
+import { findStyles, styleMatcher, useStyles } from '../library/styles.js';
+import { lastWord, storyParts, withoutChecks, withoutMarks } from './uncertain.js';
 import { AreaText } from './AreaText.jsx';
 import { CloseIcon, MoveIcon, Pictogram } from './icons.jsx';
 import Listen from './Listen.jsx';
@@ -199,6 +200,7 @@ export function StopDetail({
 }) {
   const story = pickText(stop.story, storyLanguage);
   const spoken = strings[story.language]; // headings in the language of the story, for its voice
+  const styles = useStyles();
   return (
     <>
       <div className="panel-top">
@@ -232,7 +234,7 @@ export function StopDetail({
         ]}
         text={text}
       />
-      <Passage heading={text.whatToLookFor} body={story.text.whatToLookFor} language={story.language} text={text} />
+      <Passage heading={text.whatToLookFor} body={story.text.whatToLookFor} language={story.language} text={text} styles={styles} />
       <Passage heading={text.whyItMatters} body={story.text.whyItMatters} language={story.language} text={text} />
       <Sources sources={stop.sources} text={text} />
       {onMark && <Marks stop={stop} suggested={suggested} text={text} onMark={onMark} />}
@@ -622,61 +624,133 @@ function OnlyIn({ story, wanted, text }) {
   return story.language === wanted ? null : <p className="message">{text.onlyIn[story.language]}</p>;
 }
 
-function Passage({ heading, body, language, text }) {
+/**
+ * A passage of a story. With `styles`, the first mention of each style gets a note on it; the ! signs
+ * of uncertain facts are always there.
+ */
+function Passage({ heading, body, language, text, styles = null }) {
+  const matcher = useMemo(() => styleMatcher(styles, language), [styles, language]);
+  const find = matcher && ((segment) => findStyles(segment, matcher));
   return (
     <section className="passage">
       <h3>{heading}</h3>
       <p lang={language}>
-        {storyPieces(body).map((piece, index) =>
-          piece.sign ? (
-            <Signed key={index} piece={piece} text={text} storyLanguage={language} />
-          ) : (
-            <Fragment key={index}>{piece.text}</Fragment>
-          ),
-        )}
+        <StoryParts parts={storyParts(body, find)} text={text} storyLanguage={language} />
       </p>
     </section>
   );
 }
 
+function StoryParts({ parts, text, storyLanguage }) {
+  return parts.map((part, index) =>
+    part.kind === 'sign' ? (
+      <Signed key={index} part={part} text={text} storyLanguage={storyLanguage} />
+    ) : part.kind === 'style' ? (
+      <StyleNote key={index} part={part} text={text} storyLanguage={storyLanguage} />
+    ) : (
+      <Fragment key={index}>{part.text}</Fragment>
+    ),
+  );
+}
+
+/** The interface language of `text`, for the lang of the words the app adds to a story. */
+const languageOf = (text) => LANGUAGES.find((code) => strings[code] === text);
+
 /**
- * A fact followed by a small ! sign: only one source gives it, or sources disagree about it. The sign
- * keeps the last word on its line. A tap opens a note below it that says the issue, with the other
- * source's value where sources disagree; a pointer resting on the sign shows the same note.
+ * A small round button after a word, which stays on that word's line, and the note it opens below the
+ * line. A pointer resting on the button shows `title`.
  */
-function Signed({ piece, text, storyLanguage }) {
+function NoteButton({ word, after = '', kind, label, title, text, children }) {
   const [open, setOpen] = useState(false);
   const noteId = useId();
-  const language = LANGUAGES.find((code) => strings[code] === text);
-  const disagree = piece.sign === 'other';
-  const lead = disagree ? text.signNote.other(piece.several) : text.signNote.check;
-  const [head, word] = lastWord(piece.text);
+  const language = languageOf(text);
   return (
     <>
-      {head}
       <span className="signed">
         {word}
         <button
           type="button"
-          className="sign"
+          className={`sign sign-${kind}`}
           lang={language}
-          aria-label={text.signLabel[piece.sign]}
+          aria-label={label}
           aria-expanded={open}
           aria-controls={noteId}
-          title={disagree ? `${lead} ${piece.other}` : lead}
+          title={title}
           onClick={() => setOpen(!open)}
         />
-        {piece.after}
+        {after}
       </span>
       <span id={noteId} className="sign-note" role="note" lang={language} hidden={!open}>
-        {lead}
-        {disagree && (
-          <>
-            {' '}
-            <em lang={storyLanguage}>{piece.other}</em>
-          </>
-        )}
+        {children}
       </span>
+    </>
+  );
+}
+
+/**
+ * The last word of a fact, followed by a small ! sign: only one source gives it, or sources disagree
+ * about it. Its note says the issue, with the other source's value where sources disagree.
+ */
+function Signed({ part, text, storyLanguage }) {
+  const disagree = part.sign === 'other';
+  const lead = disagree ? text.signNote.other(part.several) : text.signNote.check;
+  return (
+    <NoteButton
+      word={part.word}
+      after={part.after}
+      kind="warning"
+      label={text.signLabel[part.sign]}
+      title={disagree ? `${lead} ${part.other}` : lead}
+      text={text}
+    >
+      {lead}
+      {disagree && (
+        <>
+          {' '}
+          <em lang={storyLanguage}>{part.other}</em>
+        </>
+      )}
+    </NoteButton>
+  );
+}
+
+/**
+ * The name of a style, in italics, followed by a small ⓘ. Its note says what to look for on a building
+ * of that style, from the style guide, in the language of the story.
+ */
+function StyleNote({ part, text, storyLanguage }) {
+  const { style } = part;
+  const about = style.text[storyLanguage] ?? style.text.en;
+  const [head, word] = lastWord(part.text);
+  return (
+    <>
+      <em>{head}</em>
+      <NoteButton
+        word={<em>{word}</em>}
+        kind="info"
+        label={text.styleLabel(about.title)}
+        title={`${about.title}: ${withoutMarks(about.whatToLookFor)}`}
+        text={text}
+      >
+        {style.reviewStatus === 'draft' && <span className="note-draft">{text.draft}</span>}
+        <strong className="note-title" lang={storyLanguage}>
+          {about.title}
+        </strong>
+        <span lang={storyLanguage}>
+          <StoryParts parts={storyParts(about.whatToLookFor)} text={text} storyLanguage={storyLanguage} />
+        </span>
+        <span className="note-sources">
+          {text.sources}:{' '}
+          {style.sources.map((source, index) => (
+            <Fragment key={source.id}>
+              {index > 0 && ', '}
+              <a href={source.url} target="_blank" rel="noreferrer" hrefLang={source.language} lang={source.language}>
+                {source.title}
+              </a>
+            </Fragment>
+          ))}
+        </span>
+      </NoteButton>
     </>
   );
 }

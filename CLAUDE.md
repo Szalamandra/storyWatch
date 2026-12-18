@@ -20,7 +20,7 @@ React, Vite, plain JavaScript, npm, MapLibre GL JS 6, Capacitor 9 for Android. T
 | `npm run android` | Builds, installs and starts the app on the running emulator or phone. Needs `JAVA_HOME` and `ANDROID_HOME` |
 | `npm run test:android` | Device tests. **Erases the app's data**, so it refuses to run with a real phone connected. Keep it that way |
 | `npm run check-walk <file>` | Checks a walk file or a stops file with the same code as the import |
-| `npm run build-catalogue` | Builds the valid files of `content/drafts/` into `public/catalogue/`, the stops and walks that come with the app, and `places.json`, the list of the Places screen. Also writes `StoryWatch-places.md`, the same places as tables with contents, for the user or another AI to look for missing places; never edit it by hand. Says which files it left out and why |
+| `npm run build-catalogue` | Builds the valid files of `content/drafts/` into `public/catalogue/`, the stops and walks that come with the app, and `places.json`, the list of the Places screen. Also writes `StoryWatch-places.md`, the same places as tables with contents, for the user or another AI to look for missing places; never edit it by hand. Also checks `content/styles.json` and writes it to `public/catalogue/styles.json`. Says which files it left out and why |
 | `npm run build-paths` | Makes `public/paths/` and `public/addresses/` again from OpenStreetMap: about 130 MB download, a few minutes. Only to refresh the data. `-- --only addresses` keeps the paths |
 
 After a map or theme change, use the `verify-app` skill. The fake map server cannot show everything the real one does. After an Android change, use `verify-android`. Before changing what is stored or backed up, use `change-backup-format`.
@@ -82,6 +82,7 @@ After a map or theme change, use the `verify-app` skill. The fake map server can
 - When sources disagree, the story gives both: the stronger source's value first, then the other in brackets starting with `or` / `vagy`, such as `527 m (or 529 m)`. The app shows only the stronger value, with a small ! sign after it; the other value is in the sign's note (`src/components/uncertain.js`). The voice reads both, with the `or` / `vagy`. Never leave a fact out because sources disagree.
 - An uncertain fact, such as a date that only one opened source gives, is written with `(to be checked)` / `(ellenőrizendő)` right after it. The app shows a small ! sign instead of those words, and the voice leaves them out. Never leave it out for being uncertain. Details of both in the `draft-walk` skill.
 - A tap on a ! sign, or a pointer resting on it, shows a note that says the issue: only one source, or the other source's value.
+- Style notes: `content/styles.json` is a short guide to the architectural styles that stops name, with what to look for on such a building. The app finds the names by itself in `What to look for` only (`src/library/styles.js`): the first mention of a style in the passage is in italics with an i sign, whose note gives the style's text and sources. Nothing is marked in the stop texts. The voice does not read the notes. The style texts follow the same source rules as stops, stay `draft` until the user checks them in chat, and never mention a building. Details in the `draft-walk` skill.
 - Every interface text exists in both languages in `src/i18n/strings.js`.
 
 **Android**

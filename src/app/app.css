@@ -539,8 +539,8 @@ a {
   font-weight: 700;
 }
 
-/* The ! sign after a fact that only one source gives, or that sources disagree about.
-   It stays on the line of the word before it. */
+/* The ! sign after a fact that only one source gives, or that sources disagree about, and the i after
+   the name of a style. Each stays on the line of the word before it. */
 .signed {
   white-space: nowrap;
 }
@@ -565,8 +565,18 @@ a {
   vertical-align: 0.2em;
 }
 
-.sign::before {
+.sign-warning::before {
   content: '!';
+}
+
+/* An italic last letter leans into the circle without more room. */
+.sign-info {
+  margin-left: 0.45em;
+}
+
+.sign-info::before {
+  content: 'i';
+  font-family: Georgia, 'Times New Roman', serif;
 }
 
 /* A larger area to tap than the drawn circle */
@@ -589,6 +599,23 @@ a {
   font-size: 0.9375rem;
   font-style: normal;
   white-space: normal;
+}
+
+/* In the note on a style: Draft, the name of the style, its text, then its sources */
+.note-draft,
+.note-title,
+.note-sources {
+  display: block;
+}
+
+.note-draft,
+.note-sources {
+  color: var(--sw-text-secondary);
+  font-size: 0.875rem;
+}
+
+.note-sources {
+  margin-top: 4px;
 }
 
 .sources {

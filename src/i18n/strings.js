@@ -178,6 +178,7 @@ export const strings = {
     draft: 'Draft',
     draftNotice: 'Draft. The facts have not been reviewed yet.',
     signLabel: { check: 'Only one source', other: 'Sources disagree' },
+    styleLabel: (style) => `Style: ${style}`,
     signNote: {
       check: 'Only one source gives this, so it still needs checking.',
       other: (several) => (several ? 'Sources disagree. Other sources say:' : 'Sources disagree. Another source says:'),
@@ -298,6 +299,7 @@ export const strings = {
     dismiss: 'OK',
     problemPlace: {
       walk: (n) => `Walk ${n}`,
+      style: (n) => `Style ${n}`,
       source: (n) => `Source ${n}`,
       point: (n) => `point ${n}`,
     },
@@ -334,6 +336,7 @@ export const strings = {
       origin: 'origin',
       type: 'type',
       wikidata: 'Wikidata ID',
+      names: 'names',
       schemaVersion: 'version of the format',
     },
     problem: {
@@ -342,6 +345,9 @@ export const strings = {
       isBackup: 'This is a backup of a whole library, not a single walk.',
       isStops: 'These are stops without a walk. Open a walk, then use Stops → Import stops.',
       notStops: 'There are no StoryWatch stops in this file.',
+      notStyles: 'There is no StoryWatch style guide in this file.',
+      badStyleName: 'only the end of a name may be *',
+      sameStyleName: 'another style has this name too',
       sampleStops: 'These are made-up sample stops. They cannot be added to a real walk.',
       notABackup: 'This is not a StoryWatch backup.',
       isWalk: 'This is a single walk, not a backup. Open it with My walks → Import a walk.',
@@ -610,6 +616,7 @@ export const strings = {
     draft: 'Vázlat',
     draftNotice: 'Vázlat. A tényeket még senki sem ellenőrizte.',
     signLabel: { check: 'Csak egy forrás', other: 'A források eltérnek' },
+    styleLabel: (style) => `Stílus: ${style}`,
     signNote: {
       check: 'Ezt csak egy forrás közli, ezért még ellenőrizendő.',
       other: (several) => (several ? 'A források eltérnek. Más források szerint:' : 'A források eltérnek. Egy másik forrás szerint:'),
@@ -723,6 +730,7 @@ export const strings = {
     dismiss: 'Rendben',
     problemPlace: {
       walk: (n) => `${n}. séta`,
+      style: (n) => `${n}. stílus`,
       source: (n) => `${n}. forrás`,
       point: (n) => `${n}. pont`,
     },
@@ -759,6 +767,7 @@ export const strings = {
       origin: 'eredet (origin)',
       type: 'típus (type)',
       wikidata: 'Wikidata-azonosító',
+      names: 'nevek',
       schemaVersion: 'a formátum verziója',
     },
     problem: {
@@ -767,6 +776,9 @@ export const strings = {
       isBackup: 'Ez egy teljes könyvtár biztonsági mentése, nem egyetlen séta.',
       isStops: 'Ezek megállók séta nélkül. Nyiss meg egy sétát, és ott: Megállók → Megállók importálása.',
       notStops: 'Ebben a fájlban nincsenek StoryWatch-megállók.',
+      notStyles: 'Ebben a fájlban nincs StoryWatch-stílusjegyzék.',
+      badStyleName: 'csak a név végén állhat *',
+      sameStyleName: 'egy másik stílusnak is ez a neve',
       sampleStops: 'Ezek kitalált mintamegállók, valódi sétához nem adhatók hozzá.',
       notABackup: 'Ez nem StoryWatch-mentés.',
       isWalk: 'Ez egyetlen séta, nem mentés. Itt nyithatod meg: Sétáim → Séta importálása.',

@@ -35,7 +35,7 @@ export const position = z.tuple([z.number(), z.number()]).superRefine((point, co
   else if (Math.abs(lng) > 180 || Math.abs(lat) > 85) context.addIssue({ code: 'custom', message: 'outOfRange' });
 });
 
-const sources = (supported) =>
+export const sources = (supported) =>
   z.array(
     z.object({
       id,

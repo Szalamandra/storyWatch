@@ -61,6 +61,17 @@ The user's rule: an uncertain fact goes in, with a sign that it needs checking. 
 - In `content/candidates.md`, list the marked facts under the place with their source, so the user knows what to check.
 - When a second source confirms the fact, remove the mark. When a source says something else, write it as a disagreement.
 
+## Style notes
+
+`content/styles.json` (format `storywatch.styles`, in section 4 of `docs/PLAN.md`) has one entry per architectural style that stops name. The app finds the names in `whatToLookFor` by itself, so stop texts need nothing extra: write the style's usual name, such as "baroque front" or "copf stílusú kapu".
+
+- `names` lists how the style is written, per language. A name ending in `*` may go on with letters, for Hungarian endings: `barokk*` finds "barokkos". A name without `*` must match whole. Never add a short word that also means something else: "román" alone is also "Romanian" and a family name, so the entry has `román kori` and `román stílus*`. Neo- forms belong to the same entry.
+- After changing names, list every match in the drafts with its sentence and look at each one.
+- `whatToLookFor`: 2 to 4 sentences: the period, then what to look for from the street (windows, doors, columns, roof, ornament, painting, material), then one sentence on the neo- form if there is one. Never name a building: the text shows beside many.
+- Sources as for a stop: opened, own words, never Wikipedia alone. Marks and disagreements work the same, and show as signs in the note.
+- `reviewStatus` stays `draft` until the user says in chat that an entry is checked; there is no button for it.
+- Run `npm run check-walk content/styles.json`, then `npm run build-catalogue`.
+
 ## Fields
 
 - `id`: lower-case words with hyphens, such as `kv-example-house`. Never change the ID of an existing stop.

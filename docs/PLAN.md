@@ -230,6 +230,31 @@ A stop's `category` is `residential`, `church`, `public`, `square`, `park` or `m
 - **`Mark as checked`** is stored as `overrides.reviewStatus`. Only a tap of the person sets it. A file with a new text for the stop takes it away again; the person's own edits do not.
 - **Generated overviews** store a key made from the ordered stop IDs. If the route changes, they show as out of date. Authored overviews are never overwritten.
 
+### The style guide
+
+`content/styles.json` explains the architectural styles that stops name. `npm run build-catalogue` checks it and writes `public/catalogue/styles.json`; the app reads it once and keeps it. If it is missing or broken, stops show without style notes. It is not imported, stored or backed up.
+
+```json
+{
+  "format": "storywatch.styles",
+  "schemaVersion": 1,
+  "styles": [
+    {
+      "id": "baroque",
+      "reviewStatus": "draft",
+      "names": { "en": ["Baroque", "neo-Baroque"], "hu": ["barokk*", "neobarokk*"] },
+      "text": {
+        "en": { "title": "Baroque", "whatToLookFor": "…" },
+        "hu": { "title": "Barokk", "whatToLookFor": "…" }
+      },
+      "sources": [{ "id": "s1", "title": "…", "url": "https://…", "language": "en", "accessedOn": "2026-12-18", "supports": ["whatToLookFor"] }]
+    }
+  ]
+}
+```
+
+A name matches whole words, whatever the capitals; one ending in `*` may go on with letters, for Hungarian endings. Longer names are tried first. The first mention of each style in a stop's `What to look for` is shown in italics with an i sign, whose note gives the style's title, text and sources, and `Draft` while it is one. A name that two styles give is a warning.
+
 ---
 
 ## 5. Backup and restore (built in M2d, version 2 in M3, version 3 in M4)

@@ -15,9 +15,26 @@ const far = () => ({
   category: 'monument',
   location: { type: 'Point', coordinates: [19.0602, 47.5208] },
   story: {
-    en: { title: 'Test far statue', whatToLookFor: 'A made-up detail (to be checked). It is not real.', whyItMatters: 'Built in 1911 (or 1912), as made up here.' },
+    en: { title: 'Test far statue', whatToLookFor: 'A made-up detail (to be checked). It is in the testish style, not real.', whyItMatters: 'Built in 1911 (or 1912), as made up here.' },
     hu: { title: 'Próba szobor', whatToLookFor: 'Kitalált részlet. Nem valódi.', whyItMatters: '1911-ben (vagy 1912-ben) épült, kitalálva.' },
   },
+});
+// A made-up style guide: the word "testish" in What to look for gets a note on that style.
+const styleGuide = () => ({
+  format: 'storywatch.styles',
+  schemaVersion: 1,
+  styles: [
+    {
+      id: 'testish',
+      reviewStatus: 'draft',
+      names: { en: ['testish style'], hu: ['próbás*'] },
+      text: {
+        en: { title: 'Testish', whatToLookFor: 'Made-up square windows (to be checked).' },
+        hu: { title: 'Próbás', whatToLookFor: 'Kitalált szögletes ablakok.' },
+      },
+      sources: [{ id: 's1', title: 'A made-up style page', url: 'https://example.org/testish', language: 'en', accessedOn: '2026-01-01' }],
+    },
+  ],
 });
 const stopsFile = (stops) => ({ format: 'storywatch.stops', schemaVersion: 1, illustrative: false, stops });
 const appWalk = () => walkFile({ id: 'app-walk', title: { en: 'Walk of the app', hu: 'Az alkalmazás sétája' }, stops: [church()] });
@@ -48,6 +65,7 @@ async function madeUpCatalogue(page) {
   await page.route('**/catalogue/app-walk.json', (route) => route.fulfill({ json: appWalk() }));
   await page.route('**/catalogue/far-stops.json', (route) => route.fulfill({ json: stopsFile([far()]) }));
   await page.route('**/addresses/p.json', (route) => route.fulfill({ json: addresses.p }));
+  await page.route('**/catalogue/styles.json', (route) => route.fulfill({ json: styleGuide() }));
 }
 
 test.beforeEach(async ({ page }) => {
@@ -149,7 +167,7 @@ test('a stop chosen far from the map opens with its pin, and its uncertain facts
   const sheet = page.locator('.sheet');
   await expect(sheet).not.toContainText('to be checked', { useInnerText: true });
   await expect(sheet).not.toContainText('1912', { useInnerText: true });
-  await expect(sheet).toContainText('A made-up detail. It is not real.', { useInnerText: true });
+  await expect(sheet).toContainText('A made-up detail. It is in the testish style, not real.', { useInnerText: true });
   await expect(sheet).toContainText('Built in 1911, as made up here.', { useInnerText: true });
   const oneSource = page.getByRole('button', { name: 'Only one source' });
   await expect(oneSource).toHaveAttribute('aria-expanded', 'false');
@@ -166,6 +184,31 @@ test('a stop chosen far from the map opens with its pin, and its uncertain facts
   await expect(page.locator('#other-app-far')).toBeVisible();
   const zoom = await page.evaluate(() => window.__storywatchMap.getZoom());
   expect(zoom).toBeGreaterThanOrEqual(15);
+});
+
+test('a style named in What to look for is in italics, and its sign opens a note on that style', async ({ page }) => {
+  await button(page, 'Find a place').click();
+  await page.locator('dialog').getByRole('button', { name: /Test far statue/ }).click();
+  const sheet = page.locator('.sheet');
+  await expect(sheet.locator('em', { hasText: 'testish' })).toHaveText('testish');
+  await expect(sheet.locator('em', { hasText: 'style' })).toHaveText('style');
+  const info = page.getByRole('button', { name: 'Style: Testish' });
+  await expect(info).toHaveAttribute('aria-expanded', 'false');
+  await expect(info).toHaveAttribute('title', 'Testish: Made-up square windows.');
+  await info.click();
+  await expect(info).toHaveAttribute('aria-expanded', 'true');
+  const note = page.getByRole('note');
+  await expect(note).toHaveCount(1);
+  await expect(note).toContainText('Draft');
+  await expect(note.locator('strong')).toHaveText('Testish');
+  await expect(note).toContainText('Made-up square windows.', { useInnerText: true });
+  await expect(note).not.toContainText('to be checked', { useInnerText: true });
+  await expect(note.getByRole('link', { name: 'A made-up style page' })).toHaveAttribute('href', 'https://example.org/testish');
+  // A ! sign inside the style note opens its own note too.
+  await note.getByRole('button', { name: 'Only one source' }).click();
+  await expect(page.getByRole('note')).toHaveCount(2);
+  await info.click();
+  await expect(page.getByRole('note')).toHaveCount(0);
 });
 
 test('the Places button hides while a walk is planned', async ({ page }) => {
