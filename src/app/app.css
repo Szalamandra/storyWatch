@@ -539,6 +539,58 @@ a {
   font-weight: 700;
 }
 
+/* The ! sign after a fact that only one source gives, or that sources disagree about.
+   It stays on the line of the word before it. */
+.signed {
+  white-space: nowrap;
+}
+
+.sign {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5em;
+  height: 1.5em;
+  margin-left: 0.25em;
+  padding: 0;
+  border: 1.5px solid var(--sw-action);
+  border-radius: 50%;
+  background: none;
+  color: var(--sw-action);
+  font-size: 0.75em;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: 0.2em;
+}
+
+.sign::before {
+  content: '!';
+}
+
+/* A larger area to tap than the drawn circle */
+.sign::after {
+  position: absolute;
+  inset: -9px;
+  content: '';
+}
+
+.sign[aria-expanded='true'] {
+  background: var(--sw-action);
+  color: var(--sw-on-action);
+}
+
+.sign-note:not([hidden]) {
+  display: block;
+  margin: 6px 0;
+  padding-left: 10px;
+  border-left: 3px solid var(--sw-action);
+  font-size: 0.9375rem;
+  font-style: normal;
+  white-space: normal;
+}
+
 .sources {
   list-style: none;
 }

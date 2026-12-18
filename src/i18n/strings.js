@@ -177,6 +177,11 @@ export const strings = {
     sample: 'Sample',
     draft: 'Draft',
     draftNotice: 'Draft. The facts have not been reviewed yet.',
+    signLabel: { check: 'Only one source', other: 'Sources disagree' },
+    signNote: {
+      check: 'Only one source gives this, so it still needs checking.',
+      other: (several) => (several ? 'Sources disagree. Other sources say:' : 'Sources disagree. Another source says:'),
+    },
     noRoute: 'This walk has no route yet.',
     stopCount: (n) => (n === 1 ? '1 stop' : `${n} stops`),
     openNow: 'Open now',
@@ -604,6 +609,11 @@ export const strings = {
     sample: 'Minta',
     draft: 'Vázlat',
     draftNotice: 'Vázlat. A tényeket még senki sem ellenőrizte.',
+    signLabel: { check: 'Csak egy forrás', other: 'A források eltérnek' },
+    signNote: {
+      check: 'Ezt csak egy forrás közli, ezért még ellenőrizendő.',
+      other: (several) => (several ? 'A források eltérnek. Más források szerint:' : 'A források eltérnek. Egy másik forrás szerint:'),
+    },
     noRoute: 'Ehhez a sétához még nincs útvonal.',
     stopCount: (n) => `${n} megálló`,
     openNow: 'Most nyitva',

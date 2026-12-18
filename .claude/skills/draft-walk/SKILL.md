@@ -40,7 +40,7 @@ Always write it the same way, so the app can show it and the user can spot it:
   - Three values: `It was built in 1906–09 (or 1904–09, or 1907).`
 - If the disagreement is about what happened, the bracket holds a short clause: `It was destroyed in the siege (or pulled down later).` / `Az ostromban pusztult el (vagy később bontották le).`
 - **The stronger source** is the one higher in the order under "Facts and sources": the place's own history, then research and heritage bodies, the district, signed articles, and Wikipedia last. A report written after an event is stronger than an announcement made before it. If they are equal, put the earlier date first.
-- The app shows every `(or …)` and `(vagy …)` in italics, and the voice reads it as written. So use these brackets only for disagreements, never for other asides.
+- The app does not show the bracket. It shows a small ! sign after the stronger value, and a tap on it shows the other value after "Another source says:" / "Egy másik forrás szerint:" ("Other sources say:" / "Más források szerint:" when there are several). The voice reads the bracket as written, with its `or` / `vagy`. So write the bracket to make sense both read aloud in the sentence and on its own in the note, and use these brackets only for disagreements, never for other asides.
 - A disagreement already shows the doubt: do not add `(to be checked)` to it.
 - Do not put a disagreement in a title.
 - Keep both sources in `sources`, each with the field it supports in `supports`.
@@ -55,7 +55,7 @@ The user's rule: an uncertain fact goes in, with a sign that it needs checking. 
   - English: `The house was built in 1924 (to be checked).`
   - Hungarian: `A ház 1924-ben (ellenőrizendő) épült.`
 - Use it when only one opened source gives a date, a number, a name, a "first" or "largest", or a story. Use it too when the only source is a weak one, such as a tourist page or an unsigned article, or when a feature in `whatToLookFor` may no longer be there.
-- Write the bracket exactly like that, with nothing else in it. The app shows only these exact words in italics, like the disagreements, and the voice reads them as written.
+- Write the bracket exactly like that, with nothing else in it. The app recognises only these exact words: it shows a small ! sign after the word before them instead, whose note says that only one source gives it, and the voice leaves them out.
 - If the source itself says "probably" or "according to tradition", say that in the text instead.
 - Not in a title. Keep the one source in `sources`, with the field in `supports`.
 - In `content/candidates.md`, list the marked facts under the place with their source, so the user knows what to check.

@@ -15,7 +15,7 @@ const far = () => ({
   category: 'monument',
   location: { type: 'Point', coordinates: [19.0602, 47.5208] },
   story: {
-    en: { title: 'Test far statue', whatToLookFor: 'A made-up detail. It is not real.', whyItMatters: 'Built in 1911 (or 1912), as made up here.' },
+    en: { title: 'Test far statue', whatToLookFor: 'A made-up detail (to be checked). It is not real.', whyItMatters: 'Built in 1911 (or 1912), as made up here.' },
     hu: { title: 'Próba szobor', whatToLookFor: 'Kitalált részlet. Nem valódi.', whyItMatters: '1911-ben (vagy 1912-ben) épült, kitalálva.' },
   },
 });
@@ -140,12 +140,28 @@ test('a park has its own kind and pictogram', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Stop 3, Sample small park, Park' })).toBeVisible();
 });
 
-test('a stop chosen far from the map opens with its pin, and disagreements show in italics', async ({ page }) => {
+test('a stop chosen far from the map opens with its pin, and its uncertain facts have a sign with a note', async ({ page }) => {
   await button(page, 'Find a place').click();
   await page.locator('dialog').getByRole('button', { name: /Test far statue/ }).click();
   await expect(page.locator('dialog')).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Test far statue' })).toBeFocused();
-  await expect(page.locator('.sheet em')).toHaveText('(or 1912)');
+  // Neither bracket is shown: a sign stands for each, and a tap opens its note.
+  const sheet = page.locator('.sheet');
+  await expect(sheet).not.toContainText('to be checked', { useInnerText: true });
+  await expect(sheet).not.toContainText('1912', { useInnerText: true });
+  await expect(sheet).toContainText('A made-up detail. It is not real.', { useInnerText: true });
+  await expect(sheet).toContainText('Built in 1911, as made up here.', { useInnerText: true });
+  const oneSource = page.getByRole('button', { name: 'Only one source' });
+  await expect(oneSource).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.getByRole('note')).toHaveCount(0);
+  await oneSource.click();
+  await expect(oneSource).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('note')).toHaveText('Only one source gives this, so it still needs checking.');
+  await page.getByRole('button', { name: 'Sources disagree' }).click();
+  await expect(page.getByRole('note')).toHaveCount(2);
+  await oneSource.click();
+  await expect(page.getByRole('note')).toHaveText('Sources disagree. Another source says: 1912');
+  await expect(page.getByRole('note').locator('em')).toHaveText('1912');
   await mapSettled(page);
   await expect(page.locator('#other-app-far')).toBeVisible();
   const zoom = await page.evaluate(() => window.__storywatchMap.getZoom());

@@ -79,8 +79,9 @@ After a map or theme change, use the `verify-app` skill. The fake map server can
 - Real walks are files in `content/drafts/`. `npm run build-catalogue` builds the valid ones into the app, as drafts until checked; `public/catalogue/` is made only by that command. Only the user marks a stop as reviewed, in the app.
 - Drafts must look different from checked stops: a lighter pin with a dashed outline, and `Draft` in its label and card.
 - A source link must have been opened and must support the text it is attached to.
-- When sources disagree, the story gives both: the stronger source's value first, then the other in brackets starting with `or` / `vagy`, such as `527 m (or 529 m)`. The app shows those brackets in italics (`src/components/uncertain.js`). Never leave a fact out because sources disagree.
-- An uncertain fact, such as a date that only one opened source gives, is written with `(to be checked)` / `(ellenőrizendő)` right after it, also shown in italics. Never leave it out for being uncertain. Details of both in the `draft-walk` skill.
+- When sources disagree, the story gives both: the stronger source's value first, then the other in brackets starting with `or` / `vagy`, such as `527 m (or 529 m)`. The app shows only the stronger value, with a small ! sign after it; the other value is in the sign's note (`src/components/uncertain.js`). The voice reads both, with the `or` / `vagy`. Never leave a fact out because sources disagree.
+- An uncertain fact, such as a date that only one opened source gives, is written with `(to be checked)` / `(ellenőrizendő)` right after it. The app shows a small ! sign instead of those words, and the voice leaves them out. Never leave it out for being uncertain. Details of both in the `draft-walk` skill.
+- A tap on a ! sign, or a pointer resting on it, shows a note that says the issue: only one source, or the other source's value.
 - Every interface text exists in both languages in `src/i18n/strings.js`.
 
 **Android**

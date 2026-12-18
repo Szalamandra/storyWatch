@@ -80,7 +80,7 @@ You asked for a table of contents with a search, reachable from the menu, search
   - `XII. kerület`, `12. ker.` or `District XII` keep only that district.
   - An address with a house number is looked up in the address list of the app (`readAddress()`, `findAddress()`), and the stops within 600 m are listed with their distance. Nothing is sent online.
 - **Opening a stop:** the screen closes. A stop of the open walk opens as usual. Any other stop opens as a stop beside the walk, after its catalogue file is read (`useCatalogue().load(name)`). The map then zooms in to at least 15, so its pin shows.
-- **Disagreements:** a story gives the stronger source's value first, and the other in brackets that start with `or` or `vagy`: `527 m (or 529 m)`. The app shows those brackets in italics (`src/components/uncertain.js`); the voice reads them as written. The rule is in the `draft-walk` skill. All drafts were rewritten this way, and the values that had been left out were put back after checking each one in its source again. Since 18 December 2026 a fact that only one source gives is followed by `(to be checked)` or `(ellenőrizendő)`, shown in italics too.
+- **Disagreements:** a story gives the stronger source's value first, and the other in brackets that start with `or` or `vagy`: `527 m (or 529 m)`. The app shows only the stronger value, with a small ! sign after it whose note gives the other value (`src/components/uncertain.js`); the voice reads both, as written. The rule is in the `draft-walk` skill. All drafts were rewritten this way, and the values that had been left out were put back after checking each one in its source again. Since 18 December 2026 a fact that only one source gives is followed by `(to be checked)` or `(ellenőrizendő)`. The app shows a small ! sign instead of those words; a tap, or a pointer resting on it, shows a note that says only one source gives it. The voice leaves the check words out.
 
 ## M4e: Streets, a filter, the nearest first, and parks
 
@@ -119,7 +119,7 @@ You asked for more work on Places: street names, a filter, the nearest places fi
 | `src/components/panels.jsx`, `Library.jsx`, `PlanWalk.jsx`, `PlannedWalk.jsx`, `src/app/App.jsx`, `walkState.js` | Card, delete choice, walks in the app, the offer near the start, Another and Previous |
 | `scripts/places.js`, `src/library/places.js`, `src/components/Places.jsx`, `Header.jsx`, `icons.jsx` | M4d: the list of places, the search, the screen and its button |
 | `scripts/places-list.js` | `StoryWatch-places.md`, the same places as tables with contents, written by `build-catalogue` for checking. The app does not use it |
-| `src/components/uncertain.js` | M4d: the `(or …)` brackets in italics |
+| `src/components/uncertain.js` | M4d: the ! signs after a disagreement or a fact to be checked, and their notes |
 | `src/library/places.js`, `src/components/Places.jsx`, `src/map/useLocation.js`, `src/formats/address.js` | M4e: streets, the filter, the nearest first; `plainKey()` and `districtOf()` |
 | `src/formats/walk.js`, `src/formats/backup.js`, `src/components/icons.jsx`, `src/library/planSettings.js`, `tests/fixtures/backup-v3.json` | M4e: parks, backup version 3 |
 

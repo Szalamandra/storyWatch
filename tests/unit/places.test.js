@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { buildCatalogue } from '../../scripts/catalogue.js';
 import { lookedAtIn, placesList, stopsIn } from '../../scripts/places-list.js';
 import { addressesIn, buildPlaces, districtAround, districtOf, nearestHouse, readAllHouses } from '../../scripts/places.js';
-import { splitUncertain } from '../../src/components/uncertain.js';
+import { lastWord, storyPieces, withoutChecks, withoutMarks } from '../../src/components/uncertain.js';
 import { packAddresses } from '../../src/formats/address.js';
 import {
   byDistance,
@@ -29,38 +29,53 @@ const HOUSES = [
 const packed = packAddresses(HOUSES);
 const readAddresses = async (name) => packed[name] ?? {};
 
-test('the other value of a disagreement is cut out, so it can be shown in italics', () => {
-  expect(splitUncertain('It stands at 527 m (or 529 m) above the sea.')).toEqual([
-    { text: 'It stands at 527 m ', uncertain: false },
-    { text: '(or 529 m)', uncertain: true },
-    { text: ' above the sea.', uncertain: false },
+test('the other value of a disagreement goes under a sign after the fact', () => {
+  expect(storyPieces('It stands at 527 m (or 529 m) above the sea.')).toEqual([
+    { text: 'It stands at 527 m', sign: 'other', other: '529 m', several: false, after: '' },
+    { text: ' above the sea.', sign: null },
   ]);
-  expect(splitUncertain('1911-ben (vagy 1912-ben) kezdett épülni (vagy nem).').filter(({ uncertain }) => uncertain)).toEqual([
-    { text: '(vagy 1912-ben)', uncertain: true },
-    { text: '(vagy nem)', uncertain: true },
+  expect(storyPieces('1911-ben (vagy 1912-ben) kezdett épülni (vagy nem).')).toEqual([
+    { text: '1911-ben', sign: 'other', other: '1912-ben', several: false, after: '' },
+    { text: ' kezdett épülni', sign: 'other', other: 'nem', several: false, after: '.' },
   ]);
-  // Other brackets stay plain, and the parts always join back into the text.
+  expect(storyPieces('Built in 1906–09 (or 1904–09, or 1907).')[0]).toMatchObject({ other: '1904–09, or 1907', several: true });
+  // Other brackets stay plain.
   const plain = 'The Istenszeme (Eye of God) inn, or so they say.';
-  expect(splitUncertain(plain)).toEqual([{ text: plain, uncertain: false }]);
-  const mixed = 'A (or B), C (vagy D)';
-  expect(splitUncertain(mixed).map(({ text }) => text).join('')).toBe(mixed);
-  expect(splitUncertain('')).toEqual([]);
-  expect(splitUncertain(undefined)).toEqual([]);
+  expect(storyPieces(plain)).toEqual([{ text: plain, sign: null }]);
+  expect(storyPieces('')).toEqual([]);
+  expect(storyPieces(undefined)).toEqual([]);
 });
 
-test('a fact to be checked is followed by a mark in italics, in either language', () => {
-  expect(splitUncertain('It was built in 1924 (to be checked).')).toEqual([
-    { text: 'It was built in 1924 ', uncertain: false },
-    { text: '(to be checked)', uncertain: true },
-    { text: '.', uncertain: false },
-  ]);
-  expect(splitUncertain('1924-ben (ellenőrizendő) épült, 1930-ban (vagy 1931-ben) bővítették.').filter(({ uncertain }) => uncertain)).toEqual([
-    { text: '(ellenőrizendő)', uncertain: true },
-    { text: '(vagy 1931-ben)', uncertain: true },
+test('a fact to be checked gets a sign instead of the words, in either language', () => {
+  // The punctuation right after a mark stays with the sign, so an open note never comes before it.
+  expect(storyPieces('It was built in 1924 (to be checked).')).toEqual([{ text: 'It was built in 1924', sign: 'check', after: '.' }]);
+  expect(storyPieces('1924-ben (ellenőrizendő) épült, 1930-ban (vagy 1931-ben) bővítették.')).toEqual([
+    { text: '1924-ben', sign: 'check', after: '' },
+    { text: ' épült, 1930-ban', sign: 'other', other: '1931-ben', several: false, after: '' },
+    { text: ' bővítették.', sign: null },
   ]);
   // Only the exact mark: a longer bracket that merely mentions checking stays plain.
   const plain = 'The gate (checked every night) is closed.';
-  expect(splitUncertain(plain)).toEqual([{ text: plain, uncertain: false }]);
+  expect(storyPieces(plain)).toEqual([{ text: plain, sign: null }]);
+  // A disagreement already has its sign, and a mark with nothing before it is dropped.
+  expect(storyPieces('In 1850 (or 1852) (to be checked).').map(({ sign }) => sign)).toEqual(['other', null]);
+  expect(storyPieces('(to be checked) Then.')).toEqual([{ text: ' Then.', sign: null }]);
+});
+
+test('the card shows the text without the brackets, and the voice reads the other values', () => {
+  for (const text of ['A (to be checked), B (or C) D (ellenőrizendő).', 'In 1850 (or 1852) (to be checked).', 'Plain.']) {
+    expect(storyPieces(text).map(({ text: piece, after = '' }) => piece + after).join('')).toBe(withoutMarks(text));
+  }
+  const text = 'It fell on 19 June 1927 (to be checked), in a storm (or in the rain).';
+  expect(withoutMarks(text)).toBe('It fell on 19 June 1927, in a storm.');
+  expect(withoutChecks(text)).toBe('It fell on 19 June 1927, in a storm (or in the rain).');
+  expect(withoutChecks(undefined)).toBe(undefined);
+});
+
+test('the sign keeps the last word on its line', () => {
+  expect(lastWord('fell on 19 June 1927')).toEqual(['fell on 19 June ', '1927']);
+  expect(lastWord('(or 1904–09, or 1907)')).toEqual(['(or 1904–09, or ', '1907)']);
+  expect(lastWord('1924-ben')).toEqual(['', '1924-ben']);
 });
 
 test('districts come from Budapest postcodes', () => {

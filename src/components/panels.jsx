@@ -1,9 +1,9 @@
-import { useRef, useState } from 'react';
+import { Fragment, useId, useRef, useState } from 'react';
 import { pickText } from '../i18n/story.js';
-import { strings } from '../i18n/strings.js';
+import { LANGUAGES, strings } from '../i18n/strings.js';
 import { MOST_STOPS } from '../library/walkStops.js';
 import { routeMissesStops, walkTotals } from '../map/walkMath.js';
-import { splitUncertain } from './uncertain.js';
+import { lastWord, storyPieces, withoutChecks } from './uncertain.js';
 import { AreaText } from './AreaText.jsx';
 import { CloseIcon, MoveIcon, Pictogram } from './icons.jsx';
 import Listen from './Listen.jsx';
@@ -226,14 +226,14 @@ export function StopDetail({
         parts={[
           story.text.title,
           spoken.whatToLookFor,
-          story.text.whatToLookFor,
+          withoutChecks(story.text.whatToLookFor),
           spoken.whyItMatters,
-          story.text.whyItMatters,
+          withoutChecks(story.text.whyItMatters),
         ]}
         text={text}
       />
-      <Passage heading={text.whatToLookFor} body={story.text.whatToLookFor} language={story.language} />
-      <Passage heading={text.whyItMatters} body={story.text.whyItMatters} language={story.language} />
+      <Passage heading={text.whatToLookFor} body={story.text.whatToLookFor} language={story.language} text={text} />
+      <Passage heading={text.whyItMatters} body={story.text.whyItMatters} language={story.language} text={text} />
       <Sources sources={stop.sources} text={text} />
       {onMark && <Marks stop={stop} suggested={suggested} text={text} onMark={onMark} />}
       {onEdit && (
@@ -383,7 +383,7 @@ export function Overview({ walk, text, storyLanguage, reader, onClose }) {
   const spoken = strings[read.language];
   const title = pickText(walk.title, storyLanguage);
   const parts = story
-    ? [spoken.connection, story.text.connection, spoken.styles, story.text.styles, spoken.people, story.text.people]
+    ? [spoken.connection, story.text.connection, spoken.styles, story.text.styles, spoken.people, story.text.people].map(withoutChecks)
     : [spoken.theArea, area.text];
   return (
     <>
@@ -396,9 +396,9 @@ export function Overview({ walk, text, storyLanguage, reader, onClose }) {
       <Listen key={`${walk.id}-${read.language}`} reader={reader} title={title.text} language={read.language} parts={parts} text={text} />
       {story && (
         <>
-          <Passage heading={text.connection} body={story.text.connection} language={story.language} />
-          <Passage heading={text.styles} body={story.text.styles} language={story.language} />
-          <Passage heading={text.people} body={story.text.people} language={story.language} />
+          <Passage heading={text.connection} body={story.text.connection} language={story.language} text={text} />
+          <Passage heading={text.styles} body={story.text.styles} language={story.language} text={text} />
+          <Passage heading={text.people} body={story.text.people} language={story.language} text={text} />
           <Sources sources={walk.overview.sources} text={text} />
         </>
       )}
@@ -622,16 +622,62 @@ function OnlyIn({ story, wanted, text }) {
   return story.language === wanted ? null : <p className="message">{text.onlyIn[story.language]}</p>;
 }
 
-function Passage({ heading, body, language }) {
+function Passage({ heading, body, language, text }) {
   return (
     <section className="passage">
       <h3>{heading}</h3>
       <p lang={language}>
-        {splitUncertain(body).map((part, index) =>
-          part.uncertain ? <em key={index}>{part.text}</em> : part.text,
+        {storyPieces(body).map((piece, index) =>
+          piece.sign ? (
+            <Signed key={index} piece={piece} text={text} storyLanguage={language} />
+          ) : (
+            <Fragment key={index}>{piece.text}</Fragment>
+          ),
         )}
       </p>
     </section>
+  );
+}
+
+/**
+ * A fact followed by a small ! sign: only one source gives it, or sources disagree about it. The sign
+ * keeps the last word on its line. A tap opens a note below it that says the issue, with the other
+ * source's value where sources disagree; a pointer resting on the sign shows the same note.
+ */
+function Signed({ piece, text, storyLanguage }) {
+  const [open, setOpen] = useState(false);
+  const noteId = useId();
+  const language = LANGUAGES.find((code) => strings[code] === text);
+  const disagree = piece.sign === 'other';
+  const lead = disagree ? text.signNote.other(piece.several) : text.signNote.check;
+  const [head, word] = lastWord(piece.text);
+  return (
+    <>
+      {head}
+      <span className="signed">
+        {word}
+        <button
+          type="button"
+          className="sign"
+          lang={language}
+          aria-label={text.signLabel[piece.sign]}
+          aria-expanded={open}
+          aria-controls={noteId}
+          title={disagree ? `${lead} ${piece.other}` : lead}
+          onClick={() => setOpen(!open)}
+        />
+        {piece.after}
+      </span>
+      <span id={noteId} className="sign-note" role="note" lang={language} hidden={!open}>
+        {lead}
+        {disagree && (
+          <>
+            {' '}
+            <em lang={storyLanguage}>{piece.other}</em>
+          </>
+        )}
+      </span>
+    </>
   );
 }
 

@@ -1,22 +1,61 @@
 /**
  * Two kinds of brackets mark what a draft is not sure of:
  * - where sources disagree, the other value, in brackets that start with `or` or `vagy`: "527 m (or 529 m)";
- * - a fact that only one source gives, or that no source confirms well, is followed by
- *   "(to be checked)" or "(ellenőrizendő)": "It was built in 1924 (to be checked)."
- * The app shows both in italics; the voice reads the text as written.
+ * - a fact that only one source gives is followed by "(to be checked)" or "(ellenőrizendő)":
+ *   "It was built in 1924 (to be checked)."
+ * The app shows neither bracket. A small ! sign after the fact stands for it, and its note says the
+ * issue: only one source, or the other source's value. The voice reads the other value, with its
+ * `or` / `vagy`, and leaves out the check mark.
  */
-const OTHER_VALUE = /\((?:(?:or|vagy) [^)]+|to be checked|ellenőrizendő)\)/g;
+const MARKED = /\((?:(?:or|vagy) [^)]+|to be checked|ellenőrizendő)\)/g;
+const CHECK = /^\((?:to be checked|ellenőrizendő)\)$/;
+const CHECKS = /\s*\((?:to be checked|ellenőrizendő)\)/g;
+const PUNCTUATION = /^[.,;:!?]+/;
+const SEVERAL = /, (?:or|vagy) /;
 
-/** The text cut into parts, each `{ text, uncertain }`, in order. Joined again they give the text. */
-export function splitUncertain(text) {
+/**
+ * The text cut into pieces for showing, in order. A plain piece is `{ text, sign: null }`. A fact with a
+ * ! sign after it is `{ text, sign, after }`, with `sign` `'check'` or `'other'`, and `after` the
+ * punctuation right after its bracket, which stays with the sign so that an open note never comes
+ * before it. Where sources disagree, the piece also has `other`, the other value without its `or`, and
+ * `several` when the bracket holds more than one other value.
+ */
+export function storyPieces(text) {
   if (!text) return [];
-  const parts = [];
+  const pieces = [];
   let from = 0;
-  for (const match of text.matchAll(OTHER_VALUE)) {
-    if (match.index > from) parts.push({ text: text.slice(from, match.index), uncertain: false });
-    parts.push({ text: match[0], uncertain: true });
+  for (const match of text.matchAll(MARKED)) {
+    const before = text.slice(from, match.index);
     from = match.index + match[0].length;
+    const fact = before.trimEnd();
+    // A bracket with no words before it has nothing to stand by. A check mark right after a disagreement
+    // adds nothing to the sign the disagreement has.
+    if (!fact) continue;
+    const after = text.slice(from).match(PUNCTUATION)?.[0] ?? '';
+    from += after.length;
+    if (CHECK.test(match[0])) {
+      pieces.push({ text: fact, sign: 'check', after });
+    } else {
+      const other = match[0].slice(1, -1).replace(/^(?:or|vagy) /, '');
+      pieces.push({ text: fact, sign: 'other', other, several: SEVERAL.test(match[0]), after });
+    }
   }
-  if (from < text.length) parts.push({ text: text.slice(from), uncertain: false });
-  return parts;
+  if (from < text.length) pieces.push({ text: text.slice(from), sign: null });
+  return pieces;
+}
+
+/** The text without the check marks, as it is read aloud. The other values of disagreements stay. */
+export function withoutChecks(text) {
+  return text ? text.replace(CHECKS, '') : text;
+}
+
+/** The text without either bracket, as it is shown. */
+export function withoutMarks(text) {
+  return text ? text.replace(/\s*\((?:(?:or|vagy) [^)]+|to be checked|ellenőrizendő)\)/g, '') : text;
+}
+
+/** The text cut before its last word, so a sign can stay on the same line as that word. */
+export function lastWord(text) {
+  const cut = text.lastIndexOf(' ') + 1;
+  return [text.slice(0, cut), text.slice(cut)];
 }
