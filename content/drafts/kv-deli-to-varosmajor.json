@@ -110,12 +110,12 @@
           "en": {
             "title": "Déli Station, the layered terminus",
             "whatToLookFor": "Look at the plain, functional lines and large glazed surfaces of the station building, and compare them with the older houses of Krisztinaváros around it.",
-            "whyItMatters": "The Buda terminus opened in 1861. In the Second World War it was declared a fortress and was largely destroyed. The present station was built in stages from the 1960s to plans by György Kővári, and the last hall of 1861 was blown up in 1975."
+            "whyItMatters": "The Buda terminus opened in 1861. In the Second World War it was declared a fortress and was largely destroyed. It was rebuilt in stages from the 1960s. From 1970 the work followed the plans of György Kővári (to be checked); the old station building was blown up (to be checked), and the present station was finished in 1975."
           },
           "hu": {
             "title": "A Déli pályaudvar, a rétegzett végállomás",
             "whatToLookFor": "Nézd meg az állomásépület letisztult, funkcionális vonalait és a nagy üvegfelületeket, majd hasonlítsd össze a körülötte álló régebbi krisztinavárosi házakkal.",
-            "whyItMatters": "A budai végállomás 1861-ben nyílt meg. A második világháborúban erődnek nyilvánították, és nagyrészt elpusztult. A mai állomás az 1960-as évektől több szakaszban épült Kővári György tervei szerint, az utolsó 1861-es csarnokot 1975-ben robbantották fel."
+            "whyItMatters": "A budai végállomás 1861-ben nyílt meg. A második világháborúban erődnek nyilvánították, és nagyrészt elpusztult. Az 1960-as évektől több szakaszban építették újjá. 1970-től Kővári György (ellenőrizendő) tervei szerint folyt a munka; a régi állomásépületet felrobbantották (ellenőrizendő), a mai állomás 1975-ben készült el."
           }
         },
         "sources": [
@@ -233,12 +233,12 @@
           "en": {
             "title": "Barabás Villa",
             "whatToLookFor": "Look for the calm, symmetrical neoclassical front and the large garden around it, a reminder of how green and rural this street once was.",
-            "whyItMatters": "The painter Miklós Barabás bought the plot in 1839. The villa is almost the only building from the first settlers of Városmajor utca that survives intact. The estate once had vineyards that reached up the Kissvábhegy slope."
+            "whyItMatters": "The painter Miklós Barabás bought the plot in 1839. The villa is almost the only building from the first settlers of Városmajor utca that survives intact (to be checked). The estate once had vineyards that reached up the Kissvábhegy slope (to be checked)."
           },
           "hu": {
             "title": "A Barabás-villa",
             "whatToLookFor": "Keresd a nyugodt, szimmetrikus, neoklasszicista homlokzatot és a körülötte lévő nagy kertet, amely megmutatja, milyen zöld, falusias volt egykor ez az utca.",
-            "whyItMatters": "Barabás Miklós festőművész 1839-ben vásárolta meg a telket. A villa szinte az egyetlen épület, amely a Városmajor utca első betelepülőinek korából épen fennmaradt. A birtokhoz egykor szőlő tartozott, amely a Kissvábhegy oldaláig húzódott."
+            "whyItMatters": "Barabás Miklós festőművész 1839-ben vásárolta meg a telket. A villa szinte az egyetlen épület, amely a Városmajor utca első betelepülőinek korából épen fennmaradt (ellenőrizendő). A birtokhoz egykor szőlő tartozott, amely a Kissvábhegy oldaláig húzódott (ellenőrizendő)."
           }
         },
         "sources": [
@@ -248,6 +248,17 @@
             "url": "https://hu.wikipedia.org/wiki/Barab%C3%A1s-villa",
             "language": "hu",
             "accessedOn": "2026-12-14",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s2",
+            "title": "Az enyészettől megmentett műemlék – Barabás Villa a Városmajornál (We Love Budapest)",
+            "url": "https://welovebudapest.com/cikk/2017/06/27/az-enyeszettol-megmentett-muemlek-barabas-villa-a-varosmajornal/",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
             "supports": [
               "whatToLookFor",
               "whyItMatters"
@@ -265,12 +276,12 @@
           "en": {
             "title": "Városmajor utca 73, the former customs-guard barracks",
             "whatToLookFor": "Look at the yellow-brown clinker brick cladding and the original pattern of openings on this historicist building.",
-            "whyItMatters": "The building did not exist in 1903, but by 1908 maps show it as a customs-guard barracks, where the Buda customs control was housed and the guards lived on site. Its architect and builder are unknown because no plans survive. By the 1920s it had lost its function, and in 1924 conversion to flats was already proposed."
+            "whyItMatters": "The building did not exist in 1903, but by 1908 (to be checked) maps show it as a customs-guard barracks, where the Buda customs control was housed and the guards lived on site. Its architect and builder are unknown because no plans survive. By the 1920s it had lost its function, and in 1924 (to be checked) conversion to flats was already proposed."
           },
           "hu": {
             "title": "Városmajor utca 73., az egykori pénzügyőrségi laktanya",
             "whatToLookFor": "Nézd meg a klinkertéglás burkolatot és az eredeti nyílásrendet ezen a historizáló épületen.",
-            "whyItMatters": "Az épület 1903-ban még nem állt, 1908-ban viszont már pénzügyőrségi laktanyaként szerepel a térképeken: itt volt a budai vám ellenőrzése, és a pénzügyőrök helyben laktak. Építésze és építtetője nem ismert, mert tervrajzai nem maradtak fenn. Az 1920-as évekre elvesztette eredeti funkcióját, 1924-ben már felmerült a társasházzá alakítása."
+            "whyItMatters": "Az épület 1903-ban még nem állt, 1908-ban (ellenőrizendő) viszont már pénzügyőrségi laktanyaként szerepel a térképeken: itt volt a budai vám ellenőrzése, és a pénzügyőrök helyben laktak. Építésze és építtetője nem ismert, mert tervrajzai nem maradtak fenn. Az 1920-as évekre elvesztette eredeti funkcióját, 1924-ben (ellenőrizendő) már felmerült a társasházzá alakítása."
           }
         },
         "sources": [
@@ -297,12 +308,12 @@
           "en": {
             "title": "Maros utca 10, the colourful Art Deco house",
             "whatToLookFor": "The house is narrow and not very tall, but its bright colour stands out in the row. Find the two plaques on the side: one names the architect, the other the designer József Cserny.",
-            "whyItMatters": "József Holub built it in 1913 for a family that lived in one huge first-floor flat. After nationalisation it was cut into 12 small flats. Little else is known about its history, and the residents themselves put up the plaque to Holub."
+            "whyItMatters": "József Holub built it in 1913 (to be checked) for a family that lived in one huge first-floor flat. After nationalisation it was cut into 12 small flats (to be checked). Little else is known about its history, and the residents themselves put up the plaque to Holub (to be checked)."
           },
           "hu": {
             "title": "Maros utca 10., a színes art deco ház",
             "whatToLookFor": "A ház keskeny és nem túl magas, de élénk színe kiugrik a sorból. Keresd az oldalán a két emléktáblát: az egyik a tervezőt, a másik Cserny József iparművészt említi.",
-            "whyItMatters": "Holub József építette 1913-ban egy család számára, amely az első emelet egész óriási lakásában élt. Az államosítás után 12 kis lakásra osztották. A ház történetéről kevés adat maradt, és a Holub-emléktáblát a lakók maguk állíttatták."
+            "whyItMatters": "Holub József építette 1913-ban (ellenőrizendő) egy család számára, amely az első emelet egész óriási lakásában élt. Az államosítás után 12 (ellenőrizendő) kis lakásra osztották. A ház történetéről kevés adat maradt, és a Holub-emléktáblát a lakók maguk állíttatták (ellenőrizendő)."
           }
         },
         "sources": [

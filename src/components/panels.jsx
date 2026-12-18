@@ -680,7 +680,7 @@ function NoteButton({ word, after = '', kind, label, title, text, children }) {
         />
         {after}
       </span>
-      <span id={noteId} className="sign-note" role="note" lang={language} hidden={!open}>
+      <span id={noteId} className={`sign-note sign-note-${kind}`} role="note" lang={language} hidden={!open}>
         {children}
       </span>
     </>

@@ -16,13 +16,13 @@
       "story": {
         "en": {
           "title": "The OTP tower on Alagút utca",
-          "whatToLookFor": "At the corner of Alagút utca and Attila út, look at the lone 14-storey (or 13-storey) tower faced with limestone slabs, with loggias for the flats. Find the plaque on its wall: here stood the Philadelphia coffee house, whose best-known guest was the writer Dezső Szabó. Old photos show black metal louvres along the front; they are gone today.",
-          "whyItMatters": "Zoltán Boross designed the tower for the savings bank OTP, and it was built in 1963–67, with flats for sale above a bank branch. It was meant to be one of several tall houses here, but the others were never built. Critics called it a mistake beside the Castle: its roof terrace is level with the Tóth Árpád sétány. Before it, a three-storey house stood here with the Philadelphia, which closed in 1935; it was destroyed in the siege (or pulled down later by its owner)."
+          "whatToLookFor": "At the corner of Alagút utca and Attila út, look at the lone 14-storey (or 13-storey) tower faced with limestone slabs, with loggias for the flats. Find the plaque on its wall: here stood the Philadelphia coffee house, whose best-known guest was the writer Dezső Szabó. Old photos show black metal louvres along the front; they are gone today (to be checked).",
+          "whyItMatters": "Zoltán Boross designed the tower for the savings bank OTP, and it was built in 1963–67, with flats for sale above a bank branch. It was meant to be one of several tall houses here, but the others were never built. Critics called it a mistake beside the Castle: its roof terrace is level with the Tóth Árpád sétány (to be checked). Before it, a three-storey house stood here with the Philadelphia, which closed in 1935; it was destroyed in the siege (or pulled down later by its owner)."
         },
         "hu": {
           "title": "Az Alagút utcai OTP-lakóház",
-          "whatToLookFor": "Az Alagút utca és az Attila út sarkán nézd meg a magányos, 14 (vagy 13) emeletes, mészkőlapokkal burkolt toronyházat és a lakások loggiáit. Keresd a falán az emléktáblát: itt állt a Philadelphia kávéház, amelynek legnevesebb vendége Szabó Dezső író volt. A régi fotókon látható fekete fémlamellák mára eltűntek a homlokzatról.",
-          "whyItMatters": "Boross Zoltán tervezte az OTP számára, 1963 és 1967 között épült: alul bankfiók, fölötte öröklakások. A környékre több magasházat terveztek, de a többi sosem épült meg. Bírálói hibának tartották a Vár szomszédságában: tetőterasza egy magasságban van a Tóth Árpád sétánnyal. Előtte egy háromemeletes ház állt itt az 1935-ben megszűnt Philadelphiával; a házat az ostrom pusztította el (vagy később a tulajdonosa bontatta le)."
+          "whatToLookFor": "Az Alagút utca és az Attila út sarkán nézd meg a magányos, 14 (vagy 13) emeletes, mészkőlapokkal burkolt toronyházat és a lakások loggiáit. Keresd a falán az emléktáblát: itt állt a Philadelphia kávéház, amelynek legnevesebb vendége Szabó Dezső író volt. A régi fotókon látható fekete fémlamellák mára eltűntek a homlokzatról (ellenőrizendő).",
+          "whyItMatters": "Boross Zoltán tervezte az OTP számára, 1963 és 1967 között épült: alul bankfiók, fölötte öröklakások. A környékre több magasházat terveztek, de a többi sosem épült meg. Bírálói hibának tartották a Vár szomszédságában: tetőterasza egy magasságban van a Tóth Árpád sétánnyal (ellenőrizendő). Előtte egy háromemeletes ház állt itt az 1935-ben megszűnt Philadelphiával; a házat az ostrom pusztította el (vagy később a tulajdonosa bontatta le)."
         }
       },
       "sources": [
@@ -58,12 +58,12 @@
         "en": {
           "title": "Semmelweis's birthplace, Apród utca 1–3",
           "whatToLookFor": "Compare the old ground floor with the floor above: the upper storey, destroyed in the war, was rebuilt in the 1960s as museum rooms, on purpose clearly different. Look for the memorial plaque to Semmelweis on the house. His grave is in the courtyard wall, with Miklós Borsos's bronze Motherhood in front of it.",
-          "whyItMatters": "Ignác Semmelweis, who found the cause of childbed fever and how to prevent it, was born here on 1 July 1818. His father, a grocer, rented one wing for his shop, and the family lived upstairs until 1823. The house survived the clearing of the Tabán but was half destroyed in the war. Restored in 1962–64, it opened as the museum of medical history in 1965; Semmelweis's remains were laid in its courtyard wall in 1964."
+          "whyItMatters": "Ignác Semmelweis, who found the cause of childbed fever and how to prevent it, was born here on 1 July 1818. His father, a grocer, rented one wing for his shop, and the family lived upstairs until 1823 (to be checked). The house survived the clearing of the Tabán but was half destroyed in the war. Restored in 1962–64 (to be checked), it opened as the museum of medical history in 1965; Semmelweis's remains were laid in its courtyard wall in 1964."
         },
         "hu": {
           "title": "Semmelweis Ignác szülőháza, Apród utca 1–3.",
           "whatToLookFor": "Hasonlítsd össze a régi földszintet az emelettel: a háborúban elpusztult emeletet az 1960-as években szándékosan jól megkülönböztethetően, múzeumi térként építették újra. Keresd a házon Semmelweis emléktábláját. Sírja az udvar falában van, előtte Borsos Miklós Anyaság című bronzszobra áll.",
-          "whyItMatters": "Itt született 1818. július 1-jén Semmelweis Ignác, aki felderítette a gyermekágyi láz okát és kidolgozta a megelőzését. Fűszerkereskedő apja a ház egyik szárnyát bérelte üzletnek, a család 1823-ig az emeleten lakott. A ház túlélte a Tabán lebontását, de a háborúban félig elpusztult. 1962–64-ben állították helyre, 1965-ben nyílt meg benne az orvostörténeti múzeum; Semmelweis maradványait 1964-ben helyezték el az udvar falában."
+          "whyItMatters": "Itt született 1818. július 1-jén Semmelweis Ignác, aki felderítette a gyermekágyi láz okát és kidolgozta a megelőzését. Fűszerkereskedő apja a ház egyik szárnyát bérelte üzletnek, a család 1823-ig (ellenőrizendő) az emeleten lakott. A ház túlélte a Tabán lebontását, de a háborúban félig elpusztult. 1962–64-ben (ellenőrizendő) állították helyre, 1965-ben nyílt meg benne az orvostörténeti múzeum; Semmelweis maradványait 1964-ben helyezték el az udvar falában."
         }
       },
       "sources": [
@@ -207,12 +207,12 @@
         "en": {
           "title": "Saint Anne's church, Batthyány tér",
           "whatToLookFor": "Look at the two-towered front facing north. At the main door are statues of Faith, Hope and Charity; higher up, in a niche, Saint Anne with the child Mary. Above them are the arms of the city of Buda, and at the top the Eye of God between kneeling angels.",
-          "whyItMatters": "The foundation stone was laid on 26 July 1740; the sanctuary was finished in 1746 and served as the church for years. Kristóf Hamon led the building, and after his death in 1748 Mátyás Nepauer (or Máté Nöpauer) carried on and finished it in 1761 (or only in November 1762, with the walls of the dome). An earthquake damaged it in 1763, and the Jesuits who had started it were dissolved in 1773, so it was consecrated only in 1805. Inside, an oval dome covers an eight-sided central space, a type of church found nowhere else in Budapest."
+          "whyItMatters": "The foundation stone was laid on 26 July 1740; the sanctuary was finished in 1746 and served as the church for years. Kristóf Hamon (to be checked) led the building, and after his death in 1748 Mátyás Nepauer (or Máté Nöpauer) carried on and finished it in 1761 (or only in November 1762, with the walls of the dome). An earthquake damaged it in 1763, and the Jesuits who had started it were dissolved in 1773, so it was consecrated only in 1805. Inside, an oval dome covers an eight-sided central space, a type of church found nowhere else in Budapest (to be checked)."
         },
         "hu": {
           "title": "A Szent Anna-templom, Batthyány tér",
           "whatToLookFor": "Nézd meg az északra néző, kéttornyú homlokzatot. A főkapunál a Hit, a Remény és a Szeretet szobrai állnak, feljebb, fülkében Szent Anna a gyermek Máriával. Fölöttük Buda város címere, legfelül hódoló angyalok között az Isten szeme látható.",
-          "whyItMatters": "Alapkövét 1740. július 26-án tették le; az 1746-ban elkészült szentélyt évekig templomként használták. Az építkezést Hamon Kristóf vezette, 1748-ban bekövetkezett halála után Nepauer Mátyás (vagy Nöpauer Máté) folytatta, és 1761-ben fejezte be (vagy csak 1762 novemberében, a kupola falazásával). 1763-ban földrengés rongálta meg, az építkezést elkezdő jezsuita rendet 1773-ban feloszlatták, így csak 1805-ben szentelték fel. Belül ovális kupola fedi a nyolcszögű középteret: ez a templomtípus Budapesten egyedülálló."
+          "whyItMatters": "Alapkövét 1740. július 26-án tették le; az 1746-ban elkészült szentélyt évekig templomként használták. Az építkezést Hamon Kristóf (ellenőrizendő) vezette, 1748-ban bekövetkezett halála után Nepauer Mátyás (vagy Nöpauer Máté) folytatta, és 1761-ben fejezte be (vagy csak 1762 novemberében, a kupola falazásával). 1763-ban földrengés rongálta meg, az építkezést elkezdő jezsuita rendet 1773-ban feloszlatták, így csak 1805-ben szentelték fel. Belül ovális kupola fedi a nyolcszögű középteret: ez a templomtípus Budapesten egyedülálló (ellenőrizendő)."
         }
       },
       "sources": [
@@ -389,13 +389,13 @@
       "story": {
         "en": {
           "title": "The two Városmajor churches, Csaba utca",
-          "whatToLookFor": "Compare the two churches joined by an arcade: the small one of 1923 with motifs from Kalotaszeg in Transylvania, and the large, flat-roofed one of 1933, clad in travertine. The bell tower stands apart and was added in 1936.",
-          "whyItMatters": "The parish began in 1918 in a basement chapel at Csaba utca 7/b. Aladár Árkay designed the small church without a fee, and it was consecrated in 1923. The large church is by Bertalan Árkay (or by Aladár Árkay and his son Bertalan, who finished it after his father died in 1932); it was consecrated at Pentecost 1933. On 4 September 1942 (or 5 September), in the first air raid on Budapest, a bomb fell right beside it and badly damaged it. It is often called Hungary's first modern public building."
+          "whatToLookFor": "Compare the two churches joined by an arcade: the small one of 1923 with motifs from Kalotaszeg in Transylvania, and the large, flat-roofed one of 1933, clad in travertine. The bell tower stands apart and was added in 1936 (to be checked).",
+          "whyItMatters": "The parish began in 1918 in a basement chapel at Csaba utca 7/b. Aladár Árkay designed the small church without a fee, and it was consecrated in 1923. The large church is by Bertalan Árkay (or by Aladár Árkay and his son Bertalan, who finished it after his father died in 1932); it was consecrated at Pentecost 1933. On 4 September 1942 (or 5 September), in the first air raid on Budapest, a bomb fell right beside it and badly damaged it. It is often called Hungary's first modern public building (to be checked)."
         },
         "hu": {
           "title": "A két városmajori templom, Csaba utca",
-          "whatToLookFor": "Hasonlítsd össze az árkádsorral összekötött két templomot: az 1923-as kistemplomot kalotaszegi motívumaival és az 1933-as, travertinnel burkolt, lapos tetős nagytemplomot. A harangtorony külön áll, 1936-ban épült hozzá.",
-          "whyItMatters": "Az egyházközség 1918-ban a Csaba utca 7/b. alagsorában berendezett kápolnában kezdte meg működését. A kistemplomot Árkay Aladár ingyen tervezte, 1923-ban szentelték fel. A nagytemplomot Árkay Bertalan tervezte (vagy Árkay Aladár és fia, Bertalan, aki apja 1932-es halála után fejezte be), 1933 pünkösdjén szentelték fel. 1942. szeptember 4-én (vagy 5-én), Budapest első légitámadásakor bomba csapódott be közvetlenül mellette, és súlyosan megrongálta. Hazánk első modern középületeként tartják számon."
+          "whatToLookFor": "Hasonlítsd össze az árkádsorral összekötött két templomot: az 1923-as kistemplomot kalotaszegi motívumaival és az 1933-as, travertinnel burkolt, lapos tetős nagytemplomot. A harangtorony külön áll, 1936-ban (ellenőrizendő) épült hozzá.",
+          "whyItMatters": "Az egyházközség 1918-ban a Csaba utca 7/b. alagsorában berendezett kápolnában kezdte meg működését. A kistemplomot Árkay Aladár ingyen tervezte, 1923-ban szentelték fel. A nagytemplomot Árkay Bertalan tervezte (vagy Árkay Aladár és fia, Bertalan, aki apja 1932-es halála után fejezte be), 1933 pünkösdjén szentelték fel. 1942. szeptember 4-én (vagy 5-én), Budapest első légitámadásakor bomba csapódott be közvetlenül mellette, és súlyosan megrongálta. Hazánk első modern középületeként tartják számon (ellenőrizendő)."
         }
       },
       "sources": [

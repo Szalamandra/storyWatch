@@ -565,6 +565,11 @@ a {
   vertical-align: 0.2em;
 }
 
+.sign-warning {
+  border-color: var(--sw-warning);
+  color: var(--sw-warning);
+}
+
 .sign-warning::before {
   content: '!';
 }
@@ -591,6 +596,32 @@ a {
   color: var(--sw-on-action);
 }
 
+.sign-warning[aria-expanded='true'] {
+  background: var(--sw-warning);
+  color: var(--sw-on-warning);
+}
+
+/* In Light a thin outline is faint on the cream page, so the signs are the other way round: filled
+   when closed, outlined when their note is open. */
+:root[data-theme='light'] .sign {
+  background: var(--sw-action);
+  color: var(--sw-on-action);
+}
+
+:root[data-theme='light'] .sign-warning {
+  background: var(--sw-warning);
+  color: var(--sw-on-warning);
+}
+
+:root[data-theme='light'] .sign[aria-expanded='true'] {
+  background: none;
+  color: var(--sw-action);
+}
+
+:root[data-theme='light'] .sign-warning[aria-expanded='true'] {
+  color: var(--sw-warning);
+}
+
 .sign-note:not([hidden]) {
   display: block;
   margin: 6px 0;
@@ -599,6 +630,10 @@ a {
   font-size: 0.9375rem;
   font-style: normal;
   white-space: normal;
+}
+
+.sign-note-warning:not([hidden]) {
+  border-left-color: var(--sw-warning);
 }
 
 /* In the note on a style: Draft, the name of the style, its text, then its sources */
