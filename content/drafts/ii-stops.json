@@ -12,13 +12,13 @@
       "story": {
         "en": {
           "title": "The tomb of Gül Baba, Rózsadomb",
-          "whatToLookFor": "On a terrace of the Rózsadomb slope stands an eight-sided tomb of squared stone with a dome. Windows open on every second side, and the door is on the east. Since the renovation of 2016–18 an exhibition in the basement tells the story of the tomb, the dervishes and Gül Baba.",
-          "whyItMatters": "Gül Baba, a dervish of the Bektashi order, came to Buda with Sultan Suleiman's army in 1541 and died there in 1545 (or in 1541, soon after he arrived). Mehmed, the third pasha of Buda, built this tomb over his grave, and a dervish monastery grew beside it. After Buda was retaken, the Jesuits made it a Christian chapel in 1690. It is again a Muslim place of pilgrimage, the most northerly and westerly Turkish one."
+          "whatToLookFor": "On a terrace of the Rózsadomb slope stands an eight-sided tomb of squared stone (to be checked) with a dome. Windows open on every second side (to be checked), and the door is on the east. Since the renovation of 2016–18 an exhibition in the basement tells the story of the tomb, the dervishes and Gül Baba.",
+          "whyItMatters": "Gül Baba, a dervish of the Bektashi order, came to Buda with Sultan Suleiman's army in 1541 and died there soon after, on 2 September 1541 (or in 1545). Mehmed, the third pasha of Buda, built this tomb over his grave, and a dervish monastery grew beside it (to be checked). After Buda was retaken, the Jesuits made it a Christian chapel in 1690 (to be checked). It is again a Muslim place of pilgrimage, the most northerly and westerly Turkish one."
         },
         "hu": {
           "title": "Gül Baba türbéje, Rózsadomb",
-          "whatToLookFor": "A Rózsadomb lejtőjének teraszán nyolcszög alaprajzú, kupolás, kváderkőből épült sírkápolna áll. Minden második oldalán ablak nyílik, bejárata a keleti oldalon van. A 2016–18-as felújítás óta az alagsorban kiállítás mutatja be a türbe történetét, a dervisek életét és Gül Babát.",
-          "whyItMatters": "Gül Baba, a bektási rend dervise, 1541-ben Szulejmán szultán seregével érkezett Budára, és itt halt meg 1545-ben (vagy már 1541-ben, nem sokkal érkezése után). Sírja fölé Mehmed, a harmadik budai pasa emeltetett türbét, mellette dervis kolostor épült. Buda visszafoglalása után, 1690-ben a jezsuiták keresztény kápolnává alakították. Ma ismét muszlim zarándokhely, a legészakibb és legnyugatibb török zarándokhely."
+          "whatToLookFor": "A Rózsadomb lejtőjének teraszán nyolcszög alaprajzú, kupolás, kváderkőből (ellenőrizendő) épült sírkápolna áll. Minden második oldalán ablak nyílik (ellenőrizendő), bejárata a keleti oldalon van. A 2016–18-as felújítás óta az alagsorban kiállítás mutatja be a türbe történetét, a dervisek életét és Gül Babát.",
+          "whyItMatters": "Gül Baba, a bektási rend dervise, 1541-ben Szulejmán szultán seregével érkezett Budára, és nem sokkal később, 1541. szeptember 2-án itt halt meg (vagy 1545-ben). Sírja fölé Mehmed, a harmadik budai pasa emeltetett türbét, mellette dervis kolostor épült (ellenőrizendő). Buda visszafoglalása után, 1690-ben (ellenőrizendő) a jezsuiták keresztény kápolnává alakították. Ma ismét muszlim zarándokhely, a legészakibb és legnyugatibb török zarándokhely."
         }
       },
       "sources": [
@@ -45,6 +45,30 @@
           "language": "hu",
           "accessedOn": "2026-12-16",
           "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s4",
+          "title": "Gül Baba türbéje (KirándulásTippek)",
+          "url": "https://kirandulastippek.hu/budapest/gul-baba-turbeje",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s5",
+          "title": "Gül baba türbéje (Varga Máté, BudapestCity.org, 2021)",
+          "url": "https://budapestcity.org/muemlekek/02/Gul-baba-turbeje/index.html",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s6",
+          "title": "Gül Baba türbéje a ZÁÉV által vált a főváros méltó díszévé (Magyar Építők, 2018)",
+          "url": "https://magyarepitok.hu/mi-epul/2018/10/gul-baba-turbeje-a-zaev-altal-valt-a-fovaros-melto-diszeve",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whyItMatters"]
         }
       ]
     },
@@ -104,13 +128,13 @@
       "story": {
         "en": {
           "title": "The synagogue in the courtyard, Frankel Leó út 49",
-          "whatToLookFor": "From the street you see only a six-storey block of flats. Through the tall arched gateway with its iron grille, the neo-Gothic synagogue appears in the courtyard, with the open walkways of the flats running round it. Its east end, with the tablets of the Law, a menorah and Stars of David, faces Árpád fejedelem útja and the Danube.",
-          "whyItMatters": "Sándor Fellner designed the synagogue for 400 people in the French Gothic style; it was consecrated on 8 August 1888, in place of a prayer house over a hundred years old. In 1928 Dezső Jakab and Aladár Soós built the block of flats around it, heated together with the synagogue. Used as a stable at the end of the war, it survived the siege, stayed in use under socialism and was fully restored in 2000."
+          "whatToLookFor": "From Frankel Leó út you see only a six-storey block of flats, with Stars of David, a menorah and the tablets of the Law above its gateway of three arches. Through the gateway, closed by an iron grille (to be checked), the neo-Gothic synagogue appears in the courtyard, with the open walkways of the flats running round it. The block is open towards Árpád fejedelem útja and the Danube, so from there you can see the apse at the synagogue's east end.",
+          "whyItMatters": "Sándor Fellner designed the synagogue for 400 people in the French Gothic style (to be checked); it was consecrated on 8 August 1888, in place of a smaller prayer house over a hundred years old (to be checked). In 1928 Dezső Jakab and Aladár Soós built the block of flats around it, heated together with the synagogue. Used as a stable at the end of the war, it survived the siege, stayed in use under socialism and was fully restored in 2000."
         },
         "hu": {
           "title": "Zsinagóga az udvarban, Frankel Leó út 49.",
-          "whatToLookFor": "Az utcáról csak egy hatemeletes bérház látszik. A magas, vasráccsal zárt árkádos kapualjon át az udvarban feltűnik a neogótikus zsinagóga, körülötte a lakások függőfolyosóival. Kőtáblákkal, menórával és Dávid-csillagokkal díszített keleti vége az Árpád fejedelem útja és a Duna felé néz.",
-          "whyItMatters": "A 400 fős zsinagógát Fellner Sándor tervezte francia gótikus stílusban; 1888. augusztus 8-án szentelték fel, egy több mint százéves imaház helyén. 1928-ban Jakab Dezső és Soós Aladár tervei szerint bérházat építettek köré, amelynek központi fűtése a templomot is fűtötte. A háború végén istállónak használták, de túlélte az ostromot, a szocializmus alatt is imaház maradt, és 2000-ben teljesen felújították."
+          "whatToLookFor": "A Frankel Leó út felől csak egy hatemeletes bérház látszik, hármas árkádos kapuja fölött Dávid-csillagokkal, menórával és Mózes kőtábláival. A vasráccsal (ellenőrizendő) zárt kapun át az udvarban feltűnik a neogótikus zsinagóga, körülötte a lakások függőfolyosóival. A ház az Árpád fejedelem útja és a Duna felé nyitott, így onnan a zsinagóga keleti végének apszisa is látszik.",
+          "whyItMatters": "A 400 fős zsinagógát Fellner Sándor tervezte francia gótikus stílusban (ellenőrizendő); 1888. augusztus 8-án szentelték fel, egy kisebb, több mint százéves (ellenőrizendő) imaház helyén. 1928-ban Jakab Dezső és Soós Aladár tervei szerint bérházat építettek köré, amelynek központi fűtése a templomot is fűtötte. A háború végén istállónak használták, de túlélte az ostromot, a szocializmus alatt is imaház maradt, és 2000-ben teljesen felújították."
         }
       },
       "sources": [
@@ -136,7 +160,39 @@
           "url": "https://hu.wikipedia.org/wiki/Frankel_Le%C3%B3_%C3%BAti_zsinag%C3%B3ga",
           "language": "hu",
           "accessedOn": "2026-12-16",
-          "supports": ["whyItMatters"]
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s4",
+          "title": "Frankel Leó út 49. (Budapest100)",
+          "url": "https://budapest100.hu/house/frankel-leo-ut-49/",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s5",
+          "title": "135 éve tették le az újlaki zsidó templom alapkövét (PestBuda, 2022)",
+          "url": "https://pestbuda.hu/cikk/20221016_135_eve_tettek_le_az_ujlaki_zsido_templom_alapkovet",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s6",
+          "title": "Ma 128 éve nyitotta meg kapuit a Frankel Leó utcai zsinagóga (Mazsihisz, 2016)",
+          "url": "https://mazsihisz.hu/ma-128-eve-nyitotta-meg-kapuit-a-frankel-leo-utcai-zsinagoga/",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s7",
+          "title": "Frankel Leó úti zsinagóga (Zsidó Kulturális Fesztivál)",
+          "url": "https://www.zsidokulturalisfesztival.hu/frankel-leo-uti-zsinagoga",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whatToLookFor", "whyItMatters"]
         }
       ]
     },
@@ -240,13 +296,13 @@
       "story": {
         "en": {
           "title": "Franciscan church and bus terminus, Pasaréti tér",
-          "whatToLookFor": "The slender bell tower, 46 metres with its cross, stands on the line of Pasaréti út, so it closes the view as you come up the road. At its foot is Sári Somló's stone Christ fallen under the cross. The low, curved bus terminus on the square is by the same architect, Gyula Rimanóczy, finished in 1938, the year the bronze Madonna was set on the fountain.",
-          "whyItMatters": "Franciscans settled in Pasarét in 1925 and first said Mass in a villa turned into a chapel. The young Gyula Rimanóczy got the commission in 1931; his modern design met strong opposition, and only his third version was approved, in 1933. Cardinal Serédi consecrated the church on 14 October 1934. Rimanóczy wanted the altar in the middle of the round sanctuary, decades before the Second Vatican Council; that was refused then and done only in 1982."
+          "whatToLookFor": "The slender bell tower, 46 metres with its cross, stands on the line of Pasaréti út, so it closes the view as you come up the road. At its foot is Sári Somló's stone Christ fallen under the cross. The low, curved bus terminus on the square is by the same architect, Gyula Rimanóczy, finished in 1938 (or 1937). The bronze Madonna was set on the fountain in 1938.",
+          "whyItMatters": "Franciscans settled in Pasarét in 1925 (to be checked) and first said Mass in a villa turned into a chapel (to be checked). The young Gyula Rimanóczy got the commission in 1931; his modern design met strong opposition, and only his third version was approved, in 1933. Cardinal Serédi consecrated the church on 14 October 1934. Rimanóczy wanted the altar in the middle of the round sanctuary, decades before the Second Vatican Council; that was refused then and done only in 1982."
         },
         "hu": {
           "title": "Ferences templom és buszvégállomás, Pasaréti tér",
-          "whatToLookFor": "A karcsú, kereszttel együtt 46 méteres harangtorony a Pasaréti út tengelyébe áll, így az úton felfelé jövet lezárja a látványt. Tövében Somló Sári kőszobra, a kereszt alatt földre roskadt Krisztus áll. A tér alacsony, íves buszvégállomását is Rimanóczy Gyula tervezte, 1938-ban készült el, abban az évben, amikor a kút bronz Madonnáját is felállították.",
-          "whyItMatters": "A ferencesek 1925-ben telepedtek meg Pasaréten, és először egy kápolnává alakított villában miséztek. A fiatal Rimanóczy Gyula 1931-ben kapta a megbízást; modern tervét erős ellenállás fogadta, és csak a harmadik változatot hagyták jóvá 1933-ban. A templomot Serédi Jusztinián bíboros 1934. október 14-én szentelte fel. Rimanóczy az oltárt a félköríves szentély közepére tervezte, évtizedekkel a II. vatikáni zsinat előtt; akkor ezt elutasították, és csak 1982-ben valósult meg."
+          "whatToLookFor": "A karcsú, kereszttel együtt 46 méteres harangtorony a Pasaréti út tengelyébe áll, így az úton felfelé jövet lezárja a látványt. Tövében Somló Sári kőszobra, a kereszt alatt földre roskadt Krisztus áll. A tér alacsony, íves buszvégállomását is Rimanóczy Gyula tervezte, 1938-ban (vagy 1937-ben) készült el. A kút bronz Madonnáját 1938-ban állították fel.",
+          "whyItMatters": "A ferencesek 1925-ben (ellenőrizendő) telepedtek meg Pasaréten, és először egy kápolnává alakított villában (ellenőrizendő) miséztek. A fiatal Rimanóczy Gyula 1931-ben kapta a megbízást; modern tervét erős ellenállás fogadta, és csak a harmadik változatot hagyták jóvá 1933-ban. A templomot Serédi Jusztinián bíboros 1934. október 14-én szentelte fel. Rimanóczy az oltárt a félköríves szentély közepére tervezte, évtizedekkel a II. vatikáni zsinat előtt; akkor ezt elutasították, és csak 1982-ben valósult meg."
         }
       },
       "sources": [
@@ -264,7 +320,39 @@
           "url": "https://hu.wikipedia.org/wiki/Pasar%C3%A9ti_t%C3%A9ri_templom",
           "language": "hu",
           "accessedOn": "2026-12-16",
-          "supports": ["whyItMatters"]
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s3",
+          "title": "A modern Itália nyomában – 90 éves a Pasaréti téri ferences templom (PestBuda, 2024)",
+          "url": "http://pestbuda.hu/cikk/20241027_a_modern_italia_nyomaban_90_eves_a_pasareti_teri_ferences_templom",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s4",
+          "title": "Pasaréti út 137. (Budapest100)",
+          "url": "https://budapest100.hu/house/pasareti-ut-137/",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s5",
+          "title": "10 érdekesség a 90 éves pasaréti ferences templomról (We Love Budapest, 2024)",
+          "url": "https://welovebudapest.com/cikk/2024/10/14/latnivalok-es-kultura-pasaret-ferences-templom-evfordulo/",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s6",
+          "title": "80 éves a pasaréti ferences templom (Tervlap)",
+          "url": "https://tervlap.hu/cikk-nezet/80-eves-a-pasareti-ferences-templom",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whatToLookFor", "whyItMatters"]
         }
       ]
     },
@@ -317,7 +405,15 @@
           "url": "https://hu.wikipedia.org/wiki/Napraforg%C3%B3_utcai_k%C3%ADs%C3%A9rleti_lak%C3%B3telep",
           "language": "hu",
           "accessedOn": "2026-12-16",
-          "supports": ["whyItMatters"]
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s5",
+          "title": "Napraforgó utca Street in Budapest (Modernism in Architecture)",
+          "url": "https://modernism-in-architecture.org/buildings/napraforgo-street/",
+          "language": "en",
+          "accessedOn": "2026-12-18",
+          "supports": ["whatToLookFor"]
         }
       ]
     }

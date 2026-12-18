@@ -13,20 +13,22 @@
       "story": {
         "en": {
           "title": "The Buda Post Palace, Széll Kálmán tér",
-          "whatToLookFor": "Look at the long front above Széll Kálmán tér: stone on the two lower floors, plain brick strips above, and on top a parapet of small battlements without a cornice, after the Renaissance of northern Hungary. All the windows are alike, a saving made on purpose. A passage, Sándy Gyula köz, now leads through between Krisztina körút and the square.",
-          "whyItMatters": "Alajos Hauszmann suggested a public competition, and of 147 entries Gyula Sándy's design won; the headquarters of the post was built in 1924–26. The country's first Rotary automatic telephone exchange started here in 1925. The building burnt out in the siege, but its structure held, and it was repaired in 1947. Since a renovation finished in 2022 it belongs to the National Bank, with the Money Museum on its lower floors."
+          "whatToLookFor": "Look at the long front above Széll Kálmán tér: stone on the two lower floors, plain brick strips above, and on top a parapet of small battlements without a cornice (to be checked), after the Renaissance of northern Hungary. All the windows are alike, a saving made on purpose. A passage, Sándy Gyula köz, now leads through between Krisztina körút and the square.",
+          "whyItMatters": "Alajos Hauszmann suggested a public competition, and of 147 entries (or 25) Gyula Sándy's design won; the headquarters of the post was built in 1924–26. The country's first Rotary automatic telephone exchange started here in 1925. The building burnt out in the siege, but its structure held, and it was repaired in 1947 (to be checked). Since a renovation finished in 2022 it belongs to the National Bank, with the Money Museum on its lower floors."
         },
         "hu": {
           "title": "A budai Postapalota, Széll Kálmán tér",
-          "whatToLookFor": "Nézd meg a Széll Kálmán tér fölé emelkedő hosszú homlokzatot: az alsó két szint kőburkolatú, fölötte egyszerű téglalizénák futnak, a tetején pedig párkány nélküli, az észak-magyarországi reneszánszt idéző pártázat áll. Takarékosságból minden ablak egyforma. A Krisztina körút és a tér között ma a Sándy Gyula köz vezet át.",
-          "whyItMatters": "Hauszmann Alajos javaslatára nyilvános tervpályázatot írtak ki, a 147 pályamű közül Sándy Gyula terve nyert; a posta igazgatósági épülete 1924–26-ban épült fel. Itt indult 1925-ben az ország első Rotary rendszerű távbeszélőközpontja. Az ostromban kiégett, de szerkezete megmaradt, 1947-ben állították helyre. A 2022-ben befejezett felújítás óta a Magyar Nemzeti Bank épülete, alsó szintjein a Pénzmúzeummal."
+          "whatToLookFor": "Nézd meg a Széll Kálmán tér fölé emelkedő hosszú homlokzatot: az alsó két szint kőburkolatú, fölötte egyszerű téglalizénák futnak, a tetején pedig párkány nélküli (ellenőrizendő), az észak-magyarországi reneszánszt idéző pártázat áll. Takarékosságból minden ablak egyforma. A Krisztina körút és a tér között ma a Sándy Gyula köz vezet át.",
+          "whyItMatters": "Hauszmann Alajos javaslatára nyilvános tervpályázatot írtak ki, a 147 (vagy 25) pályamű közül Sándy Gyula terve nyert; a posta igazgatósági épülete 1924–26-ban épült fel. Itt indult 1925-ben az ország első Rotary rendszerű távbeszélőközpontja. Az ostromban kiégett, de szerkezete megmaradt, 1947-ben (ellenőrizendő) állították helyre. A 2022-ben befejezett felújítás óta a Magyar Nemzeti Bank épülete, alsó szintjein a Pénzmúzeummal."
         }
       },
       "sources": [
-        { "id": "s1", "title": "Budai Postapalota, Budapest (Kitervezte.hu, archived)", "url": "https://web.archive.org/web/20190122101218/http://www.kitervezte.hu/epuletek/kozepulet/budai-postapalota-budapest", "language": "hu", "accessedOn": "2026-12-16", "supports": ["whatToLookFor", "whyItMatters"] },
+        { "id": "s1", "title": "Budai Postapalota, Budapest (Ki tervezte?)", "url": "https://kitervezte.minerva.hu/epuletek/kozepulet/budai-postapalota-budapest/", "language": "hu", "accessedOn": "2026-12-18", "supports": ["whatToLookFor", "whyItMatters"] },
         { "id": "s2", "title": "150 éve született a Budai Postapalota tervezője, Sándy Gyula (PestBuda, 2018)", "url": "http://pestbuda.hu/cikk/20180730_150_eve_szuletett_a_budai_postapalota_tervezoje_sandy_gyula", "language": "hu", "accessedOn": "2026-12-16", "supports": ["whyItMatters"] },
         { "id": "s3", "title": "Postapalota (Budapest) (Wikipédia)", "url": "https://hu.wikipedia.org/wiki/Postapalota_(Budapest)", "language": "hu", "accessedOn": "2026-12-16", "supports": ["whatToLookFor", "whyItMatters"] },
-        { "id": "s4", "title": "Többfunkciós térként születik újjá a Széll Kálmán téri egykori Postapalota épülete (MNB, 2018)", "url": "https://www.mnb.hu/sajtoszoba/sajtokozlemenyek/2018-evi-sajtokozlemenyek/tobbfunkcios-terkent-szuletik-ujja-a-szell-kalman-teri-egykori-postapalota-epulete", "language": "hu", "accessedOn": "2026-12-16", "supports": ["whyItMatters"] }
+        { "id": "s4", "title": "Többfunkciós térként születik újjá a Széll Kálmán téri egykori Postapalota épülete (MNB, 2018)", "url": "https://www.mnb.hu/sajtoszoba/sajtokozlemenyek/2018-evi-sajtokozlemenyek/tobbfunkcios-terkent-szuletik-ujja-a-szell-kalman-teri-egykori-postapalota-epulete", "language": "hu", "accessedOn": "2026-12-16", "supports": ["whyItMatters"] },
+        { "id": "s5", "title": "Az ország első irodaháza volt a Postapalota (We Love Budapest, 2023)", "url": "https://welovebudapest.com/cikk/2023/02/07/latnivalok-es-kultura-budapest-postapalota-ujjaeledese-penzmuzeum/", "language": "hu", "accessedOn": "2026-12-18", "supports": ["whatToLookFor", "whyItMatters"] },
+        { "id": "s6", "title": "Annál az asztalnál ültünk, ahol bevezetik az eurót (Index, 2023)", "url": "https://index.hu/belfold/2023/06/15/penzmuzeum-buda-palota-bejaras-tetoterasz-monetaris-tanacs-sandy-gyula/", "language": "hu", "accessedOn": "2026-12-18", "supports": ["whyItMatters"] }
       ]
     },
     {
@@ -110,19 +112,20 @@
       "story": {
         "en": {
           "title": "Gaudiopolis, the children's republic, Budakeszi út 48",
-          "whatToLookFor": "Look for the memorial plaque on the main building, which the children called the Farkastanya (Wolf Farm). A children's home named after Gábor Sztehlo still works here.",
+          "whatToLookFor": "Look for the memorial plaque (to be checked) on the main building, which the children called the Farkastanya (Wolf Farm). A children's home named after Gábor Sztehlo still works here.",
           "whyItMatters": "During the war the Lutheran pastor Gábor Sztehlo hid hundreds of children, many of them Jewish, in children's homes and cellars. In 1945 he made a home here, in empty villas, for 700–800 orphans, and in September the children founded Gaudiopolis, the City of Joy, with their own constitution, elected leaders and money, the Gapo dollar. The state took over the home in 1950, and the republic ended. Sztehlo followed his family to Switzerland in 1960 (or 1961), and Yad Vashem named him Righteous Among the Nations in 1973 (or 1972); he died in 1974."
         },
         "hu": {
           "title": "Gaudiopolis, a gyerekköztársaság, Budakeszi út 48.",
-          "whatToLookFor": "Keresd az emléktáblát a központi épület, a gyerekek által Farkastanyának hívott ház falán. Ma is Sztehlo Gábor nevét viselő gyermekotthon működik itt.",
+          "whatToLookFor": "Keresd az emléktáblát (ellenőrizendő) a központi épület, a gyerekek által Farkastanyának hívott ház falán. Ma is Sztehlo Gábor nevét viselő gyermekotthon működik itt.",
           "whyItMatters": "A háború alatt Sztehlo Gábor evangélikus lelkész gyermekotthonokban és pincékben bújtatott több száz gyereket, köztük sok zsidó gyereket. 1945-ben az itteni üres villákban otthont teremtett 700–800 árvának, akik szeptemberben megalapították Gaudiopolist, az Örömvárost, saját alkotmánnyal, választott vezetőkkel és pénzzel, a Gapo-dollárral. 1950-ben az otthont államosították, a köztársaság megszűnt. Sztehlo 1960-ban (vagy 1961-ben) követte családját Svájcba; a Jad Vasem 1973-ban (vagy 1972-ben) a Világ Igazai közé választotta, 1974-ben halt meg."
         }
       },
       "sources": [
-        { "id": "s1", "title": "Gaudiopolis őrangyala (Hegyvidék újság, 2008, archived)", "url": "https://web.archive.org/web/20140319221148/http://www.hegyvidekujsag.eu/archivum/archivum-2008-xxxviii/gaudiopolis-angyala", "language": "hu", "accessedOn": "2026-12-16", "supports": ["whatToLookFor", "whyItMatters"] },
+        { "id": "s1", "title": "Gaudiopolis őrangyala (Hegyvidék újság, 2008)", "url": "https://hegyvidekujsag.hu/archivum-2008-xxxviii/gaudiopolis-orangyala", "language": "hu", "accessedOn": "2026-12-18", "supports": ["whatToLookFor", "whyItMatters"] },
         { "id": "s2", "title": "Az embermentő lelkész, aki gyermekköztársaságot alapított (We Love Budapest, 2025)", "url": "https://welovebudapest.com/cikk/2025/05/18/gaudiopolis-sztehlo-gabor-zugliget-gyermekkoztarsasag-zsidomentes-budapest/", "language": "hu", "accessedOn": "2026-12-16", "supports": ["whatToLookFor", "whyItMatters"] },
-        { "id": "s3", "title": "Gaudiopolis (Wikipédia)", "url": "https://hu.wikipedia.org/wiki/Gaudiopolis", "language": "hu", "accessedOn": "2026-12-16", "supports": ["whatToLookFor"] }
+        { "id": "s3", "title": "Gaudiopolis (Wikipédia)", "url": "https://hu.wikipedia.org/wiki/Gaudiopolis", "language": "hu", "accessedOn": "2026-12-16", "supports": ["whatToLookFor"] },
+        { "id": "s4", "title": "Gyermekotthont neveztek el Sztehlo Gáborról (Hegyvidék újság, 2009)", "url": "https://hegyvidekujsag.hu/archivum-2009-xxxix/gyermekotthont-neveztek", "language": "hu", "accessedOn": "2026-12-18", "supports": ["whatToLookFor", "whyItMatters"] }
       ]
     },
     {
@@ -135,17 +138,20 @@
         "en": {
           "title": "Holy Family church, Zugliget",
           "whatToLookFor": "In front of the church stand two dark grey porphyry columns from Bohemia. Above the entrance, a marble relief by Viktor Vass shows Jesus as the friend of children.",
-          "whyItMatters": "Mária Almássy, head of the English Ladies in Hungary, had the church built in 1913–17, after the convent church at Rathfarnham in Ireland. Dezső Hültl designed it in neo-Romanesque style, and it was blessed in 1917. It became a parish church only in 1970."
+          "whyItMatters": "Mária Almássy, head of the English Ladies in Hungary, had the church built in 1913–17, after the convent church at Rathfarnham in Ireland. Dezső Hültl (or Tivadar Hültl) designed it in neo-Romanesque style, and it was blessed in 1917. It became a parish church only in 1970."
         },
         "hu": {
           "title": "A Szent Család-templom, Zugliget",
           "whatToLookFor": "A templom előtt két sötétszürke, csehországi porfíroszlop áll. A bejárat fölötti márványdombormű, Vass Viktor műve, Jézust a gyermekek barátjaként ábrázolja.",
-          "whyItMatters": "Almássy Mária, az Angolkisasszonyok magyarországi főnöknője építtette 1913 és 1917 között, az írországi Rathfarnham intézeti templomának mintájára. Hültl Dezső tervezte neoromán stílusban, 1917-ben áldották meg. Plébániatemplom csak 1970-ben lett."
+          "whyItMatters": "Almássy Mária, az Angolkisasszonyok magyarországi főnöknője építtette 1913 és 1917 között, az írországi Rathfarnham intézeti templomának mintájára. Hültl Dezső (vagy Hültl Tivadar) tervezte neoromán stílusban, 1917-ben áldották meg. Plébániatemplom csak 1970-ben lett."
         }
       },
       "sources": [
         { "id": "s1", "title": "A templom (Zugligeti Szent Család Plébánia, archived)", "url": "https://web.archive.org/web/2017/http://www.zugligetiszentcsalad.hu/index.php?col=1&main_id=1&sub_id=2&page=1&more=21", "language": "hu", "accessedOn": "2026-12-16", "supports": ["whatToLookFor", "whyItMatters"] },
-        { "id": "s2", "title": "Szent Család-plébániatemplom (Zugliget) (Wikipédia)", "url": "https://hu.wikipedia.org/wiki/Szent_Csal%C3%A1d-pl%C3%A9b%C3%A1niatemplom_(Zugliget)", "language": "hu", "accessedOn": "2026-12-16", "supports": ["whatToLookFor", "whyItMatters"] }
+        { "id": "s2", "title": "Szent Család-plébániatemplom (Zugliget) (Wikipédia)", "url": "https://hu.wikipedia.org/wiki/Szent_Csal%C3%A1d-pl%C3%A9b%C3%A1niatemplom_(Zugliget)", "language": "hu", "accessedOn": "2026-12-16", "supports": ["whatToLookFor", "whyItMatters"] },
+        { "id": "s3", "title": "Budapest-Zugligeti Szent Család Plébánia (Esztergom-Budapesti Főegyházmegye)", "url": "https://www.esztergomi-ersekseg.hu/plebaniak/szent-csalad-plebania-budapest-zugliget/", "language": "hu", "accessedOn": "2026-12-18", "supports": ["whyItMatters"] },
+        { "id": "s4", "title": "Templom (Zugligeti Szent Család Plébánia)", "url": "https://www.zugligetiszentcsalad.hu/templom/", "language": "hu", "accessedOn": "2026-12-18", "supports": ["whyItMatters"] },
+        { "id": "s5", "title": "Zugligeti Szent Család-templom (Miserend)", "url": "https://miserend.hu/templom/2733", "language": "hu", "accessedOn": "2026-12-18", "supports": ["whatToLookFor", "whyItMatters"] }
       ]
     },
     {

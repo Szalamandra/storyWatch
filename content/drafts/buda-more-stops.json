@@ -244,12 +244,12 @@
         "en": {
           "title": "The Király bath, Fő utca",
           "whatToLookFor": "Look at the worn front on Fő utca: it belongs to the wings built around the Turkish bath in the 18th and 19th centuries. The bath has been closed since 2020, waiting for a renovation.",
-          "whyItMatters": "Building began in 1565 under Arslan pasha and was finished under his successor, Sokollu Mustafa. Unlike the other Turkish baths of Buda, it has no spring of its own: the hot water was piped in, so that it could be used inside the walls during a siege. Its domed hall around an eight-sided pool came through the siege of 1944–45 with a single shell hole. The name comes from the König family, who owned it from the end of the 18th century."
+          "whyItMatters": "Building began in 1565 under Arslan pasha and was finished under his successor, Sokollu Mustafa. Unlike the other Turkish baths of Buda, it has no spring of its own: the hot water was piped in, so that it could be used inside the walls during a siege. Its domed hall around an eight-sided pool (to be checked) came through the siege of 1944–45 with a single shell hole. The name comes from the König family, who owned it from the end of the 18th century."
         },
         "hu": {
           "title": "A Király fürdő, Fő utca",
           "whatToLookFor": "Nézd meg a kopott Fő utcai homlokzatot: a török fürdő köré a 18–19. században épített szárnyakhoz tartozik. A fürdő 2020 óta zárva van, felújításra vár.",
-          "whyItMatters": "Építését 1565-ben Arszlán pasa kezdte, utóda, Szokoli Musztafa idején fejezték be. A többi budai török fürdővel ellentétben nincs saját forrása: a meleg vizet csatornán vezették ide, hogy ostrom idején is használni lehessen a falakon belül. Nyolcszögletű medence köré épült kupolacsarnoka egyetlen lövedéktalálattal vészelte át az 1944–45-ös ostromot. Nevét a König családról kapta, amely a 18. század végétől volt a tulajdonosa."
+          "whyItMatters": "Építését 1565-ben Arszlán pasa kezdte, utóda, Szokoli Musztafa idején fejezték be. A többi budai török fürdővel ellentétben nincs saját forrása: a meleg vizet csatornán vezették ide, hogy ostrom idején is használni lehessen a falakon belül. Nyolcszögletű (ellenőrizendő) medence köré épült kupolacsarnoka egyetlen lövedéktalálattal vészelte át az 1944–45-ös ostromot. Nevét a König családról kapta, amely a 18. század végétől volt a tulajdonosa."
         }
       },
       "sources": [
@@ -276,6 +276,30 @@
           "language": "hu",
           "accessedOn": "2026-12-15",
           "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s4",
+          "title": "Történet (Király Gyógyfürdő)",
+          "url": "https://www.kiralyfurdo.hu/tortenet",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s5",
+          "title": "Budapesti fürdők – a Király fürdő (Budapest Főváros Levéltára, 2019)",
+          "url": "https://bparchiv.hu/budapesti-furdok-a-kiraly-furdo/",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s6",
+          "title": "Vörösfenyőből készült vízvezetéken kapta a gyógyvizet – A sápadtzöld Király Gyógyfürdő története (We Love Budapest, 2023)",
+          "url": "https://welovebudapest.com/cikk/2023/07/02/latnivalok-es-kultura-vorosfenyobol-keszult-vizvezeteken-kapta-a-gyogyvizet-a-sapadtzold-szinu-kiraly-gyogyfurdo-tortenete/",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whatToLookFor", "whyItMatters"]
         }
       ]
     },
@@ -288,13 +312,13 @@
       "story": {
         "en": {
           "title": "The church of the Stigmata of Saint Francis, Fő utca",
-          "whatToLookFor": "Look at the steel-blue front: the 2020 restoration gave it this colour after Saint Elizabeth's blue dress. The tower stands on the south side of the nave, not beside the sanctuary as friars usually built; its top was rebuilt in 1891 after the towers of Saint Anne's. Next to it is the deep red former convent.",
-          "whyItMatters": "Bosnian Franciscans began a friary here in 1703, on the site of a mosque. The foundation stone of the present church was laid in 1731, and it was consecrated in 1757. In 1785 Joseph II gave the friary to the Elisabethan nuns, who ran a hospital here until the order was dissolved in 1950. In 1944 they hid about a hundred persecuted people in the convent. The restoration of the Baroque interior began in 1981 (or 1980, or 1984) and ended in 1992 (or 1990)."
+          "whatToLookFor": "Look at the steel-blue front: the 2020 restoration gave it this colour after Saint Elizabeth's blue dress. The tower stands on the south side of the nave, not beside the sanctuary as friars usually built; its top was rebuilt in 1891 after the towers of Saint Anne's. Next to it is the deep red (to be checked) former convent.",
+          "whyItMatters": "Bosnian Franciscans began a friary here in 1703 (to be checked), on the site of a mosque. The foundation stone of the present church was laid in 1731, and it was consecrated in 1757. In 1785 Joseph II gave the friary to the Elisabethan nuns, who ran a hospital here until the order was dissolved in 1950. In 1944 they hid more than a hundred Jews in the hospital as patients (to be checked). The restoration of the Baroque interior began in 1982 (or 1981, or 1980, or 1984) and ended in 1991 (or 1992, or 1990)."
         },
         "hu": {
           "title": "A Szent Ferenc sebei templom, Fő utca",
-          "whatToLookFor": "Nézd meg az acélkék homlokzatot: a 2020-as felújításkor kapta ezt a színt, Szent Erzsébet kék ruhájára utalva. A torony a templomhajó déli oldalán áll, nem a szentély mellett, ahogy a koldulórendek építeni szokták; sisakját 1891-ben a Szent Anna-templom tornyainak mintájára építették át. Mellette áll a mélyvörös egykori kolostor.",
-          "whyItMatters": "Boszniai ferencesek 1703-ban kezdtek itt kolostort építeni, egy dzsámi helyén. A mai templom alapkövét 1731-ben tették le, 1757-ben szentelték fel. II. József 1785-ben a kolostort az Erzsébet-apácáknak adta, akik itt kórházat tartottak fenn egészen a rend 1950-es feloszlatásáig. 1944-ben mintegy száz üldözöttet rejtettek el a zárdában. A barokk belső helyreállítása 1981-ben (vagy 1980-ban, vagy 1984-ben) kezdődött, és 1992-ben (vagy 1990-ben) fejeződött be."
+          "whatToLookFor": "Nézd meg az acélkék homlokzatot: a 2020-as felújításkor kapta ezt a színt, Szent Erzsébet kék ruhájára utalva. A torony a templomhajó déli oldalán áll, nem a szentély mellett, ahogy a koldulórendek építeni szokták; sisakját 1891-ben a Szent Anna-templom tornyainak mintájára építették át. Mellette áll a mélyvörös (ellenőrizendő) egykori kolostor.",
+          "whyItMatters": "Boszniai ferencesek 1703-ban (ellenőrizendő) kezdtek itt kolostort építeni, egy dzsámi helyén. A mai templom alapkövét 1731-ben tették le, 1757-ben szentelték fel. II. József 1785-ben a kolostort az Erzsébet-apácáknak adta, akik itt kórházat tartottak fenn egészen a rend 1950-es feloszlatásáig. 1944-ben több mint száz zsidót bújtattak a kórházban betegként (ellenőrizendő). A barokk belső helyreállítása 1982-ben (vagy 1981-ben, vagy 1980-ban, vagy 1984-ben) kezdődött, és 1991-ben (vagy 1992-ben, vagy 1990-ben) fejeződött be."
         }
       },
       "sources": [
@@ -320,6 +344,22 @@
           "url": "https://hu.wikipedia.org/wiki/Szent_Ferenc_sebei_templom_(Budapest)",
           "language": "hu",
           "accessedOn": "2026-12-15",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s4",
+          "title": "Szent Ferenc Sebei Templom (Esztergom-Budapesti Főegyházmegye)",
+          "url": "https://www.esztergomi-ersekseg.hu/templomok/szent-ferenc-sebei-templom",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s5",
+          "title": "A Casanova-mítosztól Szent Erzsébet vándorbotjáig – A Batthyány tér és épületei (PestBuda, 2022)",
+          "url": "https://pestbuda.hu/cikk/20220905_a_casanova_mitosztol_szent_erzsebet_vandorbotjaig_a_batthyany_ter_es_epuletei",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
           "supports": ["whyItMatters"]
         }
       ]
@@ -389,13 +429,13 @@
       "story": {
         "en": {
           "title": "The two Városmajor churches, Csaba utca",
-          "whatToLookFor": "Compare the two churches joined by an arcade: the small one of 1923 with motifs from Kalotaszeg in Transylvania, and the large, flat-roofed one of 1933, clad in travertine. The bell tower stands apart and was added in 1936 (to be checked).",
-          "whyItMatters": "The parish began in 1918 in a basement chapel at Csaba utca 7/b. Aladár Árkay designed the small church without a fee, and it was consecrated in 1923. The large church is by Bertalan Árkay (or by Aladár Árkay and his son Bertalan, who finished it after his father died in 1932); it was consecrated at Pentecost 1933. On 4 September 1942 (or 5 September), in the first air raid on Budapest, a bomb fell right beside it and badly damaged it. It is often called Hungary's first modern public building (to be checked)."
+          "whatToLookFor": "Compare the two churches joined by an arcade: the small one of 1923 with motifs from Kalotaszeg in Transylvania, and the large, flat-roofed one of 1933, clad in travertine. The bell tower stands apart and was added in 1935–36.",
+          "whyItMatters": "The parish began in 1918 in a basement chapel at Csaba utca 7/b. Aladár Árkay designed the small church without a fee, and it was consecrated in 1923. The large church is by Bertalan Árkay (or by Aladár Árkay and his son Bertalan, who finished it after his father died in 1932); it was consecrated at Pentecost 1933. On 4 September 1942 (or 5 September), in the first air raid on Budapest, a bomb fell right beside it and badly damaged it. It is often called Hungary's first modern public building (or one of the first)."
         },
         "hu": {
           "title": "A két városmajori templom, Csaba utca",
-          "whatToLookFor": "Hasonlítsd össze az árkádsorral összekötött két templomot: az 1923-as kistemplomot kalotaszegi motívumaival és az 1933-as, travertinnel burkolt, lapos tetős nagytemplomot. A harangtorony külön áll, 1936-ban (ellenőrizendő) épült hozzá.",
-          "whyItMatters": "Az egyházközség 1918-ban a Csaba utca 7/b. alagsorában berendezett kápolnában kezdte meg működését. A kistemplomot Árkay Aladár ingyen tervezte, 1923-ban szentelték fel. A nagytemplomot Árkay Bertalan tervezte (vagy Árkay Aladár és fia, Bertalan, aki apja 1932-es halála után fejezte be), 1933 pünkösdjén szentelték fel. 1942. szeptember 4-én (vagy 5-én), Budapest első légitámadásakor bomba csapódott be közvetlenül mellette, és súlyosan megrongálta. Hazánk első modern középületeként tartják számon (ellenőrizendő)."
+          "whatToLookFor": "Hasonlítsd össze az árkádsorral összekötött két templomot: az 1923-as kistemplomot kalotaszegi motívumaival és az 1933-as, travertinnel burkolt, lapos tetős nagytemplomot. A harangtorony külön áll, 1935–36-ban épült hozzá.",
+          "whyItMatters": "Az egyházközség 1918-ban a Csaba utca 7/b. alagsorában berendezett kápolnában kezdte meg működését. A kistemplomot Árkay Aladár ingyen tervezte, 1923-ban szentelték fel. A nagytemplomot Árkay Bertalan tervezte (vagy Árkay Aladár és fia, Bertalan, aki apja 1932-es halála után fejezte be), 1933 pünkösdjén szentelték fel. 1942. szeptember 4-én (vagy 5-én), Budapest első légitámadásakor bomba csapódott be közvetlenül mellette, és súlyosan megrongálta. Hazánk első modern középületeként (vagy az egyik elsőként) tartják számon."
         }
       },
       "sources": [
@@ -421,6 +461,22 @@
           "url": "https://hu.wikipedia.org/wiki/V%C3%A1rosmajori_J%C3%A9zus_Sz%C3%ADve-pl%C3%A9b%C3%A1niatemplom",
           "language": "hu",
           "accessedOn": "2026-12-15",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s4",
+          "title": "Százéves a városmajori Kistemplom (PestBuda, 2023)",
+          "url": "http://pestbuda.hu/cikk/20231204_szazeves_a_varosmajori_kistemplom",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s5",
+          "title": "Történetünk (Városmajori Plébánia)",
+          "url": "http://www.varosmajoriplebania.hu/index.php?name=2_tortenetunk",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
           "supports": ["whatToLookFor", "whyItMatters"]
         }
       ]

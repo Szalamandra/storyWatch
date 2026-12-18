@@ -12,12 +12,12 @@
       "story": {
         "en": {
           "title": "Gellért Baths and Hotel, Szent Gellért tér",
-          "whatToLookFor": "From Szent Gellért tér, look at the long Art Nouveau building at the foot of the hill, with domes drawn in baroque curves. The bath and the hotel were built as one. Both are closed: the hotel since the end of 2021 (to be checked), the bath since 30 September 2025 (to be checked), with reopening planned for 2028 (to be checked).",
+          "whatToLookFor": "From Szent Gellért tér, look at the long Art Nouveau building at the foot of the hill, with domes drawn in baroque curves. The bath and the hotel were built as one. Both are closed: the hotel since the end of 2021 (to be checked), the bath since 1 October 2025, with reopening planned for 2028.",
           "whyItMatters": "Hot springs have been used here for centuries: in Turkish times the bath was called Acsik ilidzse, later Sárosfürdő, the muddy bath, after the fine mud of its springs. The old building was pulled down in 1894 for the Ferenc József (now Szabadság) Bridge. The new bath and hotel, by Ármin Hegedűs, Artúr Sebestyén and Izidor Sterk, were begun in 1911 (or 1912) and opened in September 1918; Russian prisoners of war helped to build them. The wave pool of 1927 was a rarity in Europe at the time."
         },
         "hu": {
           "title": "Gellért fürdő és szálló, Szent Gellért tér",
-          "whatToLookFor": "A Szent Gellért térről nézd meg a hegy lábánál álló hosszú, szecessziós épületet és barokkos vonalú kupoláit. A fürdő és a szálló egy épületként készült. Mindkettő zárva van: a szálló 2021 vége óta (ellenőrizendő), a fürdő 2025. szeptember 30. óta (ellenőrizendő), az újranyitást 2028-ra (ellenőrizendő) tervezik.",
+          "whatToLookFor": "A Szent Gellért térről nézd meg a hegy lábánál álló hosszú, szecessziós épületet és barokkos vonalú kupoláit. A fürdő és a szálló egy épületként készült. Mindkettő zárva van: a szálló 2021 vége óta (ellenőrizendő), a fürdő 2025. október 1. óta, az újranyitást 2028-ra tervezik.",
           "whyItMatters": "A forrásokat évszázadok óta használják: a török korban Acsik ilidzse volt a fürdő neve, később a forrásokkal feltörő finom iszap miatt Sárosfürdőnek hívták. A régi épületet 1894-ben, a Ferenc József (ma Szabadság) híd építésekor lebontották. Az új fürdő és szálló Hegedűs Ármin, Sebestyén Artúr és Sterk Izidor tervei szerint 1911-ben (vagy 1912-ben) kezdett épülni, részben orosz hadifoglyok munkájával, és 1918 szeptemberében nyílt meg. Az 1927-es hullámfürdő akkor Európában is ritkaságnak számított."
         }
       },
@@ -61,6 +61,14 @@
           "language": "hu",
           "accessedOn": "2026-12-16",
           "supports": ["whatToLookFor"]
+        },
+        {
+          "id": "s6",
+          "title": "Építészet (Szt. Gellért Gyógyfürdő és Uszoda)",
+          "url": "https://www.gellertfurdo.hu/epiteszet",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whatToLookFor", "whyItMatters"]
         }
       ]
     },
@@ -179,22 +187,22 @@
       "story": {
         "en": {
           "title": "Cistercian Church of St Emeric, Villányi út",
-          "whatToLookFor": "Two towers of 52 metres rise over a lemon-yellow front. In the 2019–20 renovation the tower tops got copper cladding and, for the first time, clocks: the builders had left room for them in 1938, but the war came first. The best view is from across the Feneketlen-tó.",
-          "whyItMatters": "Cistercian monks settled in this new district in the early 20th century and took on both a school and a parish. Gyula Wälder planned a group with the school on the left, the church in the middle and a monastery on the right. In the St Emeric jubilee year of 1930 the district was named Szentimreváros. The school was built in 1927–29, and Prince Primate Serédi consecrated the neo-baroque church on St Emeric's day in 1938; the war stopped the monastery."
+          "whatToLookFor": "Two towers of 54 metres (or 52 metres) rise over a lemon-yellow (to be checked) front. In the 2019–20 renovation the tower tops got copper cladding and, for the first time, clocks: the builders had left room for them in 1938, but the war came first. The best view is from across the Feneketlen-tó.",
+          "whyItMatters": "Cistercian monks settled in this new district in the early 20th century and took on both a school and a parish. Gyula Wälder planned a group with the school on the left, the church in the middle and a monastery on the right. In the St Emeric jubilee year of 1930 (or 1931) the district was named Szentimreváros. The school was built in 1927–29, and Prince Primate Serédi consecrated the neo-baroque church on St Emeric's day in 1938; the war stopped the monastery."
         },
         "hu": {
           "title": "A budai ciszterci Szent Imre-templom, Villányi út",
-          "whatToLookFor": "Citromsárga homlokzat fölött két 52 méteres torony emelkedik. A 2019–20-as felújításkor a toronysisakok vörösréz borítást kaptak, és először kerültek rájuk órák: az építők 1938-ban kihagyták a helyüket, de közbejött a háború. A legszebb látvány a Feneketlen-tó túlpartjáról nyílik.",
-          "whyItMatters": "A ciszterciek a 20. század elején telepedtek le a kialakuló városrészben, és iskolát meg plébániát is vállaltak. Wälder Gyula olyan együttest tervezett, amelyben balra a gimnázium, középen a templom, jobbra a rendház áll. A városrész az 1930-as Szent Imre-jubileumi évben kapta a Szentimreváros nevet. A gimnázium 1927–29-ben épült, a neobarokk templomot 1938-ban, Szent Imre napján szentelte fel Serédi Jusztinián hercegprímás; a rendház építését a háború meghiúsította."
+          "whatToLookFor": "Citromsárga (ellenőrizendő) homlokzat fölött két 54 méteres (vagy 52 méteres) torony emelkedik. A 2019–20-as felújításkor a toronysisakok vörösréz borítást kaptak, és először kerültek rájuk órák: az építők 1938-ban kihagyták a helyüket, de közbejött a háború. A legszebb látvány a Feneketlen-tó túlpartjáról nyílik.",
+          "whyItMatters": "A ciszterciek a 20. század elején telepedtek le a kialakuló városrészben, és iskolát meg plébániát is vállaltak. Wälder Gyula olyan együttest tervezett, amelyben balra a gimnázium, középen a templom, jobbra a rendház áll. A városrész az 1930-as (vagy 1931-es) Szent Imre-jubileumi évben kapta a Szentimreváros nevet. A gimnázium 1927–29-ben épült, a neobarokk templomot 1938-ban, Szent Imre napján szentelte fel Serédi Jusztinián hercegprímás; a rendház építését a háború meghiúsította."
         }
       },
       "sources": [
         {
           "id": "s1",
-          "title": "Budapest-Szentimreváros – Szent Imre plébánia (Esztergom-Budapesti Főegyházmegye, archived)",
-          "url": "https://web.archive.org/web/20141101074932/http://www.esztergomi-ersekseg.hu/?fm=1&am=4&op=plebaniaview&p_id=93",
+          "title": "Budapest-Szentimrevárosi Szent Imre plébániatemplom (Budai Ciszterci) (Esztergom-Budapesti Főegyházmegye)",
+          "url": "https://www.ebp.hu/plebaniak/templomok/szent-imre-plebaniatemplom-budai-ciszterci-budapest-szentimrevaros",
           "language": "hu",
-          "accessedOn": "2026-12-16",
+          "accessedOn": "2026-12-18",
           "supports": ["whyItMatters"]
         },
         {
@@ -212,6 +220,30 @@
           "language": "hu",
           "accessedOn": "2026-12-16",
           "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s4",
+          "title": "A Szent Imre Plébánia története (Budai Ciszterci Szent Imre Plébánia)",
+          "url": "https://szentimre.hu/a-templomrol/a-plebania-tortenete/",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s5",
+          "title": "Budai Ciszterci Szent Imre-templom (a plébánia ismertetője, PDF)",
+          "url": "https://szentimre.hu/wp-content/uploads/2021/04/itiner-HU-GB-G-Fr.pdf",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s6",
+          "title": "Újbuda ikonikus tornyai – a Szent Imre-templom (We Love Budapest, 2016)",
+          "url": "https://welovebudapest.com/cikk/2016/01/19/ujbuda-ikonikus-tornyai-a-szent-imre-templom",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whatToLookFor", "whyItMatters"]
         }
       ]
     },
