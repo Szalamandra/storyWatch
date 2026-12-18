@@ -18,12 +18,12 @@
       "text": {
         "en": {
           "connection": "This walk follows the squares beside Fő utca, from the Budai Vigadó on Corvin tér past Szilágyi Dezső tér and Batthyány tér to the Church of Saint Florian. From 1870 (to be checked), when the Danube banks were regulated, the ground here was raised. That is why some doorways sit low, and why a whole church was lifted.",
-          "styles": "The buildings range from the Copf-style Four Seasons house of the late 18th century to the eclectic Vigadó, the red-brick Reformed church with its Zsolnay tiles, an Art Nouveau house with a glass mosaic, and three folk-style houses by Kálmán Reichl (to be checked).",
+          "styles": "The buildings range from the Copf-style Four Seasons house of the late 18th century to the eclectic Vigadó, the red-brick Reformed church with its Zsolnay tiles, an Art Nouveau house with a glass mosaic, and three folk-style houses by Kálmán Reichl.",
           "people": "Béla Bartók lived on Szilágyi Dezső tér from 1922 to 1928 (to be checked), and the painter Amrita Sher-Gil was born in the same house in 1913 (to be checked). The poet Endre Ady married Csinszka in the Reformed church next door."
         },
         "hu": {
           "connection": "A séta a Fő utca melletti tereket követi, a Corvin téri Budai Vigadótól a Szilágyi Dezső téren és a Batthyány téren át a Szent Flórián-templomig. 1870-től (ellenőrizendő), a Duna-szabályozás idején, itt feltöltötték a talajt. Ezért ülnek mélyen egyes kapuk, és ezért kellett egy egész templomot megemelni.",
-          "styles": "Az épületek a 18. század végi, copf stílusú Négy évszak háztól az eklektikus Vigadón, a vörös téglás, Zsolnay-cserepes református templomon és az üvegmozaikos szecessziós házon át Reichl Kálmán (ellenőrizendő) három népies házáig terjednek.",
+          "styles": "Az épületek a 18. század végi, copf stílusú Négy évszak háztól az eklektikus Vigadón, a vörös téglás, Zsolnay-cserepes református templomon és az üvegmozaikos szecessziós házon át Reichl Kálmán három népies házáig terjednek.",
           "people": "Bartók Béla 1922 és 1928 között (ellenőrizendő) a Szilágyi Dezső téren lakott, ugyanabban a házban született 1913-ban (ellenőrizendő) Amrita Sher-Gil festő. Ady Endre a szomszédos református templomban esküdött Csinszkával."
         }
       },
@@ -79,6 +79,16 @@
           "supports": [
             "styles",
             "people"
+          ]
+        },
+        {
+          "id": "o6",
+          "title": "Reichl Kálmán (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/Reichl_K%C3%A1lm%C3%A1n",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": [
+            "styles"
           ]
         }
       ]
@@ -243,12 +253,12 @@
           "en": {
             "title": "Folk-style houses on Szabó Ilonka utca",
             "whatToLookFor": "Look at numbers 8, 10 and 12: houses in a folk style, rare so close to the city centre.",
-            "whyItMatters": "Kálmán Reichl designed them (to be checked). He trained as a painter at Nagybánya (to be checked) and is better known for the housing estate of the Óbuda gasworks."
+            "whyItMatters": "Kálmán Reichl designed them. He trained as a painter at Nagybánya and is better known for the housing estate of the Óbuda gasworks."
           },
           "hu": {
             "title": "Népies házak a Szabó Ilonka utcában",
             "whatToLookFor": "Nézd meg a 8., 10. és 12. számú házat: népies stílusú épületek, ilyen közel a belvároshoz ritkaságnak számítanak.",
-            "whyItMatters": "Reichl Kálmán tervezte őket (ellenőrizendő), aki Nagybányán festőnek tanult (ellenőrizendő), és inkább az óbudai gázgyári lakótelepről ismert."
+            "whyItMatters": "Reichl Kálmán tervezte őket, aki Nagybányán festőnek tanult, és inkább az óbudai gázgyári lakótelepről ismert."
           }
         },
         "sources": [
@@ -258,6 +268,17 @@
             "url": "http://welovebudapest.com/cikk/2023/08/30/szabadido-varosi-seta-vizivaros-epuletek",
             "language": "hu",
             "accessedOn": "2026-12-15",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s2",
+            "title": "Reichl Kálmán (Wikipédia)",
+            "url": "https://hu.wikipedia.org/wiki/Reichl_K%C3%A1lm%C3%A1n",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
             "supports": [
               "whatToLookFor",
               "whyItMatters"

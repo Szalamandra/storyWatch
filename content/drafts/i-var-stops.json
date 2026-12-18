@@ -289,12 +289,12 @@
         "en": {
           "title": "Rudas Baths, below Gellért-hegy",
           "whatToLookFor": "From outside you see a long row of buildings under Gellért-hegy, more the remains of an old street front than one building. Inside, the Turkish bath still works: an eight-sided pool under a dome resting on eight columns. Since 2014 a wellness wing and a rooftop panorama pool have been added on the south side.",
-          "whyItMatters": "There was already a bath here in the Middle Ages; in the 16th century Mustafa Sokollu (to be checked), pasha of Buda, rebuilt it with the domed pool, the 'green-columned bath'. After 1686 the town leased it out (to be checked), and wings with many tub baths were added in the early 1800s (to be checked). People have bathed in the Turkish bath for some 450 years (to be checked), and on weekdays men and women still bathe there separately (to be checked)."
+          "whyItMatters": "There was already a bath here in the Middle Ages; in the 16th century Mustafa Sokollu (to be checked), pasha of Buda, rebuilt it with the domed pool, the 'green-columned bath'. After 1686 the town leased it out (to be checked), and wings with many tub baths were added in the early 1800s (to be checked). People have bathed in the Turkish bath for some 450 years (to be checked); Tuesday is still its women's day and Wednesday its men's day, and on the other weekdays it is for men until 11 o'clock (to be checked)."
         },
         "hu": {
           "title": "Rudas fürdő, a Gellért-hegy alatt",
           "whatToLookFor": "Kívülről a Gellért-hegy alatt húzódó hosszú épületsort látod, amely inkább egy egykori utcakép maradványa, mint egyetlen épület. Bent ma is működik a török fürdő: nyolc oszlop tartotta kupola alatt nyolcszögletes medence. 2014 óta a déli oldalon wellnessrészleg és tetőn álló panorámamedence is van.",
-          "whyItMatters": "Már a középkorban is fürdő állt itt; a 16. században Szokollu Musztafa (ellenőrizendő) budai pasa építtette újjá a kupolás medencével, a „Zöld oszlopos fürdővel”. 1686 után a város bérbe adta (ellenőrizendő), és az 1800-as évek elején (ellenőrizendő) sok kádfürdővel bővítették. A török fürdőben mintegy 450 éve (ellenőrizendő) fürdenek, és hétköznap ma is külön fürdenek benne a férfiak és a nők (ellenőrizendő)."
+          "whyItMatters": "Már a középkorban is fürdő állt itt; a 16. században Szokollu Musztafa (ellenőrizendő) budai pasa építtette újjá a kupolás medencével, a „Zöld oszlopos fürdővel”. 1686 után a város bérbe adta (ellenőrizendő), és az 1800-as évek elején (ellenőrizendő) sok kádfürdővel bővítették. A török fürdőben mintegy 450 éve (ellenőrizendő) fürdenek; ma is kedd a női nap, szerda a férfinap, a többi hétköznapon 11 óráig a férfiaké (ellenőrizendő)."
         }
       },
       "sources": [
@@ -328,6 +328,14 @@
           "url": "http://www.rudasfurdo.hu/",
           "language": "hu",
           "accessedOn": "2026-12-16",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s5",
+          "title": "Nyitvatartás (Rudas Gyógyfürdő és Uszoda)",
+          "url": "https://www.rudasfurdo.hu/nyitvatartas",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
           "supports": ["whyItMatters"]
         }
       ]
