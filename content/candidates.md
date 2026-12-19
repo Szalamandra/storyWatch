@@ -430,3 +430,41 @@ Each fact marked *to be checked* is looked up again, to find a second opened sou
 - Várkert Bazár: more than 350 metres long.
 - Kiscell: the roof rebuilt and windows walled up in 1976–83.
 - Bartók house: built in 1924.
+
+### Style notes
+
+Checked on 19 December 2026 with the research report, the revised `styles.json` and the enrichment file you gave me. I opened every page myself; the files were leads, not sources. Marks in the style notes: 5 before, 2 after. "Or" values: 2 before, 4 after.
+
+- **Copf.** *Second source:* Péter Farbaky (ELTE, Szabadbölcsészet) for the recessed panels and tablets as the main surface features, and for the name from the wig-like garlands; BudapestCity (Máté Varga, 2025, in its own words) for rosettes and medallions; the Katolikus Lexikon and BudapestCity for churches into the early 1800s. *Sources disagree, both in the text:* from about 1760 (Katolikus Lexikon) or from the 1770s (Farbaky). *Still one source:* panels in place of statue niches, and the urns. BudapestCity copies that passage from Wikipedia word for word, so it was not counted.
+- **Classicism.** *Second source:* the Fazekas Kulturális Enciklopédia for the projecting centre or columned portico with a triangular pediment. *Changed:* one sentence on the revival of the 1920s (BudapestCity's page on eclecticism, Wikipedia on 20th-century Hungarian architecture). The Fazekas page also says that "neoklasszicizmus" was often used for Classicism itself.
+- **Romanticism.** *Second source:* Miklós Kalmár, *A romantika építészete Magyarországon* (Építészettörténet, BME) for the Romanesque, Byzantine and Moorish details and for the search for a national style. *Sources disagree, both in the text:* in Hungary from the 1840s to the 1860s (Kalmár, Wikipedia's infobox) or to about 1870 (Wikipedia's text).
+- **Folk.** *Second source:* the Fővárosi Blog (2017) for the whitewashed Zoo buildings of Kós and Zrumeczky; Ágnes Fülemile (Néprajztudományi Könyvtár 1, 2023) for the Fiatalok and their Finnish and British examples.
+- **Gothic.** *Changed:* "tall" windows are now "large" windows filled with coloured glass, with ribbed vaults inside, as Britannica says.
+- **Romanesque.** *Changed:* "squat" towers in English, as the Hungarian already said. The "or the 10th to 12th centuries" stays: the Katolikus Lexikon says it.
+- **Renaissance.** *Changed:* "pilasters", not "flat pilasters".
+- **Baroque.** *Changed:* neo-Baroque again between the wars (BudapestCity on eclecticism, Wikipedia on the 20th century).
+- **Art Nouveau.** *Changed:* "glass", not "coloured glass", as Britannica lists ironwork, glass, ceramic and brick. New sentence: Lechner's folk patterns and Zsolnay ceramics (BudapestCity, 2025; Wikipedia). The "or 1850 to 1920" stays: the Katolikus Lexikon says it.
+- **Names.** Added the Hungarian á-forms `romaniká*`, `gótiká*`, `neogótiká*` and `romantiká*`. Before, "a korai romantikát" at the Schachtner house got no note.
+- **New: Ottoman baths.** Named by "Turkish bath" and "török fürdő" only, so the note shows at Rudas and Király, never beside the prayer house's gravestones. Sources: BudapestCity (Máté Varga, 2021) and Wikipedia. *Still one source:* the dome on columns or on the walls and piers (Wikipedia).
+
+**From your files, not taken:**
+- Building names in the notes (the Parliament, the Opera House, the National Museum and others): a note never names a building.
+- Dropping the two "or" values: the Katolikus Lexikon gives both.
+- Hungarian periods:
+  - Romanesque into the 13th century: Wikipedia only.
+  - Gothic "from the 13th century": PPKE says Gothic appeared already at Béla III's court, at the end of the 12th.
+  - Folk "1905–45": Wikipedia's infobox, while the Kós archive and Fülemile say the Fiatalok's folk direction ended with the First World War, except for Kós. The note keeps "the early 1900s".
+  - Neo-Baroque "from the 1880s": no second source; Wikipedia dates its return to the 1910s.
+- Sources that could not be used:
+  - The Budapest City Archives PDF: its host, archiv.budapest.hu, does not exist.
+  - Britannica's Romanesque page refused the reader (403), so the citation of 18 December stays as it was.
+  - Cultural Heritage Online (an unsigned editorial) and Offbeat Budapest were not needed.
+- Things the report got wrong:
+  - The Romanesque source is titled "Romanika" on Wikipedia, as cited.
+  - No neo- names are listed under Historicism.
+- The Folk names stay: all five current matches are buildings in that style.
+- New names (Bauhaus, modern, Moorish Revival, Rundbogenstil): no stop uses them.
+- The `revival` and period fields: they would need a format change.
+- **For later:** Art Deco, Socialist Realism and neo-Moorish. No stop names them yet.
+
+**Reviewed:** you marked all 12 style notes as reviewed in chat on 19 December 2026. Two facts in them still carry a mark: the Copf urns and panels in place of statue niches, and the Ottoman dome on columns or walls.

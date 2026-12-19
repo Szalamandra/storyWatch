@@ -4,7 +4,7 @@
   "styles": [
     {
       "id": "romanesque",
-      "reviewStatus": "draft",
+      "reviewStatus": "reviewed",
       "names": {
         "en": [
           "Romanesque",
@@ -15,13 +15,14 @@
           "román kori",
           "román stílus*",
           "romanika*",
-          "neoromán*"
+          "neoromán*",
+          "romaniká*"
         ]
       },
       "text": {
         "en": {
           "title": "Romanesque",
-          "whatToLookFor": "A style of the Middle Ages, from about 1000 to 1150 (or the 10th to 12th centuries). Look for round arches over doors and windows, thick walls with small windows, and solid towers. Carvings sit on the tops of the columns and around the main door. Neo-Romanesque is its revival in the 19th century."
+          "whatToLookFor": "A style of the Middle Ages, from about 1000 to 1150 (or the 10th to 12th centuries). Look for round arches over doors and windows, thick walls with small windows, and squat towers. Carvings sit on the tops of the columns and around the main door. Neo-Romanesque is its revival in the 19th century."
         },
         "hu": {
           "title": "Román stílus",
@@ -83,7 +84,7 @@
     },
     {
       "id": "gothic",
-      "reviewStatus": "draft",
+      "reviewStatus": "reviewed",
       "names": {
         "en": [
           "Gothic",
@@ -96,17 +97,19 @@
           "gótika*",
           "neogótikus*",
           "neogótika*",
-          "neogót*"
+          "neogót*",
+          "gótiká*",
+          "neogótiká*"
         ]
       },
       "text": {
         "en": {
           "title": "Gothic",
-          "whatToLookFor": "The style of the later Middle Ages, from the middle of the 12th century to the 16th. Look for pointed arches, tall windows divided by stone tracery, and buttresses that prop the walls from outside. Neo-Gothic revived it in the 19th century, on churches and on public buildings too."
+          "whatToLookFor": "The style of the later Middle Ages, from the middle of the 12th century to the 16th. Look for pointed arches, large windows divided by stone tracery and filled with coloured glass, and buttresses that prop the walls from outside; inside, ribbed vaults. Neo-Gothic revived it in the 19th century, on churches and on public buildings too."
         },
         "hu": {
           "title": "Gótika",
-          "whatToLookFor": "A késő középkor stílusa, a 12. század közepétől a 16. századig. Keresd a csúcsíveket, a kőrácsokkal (mérművekkel) osztott magas ablakokat és a falakat kívülről megtámasztó pilléreket. A neogótika a 19. században élesztette újra, templomokon és középületeken is."
+          "whatToLookFor": "A késő középkor stílusa, a 12. század közepétől a 16. századig. Keresd a csúcsíveket, a kőrácsokkal (mérművekkel) osztott, színes üveggel kitöltött nagy ablakokat és a falakat kívülről megtámasztó pilléreket; belül a bordás boltozatot. A neogótika a 19. században élesztette újra, templomokon és középületeken is."
         }
       },
       "sources": [
@@ -154,7 +157,7 @@
     },
     {
       "id": "renaissance",
-      "reviewStatus": "draft",
+      "reviewStatus": "reviewed",
       "names": {
         "en": [
           "Renaissance",
@@ -169,11 +172,11 @@
       "text": {
         "en": {
           "title": "Renaissance",
-          "whatToLookFor": "The style that revived the forms of ancient Rome, starting in Florence in the early 15th century. Look for calm, symmetrical fronts with columns or flat pilasters, round arches and domes, every part in clear proportion. Neo-Renaissance brought it back in the second half of the 19th century."
+          "whatToLookFor": "The style that revived the forms of ancient Rome, starting in Florence in the early 15th century. Look for calm, symmetrical fronts with columns or pilasters, round arches and domes, every part in clear proportion. Neo-Renaissance brought it back in the second half of the 19th century."
         },
         "hu": {
           "title": "Reneszánsz",
-          "whatToLookFor": "Az ókori Róma formáit felélesztő stílus, amely a 15. század elején Firenzében indult. Keresd a nyugodt, szimmetrikus homlokzatot oszlopokkal vagy lapos falpillérekkel (pilaszterekkel), a félköríves íveket és a kupolákat, ahol minden rész világos arányokat tart. A neoreneszánsz a 19. század második felében hozta vissza."
+          "whatToLookFor": "Az ókori Róma formáit felélesztő stílus, amely a 15. század elején Firenzében indult. Keresd a nyugodt, szimmetrikus homlokzatot oszlopokkal vagy falpillérekkel (pilaszterekkel), a félköríves íveket és a kupolákat, ahol minden rész világos arányokat tart. A neoreneszánsz a 19. század második felében hozta vissza."
         }
       },
       "sources": [
@@ -210,8 +213,53 @@
       ]
     },
     {
+      "id": "ottoman",
+      "reviewStatus": "reviewed",
+      "names": {
+        "en": [
+          "Turkish bath*"
+        ],
+        "hu": [
+          "török fürdő*",
+          "törökfürdő*"
+        ]
+      },
+      "text": {
+        "en": {
+          "title": "Ottoman baths",
+          "whatToLookFor": "The baths that the Ottomans built in Buda from the middle of the 16th century. Look for a domed hall over the pool, the dome resting either on columns or on the walls and stout piers (to be checked)."
+        },
+        "hu": {
+          "title": "Török fürdők",
+          "whatToLookFor": "A törökök által Budán a 16. század közepétől épített fürdők. Keresd a medence fölötti kupolás csarnokot: a kupolát vagy oszlopok tartják, vagy a falakra és zömök pillérekre épül (ellenőrizendő)."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Varga Máté: Török-iszlám építészet (BudapestCity.org, 2021)",
+          "url": "https://www.budapestcity.org/egyeb/epiteszet/epiteszeti-stilusok/torok-iszlam-epiteszet.html",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Budapest gyógyfürdői (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/Budapest_gy%C3%B3gyf%C3%BCrd%C5%91i",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": [
+            "whatToLookFor"
+          ]
+        }
+      ]
+    },
+    {
       "id": "baroque",
-      "reviewStatus": "draft",
+      "reviewStatus": "reviewed",
       "names": {
         "en": [
           "Baroque",
@@ -226,11 +274,11 @@
       "text": {
         "en": {
           "title": "Baroque",
-          "whatToLookFor": "A grand, dramatic style that began in Italy and lasted into the 18th century; it reached central Europe late. Look for curving, lively fronts, rich ornament and statues. Inside, painted ceilings and gilding. Neo-Baroque revived it in the 19th century."
+          "whatToLookFor": "A grand, dramatic style that began in Italy and lasted into the 18th century; it reached central Europe late. Look for curving, lively fronts, rich ornament and statues. Inside, painted ceilings and gilding. Neo-Baroque revived it in the 19th century, and again between the two world wars."
         },
         "hu": {
           "title": "Barokk",
-          "whatToLookFor": "Itáliából indult, látványos, ünnepélyes stílus, amely a 18. századig élt; Közép-Európába későn jutott el. Keresd a hajló, mozgalmas homlokzatot, a gazdag díszítést és a szobrokat. Belül festett mennyezet és aranyozás. A neobarokk a 19. században élesztette újra."
+          "whatToLookFor": "Itáliából indult, látványos, ünnepélyes stílus, amely a 18. századig élt; Közép-Európába későn jutott el. Keresd a hajló, mozgalmas homlokzatot, a gazdag díszítést és a szobrokat. Belül festett mennyezet és aranyozás. A neobarokk a 19. században élesztette újra, majd a két világháború között ismét."
         }
       },
       "sources": [
@@ -263,12 +311,32 @@
           "supports": [
             "whatToLookFor"
           ]
+        },
+        {
+          "id": "s4",
+          "title": "Varga Máté: Eklektikus építészet (BudapestCity.org, 2025)",
+          "url": "https://www.budapestcity.org/egyeb/epiteszet/epiteszeti-stilusok/eklektikus-epiteszet.html",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Magyar építészet a 20. század első felében (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/Magyar_%C3%A9p%C3%ADt%C3%A9szet_a_20._sz%C3%A1zad_els%C5%91_fel%C3%A9ben",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": [
+            "whatToLookFor"
+          ]
         }
       ]
     },
     {
       "id": "copf",
-      "reviewStatus": "draft",
+      "reviewStatus": "reviewed",
       "names": {
         "en": [
           "copf",
@@ -282,11 +350,11 @@
       "text": {
         "en": {
           "title": "Copf (Zopf)",
-          "whatToLookFor": "A plain, late form of Baroque from about 1760 to 1790, on the way to Classicism. Look for a calmer, flatter front than Baroque, with hanging garlands as its typical ornament. The name, German for pigtail, comes from those garlands, which recalled the pigtailed wigs of the time. Flat framed panels take the place of statue niches, with urns and rosettes (to be checked)."
+          "whatToLookFor": "A plain, late form of Baroque from about 1760 (or the 1770s) to 1790, on the way to Classicism; in village churches it lived on into the early 1800s. Look for a calmer, flatter front than Baroque, with hanging garlands as its typical ornament: they recalled the pigtailed wigs of the time and gave the style its name, German for pigtail. Recessed panels and plain tablets divide the wall, with rosettes and medallions. The panels take the place of statue niches, and urns are common (to be checked)."
         },
         "hu": {
           "title": "Copf",
-          "whatToLookFor": "A barokk leegyszerűsödött, kései változata, nagyjából 1760 és 1790 között, átmenet a klasszicizmus felé. Keresd a barokknál nyugodtabb, laposabb homlokzatot, jellegzetes díszként a füzéreket. A neve, amely németül hajfonatot jelent, ezekről a füzérekről ered, mert a kor copfos parókáira emlékeztettek. A szoborfülkék helyén keretezett faltükrök, mellettük urnák és rozetták (ellenőrizendő)."
+          "whatToLookFor": "A barokk leegyszerűsödött, kései változata, nagyjából 1760-tól (vagy az 1770-es évektől) 1790-ig, átmenet a klasszicizmus felé; falusi templomokon a 19. század elejéig is élt. Keresd a barokknál nyugodtabb, laposabb homlokzatot, jellegzetes díszként a füzéreket: ezek a kor copfos parókáira emlékeztettek, innen a stílus neve, amely németül hajfonatot jelent. A falat mélyített faltükrök és sima táblák tagolják, rozettákkal és medalionokkal. A szoborfülkék helyét a faltükrök veszik át, és gyakoriak az urnák (ellenőrizendő)."
         }
       },
       "sources": [
@@ -309,12 +377,32 @@
           "supports": [
             "whatToLookFor"
           ]
+        },
+        {
+          "id": "s3",
+          "title": "Farbaky Péter: Magyar újkori építészet (ELTE, Szabadbölcsészet)",
+          "url": "https://mmi.elte.hu/szabadbolcseszet/mmi.elte.hu/szabadbolcseszet/index98d5.html?option=com_tanelem&task=all&id_tananyag=40",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Varga Máté: Budapest copf építészete (BudapestCity.org, 2025)",
+          "url": "https://www.budapestcity.org/egyeb/epiteszet/epiteszeti-stilusok/copf-epiteszet.html",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": [
+            "whatToLookFor"
+          ]
         }
       ]
     },
     {
       "id": "classicism",
-      "reviewStatus": "draft",
+      "reviewStatus": "reviewed",
       "names": {
         "en": [
           "classicist",
@@ -333,11 +421,11 @@
       "text": {
         "en": {
           "title": "Classicism",
-          "whatToLookFor": "A return to the buildings of ancient Greece and Rome, from the later 18th century to about 1830–50. Look for strict symmetry, straight lines and plain walls, with columns, often of the simple Doric kind. A triangular pediment often crowns the front or its centre (to be checked)."
+          "whatToLookFor": "A return to the buildings of ancient Greece and Rome, from the later 18th century to about 1830–50. Look for strict symmetry, straight lines and plain walls, with columns, often of the simple Doric kind. The centre of the front often projects or has a columned portico, crowned by a triangular pediment. Its forms came back once more in the neoclassical buildings of the 1920s."
         },
         "hu": {
           "title": "Klasszicizmus",
-          "whatToLookFor": "Az ókori görög és római épületekhez visszatérő stílus, a 18. század második felétől nagyjából 1830–50-ig. Keresd a szigorú szimmetriát, az egyenes vonalakat és a sima falakat, az oszlopokat, gyakran az egyszerű dór fajtából. A homlokzatot vagy a közepét gyakran háromszögű oromzat (timpanon) koronázza (ellenőrizendő)."
+          "whatToLookFor": "Az ókori görög és római épületekhez visszatérő stílus, a 18. század második felétől nagyjából 1830–50-ig. Keresd a szigorú szimmetriát, az egyenes vonalakat és a sima falakat, az oszlopokat, gyakran az egyszerű dór fajtából. A homlokzat közepe gyakran kiugrik, vagy oszlopos előcsarnok (portikusz) áll előtte, háromszögű oromzattal (timpanonnal). Formái az 1920-as évek neoklasszicista épületein újra visszatértek."
         }
       },
       "sources": [
@@ -370,12 +458,42 @@
           "supports": [
             "whatToLookFor"
           ]
+        },
+        {
+          "id": "s4",
+          "title": "A klasszicizmus művészete (Kulturális Enciklopédia, Fazekas Project)",
+          "url": "https://enciklopedia.fazekas.hu/tarsmuv/klasszicizmus.htm",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Varga Máté: Eklektikus építészet (BudapestCity.org, 2025)",
+          "url": "https://www.budapestcity.org/egyeb/epiteszet/epiteszeti-stilusok/eklektikus-epiteszet.html",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s6",
+          "title": "Magyar építészet a 20. század első felében (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/Magyar_%C3%A9p%C3%ADt%C3%A9szet_a_20._sz%C3%A1zad_els%C5%91_fel%C3%A9ben",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": [
+            "whatToLookFor"
+          ]
         }
       ]
     },
     {
       "id": "romanticism",
-      "reviewStatus": "draft",
+      "reviewStatus": "reviewed",
       "names": {
         "en": [
           "Romanticism",
@@ -386,17 +504,18 @@
           "romantika*",
           "romantikus stílus*",
           "romantikus épület*",
-          "romantikus építészet*"
+          "romantikus építészet*",
+          "romantiká*"
         ]
       },
       "text": {
         "en": {
           "title": "Romanticism",
-          "whatToLookFor": "The style of the first half of the 19th century, which borrowed freely from the Middle Ages and the East. Look for round or horseshoe arches, battlements and tower-like corners, and Romanesque, Byzantine or Moorish details (to be checked). In Hungary it was also an early search for a national style (to be checked)."
+          "whatToLookFor": "The style of the first half of the 19th century, which borrowed freely from the Middle Ages and the East; in Hungary it lasted from the 1840s to the 1860s (or to about 1870). Look for round or horseshoe arches, battlements and tower-like corners, and Romanesque, Byzantine or Moorish details. In Hungary it was also an early search for a national style."
         },
         "hu": {
           "title": "Romantika",
-          "whatToLookFor": "A 19. század első felének stílusa, amely szabadon merített a középkorból és a Keletről. Keresd a félköríves vagy patkóíves nyílásokat, a pártázatot és a bástyaszerű tornyokat, a román, bizánci vagy mór részleteket (ellenőrizendő). Magyarországon a nemzeti stílus első keresése is volt (ellenőrizendő)."
+          "whatToLookFor": "A 19. század első felének stílusa, amely szabadon merített a középkorból és a Keletről; Magyarországon az 1840-es évektől az 1860-as évekig (vagy nagyjából 1870-ig) tartott. Keresd a félköríves vagy patkóíves nyílásokat, a pártázatot és a bástyaszerű tornyokat, a román, bizánci vagy mór részleteket. Magyarországon a nemzeti stílus első keresése is volt."
         }
       },
       "sources": [
@@ -419,12 +538,22 @@
           "supports": [
             "whatToLookFor"
           ]
+        },
+        {
+          "id": "s3",
+          "title": "Kalmár Miklós: A romantika építészete Magyarországon (Építészettörténet, BME, II. évf. 2. szám)",
+          "url": "http://arch.et.bme.hu/arch_old/epitesz6.html",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": [
+            "whatToLookFor"
+          ]
         }
       ]
     },
     {
       "id": "historicism",
-      "reviewStatus": "draft",
+      "reviewStatus": "reviewed",
       "names": {
         "en": [
           "historicist",
@@ -473,7 +602,7 @@
     },
     {
       "id": "art-nouveau",
-      "reviewStatus": "draft",
+      "reviewStatus": "reviewed",
       "names": {
         "en": [
           "Art Nouveau",
@@ -489,11 +618,11 @@
       "text": {
         "en": {
           "title": "Art Nouveau (Secession)",
-          "whatToLookFor": "A new style of about 1890 to 1910 (or 1850 to 1920) that turned away from copying past styles. Look for long, flowing lines, ornament of flowers, stems and leaves, and few right angles. It liked mixed materials: ironwork, coloured glass, ceramic and brick."
+          "whatToLookFor": "A new style of about 1890 to 1910 (or 1850 to 1920) that turned away from copying past styles. Look for long, flowing lines, ornament of flowers, stems and leaves, and few right angles. It liked mixed materials: ironwork, glass, ceramic and brick. In Hungary, Ödön Lechner added patterns from folk art and ceramics from the Zsolnay works."
         },
         "hu": {
           "title": "Szecesszió",
-          "whatToLookFor": "A korábbi stílusok utánzásától elforduló új stílus, nagyjából 1890 és 1910 között (vagy 1850 és 1920 között). Keresd a hosszú, hullámzó vonalakat, a virág-, szár- és levéldíszeket, és hogy kevés a derékszög. Kedvelte a vegyes anyagokat: a kovácsoltvasat, a színes üveget, a kerámiát és a téglát."
+          "whatToLookFor": "A korábbi stílusok utánzásától elforduló új stílus, nagyjából 1890 és 1910 között (vagy 1850 és 1920 között). Keresd a hosszú, hullámzó vonalakat, a virág-, szár- és levéldíszeket, és hogy kevés a derékszög. Kedvelte a vegyes anyagokat: a kovácsoltvasat, az üveget, a kerámiát és a téglát. Magyarországon Lechner Ödön népművészeti mintákat és a Zsolnay-gyár kerámiáit is használta."
         }
       },
       "sources": [
@@ -526,12 +655,32 @@
           "supports": [
             "whatToLookFor"
           ]
+        },
+        {
+          "id": "s4",
+          "title": "Varga Máté: Szecessziós építészet (BudapestCity.org, 2025)",
+          "url": "https://www.budapestcity.org/egyeb/epiteszet/epiteszeti-stilusok/szecesszios-epiteszet.html",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s5",
+          "title": "Ödön Lechner (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/%C3%96d%C3%B6n_Lechner",
+          "language": "en",
+          "accessedOn": "2026-12-19",
+          "supports": [
+            "whatToLookFor"
+          ]
         }
       ]
     },
     {
       "id": "folk",
-      "reviewStatus": "draft",
+      "reviewStatus": "reviewed",
       "names": {
         "en": [
           "folk style",
@@ -547,11 +696,11 @@
       "text": {
         "en": {
           "title": "Folk style",
-          "whatToLookFor": "Hungarian architecture of the early 1900s that built on village building, above all of Transylvania, after Finnish and British examples. Look for a plain, simple outside: high roofs and towers, wooden shingles, beams that show, rough stone and whitewashed walls (to be checked). Its leading figure was Károly Kós, with the group of young architects called the Fiatalok."
+          "whatToLookFor": "Hungarian architecture of the early 1900s that built on village building, above all of Transylvania, after Finnish and British examples. Look for a plain, simple outside: high roofs and towers, wooden shingles, beams that show, rough stone and whitewashed walls. Its leading figure was Károly Kós, with the group of young architects called the Fiatalok."
         },
         "hu": {
           "title": "Népies stílus",
-          "whatToLookFor": "Az 1900-as évek elejének magyar építészete, amely a népi, főleg az erdélyi építészetre épített, finn és angol példák nyomán. Keresd az egyszerű, puritán külsőt: a magas tetőt és a tornyot, a zsindelyt, a látható gerendákat, a terméskövet és a fehérre meszelt falat (ellenőrizendő). Fő alakja Kós Károly volt, a Fiatalok nevű építészcsoporttal."
+          "whatToLookFor": "Az 1900-as évek elejének magyar építészete, amely a népi, főleg az erdélyi építészetre épített, finn és angol példák nyomán. Keresd az egyszerű, puritán külsőt: a magas tetőt és a tornyot, a zsindelyt, a látható gerendákat, a terméskövet és a fehérre meszelt falat. Fő alakja Kós Károly volt, a Fiatalok nevű építészcsoporttal."
         }
       },
       "sources": [
@@ -574,12 +723,32 @@
           "supports": [
             "whatToLookFor"
           ]
+        },
+        {
+          "id": "s3",
+          "title": "100 éve hunyt el Zrumeczky Dezső (Fővárosi Blog, 2017)",
+          "url": "https://fovarosi.blog.hu/2017/01/31/100_eve_hunyt_el_zrumeczky_dezso",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Fülemile Ágnes: A kalotaszegi toronymotívum mint ikonikus építészeti jelkép (Néprajztudományi Könyvtár 1, 2023)",
+          "url": "https://nti.abtk.hu/images/kiadvanyok/nti_konyvtar/ntk_1/neprajztud-konyvtar-1-online.pdf",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": [
+            "whatToLookFor"
+          ]
         }
       ]
     },
     {
       "id": "functionalism",
-      "reviewStatus": "draft",
+      "reviewStatus": "reviewed",
       "names": {
         "en": [
           "functionalist",
