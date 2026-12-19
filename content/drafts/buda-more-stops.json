@@ -58,12 +58,12 @@
         "en": {
           "title": "Semmelweis's birthplace, Apród utca 1–3",
           "whatToLookFor": "Compare the old ground floor with the floor above: the upper storey, destroyed in the war, was rebuilt in the 1960s as museum rooms, on purpose clearly different. Look for the memorial plaque to Semmelweis on the house. His grave is in the courtyard wall, with Miklós Borsos's bronze Motherhood in front of it.",
-          "whyItMatters": "Ignác Semmelweis, who found the cause of childbed fever and how to prevent it, was born here on 1 July 1818. His father, a grocer, rented one wing for his shop, and the family lived upstairs until 1823 (to be checked). The house survived the clearing of the Tabán but was half destroyed in the war. Restored in 1962–64 (to be checked), it opened as the museum of medical history in 1965; Semmelweis's remains were laid in its courtyard wall in 1964."
+          "whyItMatters": "Ignác Semmelweis, who found the cause of childbed fever and how to prevent it, was born here on 1 July 1818. His father, a grocer, rented one wing for his shop, and the family lived upstairs until 1823 (or 1827). The house survived the clearing of the Tabán but was half destroyed in the war. Restored in 1962–64, it opened as the museum of medical history in 1965; Semmelweis's remains were laid in its courtyard wall in 1964 (or 1965)."
         },
         "hu": {
           "title": "Semmelweis Ignác szülőháza, Apród utca 1–3.",
           "whatToLookFor": "Hasonlítsd össze a régi földszintet az emelettel: a háborúban elpusztult emeletet az 1960-as években szándékosan jól megkülönböztethetően, múzeumi térként építették újra. Keresd a házon Semmelweis emléktábláját. Sírja az udvar falában van, előtte Borsos Miklós Anyaság című bronzszobra áll.",
-          "whyItMatters": "Itt született 1818. július 1-jén Semmelweis Ignác, aki felderítette a gyermekágyi láz okát és kidolgozta a megelőzését. Fűszerkereskedő apja a ház egyik szárnyát bérelte üzletnek, a család 1823-ig (ellenőrizendő) az emeleten lakott. A ház túlélte a Tabán lebontását, de a háborúban félig elpusztult. 1962–64-ben (ellenőrizendő) állították helyre, 1965-ben nyílt meg benne az orvostörténeti múzeum; Semmelweis maradványait 1964-ben helyezték el az udvar falában."
+          "whyItMatters": "Itt született 1818. július 1-jén Semmelweis Ignác, aki felderítette a gyermekágyi láz okát és kidolgozta a megelőzését. Fűszerkereskedő apja a ház egyik szárnyát bérelte üzletnek, a család 1823-ig (vagy 1827-ig) az emeleten lakott. A ház túlélte a Tabán lebontását, de a háborúban félig elpusztult. 1962–64-ben állították helyre, 1965-ben nyílt meg benne az orvostörténeti múzeum; Semmelweis maradványait 1964-ben (vagy 1965-ben) helyezték el az udvar falában."
         }
       },
       "sources": [
@@ -97,6 +97,30 @@
           "url": "https://welovebudapest.com/hely/semmelweis-orvostorteneti-muzeum",
           "language": "hu",
           "accessedOn": "2026-12-15",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s5",
+          "title": "Így élt az anyák megmentője (PestBuda, 2022)",
+          "url": "https://pestbuda.hu/cikk/20220726_igy_elt_az_anyak_megmentoje_a_korabeli_pest_buda_is_megelevenedik_a_semmelweis_ignacrol_keszulo_filmben",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s6",
+          "title": "Ebben a tabáni házban született és itt nyugszik „az anyák megmentője” (Nagyon Vár)",
+          "url": "https://www.nagyonvar.hu/poszt/ebben-a-tabani-hazban-szuletett-es-itt-nyugszik-az-anyak-megmentoje",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s7",
+          "title": "Apród utca 1-3. [Semmelweis Orvostörténeti Múzeum] (Budapest100)",
+          "url": "https://budapest100.hu/house/aprod-u-1-3/",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
           "supports": ["whyItMatters"]
         }
       ]
@@ -207,12 +231,12 @@
         "en": {
           "title": "Saint Anne's church, Batthyány tér",
           "whatToLookFor": "Look at the two-towered front facing north. At the main door are statues of Faith, Hope and Charity; higher up, in a niche, Saint Anne with the child Mary. Above them are the arms of the city of Buda, and at the top the Eye of God between kneeling angels.",
-          "whyItMatters": "The foundation stone was laid on 26 July 1740; the sanctuary was finished in 1746 and served as the church for years. Kristóf Hamon (to be checked) led the building, and after his death in 1748 Mátyás Nepauer (or Máté Nöpauer) carried on and finished it in 1761 (or only in November 1762, with the walls of the dome). An earthquake damaged it in 1763, and the Jesuits who had started it were dissolved in 1773, so it was consecrated only in 1805. Inside, an oval dome covers an eight-sided central space, a type of church found nowhere else in Budapest (to be checked)."
+          "whyItMatters": "The foundation stone was laid on 26 July 1740; the sanctuary was finished in 1746 and served as the church for years. Kristóf Hamon led the building, and after his death in 1748 Mátyás Nepauer (or Máté Nöpauer) carried on and finished it in 1761 (or only in November 1762, with the walls of the dome, or in 1765). An earthquake damaged it in 1763, and the Jesuits who had started it were dissolved in 1773, so it was consecrated only in 1805. Inside, an oval dome covers an eight-sided central space, a type of church found nowhere else in Budapest (to be checked)."
         },
         "hu": {
           "title": "A Szent Anna-templom, Batthyány tér",
           "whatToLookFor": "Nézd meg az északra néző, kéttornyú homlokzatot. A főkapunál a Hit, a Remény és a Szeretet szobrai állnak, feljebb, fülkében Szent Anna a gyermek Máriával. Fölöttük Buda város címere, legfelül hódoló angyalok között az Isten szeme látható.",
-          "whyItMatters": "Alapkövét 1740. július 26-án tették le; az 1746-ban elkészült szentélyt évekig templomként használták. Az építkezést Hamon Kristóf (ellenőrizendő) vezette, 1748-ban bekövetkezett halála után Nepauer Mátyás (vagy Nöpauer Máté) folytatta, és 1761-ben fejezte be (vagy csak 1762 novemberében, a kupola falazásával). 1763-ban földrengés rongálta meg, az építkezést elkezdő jezsuita rendet 1773-ban feloszlatták, így csak 1805-ben szentelték fel. Belül ovális kupola fedi a nyolcszögű középteret: ez a templomtípus Budapesten egyedülálló (ellenőrizendő)."
+          "whyItMatters": "Alapkövét 1740. július 26-án tették le; az 1746-ban elkészült szentélyt évekig templomként használták. Az építkezést Hamon Kristóf vezette, 1748-ban bekövetkezett halála után Nepauer Mátyás (vagy Nöpauer Máté) folytatta, és 1761-ben fejezte be (vagy csak 1762 novemberében, a kupola falazásával, vagy 1765-ben). 1763-ban földrengés rongálta meg, az építkezést elkezdő jezsuita rendet 1773-ban feloszlatták, így csak 1805-ben szentelték fel. Belül ovális kupola fedi a nyolcszögű középteret: ez a templomtípus Budapesten egyedülálló (ellenőrizendő)."
         }
       },
       "sources": [
@@ -231,6 +255,22 @@
           "language": "hu",
           "accessedOn": "2026-12-15",
           "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s3",
+          "title": "Gy. Balogh Ágnes: Nöpauer Máté templomai (BME Építészmérnöki Kar)",
+          "url": "http://arch.et.bme.hu/arch_old/korabbi_folyam/10/10balogh.html",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s4",
+          "title": "Dabasi H. Kinga: Víziváros tornyai – templomok, kápolnák egykor és ma (PestBuda, 2019)",
+          "url": "http://pestbuda.hu/cikk/20191010_dabasi_h_kinga_vizivaros_tornyai_templomok_kapolnak_egykor_es_ma",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whyItMatters"]
         }
       ]
     },
@@ -244,12 +284,12 @@
         "en": {
           "title": "The Király bath, Fő utca",
           "whatToLookFor": "Look at the worn front on Fő utca: it belongs to the wings built around the Turkish bath in the 18th and 19th centuries. The bath has been closed since 2020, waiting for a renovation.",
-          "whyItMatters": "Building began in 1565 under Arslan pasha and was finished under his successor, Sokollu Mustafa. Unlike the other Turkish baths of Buda, it has no spring of its own: the hot water was piped in, so that it could be used inside the walls during a siege. Its domed hall around an eight-sided pool (to be checked) came through the siege of 1944–45 with a single shell hole. The name comes from the König family, who owned it from the end of the 18th century."
+          "whyItMatters": "Building began in 1565 under Arslan pasha and was finished under his successor, Sokollu Mustafa. Unlike the other Turkish baths of Buda, it has no spring of its own: the hot water was piped in, so that it could be used inside the walls during a siege. Its domed hall around an eight-sided pool came through the siege of 1944–45 with a single shell hole. The name comes from the König family, who owned it from the end of the 18th century."
         },
         "hu": {
           "title": "A Király fürdő, Fő utca",
           "whatToLookFor": "Nézd meg a kopott Fő utcai homlokzatot: a török fürdő köré a 18–19. században épített szárnyakhoz tartozik. A fürdő 2020 óta zárva van, felújításra vár.",
-          "whyItMatters": "Építését 1565-ben Arszlán pasa kezdte, utóda, Szokoli Musztafa idején fejezték be. A többi budai török fürdővel ellentétben nincs saját forrása: a meleg vizet csatornán vezették ide, hogy ostrom idején is használni lehessen a falakon belül. Nyolcszögletű (ellenőrizendő) medence köré épült kupolacsarnoka egyetlen lövedéktalálattal vészelte át az 1944–45-ös ostromot. Nevét a König családról kapta, amely a 18. század végétől volt a tulajdonosa."
+          "whyItMatters": "Építését 1565-ben Arszlán pasa kezdte, utóda, Szokoli Musztafa idején fejezték be. A többi budai török fürdővel ellentétben nincs saját forrása: a meleg vizet csatornán vezették ide, hogy ostrom idején is használni lehessen a falakon belül. Nyolcszögletű medence köré épült kupolacsarnoka egyetlen lövedéktalálattal vészelte át az 1944–45-ös ostromot. Nevét a König családról kapta, amely a 18. század végétől volt a tulajdonosa."
         }
       },
       "sources": [
@@ -300,6 +340,14 @@
           "language": "hu",
           "accessedOn": "2026-12-18",
           "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s7",
+          "title": "„Medencéjében olyan forró a víz, hogy alig lehet belemenni” (Budai Hang)",
+          "url": "https://budai.hang.hu/budaihang/kiraly-furdo-gyogyfurdo-medencejeben-olyan-forro-a-viz-hogy-alig-lehet-belemenni-160931",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whyItMatters"]
         }
       ]
     },
@@ -313,12 +361,12 @@
         "en": {
           "title": "The church of the Stigmata of Saint Francis, Fő utca",
           "whatToLookFor": "Look at the steel-blue front: the 2020 restoration gave it this colour after Saint Elizabeth's blue dress. The tower stands on the south side of the nave, not beside the sanctuary as friars usually built; its top was rebuilt in 1891 after the towers of Saint Anne's. Next to it is the deep red (to be checked) former convent.",
-          "whyItMatters": "Bosnian Franciscans began a friary here in 1703 (to be checked), on the site of a mosque. The foundation stone of the present church was laid in 1731, and it was consecrated in 1757. In 1785 Joseph II gave the friary to the Elisabethan nuns, who ran a hospital here until the order was dissolved in 1950. In 1944 they hid more than a hundred Jews in the hospital as patients (to be checked). The restoration of the Baroque interior began in 1982 (or 1981, or 1980, or 1984) and ended in 1991 (or 1992, or 1990)."
+          "whyItMatters": "Bosnian (to be checked) Franciscans began a friary here in 1703, on the site of a mosque. The foundation stone of the present church was laid in 1731, and it was consecrated in 1757. In 1785 Joseph II gave the friary to the Elisabethan nuns, who ran a hospital here until the order was dissolved in 1950. In 1944 they hid more than a hundred Jews in the hospital as patients. The restoration of the Baroque interior began in 1982 (or 1981, or 1980, or 1984) and ended in 1991 (or 1992, or 1990)."
         },
         "hu": {
           "title": "A Szent Ferenc sebei templom, Fő utca",
           "whatToLookFor": "Nézd meg az acélkék homlokzatot: a 2020-as felújításkor kapta ezt a színt, Szent Erzsébet kék ruhájára utalva. A torony a templomhajó déli oldalán áll, nem a szentély mellett, ahogy a koldulórendek építeni szokták; sisakját 1891-ben a Szent Anna-templom tornyainak mintájára építették át. Mellette áll a mélyvörös (ellenőrizendő) egykori kolostor.",
-          "whyItMatters": "Boszniai ferencesek 1703-ban (ellenőrizendő) kezdtek itt kolostort építeni, egy dzsámi helyén. A mai templom alapkövét 1731-ben tették le, 1757-ben szentelték fel. II. József 1785-ben a kolostort az Erzsébet-apácáknak adta, akik itt kórházat tartottak fenn egészen a rend 1950-es feloszlatásáig. 1944-ben több mint száz zsidót bújtattak a kórházban betegként (ellenőrizendő). A barokk belső helyreállítása 1982-ben (vagy 1981-ben, vagy 1980-ban, vagy 1984-ben) kezdődött, és 1991-ben (vagy 1992-ben, vagy 1990-ben) fejeződött be."
+          "whyItMatters": "Boszniai (ellenőrizendő) ferencesek 1703-ban kezdtek itt kolostort építeni, egy dzsámi helyén. A mai templom alapkövét 1731-ben tették le, 1757-ben szentelték fel. II. József 1785-ben a kolostort az Erzsébet-apácáknak adta, akik itt kórházat tartottak fenn egészen a rend 1950-es feloszlatásáig. 1944-ben több mint száz zsidót bújtattak a kórházban betegként. A barokk belső helyreállítása 1982-ben (vagy 1981-ben, vagy 1980-ban, vagy 1984-ben) kezdődött, és 1991-ben (vagy 1992-ben, vagy 1990-ben) fejeződött be."
         }
       },
       "sources": [
@@ -358,6 +406,22 @@
           "id": "s5",
           "title": "A Casanova-mítosztól Szent Erzsébet vándorbotjáig – A Batthyány tér és épületei (PestBuda, 2022)",
           "url": "https://pestbuda.hu/cikk/20220905_a_casanova_mitosztol_szent_erzsebet_vandorbotjaig_a_batthyany_ter_es_epuletei",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s6",
+          "title": "Varga Máté: Erzsébet apácák temploma (BudapestCity.org, 2021)",
+          "url": "https://budapestcity.org/templomok/01/Erzsebet-apacak-temploma/index.html",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s7",
+          "title": "Catholics and the Holocaust (Hungarian Catholic Mission)",
+          "url": "http://www.hungariancatholicmission.com/faith/h_hungarianfaith-catholicsandtheholocaust.htm",
           "language": "hu",
           "accessedOn": "2026-12-18",
           "supports": ["whyItMatters"]

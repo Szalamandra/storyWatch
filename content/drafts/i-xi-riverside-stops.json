@@ -98,12 +98,12 @@
         "en": {
           "title": "The statue of St Gellért on Gellért-hegy",
           "whatToLookFor": "Above the Buda end of Erzsébet híd, Bishop Gellért raises a cross towards the city from the hillside. At his feet is a pagan Hungarian warrior, by Aladár Gárdos. The statue stands at the centre of a semicircular arcade designed by the architect Imre Francsek.",
-          "whyItMatters": "Gellért, a bishop from Venice and by tradition the tutor of Prince Imre, is Hungary's first martyr: pagan rebels killed him in 1046, by the best-known tradition by throwing him from this hill, later named after him. Modern research puts his death on 29 August (to be checked); his feast day is 24 September. Gyula Jankovits's bronze figure was set up in 1904, one of ten statues given to the city by Franz Joseph. It was planned at 3 m but made 7 m tall, so that it would not be lost against the hill."
+          "whyItMatters": "Gellért, a bishop from Venice and by tradition the tutor of Prince Imre, is Hungary's first martyr: pagan rebels killed him in 1046, by the best-known tradition by throwing him from this hill, later named after him. Modern research puts his death on 29 August (or 24 September); his feast day is 24 September. Gyula Jankovits's bronze figure was set up in 1904, one of ten statues given to the city by Franz Joseph. It was planned at 3 m but made 7 m tall, so that it would not be lost against the hill."
         },
         "hu": {
           "title": "Szent Gellért szobra a Gellért-hegyen",
           "whatToLookFor": "Az Erzsébet híd budai hídfője fölött, a hegyoldalban Gellért püspök a város felé emeli a keresztet. Lábánál egy pogány magyar vitéz, Gárdos Aladár műve. A szobor Francsek Imre félköríves, árkádos építményének közepén áll.",
-          "whyItMatters": "A velencei származású Gellért püspök, a hagyomány szerint Imre herceg nevelője, az első magyar vértanú: 1046-ban pogány lázadók ölték meg, a legismertebb hagyomány szerint erről a hegyről, a később róla elnevezett Kelen-hegyről lökték a mélybe. A modern kutatás halálát augusztus 29-ére teszi (ellenőrizendő), ünnepe szeptember 24. Jankovits Gyula bronzszobrát 1904-ben állították fel, a Ferenc József által adományozott tíz szobor egyikeként. Háromméteresre tervezték, de hétméteresre nagyították, hogy ne vesszen el a hegy tömegében."
+          "whyItMatters": "A velencei származású Gellért püspök, a hagyomány szerint Imre herceg nevelője, az első magyar vértanú: 1046-ban pogány lázadók ölték meg, a legismertebb hagyomány szerint erről a hegyről, a később róla elnevezett Kelen-hegyről lökték a mélybe. A modern kutatás halálát augusztus 29-ére (vagy szeptember 24-ére) teszi, ünnepe szeptember 24. Jankovits Gyula bronzszobrát 1904-ben állították fel, a Ferenc József által adományozott tíz szobor egyikeként. Háromméteresre tervezték, de hétméteresre nagyították, hogy ne vesszen el a hegy tömegében."
         }
       },
       "sources": [
@@ -129,6 +129,22 @@
           "url": "https://hu.wikipedia.org/wiki/Szent_Gell%C3%A9rt",
           "language": "hu",
           "accessedOn": "2026-12-17",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s4",
+          "title": "Szeptember 24-e Szent Gellért ünnepe (Behir, 2021)",
+          "url": "https://behir.hu/szeptember-24-e-szent-gellert-unnepe",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s5",
+          "title": "Szent Gellért püspök rövid életrajza (Szent Gellért Katolikus Iskola)",
+          "url": "https://www.szentgellert.hu/rolunk/szent-gellert-puspok-rovid-eletrajza1",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
           "supports": ["whyItMatters"]
         }
       ]
@@ -181,12 +197,12 @@
         "en": {
           "title": "The Cave Church (Sziklatemplom), Gellért-hegy",
           "whatToLookFor": "The church is cut into the cliff of Gellért-hegy: its upper part is an old natural cave, the larger lower part was blasted out of the rock. To the right of the entrance, a piece of the concrete wall that sealed it under communism is kept as a reminder. The neo-Romanesque monastery of 1934 is built onto it, on the Danube side of the hill.",
-          "whyItMatters": "The idea came from Hungarian pilgrims at Lourdes in 1924. A small cave chapel was enlarged with 1,228 blasts and finished as a church in 1931; in 1934 Pauline monks, of Hungary's only home-grown order, returned from Poland to serve it. On Easter Monday 1951 the state security police took the monks away in one night, and in 1960 (to be checked) the cave was sealed with a concrete wall 1.5 m thick (or up to 2 m). The Paulines reopened the church on 27 August 1989, and the wall came down in 1992."
+          "whyItMatters": "The idea came from Hungarian pilgrims at Lourdes in 1924. A small cave chapel was enlarged with 1,228 blasts and finished as a church in 1931; in 1934 Pauline monks, of Hungary's only home-grown order, returned from Poland to serve it. On Easter Monday 1951 the state security police took the monks away in one night, and in 1960 the cave was sealed with a concrete wall 1.5 m thick (or up to 2 m, or 2.5 m). The Paulines reopened the church on 27 August 1989, and the wall came down in 1992."
         },
         "hu": {
           "title": "A Sziklatemplom, Gellért-hegy",
           "whatToLookFor": "A templom a Gellért-hegy sziklájába vájva áll: felső része régi, természetes barlang, a nagyobb alsó részt robbantással alakították ki. A bejárat jobb oldalán emlékeztetőül megőrizték annak a betonfalnak egy darabját, amely a kommunizmus alatt elzárta. A hozzá épült, 1934-es neoromán kolostor a hegy Duna felőli oldalán áll.",
-          "whyItMatters": "Az ötlet 1924-ben, Lourdes-ban járt magyar zarándokoktól származik. Az első, kis barlangkápolnát 1228 robbantással bővítették, a templom 1931-re készült el; 1934-ben a pálosok, az egyetlen magyar alapítású szerzetesrend tagjai, Lengyelországból tértek vissza, hogy gondozzák. 1951 húsvéthétfőjén az Államvédelmi Hatóság egyetlen éjszaka alatt elhurcolta a szerzeteseket, a barlangot pedig 1960-ban (ellenőrizendő) másfél méter (vagy akár két méter) vastag betonfallal zárták el. A pálosok 1989. augusztus 27-én nyitották meg újra a templomot, a falat 1992-ben bontották le."
+          "whyItMatters": "Az ötlet 1924-ben, Lourdes-ban járt magyar zarándokoktól származik. Az első, kis barlangkápolnát 1228 robbantással bővítették, a templom 1931-re készült el; 1934-ben a pálosok, az egyetlen magyar alapítású szerzetesrend tagjai, Lengyelországból tértek vissza, hogy gondozzák. 1951 húsvéthétfőjén az Államvédelmi Hatóság egyetlen éjszaka alatt elhurcolta a szerzeteseket, a barlangot pedig 1960-ban másfél méter (vagy akár két méter, vagy két és fél méter) vastag betonfallal zárták el. A pálosok 1989. augusztus 27-én nyitották meg újra a templomot, a falat 1992-ben bontották le."
         }
       },
       "sources": [
@@ -205,6 +221,14 @@
           "language": "hu",
           "accessedOn": "2026-12-17",
           "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s3",
+          "title": "Elmer István: Ide bármikor betérhetsz (Új Ember)",
+          "url": "https://ujember.hu/ide-barmikor-beterhetsz/",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whyItMatters"]
         }
       ]
     },

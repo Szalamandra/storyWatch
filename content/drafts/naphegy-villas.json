@@ -18,13 +18,13 @@
       "text": {
         "en": {
           "connection": "Naphegy is the small hill west of the Tabán. The walk starts where the sculptor János Fadrusz had his studio, passes the house where Margit Kaffka lived, and ends among the villas of Tigris utca and Dezső utca.",
-          "styles": "The houses span half a century. The Fadrusz villa of 1896 (to be checked) was late historicist (to be checked); the houses of Naphegy utca from 1914 have coloured fronts and wrought-iron gates; Tigris utca 42 of 1940 is a modern villa with a round window.",
-          "people": "Besides Fadrusz and Kaffka, the psychoanalyst Sándor Ferenczi, a colleague and close friend of Sigmund Freud (to be checked), received his patients in a villa on Lisznyai utca. On Dezső utca, Raoul Wallenberg continued his rescue work in a protected house (to be checked)."
+          "styles": "The houses span half a century. The Fadrusz villa of 1896 was late historicist; the houses of Naphegy utca from 1914 have coloured fronts and wrought-iron gates; Tigris utca 42 of 1940 is a modern villa with a round window.",
+          "people": "Besides Fadrusz and Kaffka, the psychoanalyst Sándor Ferenczi, a colleague and close friend of Sigmund Freud, received his patients in a villa on Lisznyai utca. On Dezső utca, Raoul Wallenberg continued his rescue work in a protected house (to be checked)."
         },
         "hu": {
           "connection": "A Naphegy a Tabántól nyugatra emelkedő kis domb. A séta ott indul, ahol Fadrusz János szobrász műterme állt, elhalad Kaffka Margit egykori háza előtt, és a Tigris utca és a Dezső utca villái között ér véget.",
-          "styles": "A házak fél évszázadot fognak át. Az 1896-os (ellenőrizendő) Fadrusz-villa késő historizáló (ellenőrizendő) volt, a Naphegy utca 1914-es házainak színes homlokzata és kovácsoltvas kapuja van, az 1940-es Tigris utca 42. pedig kerek ablakos modern villa.",
-          "people": "Fadrusz és Kaffka mellett itt, a Lisznyai utcai villájában fogadta betegeit Ferenczi Sándor pszichoanalitikus, Sigmund Freud munkatársa és jó barátja (ellenőrizendő). A Dezső utcában egy védett házban folytatta embermentő munkáját Raoul Wallenberg (ellenőrizendő)."
+          "styles": "A házak fél évszázadot fognak át. Az 1896-os Fadrusz-villa késő historizáló volt, a Naphegy utca 1914-es házainak színes homlokzata és kovácsoltvas kapuja van, az 1940-es Tigris utca 42. pedig kerek ablakos modern villa.",
+          "people": "Fadrusz és Kaffka mellett itt, a Lisznyai utcai villájában fogadta betegeit Ferenczi Sándor pszichoanalitikus, Sigmund Freud munkatársa és jó barátja. A Dezső utcában egy védett házban folytatta embermentő munkáját Raoul Wallenberg (ellenőrizendő)."
         }
       },
       "sources": [
@@ -79,6 +79,26 @@
             "styles",
             "people"
           ]
+        },
+        {
+          "id": "o6",
+          "title": "Dittrichné Vajtai Zsuzsánna (összeáll.): A Fadrusz villa története (MEK, 2013)",
+          "url": "https://mek.oszk.hu/11500/11564/11564.pdf",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": [
+            "styles"
+          ]
+        },
+        {
+          "id": "o7",
+          "title": "Ferenczi villa története (Ferenczi Sándor Egyesület)",
+          "url": "https://ferenczisandor.hu/en/ferenczi-villa-tortenete/",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": [
+            "people"
+          ]
         }
       ]
     },
@@ -98,13 +118,13 @@
         "story": {
           "en": {
             "title": "Where the Fadrusz studio stood",
-            "whatToLookFor": "Near the corner of Lisznyai utca and Fenyő utca, find the bust of Fadrusz by László Marton (to be checked), with a bench beside it. Of the villa only a retaining wall marked by bullets is left; blocks of flats stand on its plot.",
-            "whyItMatters": "The sculptor János Fadrusz had a villa built here with a studio 16 metres high, designed by Lajos Pákey (to be checked) and ready by January 1896 (to be checked). Here he made the statue of King Matthias for Kolozsvár, unveiled in 1902 (to be checked). Fadrusz died in 1903, aged 45 (to be checked). The house was later divided into flats (to be checked) and was destroyed in the siege of 1944–45."
+            "whatToLookFor": "Near the corner of Lisznyai utca and Fenyő utca, find the bust of Fadrusz by László Marton, with a bench beside it. Of the villa only a retaining wall marked by bullets is left; blocks of flats stand on its plot.",
+            "whyItMatters": "The sculptor János Fadrusz had a villa built here with a studio 16 metres high, designed by Lajos Pákey and ready by January 1896. Here he made the statue of King Matthias for Kolozsvár, unveiled in 1902. Fadrusz died in 1903, aged 45. The house was later divided into flats (to be checked) and was destroyed in the siege of 1944–45."
           },
           "hu": {
             "title": "Ahol Fadrusz műterme állt",
-            "whatToLookFor": "A Lisznyai és a Fenyő utca sarkához közel keresd Fadrusz mellszobrát, Marton László alkotását (ellenőrizendő), mellette egy paddal. A villából csak egy golyónyomos támfal maradt, telkén ma lakóházak állnak.",
-            "whyItMatters": "Fadrusz János szobrász 16 méter belmagasságú műteremmel egybeépült villát építtetett itt Pákey Lajos (ellenőrizendő) terveivel, amely 1896 januárjára (ellenőrizendő) készült el. Itt készítette a kolozsvári Mátyás-szobrot, amelyet 1902-ben (ellenőrizendő) avattak fel. Fadrusz 1903-ban, 45 évesen (ellenőrizendő) halt meg. A házat később lakásokra osztották (ellenőrizendő), az 1944–45-ös ostromban elpusztult."
+            "whatToLookFor": "A Lisznyai és a Fenyő utca sarkához közel keresd Fadrusz mellszobrát, Marton László alkotását, mellette egy paddal. A villából csak egy golyónyomos támfal maradt, telkén ma lakóházak állnak.",
+            "whyItMatters": "Fadrusz János szobrász 16 méter belmagasságú műteremmel egybeépült villát építtetett itt Pákey Lajos terveivel, amely 1896 januárjára készült el. Itt készítette a kolozsvári Mátyás-szobrot, amelyet 1902-ben avattak fel. Fadrusz 1903-ban, 45 évesen halt meg. A házat később lakásokra osztották (ellenőrizendő), az 1944–45-ös ostromban elpusztult."
           }
         },
         "sources": [
@@ -128,6 +148,36 @@
             "supports": [
               "whatToLookFor",
               "whyItMatters"
+            ]
+          },
+          {
+            "id": "s3",
+            "title": "Dittrichné Vajtai Zsuzsánna (összeáll.): A Fadrusz villa története (MEK, 2013)",
+            "url": "https://mek.oszk.hu/11500/11564/11564.pdf",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
+            "supports": [
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s4",
+            "title": "Kis Domokos Dániel: Egy pár óriás meztelen szittya (Nemzeti Könyvtár blog, OSZK, 2023)",
+            "url": "https://nemzetikonyvtar.blog.hu/2023/10/25/egy_par_orias_meztelen_szittya",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
+            "supports": [
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s5",
+            "title": "Szobor a szobrászról! – Főhajtás a nagy szobrász elődök előtt (Marton László Galéria)",
+            "url": "https://kiskiralylanyszobor.hu/martongaleria/blog/fohajtas-a-nagy-szobrasz-elodok-elott/",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
+            "supports": [
+              "whatToLookFor"
             ]
           }
         ]
@@ -174,12 +224,12 @@
           "en": {
             "title": "Naphegy utca 15, where Margit Kaffka lived",
             "whatToLookFor": "Find the plaque to Margit Kaffka on number 15. With its neighbours up to number 21, the house has a coloured front, balconies and a wrought-iron gate.",
-            "whyItMatters": "The four houses, numbers 15 to 21 (or on Lisznyai utca), were built in 1914 to plans by László Lipót Németh; the First World War made them hard to finish (to be checked). The writer Margit Kaffka lived at number 15 from July 1915 until her death in December 1918 (to be checked)."
+            "whyItMatters": "The four houses, numbers 15 to 21 (or on Lisznyai utca), were built in 1914 to plans by László Lipót Németh; the First World War made them hard to finish. The writer Margit Kaffka lived at number 15 from July 1915 until her death in December 1918."
           },
           "hu": {
             "title": "Naphegy utca 15., Kaffka Margit háza",
             "whatToLookFor": "Keresd Kaffka Margit emléktábláját a 15. számú házon. A 21. számig tartó szomszédaival együtt színes homlokzata, erkélyei és kovácsoltvas kapuja van.",
-            "whyItMatters": "A 15–21. számú négy ház (vagy a Lisznyai utcában álló négy ház) 1914-ben épült Németh László Lipót tervei szerint, befejezésüket az első világháború nehezítette (ellenőrizendő). Kaffka Margit író 1915 júliusától 1918 decemberében (ellenőrizendő) bekövetkezett haláláig a 15. számban lakott."
+            "whyItMatters": "A 15–21. számú négy ház (vagy a Lisznyai utcában álló négy ház) 1914-ben épült Németh László Lipót tervei szerint, befejezésüket az első világháború nehezítette. Kaffka Margit író 1915 júliusától 1918 decemberében bekövetkezett haláláig a 15. számban lakott."
           }
         },
         "sources": [
@@ -212,6 +262,26 @@
             "language": "hu",
             "accessedOn": "2026-12-16",
             "supports": ["whyItMatters"]
+          },
+          {
+            "id": "s4",
+            "title": "Wekerle-telep és Naphegy – varázslatos minivárosok a Budapest100-on (We Love Budapest, 2014)",
+            "url": "https://welovebudapest.com/cikk/2014/04/03/wekerle-telep-es-naphegy-varazslatos-minivarosok-a-budapest100-on/",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
+            "supports": [
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s5",
+            "title": "Kaffka Margit budai évei (Hegyvidék újság, 2021)",
+            "url": "https://hegyvidekujsag.hu/archivum/archivum-2021-aprilis-13/kaffka-margit-budai-evei",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
+            "supports": [
+              "whyItMatters"
+            ]
           }
         ]
       },
@@ -225,12 +295,12 @@
           "en": {
             "title": "Lisznyai utca 11, Sándor Ferenczi's villa",
             "whatToLookFor": "Look at the villa at number 11. After nationalisation it was divided into twelve flats, and one of them is again a place for Ferenczi's work.",
-            "whyItMatters": "The doctor and psychoanalyst Sándor Ferenczi, a colleague and close friend of Sigmund Freud (to be checked), lived here and received his patients in the house. He wrote his Clinical Diary in this villa in 1932 (to be checked). In 2011 (to be checked) the Sándor Ferenczi Society and the International Sándor Ferenczi Foundation bought his former consulting room."
+            "whyItMatters": "The doctor and psychoanalyst Sándor Ferenczi, a colleague and close friend of Sigmund Freud, lived here and received his patients in the house. He wrote his Clinical Diary in this villa in 1932. In 2011 the Sándor Ferenczi Society and the International Sándor Ferenczi Foundation bought his former consulting room."
           },
           "hu": {
             "title": "Lisznyai utca 11., Ferenczi Sándor villája",
             "whatToLookFor": "Nézd meg a 11. számú villát. Az államosítás után tizenkét lakásra osztották, ezek egyike ma újra Ferenczi munkásságának ad helyet.",
-            "whyItMatters": "Itt élt és itt fogadta betegeit Ferenczi Sándor orvos, pszichoanalitikus, Sigmund Freud munkatársa és jó barátja (ellenőrizendő). 1932-ben (ellenőrizendő) ebben a villában írta Klinikai naplóját. 2011-ben (ellenőrizendő) a Ferenczi Sándor Egyesület és a Nemzetközi Ferenczi Sándor Alapítvány megvásárolta egykori rendelőjét."
+            "whyItMatters": "Itt élt és itt fogadta betegeit Ferenczi Sándor orvos, pszichoanalitikus, Sigmund Freud munkatársa és jó barátja. 1932-ben ebben a villában írta Klinikai naplóját. 2011-ben a Ferenczi Sándor Egyesület és a Nemzetközi Ferenczi Sándor Alapítvány megvásárolta egykori rendelőjét."
           }
         },
         "sources": [
@@ -253,6 +323,26 @@
             "accessedOn": "2026-12-15",
             "supports": [
               "whatToLookFor",
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s3",
+            "title": "Ferenczi House (Ferenczi Sándor Egyesület)",
+            "url": "http://ferenczisandor.hu/en/ferenczi-house/",
+            "language": "en",
+            "accessedOn": "2026-12-18",
+            "supports": [
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s4",
+            "title": "Ferenczi villa története (Ferenczi Sándor Egyesület)",
+            "url": "https://ferenczisandor.hu/en/ferenczi-villa-tortenete/",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
+            "supports": [
               "whyItMatters"
             ]
           }

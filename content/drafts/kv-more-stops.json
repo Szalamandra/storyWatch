@@ -20,12 +20,12 @@
         "en": {
           "title": "Szent Gellért school on Krisztina tér",
           "whatToLookFor": "Stand between the church and the school building at Krisztina tér 4. Notice how close the two stand.",
-          "whyItMatters": "The Krisztinaváros parish founded the Szent Gellért Catholic school in 1993 (to be checked). A gymnasium was added in 1997 (to be checked). The gymnasium works in the building of the former Krisztina Square primary school."
+          "whyItMatters": "The Krisztinaváros parish founded the Szent Gellért Catholic school in 1993. A gymnasium was added in 1997. The gymnasium works in the building of the former Krisztina Square primary school."
         },
         "hu": {
           "title": "A Szent Gellért iskola a Krisztina téren",
           "whatToLookFor": "Állj a templom és a Krisztina tér 4. szám alatti iskolaépület közé, és nézd meg, milyen közel áll egymáshoz a kettő.",
-          "whyItMatters": "A Szent Gellért Katolikus Iskolát 1993-ban (ellenőrizendő) a krisztinavárosi plébánia alapította, 1997-ben (ellenőrizendő) gimnáziummal bővült. A gimnázium a hajdani Krisztina Téri Általános Iskola épületében működik."
+          "whyItMatters": "A Szent Gellért Katolikus Iskolát 1993-ban a krisztinavárosi plébánia alapította, 1997-ben gimnáziummal bővült. A gimnázium a hajdani Krisztina Téri Általános Iskola épületében működik."
         }
       },
       "sources": [
@@ -37,6 +37,16 @@
           "accessedOn": "2026-12-15",
           "supports": [
             "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "A Szent Gellért Katolikus Általános Iskola és Gimnázium története (the school)",
+          "url": "https://szt-gellert.hu/cikk.php?menu=120&cikk=isktort",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": [
             "whyItMatters"
           ]
         }

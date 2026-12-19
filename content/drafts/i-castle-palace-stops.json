@@ -125,12 +125,12 @@
       "story": {
         "en": {
           "title": "The Honvéd memorial, Dísz tér",
-          "whatToLookFor": "On a tall limestone pedestal, a wounded honvéd officer steps on a cannon barrel, a drawn sword in his right hand and a flag in his left; the flag's ribbon reads 'Szabadság vagy halál' (Liberty or death). A winged angel holds a wreath above his head, and a cannonball sits at each corner of the pedestal. At Dísz tér 3, the Batthyány family's stone coat of arms is above the gate of a baroque palace that Count Lajos Batthyány had built in 1744 (to be checked).",
+          "whatToLookFor": "On a tall limestone pedestal, a wounded honvéd officer steps on a cannon barrel, a drawn sword in his right hand and a flag in his left; the flag's ribbon reads 'Szabadság vagy halál' (Liberty or death). A winged angel holds a wreath above his head, and a cannonball sits at each corner of the pedestal. At Dísz tér 3, the Batthyány family's stone coat of arms is above the gate of a baroque palace that Count Lajos Batthyány had built in 1744 (or 1744–48).",
           "whyItMatters": "The memorial marks 21 May 1849, when the honvéds of the war of independence retook the castle of Buda. The Honvéd association of Buda and Óbuda first proposed it in 1871, and György Zala's figures were unveiled on the anniversary, 21 May 1893. They were cast in Brussels, from cannon bronze."
         },
         "hu": {
           "title": "A Honvéd-emlékmű, Dísz tér",
-          "whatToLookFor": "Magas mészkő talapzaton sebesült honvédtiszt lép egy ágyúcsőre, jobbjában kivont kard, baljában zászló; a zászló szalagján: „Szabadság vagy halál”. Feje fölé szárnyas angyal tart koszorút, a talapzat négy sarkán egy-egy ágyúgolyó. A Dísz tér 3. alatt álló barokk palotát gróf Batthyány Lajos 1744-ben (ellenőrizendő) emeltette; kapuja fölött a Batthyány család kőcímere látható.",
+          "whatToLookFor": "Magas mészkő talapzaton sebesült honvédtiszt lép egy ágyúcsőre, jobbjában kivont kard, baljában zászló; a zászló szalagján: „Szabadság vagy halál”. Feje fölé szárnyas angyal tart koszorút, a talapzat négy sarkán egy-egy ágyúgolyó. A Dísz tér 3. alatt álló barokk palotát gróf Batthyány Lajos 1744-ben (vagy 1744–48-ban) emeltette; kapuja fölött a Batthyány család kőcímere látható.",
           "whyItMatters": "Az emlékmű 1849. május 21-ének állít emléket, amikor a szabadságharc honvédjei visszafoglalták a budai várat. Terve már 1871-ben felmerült a budai és óbudai Honvéd Egyesületben; Zala György szoborcsoportját az évfordulón, 1893. május 21-én avatták fel. Az alakokat Brüsszelben öntötték, ágyúércből."
         }
       },
@@ -157,6 +157,14 @@
           "url": "https://budavar.abtk.hu/hu/utcak-terek-epuletek/disz-ter/disz-ter-3.html",
           "language": "hu",
           "accessedOn": "2026-12-17",
+          "supports": ["whatToLookFor"]
+        },
+        {
+          "id": "s4",
+          "title": "Batthyány-palota (muemlekem.hu)",
+          "url": "https://www.muemlekem.hu/muemlek/show/79",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
           "supports": ["whatToLookFor"]
         }
       ]

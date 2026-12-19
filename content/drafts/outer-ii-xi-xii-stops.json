@@ -14,12 +14,12 @@
         "en": {
           "title": "Bartók Memorial House (Bartók Béla Emlékház)",
           "whatToLookFor": "A white villa of three levels, built in 1924 (to be checked), behind leafy trees; the outside staircase on its front was added in 1981. In the museum's garden, beside a stepped stone theatre for open-air concerts, stands Imre Varga's statue of Bartók.",
-          "whyItMatters": "Béla Bartók rented this villa from 20 April 1932 (to be checked) until 12 October 1940 (to be checked), when he left for America; it was his last home in Hungary. He was very sensitive to noise and came here for quiet, and here he wrote much of Mikrokosmos, the fifth and sixth string quartets, the Sonata for Two Pianos and Percussion and Contrasts. For his centenary in 1981 the city made it a memorial house with a concert hall. After his heir took back the family's furniture in 2021, it reopened with a new exhibition, Bartók's Silence."
+          "whyItMatters": "Béla Bartók rented this villa from 10 April 1932 (or 20 April) until 12 October 1940, when he left for America; it was his last home in Hungary. He was very sensitive to noise and came here for quiet, and here he wrote much of Mikrokosmos, the fifth and sixth string quartets, the Sonata for Two Pianos and Percussion and Contrasts. For his centenary in 1981 the city made it a memorial house with a concert hall. After his heir took back the family's furniture in 2021, it reopened with a new exhibition, Bartók's Silence."
         },
         "hu": {
           "title": "A Bartók Béla Emlékház",
           "whatToLookFor": "Lombos fák mögött álló, 1924-ben (ellenőrizendő) épült fehér, kétemeletes villa; homlokzatán a külső lépcső 1981-ben épült hozzá. A múzeum kertjében, a szabadtéri hangversenyekre készült lépcsőzetes kőszínház mellett áll Varga Imre Bartók-szobra.",
-          "whyItMatters": "Bartók Béla 1932. április 20-tól (ellenőrizendő) bérelte a villát, és 1940. október 12-ig (ellenőrizendő), Amerikába indulásáig lakott itt: ez volt utolsó magyarországi otthona. Nagyon érzékeny volt a zajra, a csendért jött ide; itt írta a Mikrokozmosz nagy részét, az 5. és a 6. vonósnégyest, a Szonáta két zongorára és ütőhangszerekre és a Kontrasztok című művet. Születésének centenáriumán, 1981-ben a főváros koncerttermes emlékházzá alakította. Miután örököse 2021-ben elvitte a család bútorait, Bartók csendje címmel új kiállítással nyílt meg."
+          "whyItMatters": "Bartók Béla 1932. április 10-től (vagy 20-tól) bérelte a villát, és 1940. október 12-ig, Amerikába indulásáig lakott itt: ez volt utolsó magyarországi otthona. Nagyon érzékeny volt a zajra, a csendért jött ide; itt írta a Mikrokozmosz nagy részét, az 5. és a 6. vonósnégyest, a Szonáta két zongorára és ütőhangszerekre és a Kontrasztok című művet. Születésének centenáriumán, 1981-ben a főváros koncerttermes emlékházzá alakította. Miután örököse 2021-ben elvitte a család bútorait, Bartók csendje címmel új kiállítással nyílt meg."
         }
       },
       "sources": [
@@ -54,6 +54,30 @@
           "language": "hu",
           "accessedOn": "2026-12-17",
           "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s5",
+          "title": "The memorial house (Bartók Emlékház)",
+          "url": "https://bartokemlekhaz.hu/2019/09/12/the-memorial-house/?lang=en",
+          "language": "en",
+          "accessedOn": "2026-12-18",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s6",
+          "title": "Tittel Kinga: 80 éve hagyta el Magyarországot, és 75 éve hunyt el Bartók Béla (PestBuda, 2020)",
+          "url": "https://pestbuda.hu/cikk/20201013_80_eve_hagyta_el_magyarorszagot_es_75_eve_hunyt_el_bartok_bela",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s7",
+          "title": "Hová tűnt a malaclopó? (Magyar Narancs)",
+          "url": "https://magyarnarancs.hu/zene2/hova-tunt-a-malaclopo-240291",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whyItMatters"]
         }
       ]
     },
@@ -69,12 +93,12 @@
         "en": {
           "title": "Pál-völgyi cave (Pál-völgyi-barlang)",
           "whatToLookFor": "The cave opens from an abandoned quarry beside Szépvölgyi út, where the visitor centre stands. Guided tours start at a quarter past every hour except on Mondays, and take about an hour. The 500 m path has more than 400 steps and a 7 m ladder, and the air is 11 °C all year.",
-          "whyItMatters": "Quarrying opened the cave in 1904, and on 23 June 1904 (to be checked) Pál Kornél Scholtz and János Bagyura were the first to get in. Part of it has been open to visitors, with electric light, since 1927 (to be checked). It was linked with the Mátyás-hegy cave in 2001 (to be checked), and by 2011 (to be checked) four large caves formed one system, the longest in Hungary, about 32 km long. It is strictly protected, and an important home for bats."
+          "whyItMatters": "Quarrying opened the cave in 1904, and on 23 June 1904 (or in July) Pál Kornél Scholtz and János Bagyura were the first to get in. Part of it has been open to visitors since 1927 (or 1919), with electric light since 1927. It was linked with the Mátyás-hegy cave in 2001, and by 2011 four large caves formed one system, the longest in Hungary, about 32 km long. It is strictly protected, and an important home for bats."
         },
         "hu": {
           "title": "A Pál-völgyi-barlang",
           "whatToLookFor": "A barlang a Szépvölgyi út mellett, egy felhagyott kőfejtőből nyílik, ahol a látogatóközpont áll. Vezetett túrák hétfő kivételével minden óra 15 perckor indulnak, és nagyjából egy óráig tartanak. Az 500 méteres útvonalon több mint 400 lépcsőfok és egy 7 méteres létra van, a levegő egész évben 11 °C.",
-          "whyItMatters": "A barlang 1904-ben kőfejtés közben nyílt meg; 1904. június 23-án (ellenőrizendő) elsőként Scholtz Pál Kornél és Bagyura János jutott be. Egy szakasza 1927 óta (ellenőrizendő) villanyvilágítással látogatható. 2001-ben (ellenőrizendő) összekötötték a Mátyás-hegyi-barlanggal, és 2011-re (ellenőrizendő) négy nagy barlang alkotott egy rendszert: Magyarország leghosszabb, mintegy 32 km-es barlangrendszerét. Fokozottan védett, és a denevérek fontos élőhelye."
+          "whyItMatters": "A barlang 1904-ben kőfejtés közben nyílt meg; 1904. június 23-án (vagy júliusban) elsőként Scholtz Pál Kornél és Bagyura János jutott be. Egy szakasza 1927 óta (vagy 1919 óta) látogatható, 1927 óta villanyvilágítással. 2001-ben összekötötték a Mátyás-hegyi-barlanggal, és 2011-re négy nagy barlang alkotott egy rendszert: Magyarország leghosszabb, mintegy 32 km-es barlangrendszerét. Fokozottan védett, és a denevérek fontos élőhelye."
         }
       },
       "sources": [
@@ -93,6 +117,30 @@
           "language": "hu",
           "accessedOn": "2026-12-17",
           "supports": ["title", "whyItMatters"]
+        },
+        {
+          "id": "s3",
+          "title": "Pálvölgyi Barlang (Show Caves of Hungary, text by Tony Oldham)",
+          "url": "https://www.showcaves.com/english/hu/showcaves/PalVolgyi.html",
+          "language": "en",
+          "accessedOn": "2026-12-18",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s4",
+          "title": "Rónay P. Tamás: Pál-völgyi-barlang: keletkezése, tudnivalók, látogatása (xForest, 2024)",
+          "url": "https://xforest.hu/pal-volgyi-barlang/",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s5",
+          "title": "Pál-völgyi-barlang (Földalatt.hu)",
+          "url": "http://foldalatt.hu/budai-hegyseg/pal-volgyi-barlang-elokeszuletben/",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": ["whyItMatters"]
         }
       ]
     },
@@ -107,12 +155,12 @@
         "en": {
           "title": "Millenáris park",
           "whatToLookFor": "A park of about 7 hectares with ponds, laid out among the old halls of the Ganz electrical works. The B building of 1911, once the main assembly hall and now the Great Hall (Nagycsarnok), has been a listed monument since 1997; beside it stands the D building of 1897, the Glass Hall (Üvegcsarnok).",
-          "whyItMatters": "András Mechwart, the head of the Ganz company, founded its electrical works on this block in 1878. Károly Zipernowsky, Ottó Titusz Bláthy and Miksa Déri, the first in the world to patent the transformer, are linked to it. The factory moved out in the 1990s, and on 6 July 2001 (to be checked) the park and cultural centre opened here, keeping some of the halls."
+          "whyItMatters": "András Mechwart, the head of the Ganz company, founded its electrical works on this block in 1878. Károly Zipernowsky, Ottó Titusz Bláthy and Miksa Déri, the first in the world to patent the transformer, are linked to it. The factory moved out in the 1990s, and on 6 July 2001 (or in December 2001) the park and cultural centre opened here, keeping some of the halls."
         },
         "hu": {
           "title": "A Millenáris",
           "whatToLookFor": "Mintegy 7 hektáros park tavakkal, a Ganz villamossági gyár régi csarnokai között. Az 1911-ben épült B jelű épület, az egykori nagyszerelde, ma Nagycsarnok, 1997 óta műemlék; mellette áll az 1897-es D jelű Üvegcsarnok.",
-          "whyItMatters": "Ezen a telektömbön alapította meg 1878-ban a Ganz-gyár vezetője, Mechwart András a villamossági gyárat. Hozzá kötődik Zipernowsky Károly, Bláthy Ottó Titusz és Déri Miksa, akik a világon elsőként szabadalmaztatták a transzformátort. A gyár az 1990-es években elköltözött, és 2001. július 6-án (ellenőrizendő) a csarnokok egy részének megtartásával itt nyílt meg a park és a kulturális központ."
+          "whyItMatters": "Ezen a telektömbön alapította meg 1878-ban a Ganz-gyár vezetője, Mechwart András a villamossági gyárat. Hozzá kötődik Zipernowsky Károly, Bláthy Ottó Titusz és Déri Miksa, akik a világon elsőként szabadalmaztatták a transzformátort. A gyár az 1990-es években elköltözött, és 2001. július 6-án (vagy 2001 decemberében) a csarnokok egy részének megtartásával itt nyílt meg a park és a kulturális központ."
         }
       },
       "sources": [
@@ -131,6 +179,14 @@
           "language": "hu",
           "accessedOn": "2026-12-17",
           "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s3",
+          "title": "Magyar Múzeumok 2002/2: Millenáris Park (szerkesztői bevezető és Berkecz Mária cikke)",
+          "url": "https://magyarmuzeumok.hu/uploaded_files/archivum/2002_2.pdf",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
         }
       ]
     },
@@ -181,13 +237,13 @@
       "story": {
         "en": {
           "title": "Children's Railway, Széchenyihegy station (Gyermekvasút)",
-          "whatToLookFor": "A flat-roofed, functionalist station with a canopy over the platform, next to the end of the cog railway. Over the ticket windows a large mosaic of 1953 by Miklós Göllner and Ferenc Jánosi (to be checked) shows scenes from the life of pioneers and hikers. On the trains and in the stations, children do the railway work.",
-          "whyItMatters": "The narrow-gauge line was built for the communist pioneer movement: work began here on 11 April 1948 (to be checked), the first train ran on 31 July 1948 (to be checked), and the whole 11.2 km line to Hűvösvölgy opened on 20 August 1950 (to be checked). First called the Pioneer Railway (Úttörővasút), it has been the Children's Railway (Gyermekvasút) since 1990 (to be checked). Some 16,000 children have served on it."
+          "whatToLookFor": "A flat-roofed, functionalist station with a canopy over the platform, next to the end of the cog railway. Over the ticket windows a large mosaic of 1953 by Miklós Göllner and Ferenc Jánosi (or Jánossy) shows scenes from the life of pioneers and hikers. On the trains and in the stations, children do the railway work.",
+          "whyItMatters": "The narrow-gauge line was built for the communist pioneer movement: work began here on 11 April 1948, the first train ran on 31 July 1948 (or 1 August), and the whole 11.2 km line to Hűvösvölgy opened on 20 August 1950. First called the Pioneer Railway (Úttörővasút), it has been the Children's Railway (Gyermekvasút) since 1990. Some 16,000 children have served on it."
         },
         "hu": {
           "title": "Gyermekvasút, Széchenyihegy állomás",
-          "whatToLookFor": "Lapostetős, funkcionalista állomásépület esővédő perontetővel, a fogaskerekű végállomása mellett. A pénztárablakok fölötti nagy mozaik, Göllner Miklós és Jánosi Ferenc 1953-as műve (ellenőrizendő), az úttörők és a kirándulók életéből mutat jeleneteket. A vonatokon és az állomásokon gyerekek végzik a vasutas munkát.",
-          "whyItMatters": "A keskeny nyomtávú vasút az úttörőmozgalom számára épült: itt 1948. április 11-én (ellenőrizendő) kezdték építeni, az első vonat 1948. július 31-én (ellenőrizendő) indult, a teljes, 11,2 km-es vonalat pedig 1950. augusztus 20-án (ellenőrizendő) adták át Hűvösvölgyben. Eredetileg Úttörővasútnak hívták, 1990 óta (ellenőrizendő) Gyermekvasút. Fennállása alatt mintegy 16 ezer gyerek szolgált rajta."
+          "whatToLookFor": "Lapostetős, funkcionalista állomásépület esővédő perontetővel, a fogaskerekű végállomása mellett. A pénztárablakok fölötti nagy mozaik, Göllner Miklós és Jánosi (vagy Jánossy) Ferenc 1953-as műve, az úttörők és a kirándulók életéből mutat jeleneteket. A vonatokon és az állomásokon gyerekek végzik a vasutas munkát.",
+          "whyItMatters": "A keskeny nyomtávú vasút az úttörőmozgalom számára épült: itt 1948. április 11-én kezdték építeni, az első vonat 1948. július 31-én (vagy augusztus 1-jén) indult, a teljes, 11,2 km-es vonalat pedig 1950. augusztus 20-án adták át Hűvösvölgyben. Eredetileg Úttörővasútnak hívták, 1990 óta Gyermekvasút. Fennállása alatt mintegy 16 ezer gyerek szolgált rajta."
         }
       },
       "sources": [
@@ -206,6 +262,38 @@
           "language": "hu",
           "accessedOn": "2026-12-17",
           "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s3",
+          "title": "„A népi demokrácia legszebb ajándéka az úttörővasút” – A gyermekvasút építése és a propaganda (Archívnet)",
+          "url": "https://www.archivnet.hu/a-nepi-demokracia-legszebb-ajandeka-az-uttorovasut-a-gyermekvasut-epitese-es-a-propaganda",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s4",
+          "title": "A hármas osztályzat kizáró ok volt, csak jó tanulók állhattak szolgálatba az Úttörővasúton (Múlt-kor, 2021)",
+          "url": "https://mult-kor.hu/a-harmas-osztalyzat-kizaro-ok-volt-csak-jo-tanulok-allhattak-szolgalatba-az-uttorovasuton-20210819",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s5",
+          "title": "Hegyek között, völgyek között kanyarog a vonat – A Gyermekvasút és állomásai (We Love Budapest, 2023)",
+          "url": "https://welovebudapest.com/cikk/2023/02/22/szabadido-hegyek-kozott-volgyek-kozott-kanyarog-a-vonat-a-gyermekvasut-es-annak-allomasai/",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whatToLookFor"]
+        },
+        {
+          "id": "s6",
+          "title": "Varga Máté: Gyermekvasút (BudapestCity.org, 2021)",
+          "url": "https://budapestcity.org/muemlekek/12/Gyermekvasut/index.html",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
         }
       ]
     },
@@ -220,12 +308,12 @@
         "en": {
           "title": "Zugliget chairlift (Libegő)",
           "whatToLookFor": "From the lower station on Zugligeti út, open chairs climb 1,040 m to János-hegy, the highest point of Budapest, rising 262 m (or 263 m). The ride takes about 15 minutes. The pylons, red at first, are now painted green.",
-          "whyItMatters": "The first plans were made in 1933, but the war stopped them, and in the 1950s János-hegy became a military zone. The district council took up the idea again in the 1960s; building began on 24 March 1969, and the lift opened to the public on 20 August 1970, as Hungary's first passenger ropeway (to be checked). Its name came from a public contest with about 10,000 entries."
+          "whyItMatters": "The first plans were made in 1933, but the war stopped them, and in the 1950s János-hegy became a military zone. The district council took up the idea again in the 1960s; building began on 24 March 1969, and the lift opened to the public on 20 August 1970, as Hungary's first passenger ropeway. Its name came from a public contest with tens of thousands of entries (or nearly 10,000)."
         },
         "hu": {
           "title": "A Zugligeti Libegő",
           "whatToLookFor": "A Zugligeti úti alsó állomásról nyitott ülőszékek visznek fel 1040 méteren át a János-hegyre, Budapest legmagasabb pontjára, 262 (vagy 263) méter szintkülönbséggel. Az út nagyjából 15 perc. Az eredetileg piros tartóoszlopok ma zöldek.",
-          "whyItMatters": "Az első tervek 1933-ban készültek, de a háború megakasztotta őket, az 1950-es években pedig a János-hegy katonai terület lett. Az 1960-as években a XII. kerületi tanács vette elő újra az ötletet; az építkezés 1969. március 24-én kezdődött, és a Libegő, Magyarország első személyszállító drótkötélpályája (ellenőrizendő), 1970. augusztus 20-án nyílt meg az utasok előtt. Nevét egy nyilvános pályázat mintegy tízezer javaslata nyomán kapta."
+          "whyItMatters": "Az első tervek 1933-ban készültek, de a háború megakasztotta őket, az 1950-es években pedig a János-hegy katonai terület lett. Az 1960-as években a XII. kerületi tanács vette elő újra az ötletet; az építkezés 1969. március 24-én kezdődött, és a Libegő, Magyarország első személyszállító drótkötélpályája, 1970. augusztus 20-án nyílt meg az utasok előtt. Nevét egy nyilvános pályázat több tízezer (vagy közel tízezer) javaslata nyomán kapta."
         }
       },
       "sources": [
@@ -252,6 +340,22 @@
           "language": "hu",
           "accessedOn": "2026-12-17",
           "supports": ["whatToLookFor"]
+        },
+        {
+          "id": "s4",
+          "title": "Angyalvasút és Páros-János helyett: Libegő (Hegyvidék újság, 2014)",
+          "url": "https://www.hegyvidekujsag.hu/archivum-2014-december/angyalvasut-paros-janos",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s5",
+          "title": "50 éve libeg a Libegő (Fővárosi Blog, 2020)",
+          "url": "https://fovarosi.blog.hu/2020/08/19/50_eve_libeg_a_libego",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
         }
       ]
     },
@@ -266,12 +370,12 @@
         "en": {
           "title": "Svábhegy Observatory (Svábhegyi Csillagvizsgáló)",
           "whatToLookFor": "The observatory's domes stand in a large park. The biggest, the Budapest dome of 1928, is 10 m across and holds a 60 cm reflecting telescope, then the largest in the country. The neoclassical main building dates from 1926.",
-          "whyItMatters": "Miklós Konkoly-Thege founded an observatory on his estate at Ógyalla in 1871 (or 1869) and gave it to the state on 16 May 1899 (to be checked). When it became clear that Ógyalla would be cut off from Hungary, the instruments were taken down and brought to Budapest, and the city gave land on Svábhegy. Building began in 1921 (to be checked); by 1922 the Meridian House, where the country's exact time was measured, and the first dome, with the telescope from Ógyalla, were finished. Today it is the visitor observatory of the Konkoly institute, with day and night programmes."
+          "whyItMatters": "Miklós Konkoly-Thege founded an observatory on his estate at Ógyalla in 1871 (or 1869) and gave it to the state on 16 May 1899. When it became clear that Ógyalla would be cut off from Hungary, the instruments were taken down and brought to Budapest, and the city gave land on Svábhegy. Building began in 1921; by 1922 the Meridian House, where the country's exact time was measured, and the first dome, with the telescope from Ógyalla, were finished. Today it is the visitor observatory of the Konkoly institute, with day and night programmes."
         },
         "hu": {
           "title": "A Svábhegyi Csillagvizsgáló",
           "whatToLookFor": "Nagy park közepén állnak a csillagvizsgáló kupolái. A legnagyobb, az 1928-as Budapest-kupola 10 méter átmérőjű, benne a 60 centiméteres tükrös távcső, amely akkor az ország legnagyobbja volt. A neoklasszicista főépületet 1926-ban adták át.",
-          "whyItMatters": "Konkoly-Thege Miklós 1871-ben (vagy 1869-ben) alapított csillagvizsgálót ógyallai birtokán, és 1899. május 16-án (ellenőrizendő) az államnak ajándékozta. Amikor bizonyossá vált, hogy Ógyalla elszakad Magyarországtól, a műszereket leszerelték és Budapestre hozták, a főváros pedig területet adott a Svábhegyen. Az építkezés 1921-ben (ellenőrizendő) kezdődött; 1922-re elkészült a Meridiánház, ahol az ország pontos idejét mérték, és az első kupola az ógyallai távcsővel. Ma a Konkoly-intézet bemutató csillagvizsgálója, nappali és éjszakai programokkal."
+          "whyItMatters": "Konkoly-Thege Miklós 1871-ben (vagy 1869-ben) alapított csillagvizsgálót ógyallai birtokán, és 1899. május 16-án az államnak ajándékozta. Amikor bizonyossá vált, hogy Ógyalla elszakad Magyarországtól, a műszereket leszerelték és Budapestre hozták, a főváros pedig területet adott a Svábhegyen. Az építkezés 1921-ben kezdődött; 1922-re elkészült a Meridiánház, ahol az ország pontos idejét mérték, és az első kupola az ógyallai távcsővel. Ma a Konkoly-intézet bemutató csillagvizsgálója, nappali és éjszakai programokkal."
         }
       },
       "sources": [
@@ -290,6 +394,22 @@
           "language": "hu",
           "accessedOn": "2026-12-17",
           "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s3",
+          "title": "Balázs Lajos: A Csillagászati Kutatóintézet rövid története, 1899–1999 (Konkoly Thege Miklós Csillagászati Intézet)",
+          "url": "https://konkoly.hu/tortenetunk",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s4",
+          "title": "Bartha Lajos: A Budapest-svábhegyi Csillagvizsgáló alapításának körülményei, felépítése, fenntartása (csillagaszat.hu, 2004)",
+          "url": "https://www.csillagaszat.hu/csilltort/magyar-csillagaszattortenet/magyar-19-20-sz-csillagaszata/a-budapest-svabhegyi-csillagvizsgalo-alapitasanak-korulmenyei-felepitese-fenntartasa/",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
         }
       ]
     },
@@ -305,12 +425,12 @@
         "en": {
           "title": "Jókai garden (Jókai-kert)",
           "whatToLookFor": "A park on the slope of Svábhegy, where some trees still stand that Mór Jókai planted himself. His villa is gone, but the press house survives, with a memorial room of the Petőfi Literary Museum. Vines grow in the garden again.",
-          "whyItMatters": "In 1853 Mór Jókai bought this former quarry with the fee for his novel A Hungarian Nabob. He brought in soil, laid out terraces of vines, fruit trees and vegetables, planted maple, chestnut and lime trees against the north wind, and spent his summers here. When the neighbours planted vineyards and opened a tavern, the noise drove him to Balatonfüred; after his wife Róza Laborfalvy died, he sold the villa there and came back (to be checked). The estate was sold in 1922 (to be checked), after his death; his villa was damaged in the Second World War and later pulled down."
+          "whyItMatters": "In 1853 Mór Jókai bought this former quarry with the fee for his novel A Hungarian Nabob. He brought in soil, laid out terraces of vines, fruit trees and vegetables, planted maple, chestnut and lime trees against the north wind, and spent his summers here. When the neighbours planted vineyards and opened a tavern, the noise drove him to Balatonfüred; after his wife Róza Laborfalvy died, he sold the villa there and came back (to be checked). The estate was sold in 1922, after his death; his villa was damaged in the Second World War (or survived it undamaged) and later pulled down."
         },
         "hu": {
           "title": "A Jókai-kert",
           "whatToLookFor": "Park a Svábhegy oldalában, ahol ma is áll néhány fa, amelyet még Jókai Mór ültetett. Nyaralója már nincs meg, de a présház megmaradt, benne a Petőfi Irodalmi Múzeum Jókai-emlékszobája. A kertben újra szőlőt művelnek.",
-          "whyItMatters": "Jókai Mór 1853-ban az Egy magyar nábob honoráriumából vette meg ezt az egykori kőbányát. Termőföldet hozatott, teraszokon szőlőt, gyümölcsfákat és zöldséget ültetett, az északi szél ellen juhart, gesztenyét és hársat telepített, és itt töltötte a nyarakat. Amikor a szomszédok szőlőt telepítettek és kocsmát nyitottak, a zaj elől Balatonfüredre költözött; felesége, Laborfalvy Róza halála után eladta a füredi villát, és visszatért ide (ellenőrizendő). A birtokot halála után, 1922-ben (ellenőrizendő) adták el; nyaralója a második világháborúban megsérült, később lebontották."
+          "whyItMatters": "Jókai Mór 1853-ban az Egy magyar nábob honoráriumából vette meg ezt az egykori kőbányát. Termőföldet hozatott, teraszokon szőlőt, gyümölcsfákat és zöldséget ültetett, az északi szél ellen juhart, gesztenyét és hársat telepített, és itt töltötte a nyarakat. Amikor a szomszédok szőlőt telepítettek és kocsmát nyitottak, a zaj elől Balatonfüredre költözött; felesége, Laborfalvy Róza halála után eladta a füredi villát, és visszatért ide (ellenőrizendő). A birtokot halála után, 1922-ben adták el; nyaralója a második világháborúban megsérült (vagy nem sérült meg), később lebontották."
         }
       },
       "sources": [
@@ -329,6 +449,22 @@
           "language": "hu",
           "accessedOn": "2026-12-17",
           "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s3",
+          "title": "„Egy paradicsom, amit el nem cserélnék Semiramis függő kertjeiért” (Hegyvidék újság, 2025)",
+          "url": "https://hegyvidekujsag.hu/archivum/archivum-2025-februar-11/egy-paradicsom-amit-el",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s4",
+          "title": "Jókai csodakertje (Cultura.hu)",
+          "url": "https://cultura.hu/kultura-plusz/irok-otthona-jokai-kertje/",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
         }
       ]
     },
@@ -343,12 +479,12 @@
         "en": {
           "title": "Kopaszi-gát",
           "whatToLookFor": "A dam about 900 m long between the Danube and the calm water of the Lágymányos bay (Lágymányosi-öböl). It is now a park with lawns, restaurants and a beach.",
-          "whyItMatters": "It began as a bare sandbank, the Kopaszi shoal, named for having no plants (kopasz means bald). In spring, ice jammed on it and on a neighbouring shoal and caused floods, the worst of them in 1838. In the river regulation of the 1870s a long dam was built here, finished by 1876 (to be checked), which closed off the bay. On the lake later formed there people went boating and swimming, and Alfréd Hajós liked to train here."
+          "whyItMatters": "It began as a bare sandbank, the Kopaszi shoal, named for having no plants (kopasz means bald). In spring, ice jammed on it and on a neighbouring shoal and caused floods, the worst of them in 1838. In the river regulation of the 1870s a long dam was built here, finished by 1876, which closed off the bay. On the lake later formed there people went boating and swimming, and Alfréd Hajós liked to train here."
         },
         "hu": {
           "title": "A Kopaszi-gát",
           "whatToLookFor": "Mintegy 900 méter hosszú gát a Duna és a Lágymányosi-öböl csendes vize között. Ma park pázsittal, éttermekkel és stranddal.",
-          "whyItMatters": "Kopár homokzátonyként kezdte: a Kopaszi-zátony növénytelenségéről kapta a nevét. Tavasszal rajta és a szomszédos Nyúlfutási-zátonyon akadt el a jég, ami árvizeket okozott, köztük a legpusztítóbbat, 1838-ban. Az 1870-es évek folyamszabályozásakor hosszú gát épült itt, amely 1876-ra (ellenőrizendő) elkészült, és elzárta az öblöt. A később itt kialakult tavon csónakáztak és fürödtek, és Hajós Alfréd kedvenc edzőhelye is volt."
+          "whyItMatters": "Kopár homokzátonyként kezdte: a Kopaszi-zátony növénytelenségéről kapta a nevét. Tavasszal rajta és a szomszédos Nyúlfutási-zátonyon akadt el a jég, ami árvizeket okozott, köztük a legpusztítóbbat, 1838-ban. Az 1870-es évek folyamszabályozásakor hosszú gát épült itt, amely 1876-ra elkészült, és elzárta az öblöt. A később itt kialakult tavon csónakáztak és fürödtek, és Hajós Alfréd kedvenc edzőhelye is volt."
         }
       },
       "sources": [
@@ -367,6 +503,14 @@
           "language": "hu",
           "accessedOn": "2026-12-17",
           "supports": ["title", "whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s3",
+          "title": "Varga Máté: Lágymányosi-tó (BudapestCity.org, 2019)",
+          "url": "https://budapestcity.org/egyeb/eltunt-epuletek/Lagymanyosi-to/index.html",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
         }
       ]
     }

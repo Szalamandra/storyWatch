@@ -1,6 +1,6 @@
 # StoryWatch: the places already in the app
 
-Made on 18 December 2026 by `npm run build-catalogue`, from the list the app itself uses (public/catalogue/places.json): 116 places. Do not edit it by hand: the next build writes it again.
+Made on 19 December 2026 by `npm run build-catalogue`, from the list the app itself uses (public/catalogue/places.json): 116 places. Do not edit it by hand: the next build writes it again.
 
 ## Contents
 

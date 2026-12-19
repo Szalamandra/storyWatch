@@ -250,6 +250,16 @@
             "supports": [
               "whyItMatters"
             ]
+          },
+          {
+            "id": "s3",
+            "title": "Valló Judit: Belbudai modern bérházak és lakóik az 1930-as években (Tanulmányok Budapest Múltjából, 2009)",
+            "url": "https://epa.oszk.hu/02100/02120/00035/pdf/EPA02120_tbm_2009_35_245-274.pdf",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
+            "supports": [
+              "whyItMatters"
+            ]
           }
         ]
       },
@@ -263,12 +273,12 @@
           "en": {
             "title": "Attila út 127, Máté Major's modern house",
             "whatToLookFor": "Look for the corner part that stands out over the pavement on brackets, with balconies, and the long strips of windows in the smooth white front. The wall of the stairwell is made of glass blocks. Of the three original shop fronts, one is left.",
-            "whyItMatters": "It was built in 1934 for Viola Hatvany (to be checked), to plans by Máté Major with Pál Detre. Major was one of the Hungarian members of CIRPAC (to be checked), the international group of modern architects. Apart from new windows, the house is almost in its original state."
+            "whyItMatters": "It was built in 1933–34 for Viola Hatvany, to plans by Máté Major with Pál Detre. Major was one of the Hungarian members of CIRPAC (to be checked), the international group of modern architects. Apart from new windows, the house is almost in its original state."
           },
           "hu": {
             "title": "Attila út 127., Major Máté modern háza",
             "whatToLookFor": "Keresd a járda fölé konzolokon kiugró, erkélyes saroktömböt és a sima fehér homlokzat hosszú ablaksávjait. A lépcsőház fala üvegtéglából van. Az eredeti három üzletportálból egy maradt meg.",
-            "whyItMatters": "1934-ben épült Hatvany Viola (ellenőrizendő) megbízásából, Major Máté és Detre Pál tervei szerint. Major a modern építészek nemzetközi csoportjának, a CIRPAC-nak volt magyar tagja (ellenőrizendő). Az új ablakoktól eltekintve a ház csaknem eredeti állapotában maradt meg."
+            "whyItMatters": "1933–34-ben épült Hatvany Viola megbízásából, Major Máté és Detre Pál tervei szerint. Major a modern építészek nemzetközi csoportjának, a CIRPAC-nak volt magyar tagja (ellenőrizendő). Az új ablakoktól eltekintve a ház csaknem eredeti állapotában maradt meg."
           }
         },
         "sources": [
@@ -289,6 +299,36 @@
             "url": "https://real.mtak.hu/182121/1/Preisich_G%C3%A1bor_Benkhard_Agost_Budapest_epiteszete_a_ket_vh_kozott.pdf",
             "language": "hu",
             "accessedOn": "2026-12-15",
+            "supports": [
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s3",
+            "title": "115 éve született Major Máté (Lechner Tudásközpont, 2019)",
+            "url": "https://lechnerkozpont.hu/cikk/115-eve-szuletett-major-mate",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
+            "supports": [
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s4",
+            "title": "120 éve született Major Máté (Magyar Építészeti Múzeum és Műemlékvédelmi Dokumentációs Központ)",
+            "url": "https://memmdk.hu/esemenyek/evfordulok/120-eve-szuletett-major-mate",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
+            "supports": [
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s5",
+            "title": "Valló Judit: Belbudai modern bérházak és lakóik az 1930-as években (Tanulmányok Budapest Múltjából, 2009)",
+            "url": "https://epa.oszk.hu/02100/02120/00035/pdf/EPA02120_tbm_2009_35_245-274.pdf",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
             "supports": [
               "whyItMatters"
             ]

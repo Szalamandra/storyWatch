@@ -274,3 +274,159 @@ These 12 stops cited pages kept only on archive.org, which refused every request
 - **Post palace.** *Sources disagree, both in the text:* 147 entries (Ki tervezte?) or 25 (We Love Budapest). *To be checked, in the text:* the parapet without a cornice (only Ki tervezte?, whose words BudapestCity copies); the repair in 1947 (only Wikipedia).
 - **Gaudiopolis.** *To be checked, in the text:* the memorial plaque (only a photo caption in Wikipedia). The 2008 article gives the rest.
 - **Zugliget church.** *Sources disagree, both in the text:* the architect Dezső Hültl (the parish's current page, the archdiocese, Wikipedia) or Tivadar Hültl (the parish's older history text, still shown on Miserend). The current parish page has the same text with Dezső, so Tivadar may be an old error. The porphyry columns and the relief over the door have two sources (Wikipedia, Miserend).
+
+## Second sources, from 18 December 2026
+
+Each fact marked *to be checked* is looked up again, to find a second opened source that does not copy the first. When one agrees, the mark goes. When it disagrees, both values are in the text. *Still one source* lists the marks that stay.
+
+### The stops with the most marks
+
+- **Rózsadomb Christ the King church.** *Second source:* Magyar Kurír (2026, with the architect Péter Fejérdy) for the mosaic after Sándor Nagy's design made in Murano, Árkay working without a fee, 1924–26, the dedication on the new feast and 31 October 1926. *Changed:* the 14 windows of 1928 by György Leszkovszky were destroyed in the war; the present ones are by János Szilágyi, from the 1970s (Heritage Days, the city library's page, Magyar Kurír). *Still one source (Wikipedia):* the ladies' committee of 1923; the school paying most of the cost (Magyar Kurír says the church was paid for "largely from collections", which need not contradict it); the corridor until 2005.
+- **Horváth-kert.** *Second source:* Köztérkép, the Nemzeti Archívum and PestBuda (2021) for the copy by Botond Polgár and the original of 1935; PestBuda (2021) for the theatre pulled down in 1937. We Love Budapest already gave 1843. *Sources disagree, both in the text:* the damaged statue was later taken down (Nemzeti Archívum, a Köztérkép note) or destroyed in the siege (We Love Budapest, the MTI text on Köztérkép). *Still one source (the Budavár newsletter):* the beheading in December 1944; the Déryné play of the early 1930s. *Not used:* egykor.hu, an anonymous post, which dates the theatre's building to 1842.
+- **St Florian's church.** *Second source:* the Greek Catholic archeparchy (2022) and BudapestCity (Máté Varga, 2021) for the lift of 1.4 m and the Greek Catholics since 1920; BudapestCity for Nepauer's plans. *Changed:* "Bavarian-born" is now "who had moved from Bavaria", as We Love Budapest says; English Wikipedia does not name Christ. *Still one source (We Love Budapest):* Bavaria, the ground raised from 1870, the 5 mm steps, the painted statues.
+- **Magdalene tower.** *Second source:* PestBuda (2020), Vasárnap (2026) and Középkori templomok for every mark: the porch for the coronation of 1792, the ruin garden, the church pulled down from 1950, the tower restored from 1950. *Changed:* "badly damaged in 1945" is now "in the siege of 1944–45", because the sources date the damage to 1944 or to 1945.
+- **National Archives.** *Second source:* the archives' own history page for the tile roof of the 1980s and the tower never rebuilt. *Sources disagree, both in the text:* in the old Diet building since 1784 (the archives' page) or 1785 (Budavár). *Still one source (We Love Budapest):* among the most modern archives in Europe (the archives' page says only that it was planned on the most up-to-date principles), the concrete floors, the 12 km of records. *Not counted:* Budapest100 repeats the archives' text word for word.
+- **Fadrusz villa.** *Second source:* the MEK booklet (Dittrichné Vajtai Zsuzsánna, 2013, quoting studies by Júlia Pásztohy and András Hadik) and the National Library's blog (2023) for Pákey, January 1896, the statue of 1902 and Fadrusz's dates; the gallery of László Marton for his statue. The booklet also settles the walk overview's 1896 and "late historicist". *Still one source (Vasárnap):* the house divided into flats; the booklet says only that the new owners rebuilt it inside.
+- **Tabán park and cross.** *Second source:* the Tabán parish for the cross of 1865; PestBuda (2018) for the planned spa town and boulevards, and the war ending the plans. *Still one source:* no sewers (PestBuda gives the epidemics only); the park of about 174,000 m² finished in 1937 (PestBuda says the demolition ended by 1937).
+- **Farkasrét All Saints church.** *Second source:* the parish history, the BME architecture database and Építészfórum (2014) for the permit as an extension, the donations and bank loan, and the first new church in Budapest since 1948. *Still one source:* December 1974 and the Piarist students (Wikipedia); the windows painted from many kinds of glass and the first listed building of its period (We Love Budapest). The parish confirms that Szabó made the windows himself, glued with resin.
+- *Did not open:* the Serbian Institute's page on the Tabán cross (its address does not exist), the Buda Tower site (connection error), a Budai Polgár article on St Florian (page not found).
+
+### Krisztinaváros walks
+
+- **Western gate of the tunnel.** *Second source:* PestBuda (Csaba Domonkos, 2018), the Nemzeti Archívum, BudapestCity (Máté Varga, 2019) and Origo (2023) for Széchenyi's proposal of 1842, the opening on 30 April 1857 before the gates were ready, and the Benkhard house of 1949. *Sources disagree, both in the text:* the first gate on this side was finished in 1869 (Budavár, Origo) or 1858 (PestBuda, Nemzeti Archívum). *Still one source (Városvédő):* the cast-iron railing of 2013 on this terrace; Origo and BudapestCity name only the Danube-side gate.
+- **Walk overview, Tunnel to Vérmező.** *Second source:* Építészfórum (Dávid Bán, 2026, quoting Éva L. Gál, 1972) for the first houses, which appear in the census of 1770; PestBuda (2018) for Széchenyi in 1842; PestBuda (Kinga Dabasi H., 2019) for Loránd Eötvös baptised in 1848. *Not counted:* Építészfórum's list page, the same article.
+- **Krisztinaváros parish church.** *Second source:* PestBuda (2019) for the chancel moved on steel rollers. *Still one source:* Czigler's redecoration of 1883–84.
+- **Vérmező.** *Second source:* the Sziklakórház museum (the last place where supply aircraft could land) and harcunk.info (unsigned; 37 of 41 gliders landed on the Vérmező) for the gliders with supplies. *Still one source:* the ground nearly two metres higher.
+- **Attila út 127.** *Second source:* the Lechner centre (2019), the Museum of Hungarian Architecture and Judit Valló (Tanulmányok Budapest Múltjából, 2009) for Viola Hatvany. *Changed:* "built in 1934" is now "1933–34", as these give it. *Still one source:* Major in CIRPAC; the museum names him in the Hungarian CIAM group of 1933–38, which is not the same body.
+- **Attila út 119.** *Added:* Valló (2009) for 1932 and the central heating and hot water. *Still one source:* Dezső Grósz as the owner, Nándor Láng on the fourth floor.
+- **Bethlen-udvar.** *Still one source:* the thousands of applicants, the opening on 28 July 1925, the 3,000 people in the cellar. *Not counted:* a second PestBuda article by the same author, Tamás Pápai.
+- **Walk overview, Attila út.** *Still one source:* Aladár Gerevich in the Bethlen-udvar (the Fencing Federation and Nagyon Vár put his home and plaque at Attila út 39, PestBuda says he sat out the siege in the Bethlen-udvar), Attila Petschauer at 105 in 1939, Andor Ajtay at 127 in the 1970s.
+- **Rakovszky-udvar, Attila út 105, OTP tower.** No second source found. *Still one source:* the bomb of 1944–45, the plot of 1924, the 28 flats, the shared rooms; Janáky and Falus in 1937 and one of his first works; the louvres now gone, the terrace level with the Tóth Árpád sétány.
+- *Did not open:* none. The hypeandhyper blog on the OTP tower had nothing on the louvres or the terrace.
+
+### More Krisztinaváros
+
+- **Déli Station.** *Second source:* PestBuda (2023), BudapestCity (Máté Varga, 2021) and the Kiscelli Museum for the work from 1970 to Kővári's plans. *Changed:* "the old station building was blown up" is now "its last parts were pulled down, its departure hall blown up", as Építészfórum (Dávid Bán, 2025) and BudapestCity give the pulling down. *Still one source (Lechner):* the departure hall of 1861 blown up in 1975.
+- **Barabás Villa.** *Second source:* Hegyvidék újság (2012) for the vineyard up the Kissvábhegy slope. *Sources disagree, both in the text:* Barabás bought the plot in 1839 (Wikipedia, We Love Budapest, BudapestCity) or bought his villa in 1840 (Hegyvidék újság); also in the walk overview. *Still one source:* almost the only house of the first settlers left intact. *Not counted:* BudapestCity (2026) and a blog of the Museum of Fine Arts' volunteers repeat Wikipedia's sentence word for word. Miklós Okrutay (Ökotáj) writes that two villas of the 1840s survive on the street besides the Hild villa, Barabás's among them.
+- **Városmajor utca 73.** *Second source:* the heritage study of Viktor Rozmann for the district (2025) for the barracks on the map of 1908. It comes from the same council as the first source, but it is a separate, signed study. *Still one source:* the flats proposed in 1924.
+- **Szent Gellért school.** *Second source:* the school's own history for the founding by the Krisztinaváros parish in 1993 and the gymnasium of 1997.
+- **Sándor Márai's bust.** *Second source:* Funzine (Mária György, 2024) for the house wrecked in the siege and replaced later. *Still one source:* why he loved Krisztinaváros, and his morning walks on the bastion; Funzine says only that he often walked with Kosztolányi under the Vérmező trees and on the side of the Castle.
+- **Városmajor and the cog railway.** *Second source:* Hegyvidék újság (2010) and Telex (Barbara Thüringer, 2026) for the three thousand trees; the MÁV magazine (Tibor Legát, 2024) for Ödön Széchenyi's idea. *Still one source:* the day, 25 July 1785; the others give only the year. *Not counted:* Múlt-kor (2015) and Cultura (2015), the same MTI text as the first source.
+- **Maros utca 10, the Nagyenyed passage, Sonnenberg's corner palaces, Greguss utca 4.** No second source found. *Still one source:* 1913, the 12 flats and the plaque put up by the residents; the Román brothers in 1913 and the bank; 1904–06; 1912.
+
+### Naphegy and Tabán
+
+- **Ferenczi villa.** *Second source:* the Ferenczi Society's own pages for Freud as his friend and colleague, the Clinical Diary of 1932 written in the years in the villa, and the purchase of his consulting room in 2011; also in the walk overview. *Not counted:* the page of the International Ferenczi Network, the same text.
+- **Naphegy utca 15.** *Second source:* We Love Budapest (2014, a separate article) for the war making the houses hard to finish; Hegyvidék újság (2021) for Kaffka at number 15 from July 1915 until she died on 1 December 1918.
+- **Walk overview, Naphegy.** *Still one source:* Wallenberg's protected house on Dezső utca. We Love Budapest (2014) says he hid children in the convent on Naphegy utca, which is another place.
+- **Tigris utca 3, Tigris utca 42, Dezső utca.** No second source found. *Still one source (We Love Budapest):* the old German style, Franz Baumgartner, one of the oldest houses; Jenő Csépai as the client, the food lift and the garden; Müller's training and rank, his new name Pesthy, his descendants, the protected house across the road.
+- **St Catherine's church, Tabán.** *Second source:* the parish's history for the statues of 1881 (by Gyula Szász) and the new front of 1880–81; also in the walk overview. *Sources disagree, both in the text:* the mosque became a chapel in 1686 (the parish) or 1692 (Wikipedia). *Still one source:* rebuilt by 1818; the archdiocese's page says instead that a fire damaged the church in 1818. *Not counted:* Nagyon Vár, which repeats the parish's text.
+- **Walk overview, Tabán.** *Second source:* PestBuda (Csaba Domonkos, 2018) quotes the plaque: the fire of 1810 began in the house of the master cooper János Schuller. *Sources disagree, both in the text:* the fire destroyed nearly 500 houses (the first source), about 600 (the plaque) or about 400 (PestBuda, Zsolt Dubniczky, 2023).
+- **Semmelweis house.** *Second source:* PestBuda (2022) and Nagyon Vár for the restoration of 1962–64. *Sources disagree, both in the text:* the family lived there until 1823 (PestBuda) or 1827 (Budapest100); his remains were placed in the wall in 1964 (Artmagazin, Nagyon Vár: 15 October 1964) or 1965 (Budapest100).
+
+### Víziváros
+
+- **Szilágyi Dezső tér 4.** *Second source:* Budapest100 for Kopeczek, Förster, 1911–13, Bartók in 1922–28 and Amrita Sher-Gil born here in 1913; also in the walk overview. *Sources disagree, both in the text:* Bartók lived here with Márta Ziegler (We Love Budapest, the Hungarian text of Budapest100) or with Ditta Pásztory (its English text); Sher-Gil was born on 31 January (We Love Budapest, Budapest100) or 30 January (the plaque, as Nőkért quotes it).
+- **Reformed church.** *Second source:* PestBuda (2021), the Reformed Church's own article and Octogon for Pecz's winning entry and Palm Sunday, 29 March 1896; Octogon for the 600 people; the National Heritage Institute and Octogon for Ady's wedding in 1915. *Sources disagree, both in the text:* the tower is 62 m (Wikipedia, Octogon) or 65 m (PestBuda, We Love Budapest 2023); building began in 1893 (PestBuda: July 1893) or 1892 (Octogon).
+- **Batthyány tér.** *Second source:* PestBuda (Csaba Domonkos, 2022) and Budapest100 for the flower market until the 1970s; Budapest100 for 690 stalls, which it gives for 1920 (597 when it opened). *Sources disagree, both in the text:* the hall was finished in 1902, opening on 13 April (PestBuda, Budapest100), or by 1901 (We Love Budapest). *Still one source:* number 3 from the end of the 18th century.
+- **Budai Vigadó.** *Second source:* the Heritage House's Hungarian history, Építészfórum (Monika Pesti, 2020) and the Museum of Hungarian Architecture for Kallina and his son-in-law Árkay. *Sources disagree, both in the text:* built from 1898 (the Heritage House) or 1897 (the museum: 1897–98). *Still one source:* paid for by public donations; the Heritage House gives only the cost.
+- **Corvin tér.** *Second source:* We Love Budapest (Zsanett Fürdős, 2025, a separate article) for the reliefs of 1925 by György Nemes. *Still one source:* the Lamm house rebuilt from a single-storey house.
+- **St Anne's church.** *Second source:* Ágnes Gy. Balogh (BME) and PestBuda (Kinga Dabasi H., 2019) for Hamon. *Sources disagree, both in the text:* PestBuda adds 1765 as the year it was finished. *Still one source:* the plan found nowhere else in Budapest; Balogh calls it almost unique in Hungarian architecture.
+- **Király bath.** *Second source:* Budai Hang for the eight-sided hall.
+- **St Francis' Wounds.** *Second source:* BudapestCity (Máté Varga, 2021) for the friary begun in 1703; BudapestCity and the Hungarian Catholic Mission for the more than a hundred Jews hidden as patients in 1944. *Still one source:* that the friars were Bosnian (the mark now stands after that word); the deep red convent, as BudapestCity repeats Építészfórum's words.
+- **Walk overview, Víziváros.** *Still one source:* the ground raised from 1870.
+
+### Castle District and riverside
+
+- **Tárnok utca 14.** *Second source:* István Czagány's building study (Budapest Régiségei 23, 1973) and the heritage register (muemlekem.hu) for the paintings of the early 16th century (Czagány: first half, about 1520, after István Genthon), found under the plaster after the war. *Sources disagree, both in the text:* the Baroque rebuilding came in the first half of the 18th century, after the fire of 1723 (Czagány), or at its beginning (Budavár). *Still one source:* a rarity in Buda.
+- **Úri utca 13, 31 and 40.** No second source found apart from Budavár's own Hungarian and English pages, which are the same author. *Still one source:* all marks.
+- **Old town hall.** *Second source:* PestBuda (Dominik Filepkó, 2023) for Barbieri's balcony. *Still one source:* the place of the medieval town hall unknown; the repair of 1689–90. The heritage register gives 1692–1774 for the whole building.
+- **Lutheran church.** *Sources disagree, both in the text:* Sztehlo saved some two thousand children (Budavár; Nagyon Vár: nearly two thousand) or 1,600 (Nagyon Vár, for the spring of 1944); the congregation was founded in 1844 (Budavár) or 1843 (the National Archives). *Still one source:* 31 December 1944.
+- **Funicular.** *Second source:* BudapestCity and the BKV for the cars Margit and Gellért.
+- **Várkert Bazár.** *Second source:* Múlt-kor (2013), Origo (2016) and Cultura for Elisabeth's favourite place; Origo and MAÉP (2014) for the restoration finished in 2014. *Still one source:* more than 350 m long; cannon cast here in the Baroque period.
+- **Rudas bath.** *Second source:* the Lechner centre (2019) for Sokollu Mustafa, the leasing by the town (until 1866) and the 450 years; We Love Budapest and Telex (November 2025) for the women's and men's days. *Sources disagree, both in the text:* the tub-bath wings came in the early 1800s or from the 1790s (Lechner: a wing in the 1790s, more in 1804).
+- **Mátyás church.** *Still one source:* Suleiman's Friday prayer (Várlexikon says only that the church was made a mosque); the coat of arms of 1470 giving the name.
+- **Honvéd memorial.** *Sources disagree, both in the text:* the Batthyány palace was built in 1744 (Budavár) or 1744–48 (the heritage register).
+- **St Gellért's statue.** *Second source:* Behir (2021) for 29 August. *Sources disagree, both in the text:* the Szent Gellért school's life of the saint gives 24 September 1046 as the day he died.
+- **Cave church.** *Second source:* Új Ember (István Elmer), which quotes Magyar Nemzet of 1 July 1960 on the walling up. *Sources disagree, both in the text:* it gives the wall as 2.5 m thick.
+
+### District II
+
+- **Gül Baba's tomb.** *Second source:* the Gül Baba Türbéje Alapítvány, which runs the tomb, for the dervish monastery (tekke) beside it. *Still one source:* the squared stone; windows on every second side; the Jesuit chapel in 1690 (the foundation gives no year).
+- **Lukács bath.** *Second source:* the Budapest City Archives and Termalfurdo.hu for the day hospital of 1979; Termalfurdo.hu for Kodály among its guests. *Changed:* the sentence on guests now marks only Nehru and Ottlik. *Still one source:* Rezső Nay's plans of 1888; Nehru and Géza Ottlik.
+- **Frankel Leó út synagogue.** *Still one source:* all three marks. Ittlakunk.hu and Kibic (2025) repeat Wikipedia's wording (the 100-year-old synagogue) and were not counted; Ittlakunk alone mentions the iron grille. An unsigned photo blog (errearra.org) also says French Gothic; not counted.
+- **Bem statue.** *Second source:* the National Theatre (2016, with Ferenc Bessenyei's memoir) and Budakalász for Péter Veres on the pedestal. *Sources disagree, both in the text:* Imre Sinkovits recited the National Song at the Petőfi statue, before the march reached Bem (his own diary, quoted by the National Theatre; Budakalász), or here (We Love Budapest). *Changed:* the text said here without doubt.
+- **Pasarét church.** *Second source:* Index (2022) and the parish's text on Ittlakunk.hu for 1925. *Still one source:* the villa chapel (PestBuda); Ittlakunk says only a small friary and chapel.
+- **Napraforgó utca.** *Second source:* Magyar Nemzet (2021, after Lakáskultúra) and Funzine (2021) for the Stuttgart model. *Changed:* the mark now sits on Farkas Molnár being among those who wanted it: Magyar Nemzet names Péter Kaffka, Lajos Kozma and László Vágó as the initiators. *Still one source:* Klebelsberg's support.
+- **Bartók memorial house.** *Second source:* PestBuda (Kinga Tittel, 2020), Magyar Narancs and the memorial house for 12 October 1940. *Sources disagree, both in the text:* Bartók moved in on 10 April 1932 (the memorial house) or 20 April (Kultura.hu, Magyar Narancs). *Changed:* 20 April came first before. *Still one source:* the villa built in 1924.
+- **Pál-völgyi cave.** *Second source:* xForest (Tamás P. Rónay, 2024) for the link with the Mátyás-hegy cave in 2001 and the four caves by 2011; xForest and Show Caves for electric light in 1927. *Sources disagree, both in the text:* the first entry was on 23 June 1904 (the national park) or in July 1904 (Show Caves, Tony Oldham); the cave has been open to visitors since 1927 (Földalatt.hu) or 1919 (Show Caves).
+- **Millenáris.** *Sources disagree, both in the text:* the park opened on 6 July 2001 (PestBuda, quoting Magyar Nemzet of that day) or in December 2001 (Magyar Múzeumok 2002/2). The December date is when its exhibition, Álmok álmodói, opened (17 December).
+
+### Óbuda
+
+*Note:* sources opened after midnight carry 19 December 2026. The Gül Baba foundation's page and Magyar Múzeumok 2002/2 in the District II section were opened just after midnight too and carry that date.
+
+- **Waiting women (Várakozók).** *Second source:* the Budapest Galéria, which runs the Varga Imre Collection, for 2019 and 1983.
+- **St Peter and Paul.** *Second source:* the parish's own history and Magyar Kurír (2015) for 28 June 1744. *Still one source:* the largest church in district III.
+- **Óbuda synagogue.** *Second source:* BudapestCity (Máté Varga, 2021), Népszava (2016) and Óbudai Anziksz for 20 July 1821 and the renovation of 1900, with PestBuda (Eszter Szilvia Paár, 2020) for the Secession ornaments; BudapestCity for the listing in 1957. *Sources disagree, both in the text:* the state took it in the early 1950s (the synagogue's site), in the mid-1960s (BudapestCity, Óbudai Anziksz) or at the end of the 1950s (Népszava). *Still one source:* Süsü filmed here (visitobuda); the others say only that it was a television studio.
+- **Kiscell.** *Second source:* BudapestCity and We Love Budapest (Gábor Wágner, 2026) for the chapel of 1724. *Still one source:* the consecration on 8 September 1760 (the others give only the year); the roof and walled-up windows of 1976–83 (BudapestCity: work began in 1976); the first exhibition in 1988. The Fővárosi Képtár's page gives the same dates as the museum's history, but it is the same museum, so it was not counted.
+- **Military amphitheatre.** *Second source:* BudapestCity for the find in 1925. *Still one source:* around AD 145 (egykor.hu: the middle of the 2nd century); the place of execution; the torchlit farewell since 1975.
+- **Thermae Maiores.** *Second source:* BudapestCity for the Bath Museum opened in November 1985. *Still one source:* the inscription of AD 268: BudapestCity and romaikor.hu repeat the museum's sentence, so they were not counted.
+- **Hercules villa.** *Still one source:* abandoned at the end of the 3rd century or early in the 4th (BudapestCity repeats the museum's text); opened in 1967.
+- **Aquincum.** *Second source:* Hetedhétország and BudapestCity for 1880 and 10 May 1894; a 1998 study of the organ (MTA REAL), the Disaster Management Museum and the Történelemtanárok Egylete for AD 228. *Sources disagree, both in the text:* the organ was found in 1931 (the 1998 study, BudapestCity, Hetedhétország) or in the autumn of 1934 (the museum's director, Paula Zsidi, quoted by the Történelemtanárok Egylete). *Still one source:* Kuzsinszky leading it for 40 years (Múlt-kor and Hetedhétország say until he retired).
+
+### Újbuda
+
+- **Gellért bath.** *Second source:* We Love Budapest and Építészfórum (both October 2021) for the hotel closing on 1 December 2021.
+- **Liberty statue.** *Still one source:* the geodetic base point in front.
+- **Citadella.** *Second source:* Magyar Építők (Csilla Sándor, 2026) for the 36-metre flagpole; the page of Krisztián Ungváry and Gábor Tabajdi's book for 11 February 1945. *Sources disagree, both in the text:* built in 1851–54 or 1850–54 (Magyar Építők). *Still one source:* the guns reaching the Castle and half the city.
+- **St Emeric.** *Still one source:* the lemon-yellow front. PestBuda (2020) and the Zirc abbey's project page say the front was repainted, without a colour.
+- **Feneketlen-tó.** *Second source:* Zöldkalauz for the park of 1958–60 by Mihály Mőcsényi. *Still one source:* the rails and trucks left at the bottom: Zöldkalauz quotes Mőcsényi's own essay, and Újbuda Online (2024) calls the story of the abandoned tools a legend; the statues of 1961.
+- **Kelenföld Reformed church.** *Second source:* Reformátusok Lapja (Mária Weberné Zsikai, 2026) for 1910 and 1926; the Budapest City Archives (Emese Kún, 2026) for 1926 and the foundation stone in September 1928. *Still one source:* the day, 30 September; Horthy at no other Reformed consecration in Budapest. Reformatus.hu repeats the National Archives' text word for word and was not counted.
+- **Hadik café.** *Second source:* the café's own blog (2010), Krisztián Nyáry (Könyves Magazin), Hirado.hu (2018) and Képmás for the name after the Hadik barracks and the officers who seldom came. *Sources disagree, both in the text:* the café's blog adds 1906 as an opening year from other sources.
+- **Karinthy Theatre.** *Second source:* the theatre's own history for 1988. *Still one source:* four cinemas in the district; 9 March 1952; films until 1986; Márton Karinthy's invented story.
+- **University K building.** *Second source:* Örökségfigyelő (2015) for the fill of 6 to 9 metres. *Still one source:* Pecz doing much of the design (Örökségfigyelő says only that Hauszmann brought him in); weeks on the front line; the vault of the great hall collapsing (Örökségfigyelő: a bomb damaged the hall, and the roofs of several lecture halls fell in).
+- **Kopaszi-gát.** *Second source:* BudapestCity (Máté Varga, 2019) for the dam of 1870–76. A BME student paper gives 1870–75; it was not counted as a source.
+
+### Hegyvidék
+
+- **Children's Railway.** *Second source:* the National Archives' Archívnet, Múlt-kor (2021) and BudapestCity (Máté Varga, 2021) for 11 April 1948, 20 August 1950 and the name Gyermekvasút since 1990; We Love Budapest (2023) for the mosaic of 1953 by Göllner. *Sources disagree, both in the text:* the first train on 31 July 1948 (Múlt-kor, BudapestCity, Budakeszi Hírmondó) or on 1 August, the official opening with Ernő Gerő's speech (Archívnet; it cites Szabad Nép of 31 July on the dress rehearsal); the painter is Ferenc Jánosi (Budapest100) or Jánossy (We Love Budapest).
+- **Normafa.** *Still one source:* the name on maps by the 1860s; the fall on 19 June 1927. Normafapark.hu belongs to the same council as the first source, so it was not counted.
+- **Svábhegy Observatory.** *Second source:* Lajos Balázs's history of the institute (1999, on konkoly.hu) and Lajos Bartha (csillagaszat.hu, 2004) for the gift on 16 May 1899 and building from 1921 (Bartha: from 17 August 1921). BudapestCity gives 1924 for the first dome in one place and 1922 in another; the text keeps 1922, with both histories.
+- **Jókai garden.** *Second source:* Hegyvidék újság (2025) and Cultura for the sale in 1922 by Bella Nagy. *Sources disagree, both in the text:* the villa was damaged in the Second World War (Budapest City Archives, We Love Budapest) or not damaged, and pulled down in 1966 (Hegyvidék újság). *Still one source:* the return from Füred after Róza Laborfalvy's death.
+- **Zugliget chairlift.** *Second source:* Hegyvidék újság (2014) for the first passenger ropeway (the Fővárosi Blog says the first in the capital). *Sources disagree, both in the text:* the name contest had several tens of thousands of entries (Hegyvidék újság, Fővárosi Blog, 2020) or nearly 10,000 (PestBuda).
+- **Istenszeme villa.** *Second source:* BudapestCity (Máté Varga, 2021) for the children's home from 1949; it closed in 1999. *Still one source:* Haggenmacher born in Switzerland; the fortune from his plansifter; the wood of nearly four hectares. Kitervezte.minerva.hu and Hegyvidék újság (2015) share their wording with the first source and were not counted.
+- **Erzsébet lookout.** *Second source:* the district council's report (July 2026) and Építészfórum (2026) for the serious structural fault, taking down and rebuilding the top two levels, the roof never built and the leaks of 1923.
+- **Kós Károly school.** *Second source:* the school's own history and Hegyvidék újság (2010) for one of the most modern schools of its time. *Sources disagree, both in the text:* the school took Kós's name in 1983 (the school's own history) or in 1986 (Hegyvidék újság, 2010).
+- **All Saints, Farkasrét.** *Still one source:* Szabó painting and gluing the windows himself (hely.hu mentions leftover glass only); the first listed building of the period; the permit in December 1974; the work of parishioners and Piarist students.
+- **Post palace.** *Still one source:* the parapet without a cornice; the repair in 1947. The heritage register (muemlekem.hu) and Dívány give neither.
+- **Gaudiopolis.** *Still one source:* the memorial plaque on the main building.
+
+### What to look for, still with one source
+
+26 marks in 24 stops are left in `What to look for` (51 at the start). Most can be checked on site:
+
+- Tunnel, west gate: the cast-iron railing added in 2013.
+- Horváth-kert: the statue beheaded in December 1944.
+- Krisztinaváros parish church: redecorated in 1883–84 to Győző Czigler's plans.
+- Vérmező: the ground nearly two metres higher than before.
+- Tárnok utca 14: the painted patterns from the early 16th century, a rarity in Buda.
+- Rakovszky-udvar: the windowless corner, from a bomb in the winter of 1944–45.
+- Tigris utca 3: the old German style.
+- St Florian's church: the saints' statues once painted.
+- OTP tower: the black louvres gone.
+- St Francis' Wounds: the deep red former convent.
+- Post palace: the parapet without a cornice.
+- Istenszeme villa: the wood of nearly four hectares to be opened.
+- All Saints, Farkasrét: Szabó painting and gluing the windows himself; the first listed building of its period.
+- Gaudiopolis: the memorial plaque.
+- Liberty statue: the geodetic base point in front.
+- St Emeric: the lemon-yellow front.
+- Feneketlen-tó: the statues of 1961.
+- Gül Baba: the tomb of squared stone; windows on every second side.
+- Lukács bath: the hotel wing planned in 1888 by Rezső Nay.
+- Frankel synagogue: the iron grille in the gateway.
+- Mátyás church: the coat of arms of 1470 on the tower giving the popular name.
+- Várkert Bazár: more than 350 metres long.
+- Kiscell: the roof rebuilt and windows walled up in 1976–83.
+- Bartók house: built in 1924.

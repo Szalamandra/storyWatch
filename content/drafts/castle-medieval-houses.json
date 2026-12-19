@@ -93,13 +93,13 @@
         "story": {
           "en": {
             "title": "Tárnok utca 14, the painted front",
-            "whatToLookFor": "Look at the painted patterns on the front, from the beginning of the 16th century (to be checked), a rarity in Buda (to be checked). On the ground floor one medieval window for selling goods is left, and the upper storey stands out on medieval stone brackets.",
-            "whyItMatters": "It was a medieval trading house, rebuilt with vaults and Baroque windows at the beginning of the 18th century (to be checked). The paintings were found under the plaster after the destruction of the 1944–45 siege (to be checked). Today it is a café."
+            "whatToLookFor": "Look at the painted patterns on the front, from the beginning of the 16th century, a rarity in Buda (to be checked). On the ground floor one medieval window for selling goods is left, and the upper storey stands out on medieval stone brackets.",
+            "whyItMatters": "It was a medieval trading house, rebuilt with vaults and Baroque windows in the first half of the 18th century (or at its beginning). The paintings were found under the plaster after the destruction of the 1944–45 siege. Today it is a café."
           },
           "hu": {
             "title": "Tárnok utca 14., a festett homlokzat",
-            "whatToLookFor": "Nézd meg a homlokzat 16. század eleji (ellenőrizendő) festett mintáit, amelyek Budán ritkaságnak számítanak (ellenőrizendő). A földszinten megmaradt egy középkori árusítóablak, a felső emelet pedig középkori kőkonzolokon ugrik ki.",
-            "whyItMatters": "Középkori kereskedőház volt, a 18. század elején (ellenőrizendő) boltozatokkal és barokk ablakokkal építették át. A festést az 1944–45-ös ostrom pusztítása után találták meg a vakolat alatt (ellenőrizendő). Ma kávézó működik benne."
+            "whatToLookFor": "Nézd meg a homlokzat 16. század eleji festett mintáit, amelyek Budán ritkaságnak számítanak (ellenőrizendő). A földszinten megmaradt egy középkori árusítóablak, a felső emelet pedig középkori kőkonzolokon ugrik ki.",
+            "whyItMatters": "Középkori kereskedőház volt, a 18. század első felében (vagy elején) boltozatokkal és barokk ablakokkal építették át. A festést az 1944–45-ös ostrom pusztítása után találták meg a vakolat alatt. Ma kávézó működik benne."
           }
         },
         "sources": [
@@ -112,6 +112,27 @@
             "supports": [
               "whatToLookFor",
               "whyItMatters"
+            ]
+          },
+          {
+            "id": "s2",
+            "title": "Czagány István: Egy budavári középkori épülettömb története II. (Budapest Régiségei 23, 1973)",
+            "url": "https://epa.oszk.hu/02000/02007/00023/pdf/EPA2007_bp_regisegei_23_1973_229-254.pdf",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s3",
+            "title": "Lakóház, Tárnok utca 14. (muemlekem.hu)",
+            "url": "https://muemlekem.hu/muemlek/show/175",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
+            "supports": [
+              "whatToLookFor"
             ]
           }
         ]
@@ -200,13 +221,13 @@
         "story": {
           "en": {
             "title": "The Magdalene tower",
-            "whatToLookFor": "Of the medieval church only the tower stands: square at the bottom, eight-sided at the top, with large windows. You enter it through a Baroque-Classical porch, made for the coronation of 1792 (to be checked). The site of the former church is now an archaeological park (to be checked).",
-            "whyItMatters": "The Hungarian community built the church and its five-storey tower by the end of the 15th century. Under Turkish rule it became a mosque, and after 1686 only the tower could still be used. Francis I was crowned King of Hungary here in 1792 (to be checked). The church was badly damaged in 1945 (to be checked) and pulled down (to be checked), and the tower was rebuilt from 1950 (to be checked)."
+            "whatToLookFor": "Of the medieval church only the tower stands: square at the bottom, eight-sided at the top, with large windows. You enter it through a Baroque-Classical porch, made for the coronation of 1792. The site of the former church is now an archaeological park.",
+            "whyItMatters": "The Hungarian community built the church and its five-storey tower by the end of the 15th century. Under Turkish rule it became a mosque, and after 1686 only the tower could still be used. Francis I was crowned King of Hungary here in 1792. The church was badly damaged in the siege of 1944–45 and pulled down, and the tower was rebuilt from 1950."
           },
           "hu": {
             "title": "A Mária Magdolna-torony",
-            "whatToLookFor": "A középkori templomból csak a torony áll: alul négyzetes, felül nyolcszögletű, nagy ablakokkal. Barokk-klasszicista előcsarnokon át lehet belépni, amely az 1792-es koronázásra készült (ellenőrizendő). A templom helye ma régészeti park (ellenőrizendő).",
-            "whyItMatters": "A magyar közösség a 15. század végére építette fel a templomot és ötemeletes tornyát. A török uralom alatt dzsámi lett, 1686 után már csak a torony volt használható. 1792-ben (ellenőrizendő) itt koronázták magyar királlyá I. Ferencet. A templom 1945-ben (ellenőrizendő) súlyosan megsérült, és lebontották (ellenőrizendő), a tornyot 1950-től (ellenőrizendő) állították helyre."
+            "whatToLookFor": "A középkori templomból csak a torony áll: alul négyzetes, felül nyolcszögletű, nagy ablakokkal. Barokk-klasszicista előcsarnokon át lehet belépni, amely az 1792-es koronázásra készült. A templom helye ma régészeti park.",
+            "whyItMatters": "A magyar közösség a 15. század végére építette fel a templomot és ötemeletes tornyát. A török uralom alatt dzsámi lett, 1686 után már csak a torony volt használható. 1792-ben itt koronázták magyar királlyá I. Ferencet. A templom az 1944–45-ös ostromban súlyosan megsérült, és lebontották, a tornyot 1950-től állították helyre."
           }
         },
         "sources": [
@@ -230,6 +251,39 @@
             "supports": [
               "whyItMatters"
             ]
+          },
+          {
+            "id": "s3",
+            "title": "Filepkó Dominik: A magyarok temploma volt – Hetven éve kezdték meg a Mária Magdolna-templom bontását (PestBuda, 2020)",
+            "url": "http://pestbuda.hu/cikk/20200731_a_magyarok_temploma_volt_hetven_eve_kezdtek_el_a_maria_magdolna_templom_bontasat",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s4",
+            "title": "Fecske Gábor László: Eltűnt épületek nyomában – A budai Mária Magdolna-templom (Vasárnap, 2026)",
+            "url": "https://vasarnap.hu/2026/03/25/eltunt-epuletek-nyomaban-a-budai-maria-magdolna-templom/",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s5",
+            "title": "Budai Vár, Mária Magdolna-torony (Középkori templomok)",
+            "url": "https://kozepkoritemplom.hu/budai-var-maria-magdolna-torony/",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
           }
         ]
       },
@@ -242,13 +296,13 @@
         "story": {
           "en": {
             "title": "The National Archives",
-            "whatToLookFor": "Look up at the patterned tile roof, restored to the original only in the 1980s (to be checked). At the western end, by the castle wall, a tower collapsed in the siege of 1944–45 and was never rebuilt (to be checked).",
-            "whyItMatters": "Samu Pecz designed the building in a neo-Romanesque style. The National Archives, kept in the old Diet building since 1785 (to be checked), moved here in 1923. It was among the most modern archives in Europe (to be checked), with floors of reinforced concrete (to be checked) to carry the weight of the records. Fires in the Second World War and in 1956 destroyed about 12 kilometres of records (to be checked)."
+            "whatToLookFor": "Look up at the patterned tile roof, restored to the original only in the 1980s. At the western end, by the castle wall, a tower collapsed in the siege of 1944–45 and was never rebuilt.",
+            "whyItMatters": "Samu Pecz designed the building in a neo-Romanesque style. The National Archives, kept in the old Diet building since 1784 (or 1785), moved here in 1923. It was among the most modern archives in Europe (to be checked), with floors of reinforced concrete (to be checked) to carry the weight of the records. Fires in the Second World War and in 1956 destroyed about 12 kilometres of records (to be checked)."
           },
           "hu": {
             "title": "Az Országos Levéltár",
-            "whatToLookFor": "Nézz fel a mintás cseréptetőre, amelyet csak az 1980-as években (ellenőrizendő) állították vissza eredeti formájában. A nyugati végén, a várfal mellett egy torony az 1944–45-ös ostromban összeomlott, és nem építették újjá (ellenőrizendő).",
-            "whyItMatters": "Pecz Samu tervezte neoromán stílusban. Az Országos Levéltár, amely 1785 óta (ellenőrizendő) az egykori Országházban volt, 1923-ban költözött ide. Európa egyik legmodernebb levéltára volt (ellenőrizendő), vasbeton födémekkel (ellenőrizendő), hogy elbírják az iratok súlyát. A második világháborúban és 1956-ban tűz pusztított el összesen mintegy 12 kilométernyi iratot (ellenőrizendő)."
+            "whatToLookFor": "Nézz fel a mintás cseréptetőre, amelyet csak az 1980-as években állítottak vissza eredeti formájában. A nyugati végén, a várfal mellett egy torony az 1944–45-ös ostromban összeomlott, és nem építették újjá.",
+            "whyItMatters": "Pecz Samu tervezte neoromán stílusban. Az Országos Levéltár, amely 1784 óta (vagy 1785 óta) az egykori Országházban volt, 1923-ban költözött ide. Európa egyik legmodernebb levéltára volt (ellenőrizendő), vasbeton födémekkel (ellenőrizendő), hogy elbírják az iratok súlyát. A második világháborúban és 1956-ban tűz pusztított el összesen mintegy 12 kilométernyi iratot (ellenőrizendő)."
           }
         },
         "sources": [
@@ -280,6 +334,17 @@
             "language": "hu",
             "accessedOn": "2026-12-15",
             "supports": [
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s4",
+            "title": "Az épület rövid története (Magyar Nemzeti Levéltár)",
+            "url": "https://mnl.gov.hu/mnl/ol/az_epulet_rovid_tortenete",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
+            "supports": [
+              "whatToLookFor",
               "whyItMatters"
             ]
           }

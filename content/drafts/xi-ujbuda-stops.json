@@ -12,12 +12,12 @@
       "story": {
         "en": {
           "title": "Gellért Baths and Hotel, Szent Gellért tér",
-          "whatToLookFor": "From Szent Gellért tér, look at the long Art Nouveau building at the foot of the hill, with domes drawn in baroque curves. The bath and the hotel were built as one. Both are closed: the hotel since the end of 2021 (to be checked), the bath since 1 October 2025, with reopening planned for 2028.",
+          "whatToLookFor": "From Szent Gellért tér, look at the long Art Nouveau building at the foot of the hill, with domes drawn in baroque curves. The bath and the hotel were built as one. Both are closed: the hotel since the end of 2021, the bath since 1 October 2025, with reopening planned for 2028.",
           "whyItMatters": "Hot springs have been used here for centuries: in Turkish times the bath was called Acsik ilidzse, later Sárosfürdő, the muddy bath, after the fine mud of its springs. The old building was pulled down in 1894 for the Ferenc József (now Szabadság) Bridge. The new bath and hotel, by Ármin Hegedűs, Artúr Sebestyén and Izidor Sterk, were begun in 1911 (or 1912) and opened in September 1918; Russian prisoners of war helped to build them. The wave pool of 1927 was a rarity in Europe at the time."
         },
         "hu": {
           "title": "Gellért fürdő és szálló, Szent Gellért tér",
-          "whatToLookFor": "A Szent Gellért térről nézd meg a hegy lábánál álló hosszú, szecessziós épületet és barokkos vonalú kupoláit. A fürdő és a szálló egy épületként készült. Mindkettő zárva van: a szálló 2021 vége óta (ellenőrizendő), a fürdő 2025. október 1. óta, az újranyitást 2028-ra tervezik.",
+          "whatToLookFor": "A Szent Gellért térről nézd meg a hegy lábánál álló hosszú, szecessziós épületet és barokkos vonalú kupoláit. A fürdő és a szálló egy épületként készült. Mindkettő zárva van: a szálló 2021 vége óta, a fürdő 2025. október 1. óta, az újranyitást 2028-ra tervezik.",
           "whyItMatters": "A forrásokat évszázadok óta használják: a török korban Acsik ilidzse volt a fürdő neve, később a forrásokkal feltörő finom iszap miatt Sárosfürdőnek hívták. A régi épületet 1894-ben, a Ferenc József (ma Szabadság) híd építésekor lebontották. Az új fürdő és szálló Hegedűs Ármin, Sebestyén Artúr és Sterk Izidor tervei szerint 1911-ben (vagy 1912-ben) kezdett épülni, részben orosz hadifoglyok munkájával, és 1918 szeptemberében nyílt meg. Az 1927-es hullámfürdő akkor Európában is ritkaságnak számított."
         }
       },
@@ -69,6 +69,22 @@
           "language": "hu",
           "accessedOn": "2026-12-18",
           "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s7",
+          "title": "Épületsétákkal és ikonikus fogásokkal búcsúzik a december 1-jén bezáró Gellért Szálló (We Love Budapest, 2021)",
+          "url": "https://welovebudapest.com/cikk/2021/10/25/latnivalok-es-kultura-epuletsetakkal-es-ikonikus-fogasokkal-bucsuzik-a-december-1-jen-bezaro-gellert-szallo",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whatToLookFor"]
+        },
+        {
+          "id": "s8",
+          "title": "Hamarosan bezár a Gellért Szálló, teljes felújítás vár az épületre (Építészfórum, 2021)",
+          "url": "https://epiteszforum.hu/hamarosan-bezar-a-gellert-szallo-teljes-felujitas-var-az-epuletre",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whatToLookFor"]
         }
       ]
     },
@@ -134,13 +150,13 @@
       "story": {
         "en": {
           "title": "The Citadella on Gellért-hegy",
-          "whatToLookFor": "The long, low walls of the fort are cut open in three places by new gates of bright white concrete, made on purpose in a different material from the yellowish stone. Inside are a park with a 36-metre flagpole (to be checked) and, in the round western bastion, a museum; a glass bridge leads up to the bastion's roof terrace. The inner park is free during the day.",
-          "whyItMatters": "The Habsburgs built the fort in 1851–54, after the defeat of the 1848–49 war of independence, on a summit from which guns could reach the Castle and half the city (to be checked). It spent little of its life as a working fort, but in February 1945 German troops held it in the last days of the siege, and Soviet troops took it on 11 February (to be checked). A renovation begun in autumn 2020 reopened it on 5 April 2026 (or 28 March); the works uncovered the walls of an observatory built in 1815."
+          "whatToLookFor": "The long, low walls of the fort are cut open in three places by new gates of bright white concrete, made on purpose in a different material from the yellowish stone. Inside are a park with a 36-metre flagpole and, in the round western bastion, a museum; a glass bridge leads up to the bastion's roof terrace. The inner park is free during the day.",
+          "whyItMatters": "The Habsburgs built the fort in 1851–54 (or 1850–54), after the defeat of the 1848–49 war of independence, on a summit from which guns could reach the Castle and half the city (to be checked). It spent little of its life as a working fort, but in February 1945 German troops held it in the last days of the siege, and Soviet troops took it on 11 February. A renovation begun in autumn 2020 reopened it on 5 April 2026 (or 28 March); the works uncovered the walls of an observatory built in 1815."
         },
         "hu": {
           "title": "A Citadella a Gellért-hegyen",
-          "whatToLookFor": "Az erőd hosszú, alacsony falait három helyen új, vakítóan fehér betonkapuk törik át, szándékosan a sárgás kőtől eltérő anyagból. Bent park van egy 36 méter magas zászlórúddal (ellenőrizendő), a nyugati körbástyában, a Rondellában pedig múzeum; üveghíd vezet fel a bástya tetőteraszára. A belső park napközben ingyenesen látogatható.",
-          "whyItMatters": "Az erődöt az 1848–49-es szabadságharc leverése után, 1851–54-ben építtette a Habsburg-hatalom, olyan csúcsra, ahonnan az ágyúk elérték a Várat és a fél várost (ellenőrizendő). Erődként keveset szolgált, de 1945 februárjában az ostrom utolsó napjaiban német csapatok védték, és a szovjetek február 11-én (ellenőrizendő) foglalták el. A 2020 őszén kezdett felújítás után 2026. április 5-én (vagy március 28-án) nyílt meg újra; a munkák során előkerültek az 1815-ben épült csillagvizsgáló falai."
+          "whatToLookFor": "Az erőd hosszú, alacsony falait három helyen új, vakítóan fehér betonkapuk törik át, szándékosan a sárgás kőtől eltérő anyagból. Bent park van egy 36 méter magas zászlórúddal, a nyugati körbástyában, a Rondellában pedig múzeum; üveghíd vezet fel a bástya tetőteraszára. A belső park napközben ingyenesen látogatható.",
+          "whyItMatters": "Az erődöt az 1848–49-es szabadságharc leverése után, 1851–54-ben (vagy 1850–54-ben) építtette a Habsburg-hatalom, olyan csúcsra, ahonnan az ágyúk elérték a Várat és a fél várost (ellenőrizendő). Erődként keveset szolgált, de 1945 februárjában az ostrom utolsó napjaiban német csapatok védték, és a szovjetek február 11-én foglalták el. A 2020 őszén kezdett felújítás után 2026. április 5-én (vagy március 28-án) nyílt meg újra; a munkák során előkerültek az 1815-ben épült csillagvizsgáló falai."
         }
       },
       "sources": [
@@ -174,6 +190,22 @@
           "url": "https://hu.wikipedia.org/wiki/Citadella_(Budapest)",
           "language": "hu",
           "accessedOn": "2026-12-16",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s5",
+          "title": "Sándor Csilla: Megnyílt Budapest fellegvára – Elkészült a Citadella felújítása (Magyar Építők, 2026)",
+          "url": "https://magyarepitok.hu/mi-epul/2026/04/megnyilt-budapest-fellegvara-elkeszult-a-citadella-felujitasa",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s6",
+          "title": "Citadella (Ungváry Krisztián és Tabajdi Gábor: Budapest a diktatúrák árnyékában, a könyv oldala)",
+          "url": "https://www.titkosbudapest.hu/cikk/citadella/56",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
           "supports": ["whyItMatters"]
         }
       ]
@@ -257,12 +289,12 @@
         "en": {
           "title": "Feneketlen-tó, the 'Bottomless Lake'",
           "whatToLookFor": "Walk round the lake and find the place where the twin towers of the St Emeric church are mirrored in the water: the park was shaped for that view. Along the paths stand statues from 1961 (to be checked), among them Agamemnon Makrisz's girl at voluntary work, on the Kosztolányi Dezső tér side.",
-          "whyItMatters": "The lake is a flooded clay pit. A brickworks dug here until the diggers broke through the clay and ground water rose so fast that rails and trucks stayed at the bottom (to be checked). The landscape architect Mihály Mőcsényi turned the fenced, rubbish-strewn shore into a park around 1960 (to be checked), built mostly by volunteer labour. To widen the bank he had the ready-made stone blocks of the Cistercians' never-built monastery dropped into the lake."
+          "whyItMatters": "The lake is a flooded clay pit. A brickworks dug here until the diggers broke through the clay and ground water rose so fast that rails and trucks stayed at the bottom (to be checked). The landscape architect Mihály Mőcsényi turned the fenced, rubbish-strewn shore into a park around 1960, built mostly by volunteer labour. To widen the bank he had the ready-made stone blocks of the Cistercians' never-built monastery dropped into the lake."
         },
         "hu": {
           "title": "A Feneketlen-tó",
           "whatToLookFor": "Sétáld körbe a tavat, és keresd meg azt a pontot, ahonnan a Szent Imre-templom két tornya tükröződik a vízen: a parkot erre a látványra alakították. Az utak mentén 1961-es (ellenőrizendő) szobrok állnak, köztük Makrisz Agamemnon Társadalmi munkás lánya a Kosztolányi Dezső tér felőli oldalon.",
-          "whyItMatters": "A tó egy elárasztott agyaggödör. Egy téglagyár bányászta itt az agyagot, amíg át nem törték a kiscelli agyagot, és a rétegvíz olyan gyorsan feltört, hogy a sínek és a csillék a gödör alján maradtak (ellenőrizendő). Mőcsényi Mihály tájépítész 1960 körül (ellenőrizendő) alakította parkká a bekerített, szemetes partot, nagyrészt társadalmi munkával. A partsáv szélesítéséhez a ciszterciek soha fel nem épült rendházának előre legyártott kőelemeit hordatták a tóba."
+          "whyItMatters": "A tó egy elárasztott agyaggödör. Egy téglagyár bányászta itt az agyagot, amíg át nem törték a kiscelli agyagot, és a rétegvíz olyan gyorsan feltört, hogy a sínek és a csillék a gödör alján maradtak (ellenőrizendő). Mőcsényi Mihály tájépítész 1960 körül alakította parkká a bekerített, szemetes partot, nagyrészt társadalmi munkával. A partsáv szélesítéséhez a ciszterciek soha fel nem épült rendházának előre legyártott kőelemeit hordatták a tóba."
         }
       },
       "sources": [
@@ -281,6 +313,14 @@
           "language": "hu",
           "accessedOn": "2026-12-16",
           "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s3",
+          "title": "Feneketlen tó (Zöldkalauz)",
+          "url": "https://zoldkalauz.hu/feneketlen",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
         }
       ]
     },
@@ -294,12 +334,12 @@
         "en": {
           "title": "Kelenföld Reformed Church (Church of the Hungarian Advent)",
           "whatToLookFor": "The front is an arcade at the entrance and a massive tall tower. István Medgyaszay built it of reinforced concrete clad in rough stone, with forms taken from Hungarian folk building; the blocks of flats beside it belong to the same design. Inside, if it is open, carved wooden posts like grave posts (kopjafa) carry the organ.",
-          "whyItMatters": "Reformed services in Kelenföld began in 1910 (to be checked) in a school barrack by the station, and the congregation was founded in 1926 (to be checked). The foundation stone was laid on 30 September 1928 (to be checked), and the church was built around 1930 (or in 1928–29). Bishop László Ravasz named the church the Hungarian Advent, after the entry of Horthy's national army into Budapest on 16 November 1919. It was consecrated on that anniversary in 1930, with Horthy present: the only Reformed church in Budapest whose consecration he attended (to be checked). Damaged in the war, it was repaired by 1955."
+          "whyItMatters": "Reformed services in Kelenföld began in 1910 in a school barrack by the station, and the congregation was founded in 1926. The foundation stone was laid on 30 September 1928 (to be checked), and the church was built around 1930 (or in 1928–29). Bishop László Ravasz named the church the Hungarian Advent, after the entry of Horthy's national army into Budapest on 16 November 1919. It was consecrated on that anniversary in 1930, with Horthy present: the only Reformed church in Budapest whose consecration he attended (to be checked). Damaged in the war, it was repaired by 1955."
         },
         "hu": {
           "title": "A kelenföldi református templom (Magyar Advent Temploma)",
           "whatToLookFor": "A homlokzatot a bejárati árkádsor és a hatalmas torony határozza meg. Medgyaszay István vasbetonból építette, terméskő burkolattal, a népi építészet formáit felhasználva; a mellette álló lakóházak ugyanennek a tervnek a részei. Bent, ha nyitva van, kopjafaszerű faragott faoszlopok tartják az orgonaházat.",
-          "whyItMatters": "Kelenföldön 1910-től (ellenőrizendő) a pályaudvar melletti iskola barakkjában tartottak református istentiszteleteket, a gyülekezet 1926-ban (ellenőrizendő) alakult meg. Alapkövét 1928. szeptember 30-án (ellenőrizendő) tették le, és 1930 körül (vagy 1928–29-ben) épült fel. Ravasz László püspök a nemzeti hadsereg 1919. november 16-i budapesti bevonulására emlékezve adta a Magyar Advent Temploma nevet. 1930-ban ennek évfordulóján szentelték fel, Horthy Miklós jelenlétében: ez volt az egyetlen budapesti református templom, amelynek felszentelésén a kormányzó részt vett (ellenőrizendő). A háborúban megrongálódott, 1955-re állították helyre."
+          "whyItMatters": "Kelenföldön 1910-től a pályaudvar melletti iskola barakkjában tartottak református istentiszteleteket, a gyülekezet 1926-ban alakult meg. Alapkövét 1928. szeptember 30-án (ellenőrizendő) tették le, és 1930 körül (vagy 1928–29-ben) épült fel. Ravasz László püspök a nemzeti hadsereg 1919. november 16-i budapesti bevonulására emlékezve adta a Magyar Advent Temploma nevet. 1930-ban ennek évfordulóján szentelték fel, Horthy Miklós jelenlétében: ez volt az egyetlen budapesti református templom, amelynek felszentelésén a kormányzó részt vett (ellenőrizendő). A háborúban megrongálódott, 1955-re állították helyre."
         }
       },
       "sources": [
@@ -326,6 +366,22 @@
           "language": "hu",
           "accessedOn": "2026-12-16",
           "supports": ["whatToLookFor", "whyItMatters"]
+        },
+        {
+          "id": "s4",
+          "title": "Weberné Zsikai Mária: Akik még nincsenek itt (Reformátusok Lapja, 2026)",
+          "url": "https://reformatusoklapja.hu/evfolyamok/lxx-2026/lxx-evf-44-szam/akik-meg-nincsenek-itt/",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s5",
+          "title": "Kún Emese: Levéltári egyperces 2026/36. A kelenföldi református templom (Budapest Főváros Levéltára)",
+          "url": "https://bparchiv.hu/leveltari-egyperces-2026-36-a-kelenfoldi-reformatus-templom/",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
         }
       ]
     },
@@ -339,12 +395,12 @@
         "en": {
           "title": "The Hadik café, Bartók Béla út",
           "whatToLookFor": "The house is called the Hadik house after the café on its ground floor. Its front, Art Nouveau with a few oriental touches, is livelier than the plainer neo-baroque one in the first plans. Csontváry once rented the studio in the attic, which looks onto Gárdonyi tér.",
-          "whyItMatters": "The café opened in 1911 (or 1910) and took its name from the nearby Hadik barracks (to be checked), though the officers seldom came (to be checked). In the 1920s Frigyes Karinthy, who lived nearby, made it the meeting place of writers; he wrote Capillaria and Please, Sir! at its tables. After the Second World War it declined (or it had already closed during the war): from 1971 (or already by 1958) a department store and from 1994 a shoe shop used the space, until a café opened here again in 2010."
+          "whyItMatters": "The café opened in 1911 (or 1910, or 1906) and took its name from the nearby Hadik barracks, though the officers seldom came. In the 1920s Frigyes Karinthy, who lived nearby, made it the meeting place of writers; he wrote Capillaria and Please, Sir! at its tables. After the Second World War it declined (or it had already closed during the war): from 1971 (or already by 1958) a department store and from 1994 a shoe shop used the space, until a café opened here again in 2010."
         },
         "hu": {
           "title": "A Hadik kávéház, Bartók Béla út",
           "whatToLookFor": "A házat a földszintjén működő kávéházról Hadik-háznak hívják. Szecessziós-eklektikus, néhol orientalizáló homlokzata elevenebb, mint az első terveken szereplő egyszerűbb, neobarokk változat. A Gárdonyi térre néző padlásműtermet egykor Csontváry Kosztka Tivadar bérelte.",
-          "whyItMatters": "A kávéház 1911-ben (vagy 1910-ben) nyílt, nevét a közeli Hadik laktanyáról kapta (ellenőrizendő), de a tisztek ritkán jártak ide (ellenőrizendő). Az 1920-as években a közelben lakó Karinthy Frigyes tette az írók törzshelyévé; itt írta a Capilláriát és a Tanár úr kérem-et. A második világháború után hanyatlásnak indult (vagy már a háború alatt bezárt): 1971-től (vagy már 1958-ban) áruház, 1994-től cipőbolt működött a helyén, mígnem 2010-ben ismét kávéház nyílt itt."
+          "whyItMatters": "A kávéház 1911-ben (vagy 1910-ben, vagy 1906-ban) nyílt, nevét a közeli Hadik laktanyáról kapta, de a tisztek ritkán jártak ide. Az 1920-as években a közelben lakó Karinthy Frigyes tette az írók törzshelyévé; itt írta a Capilláriát és a Tanár úr kérem-et. A második világháború után hanyatlásnak indult (vagy már a háború alatt bezárt): 1971-től (vagy már 1958-ban) áruház, 1994-től cipőbolt működött a helyén, mígnem 2010-ben ismét kávéház nyílt itt."
         }
       },
       "sources": [
@@ -371,6 +427,38 @@
           "language": "hu",
           "accessedOn": "2026-12-16",
           "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s4",
+          "title": "Részletek a Hadik Kávéház történetéből (Hadik Kávéház blog, 2010)",
+          "url": "https://hadikkavehaz.blog.hu/2010/09/24/reszletek_a_hadik_kavehaz_tortenetebol",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s5",
+          "title": "Nyáry Krisztián: Itt kávéztak ők (részlet, Könyves Magazin)",
+          "url": "https://konyvesmagazin.hu/beleolvaso/nyary_krisztian_itt_kaveztak_ok_reszlet/",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s6",
+          "title": "Amikor az irodalmi élet egy időre Pestről Budára költözött (Hirado.hu, 2018)",
+          "url": "https://hirado.hu/kultura-eletmod/cikk/2018/08/19/amikor-az-irodalmi-elet-egy-idore-pestrol-budara-koltozott",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s7",
+          "title": "Nagy idők nagy tanúja: a Hadik-ház (Képmás Magazin)",
+          "url": "https://kepmas.hu/hu/nagy-idok-nagy-tanuja-a-hadik-haz",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
         }
       ]
     },
@@ -385,12 +473,12 @@
         "en": {
           "title": "From the Hunnia cinema to the Karinthy Theatre, Bartók Béla út",
           "whatToLookFor": "The block fills a triangular plot, three storeys high on some sides and four on others. The theatre has a wood-panelled entrance where the cinema was. On the ground floor the Szeretet pharmacy has been in the same place since the 1930s.",
-          "whyItMatters": "Andor and Ödön Margalit built this block of flats with a sound cinema in 1930–32, at what was then Horthy Miklós út 148 (or 128–130), when the district had only four cinemas (to be checked). The Hunnia opened in 1932 for 300 people (or 350). It was renamed Haladás on 9 March 1952 (to be checked), Rákosi's birthday, and showed films until 1986 (to be checked); the Karinthy Theatre has played here since 1988 (to be checked). The story that Karinthy and Kosztolányi dreamed up a theatre here on a walk is an invention of Márton Karinthy (to be checked)."
+          "whyItMatters": "Andor and Ödön Margalit built this block of flats with a sound cinema in 1930–32, at what was then Horthy Miklós út 148 (or 128–130), when the district had only four cinemas (to be checked). The Hunnia opened in 1932 for 300 people (or 350). It was renamed Haladás on 9 March 1952 (to be checked), Rákosi's birthday, and showed films until 1986 (to be checked); the Karinthy Theatre has played here since 1988. The story that Karinthy and Kosztolányi dreamed up a theatre here on a walk is an invention of Márton Karinthy (to be checked)."
         },
         "hu": {
           "title": "A Hunnia mozitól a Karinthy Színházig, Bartók Béla út",
           "whatToLookFor": "A ház háromszög alakú telket tölt ki, egyes oldalain három-, máshol négyemeletes. A mozi helyén kialakított színház bejárata faburkolatú. A földszinten a Szeretet patika az 1930-as évek óta ugyanott működik.",
-          "whyItMatters": "Margalit Andor és Ödön 1930–32-ben építette ezt a hangosfilmszínházas bérházat az akkori Horthy Miklós út 148. (vagy 128–130.) szám alatt, amikor a kerületben mindössze négy mozi volt (ellenőrizendő). A Hunnia 1932-ben nyílt meg, 300 (vagy 350) férőhellyel. 1952. március 9-én (ellenőrizendő), Rákosi születésnapján lett belőle Haladás mozi, és 1986-ig (ellenőrizendő) vetítettek benne; 1988 óta (ellenőrizendő) a Karinthy Színház játszik itt. Az anekdota, hogy Karinthy és Kosztolányi egy séta közben találta ki itt a színházat, Karinthy Márton leleménye (ellenőrizendő)."
+          "whyItMatters": "Margalit Andor és Ödön 1930–32-ben építette ezt a hangosfilmszínházas bérházat az akkori Horthy Miklós út 148. (vagy 128–130.) szám alatt, amikor a kerületben mindössze négy mozi volt (ellenőrizendő). A Hunnia 1932-ben nyílt meg, 300 (vagy 350) férőhellyel. 1952. március 9-én (ellenőrizendő), Rákosi születésnapján lett belőle Haladás mozi, és 1986-ig (ellenőrizendő) vetítettek benne; 1988 óta a Karinthy Színház játszik itt. Az anekdota, hogy Karinthy és Kosztolányi egy séta közben találta ki itt a színházat, Karinthy Márton leleménye (ellenőrizendő)."
         }
       },
       "sources": [
@@ -409,6 +497,14 @@
           "language": "hu",
           "accessedOn": "2026-12-16",
           "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s3",
+          "title": "A Karinthy Színház története (Karinthy Színház)",
+          "url": "https://www.karinthyszinhaz.hu/szinhaz_tortenete",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
         }
       ]
     },
@@ -422,12 +518,12 @@
         "en": {
           "title": "The K building of the Technical University",
           "whatToLookFor": "On the main front sit four women, the four original faculties: architecture, civil engineering, chemistry and mechanical engineering. The first ones were destroyed in 1945; these were made in 2007 from present-day models. Behind, a covered corridor called the Bridge of Sighs links the building to Samu Pecz's library and its clock tower.",
-          "whyItMatters": "Founded in 1782, the university outgrew its Pest buildings and moved onto land filled 6 to 9 metres deep (to be checked) in the old Lágymányos bay. Alajos Hauszmann designed the central K building, built in 1906–09 (or 1904–09, or by 1907), while Samu Pecz did much of the design work (to be checked) and built the library; teaching in Buda began in the 1909/10 year. In 1944–45 the building was on the front line for weeks (to be checked), and floors and the vault of the great hall collapsed (to be checked)."
+          "whyItMatters": "Founded in 1782, the university outgrew its Pest buildings and moved onto land filled 6 to 9 metres deep in the old Lágymányos bay. Alajos Hauszmann designed the central K building, built in 1906–09 (or 1904–09, or by 1907), while Samu Pecz did much of the design work (to be checked) and built the library; teaching in Buda began in the 1909/10 year. In 1944–45 the building was on the front line for weeks (to be checked), and floors and the vault of the great hall collapsed (to be checked)."
         },
         "hu": {
           "title": "A Műegyetem K épülete",
           "whatToLookFor": "A főhomlokzaton négy nőalak ül, az eredeti négy kar: építész, építő, vegyész és gépész. Az elsők 1945-ben elpusztultak, a mostaniakat 2007-ben mai modellekről mintázták. Hátul a Sóhajok hídja nevű zárt folyosó köti össze az épületet Pecz Samu óratornyos könyvtárával.",
-          "whyItMatters": "Az 1782-ben alapított egyetem kinőtte pesti épületeit, és a régi Lágymányosi-öböl 6–9 méteresen (ellenőrizendő) feltöltött területére költözött. A központi K épületet Hauszmann Alajos tervezte, és 1906–09-ben (vagy 1904–09-ben, vagy 1907-re) épült fel; a tervezés nagy részét (ellenőrizendő) és a könyvtárat Pecz Samu végezte, az 1909/10-es tanév már Budán indult. 1944–45-ben hetekig frontvonal volt az épület (ellenőrizendő), födémek és a díszterem boltozata szakadt be (ellenőrizendő)."
+          "whyItMatters": "Az 1782-ben alapított egyetem kinőtte pesti épületeit, és a régi Lágymányosi-öböl 6–9 méteresen feltöltött területére költözött. A központi K épületet Hauszmann Alajos tervezte, és 1906–09-ben (vagy 1904–09-ben, vagy 1907-re) épült fel; a tervezés nagy részét (ellenőrizendő) és a könyvtárat Pecz Samu végezte, az 1909/10-es tanév már Budán indult. 1944–45-ben hetekig frontvonal volt az épület (ellenőrizendő), födémek és a díszterem boltozata szakadt be (ellenőrizendő)."
         }
       },
       "sources": [
@@ -453,6 +549,14 @@
           "url": "https://hu.wikipedia.org/wiki/Budapesti_M%C5%B1szaki_%C3%A9s_Gazdas%C3%A1gtudom%C3%A1nyi_Egyetem",
           "language": "hu",
           "accessedOn": "2026-12-16",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s4",
+          "title": "A Műegyetem díszterme (Örökségfigyelő, 2015)",
+          "url": "https://oroksegfigyelo.blog.hu/2015/12/13/a_muegyetem_diszterme",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
           "supports": ["whyItMatters"]
         }
       ]

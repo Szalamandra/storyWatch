@@ -19,12 +19,12 @@
         "en": {
           "connection": "This short walk goes from Déli Station into Városmajor and the nearby streets of Krisztinaváros. It links a modernist station, an early-Romantic house, a Classicist villa and an Art Deco house.",
           "styles": "The Barabás Villa is neoclassical. The Schachtner house is early Romantic. Városmajor utca 73 is historicist with clinker brick. Déli Station is modernist and Maros utca 10 is Art Deco.",
-          "people": "The painter Miklós Barabás bought the villa's plot in 1839. György Kővári designed the present station. The architect Móric Pogány took over the Schachtner house in 1931."
+          "people": "The painter Miklós Barabás bought the villa's plot in 1839 (or 1840). György Kővári designed the present station. The architect Móric Pogány took over the Schachtner house in 1931."
         },
         "hu": {
           "connection": "Ez a rövid séta a Déli pályaudvartól a Városmajor és a közeli krisztinavárosi utcák felé vezet. Egy modernista állomást, egy korai romantikus házat, egy klasszicista villát és egy art deco házat köt össze.",
           "styles": "A Barabás-villa neoklasszicista, a Schachtner-ház korai romantikus, a Városmajor utca 73. klinkertéglás historizáló. A Déli pályaudvar modernista, a Maros utca 10. art deco.",
-          "people": "Barabás Miklós festő 1839-ben vásárolta meg a villa telkét. A mai állomást Kővári György tervezte. A Schachtner-házat 1931-ben Pogány Móric építész vette át."
+          "people": "Barabás Miklós festő 1839-ben (vagy 1840-ben) vásárolta meg a villa telkét. A mai állomást Kővári György tervezte. A Schachtner-házat 1931-ben Pogány Móric építész vette át."
         }
       },
       "sources": [
@@ -89,6 +89,16 @@
             "styles",
             "people"
           ]
+        },
+        {
+          "id": "o7",
+          "title": "Hegyvidéki városrészek – Krisztinaváros (Hegyvidék újság, 2012)",
+          "url": "https://hegyvidekujsag.hu/archivum-2012-marcius-13/hegyvideki-varosreszek",
+          "language": "hu",
+          "accessedOn": "2026-12-18",
+          "supports": [
+            "people"
+          ]
         }
       ]
     },
@@ -110,12 +120,12 @@
           "en": {
             "title": "Déli Station, the layered terminus",
             "whatToLookFor": "Look at the plain, functional lines and large glazed surfaces of the station building, and compare them with the older houses of Krisztinaváros around it.",
-            "whyItMatters": "The Buda terminus opened in 1861. In the Second World War it was declared a fortress and was largely destroyed. It was rebuilt in stages from the 1960s. From 1970 the work followed the plans of György Kővári (to be checked); the old station building was blown up (to be checked), and the present station was finished in 1975."
+            "whyItMatters": "The Buda terminus opened in 1861. In the Second World War it was declared a fortress and was largely destroyed. It was rebuilt in stages from the 1960s. From 1970 the work followed the plans of György Kővári; the last parts of the old station building were pulled down, its departure hall blown up (to be checked), and the present station was finished in 1975."
           },
           "hu": {
             "title": "A Déli pályaudvar, a rétegzett végállomás",
             "whatToLookFor": "Nézd meg az állomásépület letisztult, funkcionális vonalait és a nagy üvegfelületeket, majd hasonlítsd össze a körülötte álló régebbi krisztinavárosi házakkal.",
-            "whyItMatters": "A budai végállomás 1861-ben nyílt meg. A második világháborúban erődnek nyilvánították, és nagyrészt elpusztult. Az 1960-as évektől több szakaszban építették újjá. 1970-től Kővári György (ellenőrizendő) tervei szerint folyt a munka; a régi állomásépületet felrobbantották (ellenőrizendő), a mai állomás 1975-ben készült el."
+            "whyItMatters": "A budai végállomás 1861-ben nyílt meg. A második világháborúban erődnek nyilvánították, és nagyrészt elpusztult. Az 1960-as évektől több szakaszban építették újjá. 1970-től Kővári György tervei szerint folyt a munka; a régi állomásépület utolsó részeit elbontották, induló oldali csarnokát felrobbantották (ellenőrizendő), a mai állomás 1975-ben készült el."
           }
         },
         "sources": [
@@ -147,6 +157,46 @@
             "url": "https://welovebudapest.com/cikk/2017/01/06/erod-is-volt-majd-megsemmisult-a-deli-palyaudvar-tortenete",
             "language": "hu",
             "accessedOn": "2026-12-15",
+            "supports": [
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s4",
+            "title": "Ötven éve adták át a Déli pályaudvar új állomásépületét (PestBuda, 2023)",
+            "url": "https://pestbuda.hu/cikk/20230711_otven_eve_adtak_at_a_deli_palyaudvar_uj_allomasepuletet",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
+            "supports": [
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s5",
+            "title": "Varga Máté: Déli pályaudvar (BudapestCity.org, 2021)",
+            "url": "https://budapestcity.org/muemlekek/01/Deli-palyaudvar/index.html",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
+            "supports": [
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s6",
+            "title": "Déli pályaudvar (Kiscelli Múzeum, virtuális leletmentés)",
+            "url": "http://kiscellimuzeum.hu/virtualis_leletmentes/delipalyaudvar",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
+            "supports": [
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s7",
+            "title": "Bán Dávid: Buda modern központjának pusztulása: a Déli pályaudvar története (Építészfórum, 2025)",
+            "url": "https://epiteszforum.hu/print/buda-modern-kozpontjanak-pusztulasa-a-deli-palyaudvar-tortenete",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
             "supports": [
               "whyItMatters"
             ]
@@ -233,12 +283,12 @@
           "en": {
             "title": "Barabás Villa",
             "whatToLookFor": "Look for the calm, symmetrical neoclassical front and the large garden around it, a reminder of how green and rural this street once was.",
-            "whyItMatters": "The painter Miklós Barabás bought the plot in 1839. The villa is almost the only building from the first settlers of Városmajor utca that survives intact (to be checked). The estate once had vineyards that reached up the Kissvábhegy slope (to be checked)."
+            "whyItMatters": "The painter Miklós Barabás bought the plot in 1839 (or 1840). The villa is almost the only building from the first settlers of Városmajor utca that survives intact (to be checked). The estate once had vineyards that reached up the Kissvábhegy slope."
           },
           "hu": {
             "title": "A Barabás-villa",
             "whatToLookFor": "Keresd a nyugodt, szimmetrikus, neoklasszicista homlokzatot és a körülötte lévő nagy kertet, amely megmutatja, milyen zöld, falusias volt egykor ez az utca.",
-            "whyItMatters": "Barabás Miklós festőművész 1839-ben vásárolta meg a telket. A villa szinte az egyetlen épület, amely a Városmajor utca első betelepülőinek korából épen fennmaradt (ellenőrizendő). A birtokhoz egykor szőlő tartozott, amely a Kissvábhegy oldaláig húzódott (ellenőrizendő)."
+            "whyItMatters": "Barabás Miklós festőművész 1839-ben (vagy 1840-ben) vásárolta meg a telket. A villa szinte az egyetlen épület, amely a Városmajor utca első betelepülőinek korából épen fennmaradt (ellenőrizendő). A birtokhoz egykor szőlő tartozott, amely a Kissvábhegy oldaláig húzódott."
           }
         },
         "sources": [
@@ -263,6 +313,16 @@
               "whatToLookFor",
               "whyItMatters"
             ]
+          },
+          {
+            "id": "s3",
+            "title": "Hegyvidéki városrészek – Krisztinaváros (Hegyvidék újság, 2012)",
+            "url": "https://hegyvidekujsag.hu/archivum-2012-marcius-13/hegyvideki-varosreszek",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
+            "supports": [
+              "whyItMatters"
+            ]
           }
         ]
       },
@@ -276,12 +336,12 @@
           "en": {
             "title": "Városmajor utca 73, the former customs-guard barracks",
             "whatToLookFor": "Look at the yellow-brown clinker brick cladding and the original pattern of openings on this historicist building.",
-            "whyItMatters": "The building did not exist in 1903, but by 1908 (to be checked) maps show it as a customs-guard barracks, where the Buda customs control was housed and the guards lived on site. Its architect and builder are unknown because no plans survive. By the 1920s it had lost its function, and in 1924 (to be checked) conversion to flats was already proposed."
+            "whyItMatters": "The building did not exist in 1903, but by 1908 maps show it as a customs-guard barracks, where the Buda customs control was housed and the guards lived on site. Its architect and builder are unknown because no plans survive. By the 1920s it had lost its function, and in 1924 (to be checked) conversion to flats was already proposed."
           },
           "hu": {
             "title": "Városmajor utca 73., az egykori pénzügyőrségi laktanya",
             "whatToLookFor": "Nézd meg a klinkertéglás burkolatot és az eredeti nyílásrendet ezen a historizáló épületen.",
-            "whyItMatters": "Az épület 1903-ban még nem állt, 1908-ban (ellenőrizendő) viszont már pénzügyőrségi laktanyaként szerepel a térképeken: itt volt a budai vám ellenőrzése, és a pénzügyőrök helyben laktak. Építésze és építtetője nem ismert, mert tervrajzai nem maradtak fenn. Az 1920-as évekre elvesztette eredeti funkcióját, 1924-ben (ellenőrizendő) már felmerült a társasházzá alakítása."
+            "whyItMatters": "Az épület 1903-ban még nem állt, 1908-ban viszont már pénzügyőrségi laktanyaként szerepel a térképeken: itt volt a budai vám ellenőrzése, és a pénzügyőrök helyben laktak. Építésze és építtetője nem ismert, mert tervrajzai nem maradtak fenn. Az 1920-as évekre elvesztette eredeti funkcióját, 1924-ben (ellenőrizendő) már felmerült a társasházzá alakítása."
           }
         },
         "sources": [
@@ -291,6 +351,17 @@
             "url": "https://hegyvidek.hu/elet-hegyvideken/vedett-epuletek",
             "language": "hu",
             "accessedOn": "2026-12-14",
+            "supports": [
+              "whatToLookFor",
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s2",
+            "title": "Rozmann Viktor: Városmajor utca 73., értékvizsgálati dokumentáció (Hegyvidéki Önkormányzat, 2025)",
+            "url": "https://hegyvidek.hu/onkormanyzat/keszulo-telepulestervek/20250309-ertekvizsgalati",
+            "language": "hu",
+            "accessedOn": "2026-12-18",
             "supports": [
               "whatToLookFor",
               "whyItMatters"
