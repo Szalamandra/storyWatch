@@ -45,8 +45,9 @@ export function walkTotals(walk) {
   };
 }
 
-/** Metres from a position to the nearest stop. */
+/** Metres from a position to the nearest stop; 0 when there is no walk to be far from. */
 export function distanceToWalk(walk, { lng, lat }) {
+  if (!walk.stops.length) return 0;
   return Math.min(...walk.stops.map((stop) => distanceMeters([lng, lat], stop.location.coordinates)));
 }
 
@@ -78,13 +79,27 @@ export function nearestOnLeg(point, start, end) {
   };
 }
 
-/** [[west, south], [east, north]] around the route and every stop. */
-export function walkBounds(walk) {
+/** Krisztina tér, where the app's walks begin. */
+export const HOME = [19.0315, 47.4983];
+export const HOME_RADIUS_M = 450; // MapView.jsx makes it smaller on a small screen, so the stops of the app show
+
+/**
+ * [[west, south], [east, north]] around the route and every stop, or with no walk a box around Krisztina tér,
+ * `homeRadius` metres from it.
+ */
+export function walkBounds(walk, homeRadius = HOME_RADIUS_M) {
   const points = [
     ...(walk.start ? [walk.start.coordinates] : []),
     ...(walk.route?.geometry.coordinates ?? []),
     ...walk.stops.map((stop) => stop.location.coordinates),
   ];
+  if (!points.length) {
+    const [west, south, east, north] = boxAround(HOME, homeRadius);
+    return [
+      [west, south],
+      [east, north],
+    ];
+  }
   const lngs = points.map(([lng]) => lng);
   const lats = points.map(([, lat]) => lat);
   return [

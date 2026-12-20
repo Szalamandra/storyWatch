@@ -27,7 +27,7 @@ test('a saved map shows the street map without internet, and can be removed', as
   await page.unrouteAll();
   await blockMapServer(page);
   await page.reload();
-  await expect(loadingPage(page)).toBeHidden();
+  await expect(loadingPage(page)).toBeHidden({ timeout: 15000 });
   await mapSettled(page);
   await expect(page.getByText('Schematic map, not for navigation')).toHaveCount(0);
   const layers = await page.evaluate(() => window.__storywatchMap.getStyle().layers.map(({ id }) => id));

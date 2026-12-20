@@ -297,12 +297,12 @@
           "en": {
             "title": "The National Archives",
             "whatToLookFor": "Look up at the patterned tile roof, restored to the original only in the 1980s. At the western end, by the castle wall, a tower collapsed in the siege of 1944–45 and was never rebuilt.",
-            "whyItMatters": "Samu Pecz designed the building in a neo-Romanesque style. The National Archives, kept in the old Diet building since 1784 (or 1785), moved here in 1923. It was among the most modern archives in Europe (to be checked), with floors of reinforced concrete (to be checked) to carry the weight of the records. Fires in the Second World War and in 1956 destroyed about 12 kilometres of records (to be checked)."
+            "whyItMatters": "Samu Pecz designed the building in a neo-Romanesque style. The National Archives, kept in the old Diet building since 1784 (or 1785), moved here in 1923. It was among the most modern archives in Europe (to be checked), with floors of reinforced concrete (to be checked) to carry the weight of the records. Fires in the Second World War and in 1956 destroyed about 12 kilometres of records."
           },
           "hu": {
             "title": "Az Országos Levéltár",
             "whatToLookFor": "Nézz fel a mintás cseréptetőre, amelyet csak az 1980-as években állítottak vissza eredeti formájában. A nyugati végén, a várfal mellett egy torony az 1944–45-ös ostromban összeomlott, és nem építették újjá.",
-            "whyItMatters": "Pecz Samu tervezte neoromán stílusban. Az Országos Levéltár, amely 1784 óta (vagy 1785 óta) az egykori Országházban volt, 1923-ban költözött ide. Európa egyik legmodernebb levéltára volt (ellenőrizendő), vasbeton födémekkel (ellenőrizendő), hogy elbírják az iratok súlyát. A második világháborúban és 1956-ban tűz pusztított el összesen mintegy 12 kilométernyi iratot (ellenőrizendő)."
+            "whyItMatters": "Pecz Samu tervezte neoromán stílusban. Az Országos Levéltár, amely 1784 óta (vagy 1785 óta) az egykori Országházban volt, 1923-ban költözött ide. Európa egyik legmodernebb levéltára volt (ellenőrizendő), vasbeton födémekkel (ellenőrizendő), hogy elbírják az iratok súlyát. A második világháborúban és 1956-ban tűz pusztított el összesen mintegy 12 kilométernyi iratot."
           }
         },
         "sources": [
@@ -345,6 +345,16 @@
             "accessedOn": "2026-12-18",
             "supports": [
               "whatToLookFor",
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s5",
+            "title": "1956-ban ezen a napon lángolt az Országos Levéltár épülete (Nagyon Vár, 2025)",
+            "url": "https://www.nagyonvar.hu/poszt/1956-leveltar-tuz",
+            "language": "hu",
+            "accessedOn": "2026-12-19",
+            "supports": [
               "whyItMatters"
             ]
           }

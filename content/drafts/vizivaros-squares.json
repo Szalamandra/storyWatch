@@ -17,12 +17,12 @@
       "origin": "authored",
       "text": {
         "en": {
-          "connection": "This walk follows the squares beside Fő utca, from the Budai Vigadó on Corvin tér past Szilágyi Dezső tér and Batthyány tér to the Church of Saint Florian. From 1870 (to be checked), when the Danube banks were regulated, the ground here was raised. That is why some doorways sit low, and why a whole church was lifted.",
+          "connection": "This walk follows the squares beside Fő utca, from the Budai Vigadó on Corvin tér past Szilágyi Dezső tér and Batthyány tér to the Church of Saint Florian. From 1870, when the Danube banks were regulated, the ground here was raised. That is why some doorways sit low, and why a whole church was lifted.",
           "styles": "The buildings range from the Copf-style Four Seasons house of the late 18th century to the eclectic Vigadó, the red-brick Reformed church with its Zsolnay tiles, an Art Nouveau house with a glass mosaic, and three folk-style houses by Kálmán Reichl.",
           "people": "Béla Bartók lived on Szilágyi Dezső tér from 1922 to 1928, and the painter Amrita Sher-Gil was born in the same house in 1913. The poet Endre Ady married Csinszka in the Reformed church next door."
         },
         "hu": {
-          "connection": "A séta a Fő utca melletti tereket követi, a Corvin téri Budai Vigadótól a Szilágyi Dezső téren és a Batthyány téren át a Szent Flórián-templomig. 1870-től (ellenőrizendő), a Duna-szabályozás idején, itt feltöltötték a talajt. Ezért ülnek mélyen egyes kapuk, és ezért kellett egy egész templomot megemelni.",
+          "connection": "A séta a Fő utca melletti tereket követi, a Corvin téri Budai Vigadótól a Szilágyi Dezső téren és a Batthyány téren át a Szent Flórián-templomig. 1870-től, a Duna-szabályozás idején, itt feltöltötték a talajt. Ezért ülnek mélyen egyes kapuk, és ezért kellett egy egész templomot megemelni.",
           "styles": "Az épületek a 18. század végi, copf stílusú Négy évszak háztól az eklektikus Vigadón, a vörös téglás, Zsolnay-cserepes református templomon és az üvegmozaikos szecessziós házon át Reichl Kálmán három népies házáig terjednek.",
           "people": "Bartók Béla 1922 és 1928 között a Szilágyi Dezső téren lakott, ugyanabban a házban született 1913-ban Amrita Sher-Gil festő. Ady Endre a szomszédos református templomban esküdött Csinszkával."
         }
@@ -100,6 +100,16 @@
           "supports": [
             "people"
           ]
+        },
+        {
+          "id": "o8",
+          "title": "Domonkos Csaba: A megváltozott Duna-part (PestBuda, 2020)",
+          "url": "https://pestbuda.hu/cikk/20200429_domonkos_csaba_a_megvaltozott_duna_part_pesten_es_budan_is_az_egykori_folyomeder_helyen_setalhatunk",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": [
+            "connection"
+          ]
         }
       ]
     },
@@ -114,12 +124,12 @@
           "en": {
             "title": "The Gottlieb and Lamm houses on Corvin tér",
             "whatToLookFor": "On the Baroque Gottlieb house, look for the reliefs of King Matthias as a scholar, a farmer and a military commander, and for the alchemist's workshop by the entrance. The neo-Baroque Lamm house is at number 11.",
-            "whyItMatters": "The reliefs were added in the 1920s, when the square was named after King Matthias. The Lamm house got its present form about a hundred years ago, when a single-storey house was rebuilt (to be checked)."
+            "whyItMatters": "The reliefs were added in the 1920s, when the square was named after King Matthias. The Lamm house got its present form about a hundred years ago, when a single-storey house was rebuilt."
           },
           "hu": {
             "title": "A Gottlieb- és a Lamm-ház a Corvin téren",
             "whatToLookFor": "A barokk Gottlieb-házon keresd a Mátyás királyt tudósként, földművesként és hadvezérként ábrázoló domborműveket, a bejáratnál pedig az alkimista műhelyét. A neobarokk Lamm-ház a 11. szám alatt áll.",
-            "whyItMatters": "A domborművek az 1920-as években kerültek a házra, amikor a tér Mátyás király nevét viselte. A Lamm-ház mintegy száz éve, egy földszintes ház átépítésével kapta mai alakját (ellenőrizendő)."
+            "whyItMatters": "A domborművek az 1920-as években kerültek a házra, amikor a tér Mátyás király nevét viselte. A Lamm-ház mintegy száz éve, egy földszintes ház átépítésével kapta mai alakját."
           }
         },
         "sources": [
@@ -142,6 +152,16 @@
             "accessedOn": "2026-12-18",
             "supports": [
               "whatToLookFor",
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s3",
+            "title": "Tóth Judit: Vízivárosi barangolás télvíz idején (Turista Magazin, 2025)",
+            "url": "https://www.turistamagazin.hu/hir/vizivarosi-barangolas-telviz-idejen",
+            "language": "hu",
+            "accessedOn": "2026-12-19",
+            "supports": [
               "whyItMatters"
             ]
           }
@@ -409,12 +429,12 @@
           "en": {
             "title": "The Four Seasons house and the market hall",
             "whatToLookFor": "Find the reliefs on the front of number 3 that gave it its name, the Four Seasons house. Then look at the large market hall on the same square.",
-            "whyItMatters": "Number 3 was built at the end of the 18th century (to be checked) in the Copf style. The market hall was finished in 1902 (or by 1901), one of the large halls built in Budapest at that time, with 690 stalls by 1920. The city's flower market was held there until the 1970s."
+            "whyItMatters": "Number 3 was built at the end of the 18th century in the Copf style. The market hall was finished in 1902 (or by 1901), one of the large halls built in Budapest at that time, with 690 stalls by 1920. The city's flower market was held there until the 1970s."
           },
           "hu": {
             "title": "A Négy évszak ház és a vásárcsarnok",
             "whatToLookFor": "Keresd a 3. számú ház homlokzatán a domborműveket, amelyekről a Négy évszak ház a nevét kapta. Aztán nézd meg a tér nagy vásárcsarnokát.",
-            "whyItMatters": "A 3. számú ház a 18. század végén (ellenőrizendő) épült copf stílusban. A vásárcsarnok 1902-re (vagy 1901-re) készült el, a korszak nagy budapesti csarnokainak egyikeként, 1920-ra 690 árudával. A fővárosi virágpiac az 1970-es évekig itt működött."
+            "whyItMatters": "A 3. számú ház a 18. század végén épült copf stílusban. A vásárcsarnok 1902-re (vagy 1901-re) készült el, a korszak nagy budapesti csarnokainak egyikeként, 1920-ra 690 árudával. A fővárosi virágpiac az 1970-es évekig itt működött."
           }
         },
         "sources": [
@@ -445,6 +465,16 @@
             "url": "https://budapest100.hu/house/batthyany-ter-5-6/",
             "language": "hu",
             "accessedOn": "2026-12-18",
+            "supports": [
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s4",
+            "title": "Bán Dávid: Buda korabeli vásárközpontja: a Batthyány tér története (Építészfórum, 2023)",
+            "url": "https://epiteszforum.hu/buda-korabeli-vasarkozpontja-a-batthyany-ter-tortenete",
+            "language": "hu",
+            "accessedOn": "2026-12-19",
             "supports": [
               "whyItMatters"
             ]

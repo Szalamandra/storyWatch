@@ -248,12 +248,12 @@
         "en": {
           "title": "Kiscell Museum (Kiscelli Múzeum)",
           "whatToLookFor": "The baroque building stands on a hill, in a park forest of 15 hectares. Look for the church without towers: the army cut both down to the height of its roof, and its roof was rebuilt and its windows walled up in 1976–83 (to be checked). From the courtyard, the door into the museum is a copf-style gate saved from the demolished War Ministry in Vienna.",
-          "whyItMatters": "The Zichy family built a chapel here in 1724 for a copy of the Madonna of Mariazell, and the shrine, called Kleinmariazell, drew pilgrims. Trinitarian friars then built a church and monastery to plans by Johann Entzenhoffer, between 1745 and 1760 (or 1738 and 1758), and the church was consecrated on 8 September 1760 (to be checked). After Joseph II dissolved the order in 1783, it became a barracks and military hospital. The Viennese furniture maker Miksa Schmidt bought it in 1911 (or 1910) and at his death in 1935 left it to the city for a museum; it now belongs to the Budapest History Museum. In the ruined church the city's picture gallery held its first exhibition in 1988 (to be checked)."
+          "whyItMatters": "The Zichy family built a chapel here in 1724 for a copy of the Madonna of Mariazell, and the shrine, called Kleinmariazell, drew pilgrims. Trinitarian friars then built a church and monastery to plans by Johann Entzenhoffer, between 1745 and 1760 (or 1738 and 1758), and the church was consecrated on 8 September 1760. After Joseph II dissolved the order in 1783, it became a barracks and military hospital. The Viennese furniture maker Miksa Schmidt bought it in 1911 (or 1910) and at his death in 1935 left it to the city for a museum; it now belongs to the Budapest History Museum. In the ruined church the city's picture gallery held its first exhibition in 1988 (to be checked)."
         },
         "hu": {
           "title": "A Kiscelli Múzeum",
           "whatToLookFor": "A barokk épület dombon áll, 15 hektáros parkerdőben. Figyeld a torony nélküli templomot: a katonaság mindkét tornyát a tető magasságáig lebontotta, 1976–83-ban újra tetőt kapott, és ablakait befalazták (ellenőrizendő). Az udvarról a múzeumba a bécsi Hadügyminisztérium lebontott épületéről megmentett, copf stílusú kapun át lehet belépni.",
-          "whyItMatters": "A Zichy család itt 1724-ben kápolnát építtetett a mariazelli Madonna másolatának, és a Kismáriacellnek nevezett kegyhely zarándokokat vonzott. A trinitárius szerzetesek ezután Johann Entzenhoffer tervei szerint templomot és kolostort építettek, 1745 és 1760 (vagy 1738 és 1758) között; a templomot 1760. szeptember 8-án (ellenőrizendő) szentelték fel. Miután II. József 1783-ban feloszlatta a rendet, kaszárnya és katonai kórház lett. Schmidt Miksa bécsi bútorgyáros 1911-ben (vagy 1910-ben) vette meg, és 1935-ös halálakor múzeumnak a fővárosra hagyta; ma a Budapesti Történeti Múzeumhoz tartozik. A romtemplomban 1988-ban (ellenőrizendő) rendezte meg első gyűjteményes kiállítását a Fővárosi Képtár."
+          "whyItMatters": "A Zichy család itt 1724-ben kápolnát építtetett a mariazelli Madonna másolatának, és a Kismáriacellnek nevezett kegyhely zarándokokat vonzott. A trinitárius szerzetesek ezután Johann Entzenhoffer tervei szerint templomot és kolostort építettek, 1745 és 1760 (vagy 1738 és 1758) között; a templomot 1760. szeptember 8-án szentelték fel. Miután II. József 1783-ban feloszlatta a rendet, kaszárnya és katonai kórház lett. Schmidt Miksa bécsi bútorgyáros 1911-ben (vagy 1910-ben) vette meg, és 1935-ös halálakor múzeumnak a fővárosra hagyta; ma a Budapesti Történeti Múzeumhoz tartozik. A romtemplomban 1988-ban (ellenőrizendő) rendezte meg első gyűjteményes kiállítását a Fővárosi Képtár."
         }
       },
       "sources": [
@@ -296,6 +296,14 @@
           "language": "hu",
           "accessedOn": "2026-12-19",
           "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s6",
+          "title": "Létay Miklós: Gróf Zichy Miklós halotti emlékműve (Tanulmányok Budapest Múltjából 32)",
+          "url": "https://epa.hu/02100/02120/00032/pdf/ORSZ_BPTM_TBM_32_067.pdf",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
         }
       ]
     },
@@ -310,12 +318,12 @@
         "en": {
           "title": "The military amphitheatre (Katonai amfiteátrum)",
           "whatToLookFor": "An oval arena of 89.6 by 66.1 m, larger than that of the Colosseum in Rome. Around it are the remains of the wall, once 4 m high, that kept wild animals away from the crowd, and the stone walls that held up the earth banks of the seats; on the west side part of the ring and the seating was rebuilt. The site is open to everyone.",
-          "whyItMatters": "The Legio II Adiutrix built it in stone under Emperor Antoninus Pius, around AD 145 (to be checked), for 10,000 to 12,000 people (or up to 13,000). In late Roman times it became a fort, some think later the seat of Kurszán, a leader of the conquering Hungarians, and in the 18th century a place of execution (to be checked). Filled with earth, it became a mound called Királydomb with houses on top. The ruins were found in 1925 and trial digs began in 1932; after the houses were pulled down in 1938, the arena was dug out and restored by 1942. Since 1975 (to be checked) the Árpád Gimnázium next door has held its torchlit farewell for school leavers here."
+          "whyItMatters": "The Legio II Adiutrix built it in stone under Emperor Antoninus Pius, around AD 145, for 10,000 to 12,000 people (or up to 13,000). In late Roman times it became a fort, some think later the seat of Kurszán, a leader of the conquering Hungarians, and in the 18th century a place of execution (to be checked). Filled with earth, it became a mound called Királydomb with houses on top. The ruins were found in 1925 and trial digs began in 1932; after the houses were pulled down in 1938, the arena was dug out and restored by 1942. Since 1975 the Árpád Gimnázium next door has held its torchlit farewell for school leavers here."
         },
         "hu": {
           "title": "A katonai amfiteátrum",
           "whatToLookFor": "Ovális, 89,6 × 66,1 méteres aréna: nagyobb, mint a római Colosseumé. Körülötte az egykor 4 méter magas fal maradványai, amely a nézőket védte a vadállatoktól, és a nézőtér földtöltését tartó kőfalak; a nyugati oldalon a körgyűrű és a lelátó egy részét újjáépítették. A terület bárki számára nyitott.",
-          "whyItMatters": "A Legio II Adiutrix építette kőből Antoninus Pius császár idején, 145 körül (ellenőrizendő), 10–12 ezer (vagy akár 13 ezer) néző számára. A késő római korban erőd lett, egyes vélemények szerint később Kurszán, a honfoglaló magyarok egyik vezére székelt itt, a 18. században pedig vesztőhely volt (ellenőrizendő). Földdel feltöltődve Királydomb lett a neve, házak álltak rajta. A romokat 1925-ben fedezték fel, a próbaásatások 1932-ben kezdődtek; a házakat 1938-ban lebontották, az arénát feltárták, és 1942-re helyreállították. A szomszédos Árpád Gimnázium 1975 óta (ellenőrizendő) itt tartja fáklyás ballagását."
+          "whyItMatters": "A Legio II Adiutrix építette kőből Antoninus Pius császár idején, 145 körül, 10–12 ezer (vagy akár 13 ezer) néző számára. A késő római korban erőd lett, egyes vélemények szerint később Kurszán, a honfoglaló magyarok egyik vezére székelt itt, a 18. században pedig vesztőhely volt (ellenőrizendő). Földdel feltöltődve Királydomb lett a neve, házak álltak rajta. A romokat 1925-ben fedezték fel, a próbaásatások 1932-ben kezdődtek; a házakat 1938-ban lebontották, az arénát feltárták, és 1942-re helyreállították. A szomszédos Árpád Gimnázium 1975 óta itt tartja fáklyás ballagását."
         }
       },
       "sources": [
@@ -358,6 +366,22 @@
           "language": "hu",
           "accessedOn": "2026-12-19",
           "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s6",
+          "title": "Szentjánosbogarak az amfiteátrumban: ilyen az Árpád Gimnázium ballagása (We Love Budapest, 2015)",
+          "url": "https://welovebudapest.com/cikk/2015/05/06/szentjanosbogarak-az-amfiteatrumban-ilyen-az-arpad-gimnazium-ballagasa/",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s7",
+          "title": "Fél évszázados fényjáték az amfiteátrumban (Óbuda-Békásmegyer civil portal)",
+          "url": "https://civil.obuda.hu/jubileumi-buzoganyos-ballagas/",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
         }
       ]
     },
@@ -372,12 +396,12 @@
         "en": {
           "title": "The legion's great bath (Thermae Maiores)",
           "whatToLookFor": "The ruins of the Roman legion's great bath lie at Flórián tér, under the flyovers of Árpád híd. At the south-west exit of the Flórián tér underpass stands the partly restored south gate of the legion's camp. The bath museum is closed for now.",
-          "whyItMatters": "The camp of the Legio II Adiutrix stood here, and its bath, about 120 by 140 m, was built in the 2nd century (or around the turn of the 1st and 2nd); its Latin name is known from a rebuilding inscription of AD 268 (to be checked). In 1778 one of its rooms was dug up under István Schönvisner: the first excavation of Aquincum. The bath had cold, warm and hot pools and halls with floor heating. In 1985 the ruins were opened to visitors again as the Bath Museum."
+          "whyItMatters": "The camp of the Legio II Adiutrix stood here, and its bath, about 120 by 140 m, was built in the 2nd century (or around the turn of the 1st and 2nd); its Latin name is known from a rebuilding inscription of AD 268. In 1778 one of its rooms was dug up under István Schönvisner: the first excavation of Aquincum. The bath had cold, warm and hot pools and halls with floor heating. In 1985 the ruins were opened to visitors again as the Bath Museum."
         },
         "hu": {
           "title": "A légiótábor nagy fürdője (Thermae Maiores)",
           "whatToLookFor": "A római légió nagy fürdőjének romjai a Flórián téren, az Árpád híd felüljárói alatt fekszenek. A Flórián téri aluljáró délnyugati kijáratánál a légiótábor részben helyreállított déli kapuja áll. A Fürdő Múzeum jelenleg nem látogatható.",
-          "whyItMatters": "Itt állt a Legio II Adiutrix tábora; mintegy 120 × 140 méteres fürdője a 2. században (vagy az 1–2. század fordulóján) épült, latin nevét egy Kr. u. 268-as újjáépítési feliratról ismerjük (ellenőrizendő). 1778-ban Schönvisner István vezetésével feltárták egyik termét: ez volt Aquincum első régészeti feltárása. A fürdőben hideg, langyos és meleg vizű medencék és padlófűtéses termek voltak. A romterületet 1985-ben Fürdő Múzeum néven tették újra látogathatóvá."
+          "whyItMatters": "Itt állt a Legio II Adiutrix tábora; mintegy 120 × 140 méteres fürdője a 2. században (vagy az 1–2. század fordulóján) épült, latin nevét egy Kr. u. 268-as újjáépítési feliratról ismerjük. 1778-ban Schönvisner István vezetésével feltárták egyik termét: ez volt Aquincum első régészeti feltárása. A fürdőben hideg, langyos és meleg vizű medencék és padlófűtéses termek voltak. A romterületet 1985-ben Fürdő Múzeum néven tették újra látogathatóvá."
         }
       },
       "sources": [
@@ -409,6 +433,14 @@
           "id": "s4",
           "title": "Varga Máté: Római emlékek (BudapestCity.org)",
           "url": "https://www.budapestcity.org/muemlekek/03/Romai-emlekek/index.html",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s5",
+          "title": "Kaba Melinda: Thermae maiores legionis II. Adiutricis (Monumenta Historica Budapestinensia VII, MEK)",
+          "url": "https://www.mek.oszk.hu/09100/09177/09177.pdf",
           "language": "hu",
           "accessedOn": "2026-12-19",
           "supports": ["whyItMatters"]

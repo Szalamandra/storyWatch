@@ -33,7 +33,7 @@ export const overlaps = (a, b) => a[0] <= b[2] && b[0] <= a[2] && a[1] <= b[3] &
 /**
  * The stops to show beside a walk: the person's own ones that are not in it, then those of the app
  * that are not in the library. { stop, kind: 'mine' | 'app' }, each stop once. Made-up stops never
- * show beside a walk; real ones also show beside the sample, which is how a new person finds them.
+ * show beside a walk; real ones also show when no walk is open, which is how a new person finds them.
  */
 export function stopsBeside(library, walk, catalogueStops) {
   const inWalk = new Set(walk.stops.map(({ id }) => id));

@@ -12,13 +12,13 @@
       "story": {
         "en": {
           "title": "The tomb of Gül Baba, Rózsadomb",
-          "whatToLookFor": "On a terrace of the Rózsadomb slope stands an eight-sided tomb of squared stone (to be checked) with a dome. Windows open on every second side (to be checked), and the door is on the east. Since the renovation of 2016–18 an exhibition in the basement tells the story of the tomb, the dervishes and Gül Baba.",
-          "whyItMatters": "Gül Baba, a dervish of the Bektashi order, came to Buda with Sultan Suleiman's army in 1541 and died there soon after, on 2 September 1541 (or in 1545). Mehmed, the third pasha of Buda, built this tomb over his grave, and a dervish monastery grew beside it. After Buda was retaken, the Jesuits made it a Christian chapel in 1690 (to be checked). It is again a Muslim place of pilgrimage, the most northerly and westerly Turkish one."
+          "whatToLookFor": "On a terrace of the Rózsadomb slope stands an eight-sided tomb of squared stone with a dome. Windows open on every second side (to be checked), and the door is on the east. Since the renovation of 2016–18 an exhibition in the basement tells the story of the tomb, the dervishes and Gül Baba.",
+          "whyItMatters": "Gül Baba, a dervish of the Bektashi order, came to Buda with Sultan Suleiman's army in 1541 and died there soon after, on 2 September 1541 (or in 1545). Mehmed, the third pasha of Buda, built this tomb over his grave, and a dervish monastery grew beside it. After Buda was retaken, the Jesuits made it a Christian chapel in 1690 (or 1688). It is again a Muslim place of pilgrimage, the most northerly and westerly Turkish one."
         },
         "hu": {
           "title": "Gül Baba türbéje, Rózsadomb",
-          "whatToLookFor": "A Rózsadomb lejtőjének teraszán nyolcszög alaprajzú, kupolás, kváderkőből (ellenőrizendő) épült sírkápolna áll. Minden második oldalán ablak nyílik (ellenőrizendő), bejárata a keleti oldalon van. A 2016–18-as felújítás óta az alagsorban kiállítás mutatja be a türbe történetét, a dervisek életét és Gül Babát.",
-          "whyItMatters": "Gül Baba, a bektási rend dervise, 1541-ben Szulejmán szultán seregével érkezett Budára, és nem sokkal később, 1541. szeptember 2-án itt halt meg (vagy 1545-ben). Sírja fölé Mehmed, a harmadik budai pasa emeltetett türbét, mellette dervis kolostor épült. Buda visszafoglalása után, 1690-ben (ellenőrizendő) a jezsuiták keresztény kápolnává alakították. Ma ismét muszlim zarándokhely, a legészakibb és legnyugatibb török zarándokhely."
+          "whatToLookFor": "A Rózsadomb lejtőjének teraszán nyolcszög alaprajzú, kupolás, kváderkőből épült sírkápolna áll. Minden második oldalán ablak nyílik (ellenőrizendő), bejárata a keleti oldalon van. A 2016–18-as felújítás óta az alagsorban kiállítás mutatja be a türbe történetét, a dervisek életét és Gül Babát.",
+          "whyItMatters": "Gül Baba, a bektási rend dervise, 1541-ben Szulejmán szultán seregével érkezett Budára, és nem sokkal később, 1541. szeptember 2-án itt halt meg (vagy 1545-ben). Sírja fölé Mehmed, a harmadik budai pasa emeltetett türbét, mellette dervis kolostor épült. Buda visszafoglalása után, 1690-ben (vagy 1688-ban) a jezsuiták keresztény kápolnává alakították. Ma ismét muszlim zarándokhely, a legészakibb és legnyugatibb török zarándokhely."
         }
       },
       "sources": [
@@ -77,6 +77,22 @@
           "language": "en",
           "accessedOn": "2026-12-19",
           "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s8",
+          "title": "Kovács Gergő Máté – Rabb Péter: The Dimensions of the Two Remaining Türbes in Ottoman Hungary (Megaron 15/2, 2020)",
+          "url": "https://jag.journalagent.com/megaron/pdfs/MEGARON_15_2_230_239.pdf",
+          "language": "en",
+          "accessedOn": "2026-12-19",
+          "supports": ["whatToLookFor"]
+        },
+        {
+          "id": "s9",
+          "title": "Mehmet Emin Yılmaz: Budapeşte'deki Gül Baba Türbesi'nin onarımları (1884–1915) (Türk Kültürü ve Hacı Bektaş Velî Araştırma Dergisi 99, 2021)",
+          "url": "https://dergipark.org.tr/tr/download/article-file/2580666",
+          "language": "tr",
+          "accessedOn": "2026-12-19",
+          "supports": ["whatToLookFor", "whyItMatters"]
         }
       ]
     },
@@ -90,12 +106,12 @@
       "story": {
         "en": {
           "title": "Lukács Baths, Frankel Leó út",
-          "whatToLookFor": "In the courtyard, the walls are covered with marble plaques put up by guests to thank the water for their cure. Old plane trees still shade the garden. The neo-Renaissance hotel wing, planned in 1888 by Rezső Nay (to be checked), keeps much of its original front.",
+          "whatToLookFor": "In the courtyard, the walls are covered with marble plaques put up by guests to thank the water for their cure. Old plane trees still shade the garden. The neo-Renaissance hotel wing, planned in 1888 by Rezső Nay (or by Rezső Ray senior), keeps much of its original front.",
           "whyItMatters": "Knights of St John who cared for the sick settled by these springs in the 12th century. In Turkish times the springs drove a gunpowder mill and a grain mill. In 1884 Fülöp Palotay bought the bath from the Treasury and turned it into a modern spa with a hotel; in 1979 Budapest's first day hospital for spa treatment opened here. Zoltán Kodály was among its guests, and so were Nehru and Géza Ottlik (to be checked)."
         },
         "hu": {
           "title": "Lukács fürdő, Frankel Leó út",
-          "whatToLookFor": "Az udvar falait márványtáblák borítják: a gyógyulásukat megköszönő vendégek hálatáblái. A kertben ma is évszázados platánok adnak árnyékot. A Nay Rezső tervezte, 1888-as tervek szerint épült (ellenőrizendő) neoreneszánsz szállodaszárny homlokzata nagyrészt az eredeti.",
+          "whatToLookFor": "Az udvar falait márványtáblák borítják: a gyógyulásukat megköszönő vendégek hálatáblái. A kertben ma is évszázados platánok adnak árnyékot. A Nay Rezső (vagy id. Ray Rezső) tervezte, 1888-as tervek szerint épült neoreneszánsz szállodaszárny homlokzata nagyrészt az eredeti.",
           "whyItMatters": "A források mellett már a 12. században betegápoló johannita lovagok telepedtek le. A török korban a források energiája lőpormalmot és gabonamalmot hajtott. 1884-ben Palotay Fülöp megvette a fürdőt a kincstártól, és szállodás, modern gyógyfürdővé alakította; 1979-ben itt nyílt meg Budapest első fürdőgyógyászati nappali kórháza. Vendégei között volt Kodály Zoltán, valamint Nehru és Ottlik Géza (ellenőrizendő)."
         }
       },
@@ -139,6 +155,14 @@
           "language": "hu",
           "accessedOn": "2026-12-18",
           "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s6",
+          "title": "Lukács Bath, where Kodály conducted standing on a bench (MaNDA)",
+          "url": "https://en.mandadb.hu/cikk/1204372/Lukacs_Bath_where_Kodaly_conducted_standing_on_a_bench",
+          "language": "en",
+          "accessedOn": "2026-12-19",
+          "supports": ["whatToLookFor"]
         }
       ]
     },
@@ -300,12 +324,12 @@
         "en": {
           "title": "Christ the King Church, Keleti Károly utca",
           "whatToLookFor": "If the church is open, look at the arch over the sanctuary: a mosaic of Christ the King, designed by Sándor Nagy and made in a Venetian glass-mosaic workshop. The 14 stained-glass windows of 1928, by György Leszkovszky, were destroyed in the war; the present ones are by János Szilágyi, from the 1970s.",
-          "whyItMatters": "The Rákóczianum, a Catholic school and boarding house, planned a chapel from 1906, but the First World War stopped it. A ladies' committee, formed again in 1923 (to be checked), finally collected money, but the school paid most of the cost (to be checked). Aladár Árkay designed the church and ran the works without a fee in 1924–26. During the building Pope Pius XI created the feast of Christ the King, so the church was dedicated to him; it was consecrated on 31 October 1926. A corridor linked it to the school until 2005 (to be checked)."
+          "whyItMatters": "The Rákóczianum, a Catholic school and boarding house, planned a chapel from 1906, but the First World War stopped it. A ladies' committee, formed again in 1923 (to be checked), finally collected money, and the church was built mostly from collections (or the school paid most of the cost). Aladár Árkay designed the church and ran the works without a fee in 1924–26. During the building Pope Pius XI created the feast of Christ the King, so the church was dedicated to him; it was consecrated on 31 October 1926. A corridor linked it to the school until 2005 (to be checked)."
         },
         "hu": {
           "title": "A rózsadombi Krisztus Király-templom, Keleti Károly utca",
           "whatToLookFor": "Ha nyitva van, nézd meg a szentély boltívét: a Krisztus Királyt ábrázoló mozaik Nagy Sándor terve alapján egy velencei üvegmozaik-műhelyben készült. Leszkovszky György 1928-as 14 üvegablaka a háborúban elpusztult, a mostaniakat Szilágyi János készítette az 1970-es években.",
-          "whyItMatters": "A Rákóczianum katolikus gimnázium és kollégium 1906-tól tervezett kápolnát, de az első világháború megakadályozta. Végül az 1923-ban (ellenőrizendő) újra megalakult hölgybizottság gyűjtött rá, de a költség nagyobb részét az iskola fizette (ellenőrizendő). Árkay Aladár díjazás nélkül tervezte meg és vezette az építést 1924–26-ban. Építés közben rendelte el XI. Piusz pápa Krisztus Király ünnepét, így neki szentelték; 1926. október 31-én szentelték fel. 2005-ig (ellenőrizendő) folyosó kötötte össze a gimnáziummal."
+          "whyItMatters": "A Rákóczianum katolikus gimnázium és kollégium 1906-tól tervezett kápolnát, de az első világháború megakadályozta. Végül az 1923-ban (ellenőrizendő) újra megalakult hölgybizottság gyűjtött rá, és a templom nagyrészt gyűjtésből épült fel (vagy a költség nagyobb részét az iskola fizette). Árkay Aladár díjazás nélkül tervezte meg és vezette az építést 1924–26-ban. Építés közben rendelte el XI. Piusz pápa Krisztus Király ünnepét, így neki szentelték; 1926. október 31-én szentelték fel. 2005-ig (ellenőrizendő) folyosó kötötte össze a gimnáziummal."
         }
       },
       "sources": [

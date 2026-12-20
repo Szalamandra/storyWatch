@@ -61,7 +61,8 @@ export function useReader(needed) {
     [],
   );
 
-  const start = async ({ title, stopLabel, language, parts }) => {
+  /** Reads `parts` from the one at `from`. A text being read ends first, so a tap can move the voice on. */
+  const start = async ({ title, stopLabel, language, parts, from = 0 }) => {
     const id = crypto.randomUUID();
     const voice = chooseVoice(voices, language);
     currentId.current = id;
@@ -74,7 +75,7 @@ export function useReader(needed) {
         title,
         stopLabel,
         voice: voice.id,
-        sentences: parts.flatMap((part) => splitSentences(part, language)),
+        sentences: parts.slice(from).flatMap((part) => splitSentences(part, language)),
       });
     } catch (error) {
       console.warn('Reading aloud failed.', error);

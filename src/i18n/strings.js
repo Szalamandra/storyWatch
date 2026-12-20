@@ -1,6 +1,17 @@
 export const LANGUAGES = ['en', 'hu'];
 export const LANGUAGE_KEY = 'storywatch.uiLanguage';
 
+// The kinds of stop as a description of a walk counts them: one, then more.
+const KINDS_EN = {
+  residential: ['a residential building', 'residential buildings'],
+  church: ['a church', 'churches'],
+  public: ['a public building', 'public buildings'],
+  square: ['a square', 'squares'],
+  park: ['a park', 'parks'],
+  monument: ['a monument', 'monuments'],
+};
+const KINDS_HU = { residential: 'lakóépület', church: 'templom', public: 'középület', square: 'tér', park: 'park', monument: 'emlékmű' };
+
 export const strings = {
   en: {
     language: 'Language',
@@ -29,6 +40,7 @@ export const strings = {
     nearAddress: (address) => `near ${address}`,
     aroundAddress: (label) => `Near ${label}`,
     metresAway: (metres) => `${metres} m away`,
+    away: (distance) => `${distance} away`,
     placesFound: (count) => (count === 1 ? '1 place' : `${count} places`),
     noPlaceMatches: 'No place matches. Try a street name.',
     withTheseWords: 'Names and addresses with these words',
@@ -56,7 +68,6 @@ export const strings = {
     showStops: 'Stops',
     stopsTitle: 'Stops of this walk',
     addStopsTitle: 'Add stops',
-    sampleIsFixed: 'The sample walk cannot be changed. Open or import a walk of your own to add stops to it.',
     newStop: 'New stop',
     importStops: 'Import stops',
     fromMyWalks: 'Choose from my walks',
@@ -173,7 +184,9 @@ export const strings = {
     routeMissesStops: 'The route on the map does not pass every stop.',
     routeOtherOrder: 'You changed the order of the stops. The route on the map still follows the old one.',
     myWalks: 'My walks',
-    noWalks: 'You have no walks yet. Import a walk file to add one.',
+    noWalks: 'You have no walks yet. Add one of the walks in the app below, plan one, or import a walk file.',
+    noWalkTitle: 'Choose a walk',
+    noWalkHint: "Open one of the app's walks or one of yours, or plan your own from the stops on the map.",
     sample: 'Sample',
     draft: 'Draft',
     draftNotice: 'Draft. The facts have not been reviewed yet.',
@@ -194,7 +207,6 @@ export const strings = {
     alsoDeleteStops: (n) => (n === 1 ? 'Also delete its stop that no other walk uses' : `Also delete its ${n} stops that no other walk uses`),
     walksInApp: 'Walks in the app',
     walksInAppHint: 'Choose one to see its stops before you add it.',
-    fromTheApp: 'Comes with the app',
     addToWalk: 'Add to this walk',
     forPlanning: 'For planned walks',
     forPlanningHint: 'Adds the stop to your stops. The app may then choose it when it plans a walk for you.',
@@ -247,6 +259,26 @@ export const strings = {
     areaChoiceHint: 'Choose one to keep its opening with the walk, under About this walk.',
     openingMissing: 'This article has no opening text on Wikipedia.',
     theArea: 'The area',
+    theWalk: 'The walk',
+    madeByApp: 'Put together by the app from the stops.',
+    walkDescription: {
+      locale: 'en-GB', // lists without a comma before the last item
+      duration: (minutes) => (minutes < 60 ? `${minutes} min` : `${Math.floor(minutes / 60)} h${minutes % 60 ? ` ${minutes % 60} min` : ''}`),
+      length: (km, climb, time) => `The walk is ${km} km long${climb ? `, with ${climb} m uphill,` : ''} and takes about ${time} with the stops.`,
+      atStops: (time) => `About ${time} at the stops.`,
+      districts: (numerals, list) => (numerals.length === 1 ? `In District ${numerals[0]}.` : `In Districts ${list(numerals)}.`),
+      start: (place) => `Start: ${place}.`,
+      end: (place) => `End: ${place}.`,
+      startAndEnd: (place) => `Start and end: ${place}.`,
+      kind: (category, n) => (n === 1 ? KINDS_EN[category][0] : `${n} ${KINDS_EN[category][1]}`),
+      onTheWay: (kinds) => `On the way: ${kinds}.`,
+      styles: (names) => `Styles named in the stops: ${names}.`,
+      drafts: (drafts, total) => {
+        if (total === 1) return 'The stop is a draft, not checked yet.';
+        if (drafts === total) return 'All the stops are drafts, not checked yet.';
+        return drafts === 1 ? `1 of the ${total} stops is a draft, not checked yet.` : `${drafts} of the ${total} stops are drafts, not checked yet.`;
+      },
+    },
     // Around a link to the article, then to the licence: "From the Wikipedia article X, shortened. Text under Y."
     credit: { before: 'From the Wikipedia article', after: '', shortened: ', shortened', licence: 'Text under' },
     foundStopHint:
@@ -266,7 +298,7 @@ export const strings = {
     copyTitle: (title) => `${title} (copy)`,
     copyHint: 'A copy leaves your saved walks as they are.',
     saveFailed: 'The walk could not be saved. Nothing was changed.',
-    libraryUnavailable: 'Saved walks cannot be opened on this device. You can still use the sample walk.',
+    libraryUnavailable: 'Saved walks cannot be opened on this device. You can still look at the stops of the app.',
     importStatus: {
       new: 'New walk',
       update: 'You already have this walk. Updating replaces its texts and route.',
@@ -408,6 +440,7 @@ export const strings = {
     notNow: 'Not now',
     listen: 'Listen',
     stopListening: 'Stop',
+    tapToReadOn: 'Tap a sentence to read on from there.',
     noVoice: {
       en: 'This device has no English voice, so this text cannot be read aloud.',
       hu: 'This device has no Hungarian voice, so this text cannot be read aloud.',
@@ -467,6 +500,7 @@ export const strings = {
     nearAddress: (address) => `${address} közelében`,
     aroundAddress: (label) => `${label} közelében`,
     metresAway: (metres) => `${metres} m-re`,
+    away: (distance) => `${distance}-re`,
     placesFound: (count) => `${count} hely`,
     noPlaceMatches: 'Nincs ilyen hely. Próbáld egy utca nevével.',
     withTheseWords: 'Nevek és címek ezekkel a szavakkal',
@@ -494,7 +528,6 @@ export const strings = {
     showStops: 'Megállók',
     stopsTitle: 'A séta megállói',
     addStopsTitle: 'Megállók hozzáadása',
-    sampleIsFixed: 'A mintaséta nem módosítható. Nyiss meg vagy importálj egy saját sétát, ahhoz adhatsz megállókat.',
     newStop: 'Új megálló',
     importStops: 'Megállók importálása',
     fromMyWalks: 'Választás a sétáimból',
@@ -611,7 +644,9 @@ export const strings = {
     routeMissesStops: 'A térképen látható útvonal nem érint minden megállót.',
     routeOtherOrder: 'Megváltoztattad a megállók sorrendjét. A térképen az útvonal még a régit követi.',
     myWalks: 'Sétáim',
-    noWalks: 'Még nincs saját sétád. Importálj egy sétafájlt.',
+    noWalks: 'Még nincs saját sétád. Adj hozzá egyet lent, az alkalmazás sétái közül, tervezz egyet, vagy importálj egy sétafájlt.',
+    noWalkTitle: 'Válassz sétát',
+    noWalkHint: 'Nyisd meg az alkalmazás egyik sétáját vagy egy sajátodat, vagy tervezz egyet a térképen látható megállókból.',
     sample: 'Minta',
     draft: 'Vázlat',
     draftNotice: 'Vázlat. A tényeket még senki sem ellenőrizte.',
@@ -632,7 +667,6 @@ export const strings = {
     alsoDeleteStops: (n) => `A más séta által nem használt megállói is törlődjenek (${n})`,
     walksInApp: 'Séták az alkalmazásban',
     walksInAppHint: 'Válassz egyet, és hozzáadás előtt megnézheted a megállóit.',
-    fromTheApp: 'Az alkalmazás része',
     addToWalk: 'Hozzáadás ehhez a sétához',
     forPlanning: 'Tervezett sétákhoz',
     forPlanningHint: 'A megálló a te megállóid közé kerül. Az alkalmazás ezután választhatja, amikor sétát tervez neked.',
@@ -678,6 +712,28 @@ export const strings = {
     areaChoiceHint: 'Válassz egyet: a bevezetője a sétával együtt elmentődik, és A séta története alatt olvashatod.',
     openingMissing: 'Ennek a szócikknek nincs bevezetője a Wikipédián.',
     theArea: 'A környék',
+    theWalk: 'A séta',
+    madeByApp: 'Az alkalmazás állította össze a megállókból.',
+    walkDescription: {
+      locale: 'hu',
+      duration: (minutes) => (minutes < 60 ? `${minutes} perc` : `${Math.floor(minutes / 60)} óra${minutes % 60 ? ` ${minutes % 60} perc` : ''}`),
+      length: (km, climb, time) => `A séta ${km} km hosszú${climb ? `, ${climb} m emelkedővel` : ''}; a megállókkal együtt körülbelül ${time}.`,
+      atStops: (time) => `A megállóknál körülbelül ${time}.`,
+      // The dot of the numeral also ends the sentence: "Kerület: XII."
+      districts: (numerals, list) =>
+        numerals.length === 1 ? `Kerület: ${numerals[0]}.` : `Kerületek: ${list(numerals.map((numeral) => `${numeral}.`))}`,
+      start: (place) => `Kezdete: ${place}.`,
+      end: (place) => `Vége: ${place}.`,
+      startAndEnd: (place) => `Kezdete és vége: ${place}.`,
+      kind: (category, n) => (n === 1 ? `egy ${KINDS_HU[category]}` : `${n} ${KINDS_HU[category]}`),
+      onTheWay: (kinds) => `Útközben: ${kinds}.`,
+      styles: (names) => `A megállók szövegében említett stílusok: ${names.toLocaleLowerCase('hu')}.`,
+      drafts: (drafts, total) => {
+        if (total === 1) return 'A megálló vázlat, még nincs ellenőrizve.';
+        if (drafts === total) return 'Mindegyik megálló vázlat, még nincs ellenőrizve.';
+        return `A megállók közül ${drafts} vázlat, még nincs ellenőrizve.`;
+      },
+    },
     // „A Wikipédia X szócikkéből, rövidítve. A szöveg licence: Y.”
     credit: { before: 'A Wikipédia', after: ' szócikkéből', shortened: ', rövidítve', licence: 'A szöveg licence:' },
     foundStopHint:
@@ -697,7 +753,7 @@ export const strings = {
     copyTitle: (title) => `${title} (másolat)`,
     copyHint: 'A másolat nem változtat a mentett sétáidon.',
     saveFailed: 'A sétát nem sikerült elmenteni. Semmi sem változott.',
-    libraryUnavailable: 'A mentett séták ezen az eszközön nem nyithatók meg. A mintasétát így is használhatod.',
+    libraryUnavailable: 'A mentett séták ezen az eszközön nem nyithatók meg. Az alkalmazás megállóit így is megnézheted.',
     importStatus: {
       new: 'Új séta',
       update: 'Ez a séta már megvan. A frissítés lecseréli a szövegeit és az útvonalát.',
@@ -839,6 +895,7 @@ export const strings = {
     notNow: 'Most nem',
     listen: 'Meghallgatás',
     stopListening: 'Leállítás',
+    tapToReadOn: 'Koppints egy mondatra, és onnan olvasom tovább.',
     noVoice: {
       en: 'Ezen az eszközön nincs angol hang, ezért ez a szöveg nem olvasható fel.',
       hu: 'Ezen az eszközön nincs magyar hang, ezért ez a szöveg nem olvasható fel.',

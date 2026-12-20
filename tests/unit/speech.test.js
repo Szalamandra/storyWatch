@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { chooseVoice } from '../../src/speech/chooseVoice.js';
-import { splitSentences } from '../../src/speech/sentences.js';
+import { splitSentences, storySentences } from '../../src/speech/sentences.js';
 
 const voice = (id, language, more) => ({ id, language, offline: true, installed: true, quality: 300, ...more });
 
@@ -44,4 +44,13 @@ test('a sentence too long for Android is cut at a space, without losing words', 
   const parts = splitSentences(long, 'en');
   expect(Math.max(...parts.map((part) => part.length))).toBeLessThanOrEqual(3500);
   expect(parts.join(' ')).toBe(long);
+});
+
+test('a story is cut into sentences as shown, with its marks, and never inside a bracket', () => {
+  const text = 'A Nay Rezső (vagy id. Ray Rezső) tervezte. Második mondat (ellenőrizendő). Harmadik.';
+  const sentences = storySentences(text, 'hu');
+  expect(sentences).toEqual(['A Nay Rezső (vagy id. Ray Rezső) tervezte. ', 'Második mondat (ellenőrizendő). ', 'Harmadik.']);
+  expect(sentences.join('')).toBe(text);
+  expect(storySentences('One. Two (or 2.5 m).', 'en')).toEqual(['One. ', 'Two (or 2.5 m).']);
+  expect(storySentences('', 'en')).toEqual([]);
 });

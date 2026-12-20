@@ -6,6 +6,8 @@ export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
   workers: 2,
+  // Most tests import the sample walk through My walks first, which takes a few seconds on this PC.
+  timeout: 60000,
   reporter: 'list',
   use: {
     baseURL: `http://localhost:${PORT}`,

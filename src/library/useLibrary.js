@@ -1,13 +1,15 @@
 import { useCallback, useState } from 'react';
-import demo from '../fixtures/demoWalk.json';
 import { planDelete, showWalk } from './library.js';
 import { sameContent } from './importPlan.js';
 import { openLibraryStore } from './libraryStore.js';
 import { savePreferences } from './preferences.js';
 import { findSafetyCopy, updateSafetyCopy } from './safetyCopy.js';
 
-/** Built into the app. It is not part of the library, so it cannot be deleted or backed up. */
-export const sampleWalk = { ...demo.walk, illustrative: demo.illustrative };
+/**
+ * What the app shows when no walk is open, such as at the first start: no stops and no route, so the map
+ * shows the stops of the app around Krisztina tér and the panel offers to choose a walk.
+ */
+export const NO_WALK = Object.freeze({ id: null, illustrative: false, title: {}, stops: [] });
 
 const EMPTY = { walks: [], stops: [], openWalkId: null };
 
@@ -33,7 +35,7 @@ export async function openLibrary() {
 }
 
 const withOpenWalk = (data, previous) => {
-  const walk = showWalk(data, data.openWalkId) ?? sampleWalk;
+  const walk = showWalk(data, data.openWalkId) ?? NO_WALK;
   // The map moves when it gets another walk object, so an unchanged walk stays the same object.
   return { data, walk: previous && sameContent(previous, walk) ? previous : walk };
 };
@@ -51,7 +53,7 @@ export function useLibrary({ store, data: initial, lost }) {
     available: store !== null,
     data,
     walk,
-    isSample: walk === sampleWalk,
+    hasWalk: walk !== NO_WALK,
     lost,
     async saveImport(plan) {
       await store.saveImport(plan);

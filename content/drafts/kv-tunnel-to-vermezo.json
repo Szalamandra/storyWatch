@@ -698,12 +698,12 @@
         "story": {
           "en": {
             "title": "Vérmező",
-            "whatToLookFor": "From Attila út, look across the open park towards Krisztina körút. The ground is nearly two metres higher than it used to be (to be checked). After the Second World War the hollow was filled with rubble from the buildings of the Castle, and trees and shrubs were planted.",
+            "whatToLookFor": "From Attila út, look across the open park towards Krisztina körút. The ground is nearly two metres (or 1.5 to 3.5 metres) higher than it used to be. After the Second World War the hollow was filled with rubble from the buildings of the Castle, and trees and shrubs were planted.",
             "whyItMatters": "On 20 May 1795 Ignác Martinovics and four companions were beheaded on this military field. That is how it got its name, which means Field of Blood. During the siege of Budapest, gliders bringing supplies to the defenders landed here. A coffin-shaped stone by Frigyes Matzon, from 1955, remembers the executed at the northern end of the park."
           },
           "hu": {
             "title": "Vérmező",
-            "whatToLookFor": "Nézz végig az Attila út felől a nyílt parkon, a Krisztina körút irányába. A talaj közel két méterrel magasabb, mint régen volt (ellenőrizendő). A második világháború után a Vár épületeinek romjaival töltötték fel a mélyedést, majd fákat és bokrokat ültettek ide.",
+            "whatToLookFor": "Nézz végig az Attila út felől a nyílt parkon, a Krisztina körút irányába. A talaj közel két méterrel (vagy 1,5–3,5 méterrel) magasabb, mint régen volt. A második világháború után a Vár épületeinek romjaival töltötték fel a mélyedést, majd fákat és bokrokat ültettek ide.",
             "whyItMatters": "Ezen a katonai területen fejezték le 1795. május 20-án Martinovics Ignácot és négy társát. Innen kapta a nevét is. Budapest ostroma idején itt szálltak le a védőknek utánpótlást hozó vitorlázógépek. A kivégzettekre a park északi végén koporsó alakú kő emlékeztet, Matzon Frigyes műve 1955-ből."
           }
         },
@@ -757,6 +757,16 @@
             "accessedOn": "2026-12-18",
             "supports": [
               "whyItMatters"
+            ]
+          },
+          {
+            "id": "s6",
+            "title": "Kapusy Bernadett: Ökologikus csapadékvíz-kezelési módszerek a Vérmező példáján (diplomadolgozat, MATE, 2023)",
+            "url": "https://stud.mater.uni-mate.hu/9644/1/835595982.pdf",
+            "language": "hu",
+            "accessedOn": "2026-12-19",
+            "supports": [
+              "whatToLookFor"
             ]
           }
         ]

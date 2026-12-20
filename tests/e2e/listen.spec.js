@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { corner, walkFile } from '../fixtures/walks.js';
 import { blockMapServer, chooseAppearance, openApp } from './helpers.js';
 
 const EN = { voiceURI: 'en', lang: 'en-GB', localService: true };
@@ -99,4 +100,53 @@ test('an online voice is labelled, and says what to do when it fails', async ({ 
   await page.evaluate(() => window.spoken[0].onerror({ error: 'network' }));
   await expect(page.getByText('The online voice did not work.')).toBeVisible();
   await expect(listen(page)).toBeEnabled();
+});
+
+test('while reading, a tap on a sentence or a heading reads on from there; a tap on a sign only opens its note', async ({ page }) => {
+  await openWithVoices(page, [EN]);
+  const marked = corner();
+  marked.story.en = {
+    title: 'Test corner',
+    whatToLookFor: 'First made-up detail. Second made-up detail (to be checked). Third one.',
+    whyItMatters: 'A made-up reason. Another made-up reason.',
+  };
+  await page.getByRole('button', { name: 'My walks', exact: true }).click();
+  await page.locator('dialog input[type=file]').setInputFiles({
+    name: 'walk.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(walkFile({ stops: [marked] }))),
+  });
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page.locator('dialog')).toHaveCount(0);
+  await openFirstStop(page);
+  const texts = async () => (await spoken(page)).map(({ text }) => text);
+
+  // Not reading: a tap on the text does nothing, and there is no hint.
+  await page.getByText('Third one.').click();
+  expect(await texts()).toEqual([]);
+  await expect(page.getByText('Tap a sentence to read on from there.')).toHaveCount(0);
+
+  await listen(page).click();
+  await expect(page.getByText('Tap a sentence to read on from there.')).toBeVisible();
+  await expect.poll(async () => (await texts())[0]).toBe('Test corner');
+
+  await page.getByText('Third one.').click();
+  await expect.poll(texts).toEqual(['Third one.', 'Why it matters', 'A made-up reason.', 'Another made-up reason.']);
+  await expect(stop(page)).toBeVisible();
+
+  // A sentence with a sign is read without the words of the sign.
+  await page.getByText('First made-up detail.').click();
+  await expect.poll(async () => (await texts()).slice(0, 3)).toEqual(['First made-up detail.', 'Second made-up detail.', 'Third one.']);
+
+  await page.getByRole('heading', { name: 'Why it matters' }).click();
+  await expect.poll(texts).toEqual(['Why it matters', 'A made-up reason.', 'Another made-up reason.']);
+
+  // The sign opens its note, and the reading goes on where it was.
+  const sign = page.getByRole('button', { name: 'Only one source' });
+  await sign.click();
+  await expect(sign).toHaveAttribute('aria-expanded', 'true');
+  expect((await texts())[0]).toBe('Why it matters');
+
+  await stop(page).click();
+  await expect(page.getByText('Tap a sentence to read on from there.')).toHaveCount(0);
 });

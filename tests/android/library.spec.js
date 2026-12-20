@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { adb } from '../../scripts/android.js';
-import { loadingPage } from '../e2e/helpers.js';
+import { importSample, loadingPage } from '../e2e/helpers.js';
 import { walkFile } from '../fixtures/walks.js';
 import * as device from './device.js';
 
@@ -17,7 +17,7 @@ function pushFile(name, content) {
 
 async function open() {
   const page = await device.openPage();
-  await expect(page.locator('.pin').first()).toBeVisible();
+  await expect(page.locator('#panel-title')).toBeVisible({ timeout: 20_000 });
   await expect(loadingPage(page)).toBeHidden();
   await page.getByRole('button', { name: 'EN, English' }).click();
   return page;
@@ -79,7 +79,7 @@ test('Back closes My walks and keeps the app open', async () => {
   await expect(page.locator('dialog')).toHaveCount(1);
   device.pressBack();
   await expect(page.locator('dialog')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: 'Start walk' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Choose a walk' })).toBeVisible();
 });
 
 test('location is asked for on the first tap and then shown', async () => {
@@ -103,6 +103,7 @@ test('refusing the location leaves the walk usable', async () => {
   await device.tapOnScreen(/^don.t allow$/i);
   await expect(page.getByText('StoryWatch may not use your location.')).toBeVisible();
   device.screenshot('location-refused');
+  await importSample(page);
   await page.getByRole('button', { name: 'Start walk' }).click();
   await expect(page.getByText('Stop 1 of 5')).toBeVisible();
 });

@@ -2,12 +2,15 @@ import { Fragment, useId, useMemo, useRef, useState } from 'react';
 import { pickText } from '../i18n/story.js';
 import { LANGUAGES, strings } from '../i18n/strings.js';
 import { MOST_STOPS } from '../library/walkStops.js';
-import { routeMissesStops, walkTotals } from '../map/walkMath.js';
+import { streetAndNumber, useStopAddress } from '../library/stopAddress.js';
+import { distanceMeters, routeMissesStops, walkTotals } from '../map/walkMath.js';
 import { findStyles, styleMatcher, useStyles } from '../library/styles.js';
+import { useWalkDescription } from '../library/walkDescription.js';
+import { storySentences } from '../speech/sentences.js';
 import { lastWord, storyParts, withoutChecks, withoutMarks } from './uncertain.js';
 import { AreaText } from './AreaText.jsx';
 import { CloseIcon, MoveIcon, Pictogram } from './icons.jsx';
-import Listen from './Listen.jsx';
+import Listen, { readAloud } from './Listen.jsx';
 import PlaceInWalk from './PlaceInWalk.jsx';
 import SavedMap from './SavedMap.jsx';
 import { canSaveMaps } from '../map/offlineMap.js';
@@ -15,7 +18,36 @@ import WalkTag from './WalkTag.jsx';
 
 // `language` is the language of the app, `storyLanguage` the wanted one for the stories.
 
-/** `onCalculate` is null for the built-in sample. */
+/**
+ * When no walk is open, such as at the first start. The map shows the stops of the app around Krisztina tér,
+ * and this offers the ways to a walk. `onPlan` is null when the map or the library cannot be used.
+ */
+export function NoWalk({ text, onLibrary, onPlan, onPlaces }) {
+  return (
+    <>
+      <h2 id="panel-title" tabIndex={-1}>
+        {text.noWalkTitle}
+      </h2>
+      <p className="subtitle">{text.noWalkHint}</p>
+      <div className="actions">
+        <button type="button" className="button button-primary" onClick={onLibrary}>
+          {text.myWalks}
+        </button>
+        {onPlan && (
+          <button type="button" className="button" onClick={onPlan}>
+            {text.planWalk}
+          </button>
+        )}
+      </div>
+      <div className="actions">
+        <button type="button" className="button button-quiet" onClick={onPlaces}>
+          {text.findPlace}
+        </button>
+      </div>
+    </>
+  );
+}
+
 export function WalkSummary({
   walk,
   text,
@@ -61,12 +93,10 @@ export function WalkSummary({
       </dl>
       <RouteState {...{ walk, text, storyLanguage, routeProblem, onCalculate }} />
       <div className="actions">
-        {/* A walk planned in the app has no overview, as nobody has written one, but it may have its area. */}
-        {(walk.overview || walk.area) && (
-          <button type="button" className="button" id="about-walk" onClick={onAbout}>
-            {text.aboutWalk}
-          </button>
-        )}
+        {/* A walk planned in the app has no overview, as nobody has written one: the app describes it. */}
+        <button type="button" className="button" id="about-walk" onClick={onAbout}>
+          {text.aboutWalk}
+        </button>
         <button type="button" className="button button-primary" onClick={onStart}>
           {text.startWalk}
         </button>
@@ -163,11 +193,9 @@ export function WalkProgress({ walk, stopIndex, text, storyLanguage, onStep, onR
         </button>
       </div>
       <div className="actions">
-        {(walk.overview || walk.area) && (
-          <button type="button" className="button button-quiet" id="about-walk" onClick={onAbout}>
-            {text.aboutWalk}
-          </button>
-        )}
+        <button type="button" className="button button-quiet" id="about-walk" onClick={onAbout}>
+          {text.aboutWalk}
+        </button>
         <button type="button" className="button button-quiet" id="show-stops" onClick={onStops}>
           {text.showStops}
         </button>
@@ -180,18 +208,19 @@ export function WalkProgress({ walk, stopIndex, text, storyLanguage, onStep, onR
 }
 
 /**
- * `onEdit` is null for the built-in sample, and `onMark` for all made-up stops. A stop beside the walk
- * has no `number` but a `place`, such as Not in this walk, and its actions as `children`.
+ * `onMark` is null for all made-up stops. A stop beside the walk has no `number`, and its actions come
+ * as `children`. `position` is where the person is, only once the
+ * location button was tapped; it is shown as a distance and kept nowhere.
  */
 export function StopDetail({
   stop,
   number = null,
-  place = null,
   illustrative,
   text,
   language,
   storyLanguage,
   reader,
+  position = null,
   onEdit,
   suggested,
   onMark,
@@ -201,6 +230,16 @@ export function StopDetail({
   const story = pickText(stop.story, storyLanguage);
   const spoken = strings[story.language]; // headings in the language of the story, for its voice
   const styles = useStyles();
+  const { parts, passages } = readingOf(
+    story.text.title,
+    [
+      { heading: text.whatToLookFor, spoken: spoken.whatToLookFor, body: story.text.whatToLookFor, styles },
+      { heading: text.whyItMatters, spoken: spoken.whyItMatters, body: story.text.whyItMatters },
+    ],
+    story.language,
+  );
+  const listen = { title: story.text.title, language: story.language, parts, text };
+  const jump = reader.reading ? (from) => readAloud(reader, listen, from) : null;
   return (
     <>
       <div className="panel-top">
@@ -212,30 +251,16 @@ export function StopDetail({
           <h2 id="panel-title" tabIndex={-1} lang={story.language}>
             {story.text.title}
           </h2>
-          <p className="subtitle">
-            {number !== null ? text.stop(number) : place}, {text.category[stop.category].toLocaleLowerCase(language)}
-          </p>
+          <StopWhere stop={stop} position={position} text={text} language={language} />
         </div>
         <CloseButton text={text} onClose={onClose} />
       </div>
       {!illustrative && stop.reviewStatus === 'draft' && <p className="message">{text.draftNotice}</p>}
       <OnlyIn story={story} wanted={storyLanguage} text={text} />
-      <Listen
-        key={`${stop.id}-${story.language}`}
-        reader={reader}
-        title={story.text.title}
-        language={story.language}
-        parts={[
-          story.text.title,
-          spoken.whatToLookFor,
-          withoutChecks(story.text.whatToLookFor),
-          spoken.whyItMatters,
-          withoutChecks(story.text.whyItMatters),
-        ]}
-        text={text}
-      />
-      <Passage heading={text.whatToLookFor} body={story.text.whatToLookFor} language={story.language} text={text} styles={styles} />
-      <Passage heading={text.whyItMatters} body={story.text.whyItMatters} language={story.language} text={text} />
+      <Listen key={`${stop.id}-${story.language}`} reader={reader} {...listen} jumps />
+      {passages.map((passage) => (
+        <Passage key={passage.at} {...passage} language={story.language} text={text} onJump={jump} />
+      ))}
       <Sources sources={stop.sources} text={text} />
       {onMark && <Marks stop={stop} suggested={suggested} text={text} onMark={onMark} />}
       {onEdit && (
@@ -251,11 +276,30 @@ export function StopDetail({
 }
 
 /**
+ * The street and number of a stop under its title, `near` a house when that is all the app knows, and how
+ * far away it is once the person's position is known. Nothing shows while the address is looked up.
+ */
+function StopWhere({ stop, position, text, language }) {
+  const address = useStopAddress(stop);
+  const street = streetAndNumber(address);
+  const meters = position && distanceMeters([position.lng, position.lat], stop.location.coordinates);
+  const words = [street && (address.near ? text.nearAddress(street) : street), position && text.away(distanceText(meters, language))].filter(Boolean);
+  if (!words.length) return null;
+  return <p className="stop-where">{words.join(', ')}</p>;
+}
+
+/** "350 m", or from 1 km on "1.2 km". */
+function distanceText(meters, language) {
+  if (meters < 1000) return `${Math.round(meters)} m`;
+  return `${new Intl.NumberFormat(language, { maximumFractionDigits: 1 }).format(meters / 1000)} km`;
+}
+
+/**
  * A stop beside the open walk: one of the person's own (`mine`) or one that comes with the app (`app`).
  * `onAdd(before)` puts it in the walk and is null where the walk cannot change. `onPlan` adds a stop
  * of the app for planned walks. `onDelete` is there for a stop of the person's that no walk has.
  */
-export function OtherStop({ stop, kind, walk, suggested, text, language, storyLanguage, reader, onAdd, onPlan, onMark, onDelete, onClose }) {
+export function OtherStop({ stop, kind, walk, suggested, text, language, storyLanguage, reader, position, onAdd, onPlan, onMark, onDelete, onClose }) {
   const [before, setBefore] = useState('');
   const [deleting, setDeleting] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -276,12 +320,12 @@ export function OtherStop({ stop, kind, walk, suggested, text, language, storyLa
   return (
     <StopDetail
       stop={stop}
-      place={kind === 'app' ? text.fromTheApp : text.notInWalk}
       illustrative={false}
       text={text}
       language={language}
       storyLanguage={storyLanguage}
       reader={reader}
+      position={position}
       onEdit={null}
       suggested={suggested}
       onMark={kind === 'mine' ? onMark : null}
@@ -381,12 +425,23 @@ function Marks({ stop, suggested, text, onMark }) {
 export function Overview({ walk, text, storyLanguage, reader, onClose }) {
   const story = walk.overview && pickText(walk.overview.text, storyLanguage);
   const area = walk.area && pickText(walk.area.text, storyLanguage);
-  const read = story ?? area;
-  const spoken = strings[read.language];
+  // A walk nobody wrote an overview for, such as a planned one, is described by the app from its stops.
+  const description = useWalkDescription(story ? null : walk, storyLanguage);
+  const language = story?.language ?? storyLanguage;
+  const spoken = strings[language];
   const title = pickText(walk.title, storyLanguage);
-  const parts = story
-    ? [spoken.connection, story.text.connection, spoken.styles, story.text.styles, spoken.people, story.text.people].map(withoutChecks)
-    : [spoken.theArea, area.text];
+  const written = story
+    ? [
+        { heading: text.connection, spoken: spoken.connection, body: story.text.connection },
+        { heading: text.styles, spoken: spoken.styles, body: story.text.styles },
+        { heading: text.people, spoken: spoken.people, body: story.text.people },
+      ]
+    : [{ heading: text.theWalk, spoken: spoken.theWalk, body: description ?? '' }];
+  const reading = readingOf(null, written, language);
+  // The opening of an area article is read after the rest, in its own language.
+  const parts = area && area.language === language ? [...reading.parts, spoken.theArea, area.text] : reading.parts;
+  const listen = { title: title.text, language, parts, text };
+  const jump = reader.reading ? (from) => readAloud(reader, listen, from) : null;
   return (
     <>
       <PanelTop title={text.aboutWalk} text={text} onClose={onClose}>
@@ -395,15 +450,13 @@ export function Overview({ walk, text, storyLanguage, reader, onClose }) {
         </p>
       </PanelTop>
       {story && <OnlyIn story={story} wanted={storyLanguage} text={text} />}
-      <Listen key={`${walk.id}-${read.language}`} reader={reader} title={title.text} language={read.language} parts={parts} text={text} />
-      {story && (
-        <>
-          <Passage heading={text.connection} body={story.text.connection} language={story.language} text={text} />
-          <Passage heading={text.styles} body={story.text.styles} language={story.language} text={text} />
-          <Passage heading={text.people} body={story.text.people} language={story.language} text={text} />
-          <Sources sources={walk.overview.sources} text={text} />
-        </>
-      )}
+      <Listen key={`${walk.id}-${language}`} reader={reader} {...listen} jumps />
+      {reading.passages.map((passage) => (
+        <Passage key={passage.at} {...passage} language={language} text={text} onJump={jump}>
+          {!story && <p className="made-by-app">{text.madeByApp}</p>}
+        </Passage>
+      ))}
+      {story && <Sources sources={walk.overview.sources} text={text} />}
       {area && (
         <section className="passage">
           <h3>{text.theArea}</h3>
@@ -415,11 +468,8 @@ export function Overview({ walk, text, storyLanguage, reader, onClose }) {
   );
 }
 
-/**
- * The same stops as on the map, for anyone who prefers a list. `edit` has the functions that change
- * the walk, or is null for the built-in sample.
- */
-export function StopList({ walk, text, language, storyLanguage, edit, onSelect, onLibrary, onClose }) {
+/** The same stops as on the map, for anyone who prefers a list. `edit` has the functions that change the walk. */
+export function StopList({ walk, text, language, storyLanguage, edit, onSelect, onClose }) {
   const [changing, setChanging] = useState(false);
   const [toRemove, setToRemove] = useState(null);
   const [moved, setMoved] = useState(''); // for screen readers
@@ -537,7 +587,7 @@ export function StopList({ walk, text, language, storyLanguage, edit, onSelect, 
           </button>
         </div>
       )}
-      {edit ? <AddStops walk={walk} text={text} edit={edit} /> : <SampleIsFixed text={text} onLibrary={onLibrary} />}
+      {edit && <AddStops walk={walk} text={text} edit={edit} />}
       {canSaveMaps && <SavedMap walk={walk} text={text} language={language} />}
     </>
   );
@@ -583,20 +633,6 @@ function AddStops({ walk, text, edit }) {
   );
 }
 
-function SampleIsFixed({ text, onLibrary }) {
-  return (
-    <section className="passage">
-      <h3>{text.addStopsTitle}</h3>
-      <p>{text.sampleIsFixed}</p>
-      <div className="actions">
-        <button type="button" className="button" onClick={onLibrary}>
-          {text.myWalks}
-        </button>
-      </div>
-    </section>
-  );
-}
-
 export function PanelTop({ title, text, onClose, children }) {
   return (
     <div className="panel-top">
@@ -625,17 +661,45 @@ function OnlyIn({ story, wanted, text }) {
 }
 
 /**
- * A passage of a story. With `styles`, the first mention of each style gets a note on it; the ! signs
- * of uncertain facts are always there.
+ * The parts Listen reads, `title` first if there is one, then each passage's spoken heading and sentences.
+ * Each passage gets its `sentences` and `at`, the index of its heading among the parts, so a tap on a
+ * sentence can start the voice there. The check marks are not read; the other values of disagreements are.
  */
-function Passage({ heading, body, language, text, styles = null }) {
+function readingOf(title, passages, language) {
+  const parts = title ? [title] : [];
+  const placed = passages.map((passage) => {
+    const sentences = storySentences(passage.body, language);
+    const at = parts.length;
+    parts.push(passage.spoken, ...sentences.map(withoutChecks));
+    return { ...passage, sentences, at };
+  });
+  return { parts, passages: placed };
+}
+
+/**
+ * A passage of a story, sentence by sentence. With `styles`, the first mention of each style gets a note
+ * on it; the ! signs of uncertain facts are always there. With `onJump`, while the voice reads, a tap on
+ * the heading or a sentence moves the voice there; a tap on a sign or a link only does what it always does.
+ */
+function Passage({ heading, sentences, at, language, text, styles = null, onJump = null, children }) {
   const matcher = useMemo(() => styleMatcher(styles, language), [styles, language]);
   const find = matcher && ((segment) => findStyles(segment, matcher));
+  const seen = new Set();
+  const jump = (event) => {
+    if (!onJump || event.target.closest('button, a, [role="note"]')) return;
+    const part = event.target.closest('[data-part]');
+    if (part) onJump(Number(part.dataset.part));
+  };
   return (
-    <section className="passage">
-      <h3>{heading}</h3>
+    <section className={onJump ? 'passage can-jump' : 'passage'} onClick={jump}>
+      <h3 data-part={at}>{heading}</h3>
+      {children}
       <p lang={language}>
-        <StoryParts parts={storyParts(body, find)} text={text} storyLanguage={language} />
+        {sentences.map((sentence, index) => (
+          <span key={index} className="sentence" data-part={at + 1 + index}>
+            <StoryParts parts={storyParts(sentence, find, seen)} text={text} storyLanguage={language} />
+          </span>
+        ))}
       </p>
     </section>
   );

@@ -75,12 +75,12 @@
         "en": {
           "title": "Városmajor and the cog railway",
           "whatToLookFor": "The lower terminus of the cog railway, line 60, is on Szilágyi Erzsébet fasor, by the depot at nos. 14–16. Its trains climb with a toothed wheel that grips a rack laid between the rails. Behind it lies Városmajor, Buda's oldest public park: about ten hectares in the valley between Rózsadomb and Kis-Sváb-hegy.",
-          "whyItMatters": "On 25 July 1785 (to be checked), by order of Joseph II, Buda's town farm was declared a public garden: laid out with geometric walks and some three thousand trees, it was the first public park for the people of Pest-Buda. The cog railway, Count Ödön Széchenyi's idea, opened on 24 June 1874, running from here up to Svábhegy. It was extended to Széchenyi-hegy in 1890, and its trains were pulled by steam until it was electrified in 1929."
+          "whyItMatters": "On 25 July 1785, by order of Joseph II, Buda's town farm was declared a public garden: laid out with geometric walks and some three thousand trees, it was the first public park for the people of Pest-Buda. The cog railway, Count Ödön Széchenyi's idea, opened on 24 June 1874, running from here up to Svábhegy. It was extended to Széchenyi-hegy in 1890, and its trains were pulled by steam until it was electrified in 1929."
         },
         "hu": {
           "title": "A Városmajor és a fogaskerekű",
           "whatToLookFor": "A fogaskerekű, a 60-as vonal alsó végállomása a Szilágyi Erzsébet fasoron, a 14–16. szám alatti kocsiszín mellett van. A szerelvények a sínek közé fektetett fogaslécbe kapaszkodó fogaskerékkel jutnak fel a hegyre. Mögötte terül el a Városmajor, Buda legrégibb közparkja, mintegy tíz hektáron, a Rózsadomb és a Kis-Sváb-hegy közötti völgyben.",
-          "whyItMatters": "Buda város majorját II. József rendeletére 1785. július 25-én (ellenőrizendő) nyilvánították közkertté: mértani sétányokkal és mintegy háromezer fával ez lett a pest-budaiak első közparkja. A fogaskerekű Széchenyi Ödön gróf ötlete volt, és 1874. június 24-én indult meg innen a Svábhegyig. 1890-ben meghosszabbították a Széchenyi-hegyig, és 1929-es villamosításáig gőzmozdonyok vontatták."
+          "whyItMatters": "Buda város majorját II. József rendeletére 1785. július 25-én nyilvánították közkertté: mértani sétányokkal és mintegy háromezer fával ez lett a pest-budaiak első közparkja. A fogaskerekű Széchenyi Ödön gróf ötlete volt, és 1874. június 24-én indult meg innen a Svábhegyig. 1890-ben meghosszabbították a Széchenyi-hegyig, és 1929-es villamosításáig gőzmozdonyok vontatták."
         }
       },
       "sources": [
@@ -146,6 +146,14 @@
           "url": "https://megallo.mavcsoport.hu/anno/suru-fogu-vaslajtorjat-kepez-150-eves-fogaskereku-vasut",
           "language": "hu",
           "accessedOn": "2026-12-18",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s9",
+          "title": "Megújul a Városmajor, két hektárral megnő a zöldfelület (We Love Budapest, 2020)",
+          "url": "https://welovebudapest.com/cikk/2020/10/12/megujul-a-varosmajor-ket-hektarral-megno-a-zoldfelulet",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
           "supports": ["whyItMatters"]
         }
       ]

@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import {
   blockMapServer,
   chooseAppearance,
+  importSample,
   loadingPage,
   mapSettled,
   mapState,
@@ -42,11 +43,67 @@ for (const appearance of ['dark', 'light']) {
 test('the loading page leaves when the map server never answers', async ({ page }) => {
   await page.route('https://tiles.openfreemap.org/**', () => {});
   await page.goto('/');
-  await expect(page.locator('.pin')).toHaveCount(5);
+  await expect(page.locator('#panel-title')).toHaveText('Choose a walk', { timeout: 15000 });
   await expect(loadingPage(page)).toBeVisible();
   await expect(loadingPage(page)).toBeHidden({ timeout: 7000 });
+  await importSample(page);
   await page.getByRole('button', { name: 'Start walk' }).click();
   await expect(page.getByText('Stop 1 of 5')).toBeVisible();
+});
+
+test('with no walk open, a start panel offers the walks, planning and places, over the stops of the app', async ({ page }) => {
+  await blockMapServer(page);
+  await openApp(page, { sample: false });
+  const sheet = page.locator('.sheet');
+  await expect(sheet.getByRole('heading', { name: 'Choose a walk' })).toBeVisible();
+  await expect(sheet.getByRole('button', { name: 'Plan a walk' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Start walk' })).toHaveCount(0);
+  await expect(page.locator('.pin')).toHaveCount(0);
+  await expect(page.locator('.other-pin').first()).toBeVisible();
+
+  await sheet.getByRole('button', { name: 'Find a place' }).click();
+  await expect(page.locator('dialog').getByRole('heading', { name: 'Places' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await sheet.getByRole('button', { name: 'My walks' }).click();
+  const dialog = page.locator('dialog');
+  await expect(dialog.getByRole('heading', { name: 'My walks' })).toBeVisible();
+  await expect(dialog.getByText(/sample/i)).toHaveCount(0);
+});
+
+const credit = (page) => page.locator('.maplibregl-ctrl-attrib');
+const OPEN = /maplibregl-compact-show/;
+
+test('the map credit folds into its ⓘ 5 seconds after the map shows, and the ⓘ opens it again', async ({ page }) => {
+  await mockMapServer(page);
+  await page.goto('/');
+  await expect(credit(page)).toHaveClass(OPEN, { timeout: 15000 });
+  await expect(credit(page)).toContainText('Test map credit, OpenStreetMap');
+  await expect(loadingPage(page)).toBeHidden({ timeout: 15000 });
+  await expect(credit(page)).toHaveClass(OPEN);
+  await expect(credit(page)).not.toHaveClass(OPEN, { timeout: 8000 });
+  await expect(credit(page)).toBeVisible();
+
+  // After that, only the ⓘ opens and closes it.
+  const info = credit(page).locator('.maplibregl-ctrl-attrib-button');
+  await info.click();
+  await expect(credit(page)).toHaveClass(OPEN);
+  await page.waitForTimeout(6000);
+  await expect(credit(page)).toHaveClass(OPEN);
+  await info.click();
+  await expect(credit(page)).not.toHaveClass(OPEN);
+});
+
+test('the map credit folds at the first touch of the map', async ({ page }) => {
+  await mockMapServer(page);
+  await page.goto('/');
+  await expect(loadingPage(page)).toBeHidden({ timeout: 15000 });
+  // The loading page leaves when the map is drawn, which starts the 5 seconds.
+  const drawn = Date.now();
+  await expect(credit(page)).toHaveClass(OPEN);
+  await page.mouse.click(40, 300);
+  await expect(credit(page)).not.toHaveClass(OPEN, { timeout: 1000 });
+  // Later, the 5 seconds could have folded it instead.
+  expect(Date.now() - drawn).toBeLessThan(4000);
 });
 
 test('the loading page returns while the street map is loaded again', async ({ page }) => {
@@ -177,6 +234,8 @@ test('without WebGL2 the stops can still be opened', async ({ page }) => {
     HTMLCanvasElement.prototype.getContext = () => null;
   });
   await page.goto('/');
+  await expect(page.locator('#panel-title')).toHaveText('Choose a walk', { timeout: 15000 });
+  await importSample(page, { pins: false });
   await page.getByRole('button', { name: 'Sample church' }).click();
   await expect(page.getByRole('heading', { name: 'What to look for' })).toBeVisible();
 });

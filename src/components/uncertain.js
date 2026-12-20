@@ -61,11 +61,11 @@ export function withoutMarks(text) {
  *   returns `[{ start, end, style }]` (`findStyles()` of `src/library/styles.js`);
  * - `{ kind: 'sign', word, sign, after, … }`, the last word of a fact that has a ! sign, with the rest
  *   of its piece from `storyPieces()`.
- * Joined again they give `withoutMarks(text)`.
+ * Joined again they give `withoutMarks(text)`. `seen` holds the styles already marked, so a passage cut into
+ * sentences marks each style only at its first mention.
  */
-export function storyParts(text, find = null) {
+export function storyParts(text, find = null, seen = new Set()) {
   const parts = [];
-  const seen = new Set();
   const addText = (segment) => {
     let from = 0;
     for (const { start, end, style } of find ? find(segment) : []) {

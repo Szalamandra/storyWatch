@@ -415,6 +415,27 @@ a {
   line-height: 1.4;
 }
 
+/* A stop's street and number, and how far it is, under its title */
+.stop-where {
+  margin-top: 2px;
+  color: var(--sw-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+/* Says that a text was put together by the app, not written by someone */
+.made-by-app {
+  margin-bottom: 4px;
+  color: var(--sw-text-secondary);
+  font-size: 0.875rem;
+}
+
+/* While the voice reads, a tap on a sentence or a heading moves it there */
+.can-jump h3,
+.can-jump .sentence {
+  cursor: pointer;
+}
+
 .facts {
   display: flex;
   justify-content: space-between;

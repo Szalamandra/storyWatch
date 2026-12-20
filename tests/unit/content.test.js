@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import demo from '../../src/fixtures/demoWalk.json';
+import demo from '../fixtures/sampleWalk.json';
 import { loadLanguage, strings } from '../../src/i18n/strings.js';
 
 const shape = (value) =>

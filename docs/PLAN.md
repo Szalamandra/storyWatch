@@ -352,7 +352,7 @@ src/map/composeStyle.js        basemap + route + tokens → one style (pure)
 src/map/basemap.js             OpenFreeMap loader, timeout, fallback
 src/map/schematicStyle.js      local light/dark schematic
 src/components/                Header, WalkSummary, StopDetail, Overview, Settings, StopPin
-src/fixtures/demoWalk.json     same shape as section 4, five stops
+tests/fixtures/sampleWalk.json same shape as section 4, five stops (was src/fixtures/demoWalk.json; only for tests since the first phone check)
 tests/unit/  tests/e2e/
 ```
 

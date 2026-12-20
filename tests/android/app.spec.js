@@ -1,15 +1,17 @@
 import { expect, test } from '@playwright/test';
-import { chooseAppearance, loadingPage, mapSettled, mapState, theme } from '../e2e/helpers.js';
+import { chooseAppearance, importSample, loadingPage, mapSettled, mapState, theme } from '../e2e/helpers.js';
 import { APP_ID } from '../../scripts/android.js';
 import * as device from './device.js';
 
 const STREET_MAP = 'Demo, not for navigation';
 const SCHEMATIC_MAP = 'Schematic map, not for navigation';
 
-async function firstStart({ phoneIsDark = false, online = true } = {}) {
+/** Starts the app with no data. Most tests then import the made-up sample walk, with its five pins. */
+async function firstStart({ phoneIsDark = false, online = true, sample = true } = {}) {
   device.setNightMode(phoneIsDark);
   device.eraseAppData();
   const page = await ready(await device.openPage());
+  if (sample) await importSample(page);
   if (online) await showStreetMap(page);
   return page;
 }
@@ -23,13 +25,13 @@ async function showStreetMap(page) {
     const retry = page.getByRole('button', { name: 'Load street map' });
     if (await retry.isVisible()) await retry.click();
     await page.waitForFunction(() => window.__storywatchMap.getSource('openmaptiles'), null, { timeout: 10_000 });
-    await expect(page.getByText(STREET_MAP)).toBeVisible({ timeout: 2000 });
+    await expect(page.getByText(SCHEMATIC_MAP)).toHaveCount(0, { timeout: 2000 });
   }).toPass({ timeout: 60_000 });
   await mapSettled(page);
 }
 
 async function ready(page) {
-  await expect(page.locator('.pin')).toHaveCount(5);
+  await expect(page.locator('#panel-title')).toBeVisible({ timeout: 20_000 });
   await expect(loadingPage(page)).toBeHidden();
   await page.getByRole('button', { name: 'EN, English' }).click();
   await mapSettled(page);
@@ -62,6 +64,23 @@ test('first start is dark on a light phone, with the street map', async () => {
   expect(await theme(page)).toBe('dark');
   await expect(page.getByText(STREET_MAP)).toBeVisible();
   await shot(page, 'dark-summary');
+});
+
+test('with no walk, the start panel shows over the stops of the app, and the map credit folds', async () => {
+  const page = await firstStart({ sample: false });
+  await expect(page.getByRole('heading', { name: 'Choose a walk' })).toBeVisible();
+  await expect(page.locator('.other-pin').first()).toBeVisible();
+  const credit = page.locator('.maplibregl-ctrl-attrib');
+  await expect(credit).toContainText('OpenStreetMap');
+  await expect(credit).not.toHaveClass(/maplibregl-compact-show/, { timeout: 10_000 });
+  await shot(page, 'start-panel');
+
+  // A stop of the app has its street and number under the title.
+  await page.getByRole('button', { name: 'Find a place' }).first().click();
+  await page.locator('dialog').getByRole('searchbox').fill('Szent Gellért school');
+  await page.locator('dialog').getByRole('button', { name: /Szent Gellért school/ }).first().click();
+  await expect(page.locator('.sheet .stop-where')).toHaveText('Krisztina tér 4');
+  await shot(page, 'stop-address');
 });
 
 test('the header starts below the status bar and the panel ends above the gesture bar', async () => {

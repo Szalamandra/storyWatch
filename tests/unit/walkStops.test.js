@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { beforeEach, expect, test } from 'vitest';
 import { readBackup, writeBackup } from '../../src/formats/backup.js';
 import { readStops, readWalk } from '../../src/formats/walk.js';
-import demo from '../../src/fixtures/demoWalk.json';
+import demo from '../fixtures/sampleWalk.json';
 import { planImport } from '../../src/library/importPlan.js';
 import { openLibraryStore } from '../../src/library/libraryStore.js';
 import {

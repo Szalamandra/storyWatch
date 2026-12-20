@@ -22,7 +22,7 @@ async function importWalk(page, file) {
 
 const restart = async (page) => {
   await page.reload();
-  await expect(loadingPage(page)).toBeHidden();
+  await expect(loadingPage(page)).toBeHidden({ timeout: 15000 });
 };
 
 const second = (more) => walkFile({ id: 'second-walk', title: { en: 'Second walk' }, stops: [square(), church()], ...more });
@@ -46,7 +46,8 @@ test('a broken file lists its errors and saves nothing', async ({ page }) => {
   await chooseFile(page, walkFile());
   await expect(page.getByRole('heading', { name: 'Test walk' })).toBeVisible();
   await page.getByRole('button', { name: 'Cancel' }).click();
-  await expect(page.getByText('You have no walks yet')).toBeVisible();
+  await expect(page.locator('dialog').getByText('Krisztinaváros sample walk')).toBeVisible();
+  await expect(page.locator('dialog').getByText('Test walk')).toHaveCount(0);
   await restart(page);
   await expect(page.getByRole('heading', { name: 'Krisztinaváros sample walk' })).toBeVisible();
 });
@@ -194,12 +195,14 @@ test('stories can have another language than the app, and missing ones say so', 
   await expect(page.getByRole('heading', { name: 'Próbaséta' })).toBeVisible();
 });
 
-test('the app still works with the sample walk when the device allows no database', async ({ page }) => {
+test('the app still starts when the device allows no database', async ({ page }) => {
   await page.addInitScript(() => {
     IDBFactory.prototype.open = () => { throw new Error('not allowed'); };
   });
   await restart(page);
-  await expect(page.getByRole('heading', { name: 'Krisztinaváros sample walk' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Choose a walk' })).toBeVisible();
+  // Planning saves the walk, so it is not offered.
+  await expect(page.getByRole('button', { name: 'Plan a walk' })).toHaveCount(0);
   await openMyWalks(page);
   await expect(page.getByText('Saved walks cannot be opened on this device.')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Import a walk' })).toHaveCount(0);

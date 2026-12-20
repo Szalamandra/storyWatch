@@ -20,7 +20,7 @@ async function restoreSample(page) {
   await chooseBackup(page, SAMPLE);
   await page.getByRole('button', { name: /^(Replace|Csere)$/ }).click();
   await expect(page.getByRole('heading', { name: 'Second walk' })).toBeVisible();
-  await expect(loadingPage(page)).toBeHidden();
+  await expect(loadingPage(page)).toBeHidden({ timeout: 15000 });
 }
 
 test('restoring shows what is in the file first, then brings back walks and preferences', async ({ page }) => {

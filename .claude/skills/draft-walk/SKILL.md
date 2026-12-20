@@ -7,7 +7,7 @@ description: Draft or review a bilingual (English and Hungarian) StoryWatch walk
 
 **Source control is the user's job.** Do not run any git command, not even `git status` or `git diff`, and do not use GitHub. Work only from the files in the repo.
 
-The result is one JSON file in the format of section 4 of `docs/PLAN.md`. Read that section first. `src/fixtures/demoWalk.json` is a complete example of the structure, but its content is filler.
+The result is one JSON file in the format of section 4 of `docs/PLAN.md`. Read that section first. `tests/fixtures/sampleWalk.json` is a complete example of the structure, but its content is filler.
 
 Save drafts as `content/drafts/<walk-id>.json`. `npm run build-catalogue` builds every valid file there into the app, marked as not checked: its stops show on the map, and its walk is listed under My walks → Walks in the app. Run the command after adding or changing a file, and tell the user which files it left out. A file can also be imported by hand with My walks → Import a walk.
 

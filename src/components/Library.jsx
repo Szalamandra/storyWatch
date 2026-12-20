@@ -4,7 +4,6 @@ import { failed, MAX_WALK_BYTES, readWalk } from '../formats/walk.js';
 import { pickText } from '../i18n/story.js';
 import { loadAddresses } from '../library/addressList.js';
 import { planDelete, showWalk } from '../library/library.js';
-import { sampleWalk } from '../library/useLibrary.js';
 import Dialog from './Dialog.jsx';
 import { ImportPreview, ImportProblems } from './Import.jsx';
 import WalkTag from './WalkTag.jsx';
@@ -119,7 +118,7 @@ function WalkList({ library, text, storyLanguage, onOpen, onDelete, onImport, on
           const walk = showWalk(data, id);
           return (
             <li key={id}>
-              <WalkRow walk={walk} isOpen={openWalk.id === id && !library.isSample} text={text} storyLanguage={storyLanguage} onOpen={() => onOpen(id)}>
+              <WalkRow walk={walk} isOpen={openWalk.id === id} text={text} storyLanguage={storyLanguage} onOpen={() => onOpen(id)}>
                 <button
                   type="button"
                   className="row-action"
@@ -144,9 +143,6 @@ function WalkList({ library, text, storyLanguage, onOpen, onDelete, onImport, on
             </li>
           );
         })}
-        <li>
-          <WalkRow walk={sampleWalk} isOpen={library.isSample} text={text} storyLanguage={storyLanguage} onOpen={() => onOpen(null)} />
-        </li>
       </ul>
       {available && (
         <div className="actions actions-wrap">

@@ -17,7 +17,7 @@ test.afterAll(() => {
 
 async function open() {
   const page = await device.openPage();
-  await expect(page.locator('.pin').first()).toBeVisible();
+  await expect(page.locator('#panel-title')).toBeVisible({ timeout: 20_000 });
   await expect(loadingPage(page)).toBeHidden();
   return page;
 }

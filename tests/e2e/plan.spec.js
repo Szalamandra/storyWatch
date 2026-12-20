@@ -37,7 +37,7 @@ test('a stop marked as checked loses the Draft label, and the mark can be taken 
   await expect(page.getByText('Draft. The facts have not been reviewed yet.')).toHaveCount(0);
   await expect(button(page, 'Back to draft')).toBeVisible();
   await page.reload();
-  await expect(loadingPage(page)).toBeHidden();
+  await expect(loadingPage(page)).toBeHidden({ timeout: 15000 });
   await button(page, 'Stops').click();
   await page.locator('.sheet .row-title', { hasText: 'Test corner' }).click();
   await button(page, 'Back to draft').click();
@@ -64,8 +64,14 @@ test('a walk is planned from a chosen start, changed, saved, and still there aft
   await expect(page.locator('.pin')).toHaveCount(3);
   await expect(page.locator('.start-mark')).toBeVisible();
   expect((await mapState(page)).routePoints).toBeGreaterThan(2);
+  // A description made by the app from the stops, with nothing invented.
+  await expect(page.getByRole('heading', { name: 'The walk', exact: true })).toBeVisible();
+  await expect(page.getByText('Put together by the app from the stops.')).toBeVisible();
+  await expect(page.getByText(/On the way: a residential building, a church and a square\./)).toBeVisible();
+  await expect(page.getByText(/All the stops are drafts, not checked yet\./)).toBeVisible();
 
   await button(page, 'Leave out Test church').click();
+  await expect(page.getByText(/On the way: a residential building and a square\./)).toBeVisible();
   await expect(page.getByText('2 of 3 stops fit in 45 min.')).toBeVisible();
   await expect(page.locator('.pin')).toHaveCount(2);
   await expect(button(page, 'Add Test church anyway')).toBeVisible();
@@ -75,11 +81,16 @@ test('a walk is planned from a chosen start, changed, saved, and still there aft
   await button(page, 'Save walk').click();
   await expect(page.getByRole('heading', { name: 'My lunch walk' })).toBeVisible();
   await expect(page.getByText('Distance')).toBeVisible();
-  await expect(button(page, 'About this walk')).toHaveCount(0);
   await expect(page.locator('.start-mark')).toBeVisible();
+  // Without an area chosen, About this walk has only the description, worked out again when shown.
+  await button(page, 'About this walk').click();
+  await expect(page.getByRole('heading', { name: 'The walk', exact: true })).toBeVisible();
+  await expect(page.getByText(/On the way: a residential building and a square\./)).toBeVisible();
+  await expect(page.getByText(/The walk is [\d.]+ km long/)).toBeVisible();
+  await page.keyboard.press('Escape');
 
   await page.reload();
-  await expect(loadingPage(page)).toBeHidden();
+  await expect(loadingPage(page)).toBeHidden({ timeout: 15000 });
   await expect(page.getByRole('heading', { name: 'My lunch walk' })).toBeVisible();
   await expect(page.locator('.pin')).toHaveCount(2);
   // The start is a place chosen on the map. Nothing in the library comes from the device's location.

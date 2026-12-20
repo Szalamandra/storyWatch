@@ -1,46 +1,24 @@
 // The list of places that `npm run build-catalogue` writes to public/catalogue/places.json: every stop
 // of the app with its address and district, so the Places screen can list and search them without
 // reading every catalogue file. Works out addresses only from public/addresses/; nothing goes online.
-import { districtOf, fileOf, findAddress, housesOf, metersBetween, readAddress, streetKey } from '../src/formats/address.js';
+import {
+  districtOf,
+  fileOf,
+  findAddress,
+  metersBetween,
+  NEAR_HOUSE_M,
+  nearestHouse,
+  readAddress,
+  readAllHouses,
+  streetKey,
+} from '../src/formats/address.js';
 
-export { districtOf };
+export { districtOf, NEAR_HOUSE_M, nearestHouse, readAllHouses };
 
 export const PLACES_FORMAT = 'storywatch.places';
 export const PLACES_VERSION = 1;
-export const NEAR_HOUSE_M = 60; // a stop without an address is shown "near" a house this close
 const DISTRICT_HOUSE_M = 150; // its district comes from the nearest house with a postcode, this close,
 const DISTRICT_AREA_M = 600; // or else from all the houses this close, if they agree
-const ADDRESS_FILES = ['0', ...'abcdefghijklmnopqrstuvwxyz'];
-
-/** Every house of the address list, decoded once. Files that cannot be read are left out. */
-export async function readAllHouses(readAddresses) {
-  const houses = [];
-  for (const name of ADDRESS_FILES) {
-    let file;
-    try {
-      file = await readAddresses(name);
-    } catch {
-      continue;
-    }
-    for (const key of Object.keys(file ?? {})) houses.push(...housesOf(file, key));
-  }
-  return houses;
-}
-
-/** The house nearest to a point, within `limit` metres and passing `test`, or null. */
-export function nearestHouse(houses, coordinates, limit, test = () => true) {
-  // A quick box first: 0.001° is at least 75 m here.
-  const box = (limit / 75) * 0.001;
-  let best = null;
-  let bestMeters = limit;
-  for (const house of houses) {
-    const [x, y] = house.coordinates;
-    if (Math.abs(x - coordinates[0]) > box || Math.abs(y - coordinates[1]) > box || !test(house)) continue;
-    const meters = metersBetween(coordinates, house.coordinates);
-    if (meters <= bestMeters) [best, bestMeters] = [house, meters];
-  }
-  return best;
-}
 
 /** The district around a point: of the nearest house, or of all houses further out if they agree. */
 export function districtAround(houses, coordinates) {

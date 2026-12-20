@@ -85,3 +85,13 @@ test('the style guide of the app is valid, in both languages, and never rests on
     expect(style.sources.some(({ url }) => !url.includes('wikipedia.org')), style.id).toBe(true);
   }
 });
+
+test('a passage cut into sentences still marks a style only at its first mention', () => {
+  const matcher = styleMatcher(styles, 'en');
+  const find = (segment) => findStyles(segment, matcher);
+  const seen = new Set();
+  const marked = ['A baroque front. ', 'More baroque ornament.'].map((sentence) =>
+    storyParts(sentence, find, seen).filter(({ kind }) => kind === 'style').length,
+  );
+  expect(marked).toEqual([1, 0]);
+});

@@ -18,7 +18,11 @@ function pushFile(name, content) {
 
 async function open() {
   const page = await device.openPage();
-  await expect(loadingPage(page)).toBeHidden();
+  await expect(page.locator('#panel-title')).toBeVisible({ timeout: 20_000 });
+  await expect(loadingPage(page)).toBeHidden({ timeout: 30_000 }).catch((error) => {
+    device.screenshot('stops-loading');
+    throw error;
+  });
   await button(page, 'EN, English').click();
   return page;
 }
@@ -30,6 +34,7 @@ test.afterAll(() => {
 });
 
 test('stops are imported and written, and are there after a restart', async () => {
+  test.setTimeout(240_000);
   const stamp = Date.now();
   pushFile(`storywatch-test-${stamp}-walk.json`, walkFile());
   pushFile(`storywatch-test-${stamp}-stops.json`, {

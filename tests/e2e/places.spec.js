@@ -3,7 +3,7 @@
 // The catalogue, its list of places and the address list are made up, so nothing depends on real content.
 import { expect, test } from '@playwright/test';
 import { packAddresses } from '../../src/formats/address.js';
-import { church, square, walkFile } from '../fixtures/walks.js';
+import { church, corner, square, walkFile } from '../fixtures/walks.js';
 import { blockMapServer, mapSettled, openApp } from './helpers.js';
 
 const button = (page, name, exact = true) => page.getByRole('button', { name, exact });
@@ -209,6 +209,45 @@ test('a style named in What to look for is in italics, and its sign opens a note
   await expect(page.getByRole('note')).toHaveCount(2);
   await info.click();
   await expect(page.getByRole('note')).toHaveCount(0);
+});
+
+test('a stop has its street and number under the title, and its distance once the position is known', async ({ page, context }) => {
+  // The address list holds only made-up houses, so the nearest one is known.
+  const houses = packAddresses([
+    { name: 'Próba utca', postcode: '1016', number: '3', coordinates: [19.0343, 47.4959] },
+    { name: 'Próba utca', postcode: '1016', number: '9', coordinates: [19.0303, 47.4983] },
+  ]);
+  await page.route('**/addresses/*.json', (route) => route.fulfill({ json: route.request().url().endsWith('/p.json') ? houses.p : {} }));
+  const where = page.locator('.sheet .stop-where');
+
+  // A stop of the app: its address comes from the list of places, with or without a house of its own.
+  await button(page, 'Find a place').click();
+  await page.locator('dialog').getByRole('button', { name: /Test far statue/ }).click();
+  await expect(where).toHaveText('Messze tér 2');
+  await button(page, 'Find a place').click();
+  await page.locator('dialog').getByRole('button', { name: /Test church/ }).click();
+  await expect(where).toHaveText('near Próba utca 5');
+  await page.keyboard.press('Escape');
+
+  // A stop of your own: the nearest house of the address list, within 60 m.
+  await button(page, 'My walks').click();
+  await page.locator('dialog input[type=file]').setInputFiles({
+    name: 'walk.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(walkFile({ stops: [corner()] }))),
+  });
+  await button(page, 'Save').click();
+  await expect(page.locator('dialog')).toHaveCount(0);
+  await page.locator('.pin').first().click();
+  await expect(page.getByRole('heading', { name: 'Test corner' })).toBeFocused();
+  await expect(where).toHaveText('near Próba utca 9');
+
+  // The distance shows only once the location button was tapped.
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ longitude: 19.0301, latitude: 47.4972, accuracy: 20 });
+  await expect(where).not.toContainText('away');
+  await button(page, 'Show my location').click();
+  await expect(where).toHaveText(/^near Próba utca 9, 1\d\d m away$/);
 });
 
 test('the Places button hides while a walk is planned', async ({ page }) => {

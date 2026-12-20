@@ -12,7 +12,7 @@ import Places from '../components/Places.jsx';
 import { PlanWalk } from '../components/PlanWalk.jsx';
 import { PlannedWalk } from '../components/PlannedWalk.jsx';
 import Settings from '../components/Settings.jsx';
-import { OtherStop, Overview, StopDetail, StopList, WalkProgress, WalkSummary } from '../components/panels.jsx';
+import { NoWalk, OtherStop, Overview, StopDetail, StopList, WalkProgress, WalkSummary } from '../components/panels.jsx';
 import { areasNear, DEFAULT_RADIUS, knownAs, lookAround, lookUpOpening, SEARCH_RADIUS, within } from '../discover/wikipedia.js';
 import { loadStoryLanguage, pickText, saveStoryLanguage } from '../i18n/story.js';
 import { loadLanguage, saveLanguage, strings } from '../i18n/strings.js';
@@ -56,6 +56,8 @@ const PANEL_OPENERS = { overview: 'about-walk', stops: 'show-stops' };
 const NO_PLACE_YET = {};
 const NO_STOPS = [];
 
+/** Panels that belong to the open walk. */
+const WALK_PANELS = ['stop', 'stops', 'overview', 'editStop', 'place', 'newStop'];
 /** While these panels are open, the map also shows the stops beside the walk. */
 const SHOWS_OTHERS = ['summary', 'stop', 'stops', 'overview', 'other'];
 // Steps that opening a stop from the Places screen would break, so its button hides meanwhile.
@@ -222,6 +224,10 @@ export default function App({ openedLibrary }) {
   useEffect(() => {
     if (['found', 'foundStop'].includes(panel) && !foundPlace) dispatch({ type: 'closePanel' });
   }, [panel, foundPlace]);
+  // With no walk open, such as after the open walk was deleted, the panels of a walk have nothing to show.
+  useEffect(() => {
+    if (!library.hasWalk && (walking || WALK_PANELS.includes(panel))) dispatch({ type: 'changeWalk' });
+  }, [library.hasWalk, walking, panel]);
 
   // The stops of the app, read once there are found places to compare them with.
   const hasFound = Boolean(search?.places?.length);
@@ -338,7 +344,7 @@ export default function App({ openedLibrary }) {
     await changeStops(planAddStops(library.data, walk.id, chosen, before, options));
     setDialog(null);
   };
-  const editStops = !library.isSample && {
+  const editStops = library.hasWalk && {
     onNew: mapAvailable ? () => dispatch({ type: 'openPlace' }) : null,
     onFile: async (file) => {
       setStopsFile(await readStopsFile(file, walk));
@@ -361,7 +367,7 @@ export default function App({ openedLibrary }) {
   const markStop = (marks) => library.saveImport(planMarkStop(library.data, walk.id, stopId, marks));
 
   // A stop beside the walk goes into it, or into the library for planned walks, or away.
-  const canAddToWalk = !library.isSample && !walk.illustrative && walk.stops.length < MOST_STOPS;
+  const canAddToWalk = library.hasWalk && !walk.illustrative && walk.stops.length < MOST_STOPS;
   const addOther = async ({ stop, kind }, before) => {
     const choice =
       kind === 'app'
@@ -584,7 +590,7 @@ export default function App({ openedLibrary }) {
             {mapAvailable && <LocationButton mode={location.mode} text={text} onPress={location.press} />}
           </div>
           <section ref={sheetRef} className="sheet" aria-labelledby="panel-title">
-            {panel === 'stop' && (
+            {panel === 'stop' && library.hasWalk && (
               <StopDetail
                 stop={walk.stops[stopIndex]}
                 number={stopIndex + 1}
@@ -593,9 +599,10 @@ export default function App({ openedLibrary }) {
                 language={language}
                 storyLanguage={storyLanguage}
                 reader={reader}
-                onEdit={library.isSample ? null : () => dispatch({ type: 'openEdit' })}
+                position={location.position}
+                onEdit={() => dispatch({ type: 'openEdit' })}
                 suggested={library.data.stops.find(({ id }) => id === stopId)?.suggested ?? false}
-                onMark={library.isSample || walk.illustrative ? null : markStop}
+                onMark={walk.illustrative ? null : markStop}
                 onClose={closePanel}
               />
             )}
@@ -610,6 +617,7 @@ export default function App({ openedLibrary }) {
                 language={language}
                 storyLanguage={storyLanguage}
                 reader={reader}
+                position={location.position}
                 onAdd={canAddToWalk ? (before) => addOther(other, before) : null}
                 onPlan={other.kind === 'app' && library.available ? () => planOther(other) : null}
                 onMark={markOther}
@@ -617,7 +625,7 @@ export default function App({ openedLibrary }) {
                 onClose={closePanel}
               />
             )}
-            {panel === 'editStop' && (
+            {panel === 'editStop' && library.hasWalk && (
               <EditStop
                 draft={editDraft ?? editableStory(walk.stops[stopIndex].story)}
                 onDraft={(texts) => setEditDraft({ walkId: walk.id, stopId, texts })}
@@ -635,10 +643,10 @@ export default function App({ openedLibrary }) {
                 onClose={closePanel}
               />
             )}
-            {panel === 'overview' && (
+            {panel === 'overview' && library.hasWalk && (
               <Overview walk={walk} text={text} storyLanguage={storyLanguage} reader={reader} onClose={closePanel} />
             )}
-            {panel === 'stops' && (
+            {panel === 'stops' && library.hasWalk && (
               <StopList
                 walk={walk}
                 text={text}
@@ -646,7 +654,6 @@ export default function App({ openedLibrary }) {
                 storyLanguage={storyLanguage}
                 edit={editStops}
                 onSelect={openStop}
-                onLibrary={() => setDialog('library')}
                 onClose={closePanel}
               />
             )}
@@ -764,21 +771,29 @@ export default function App({ openedLibrary }) {
                 onClose={closePanel}
               />
             )}
-            {panel === 'summary' && !walking && (
+            {panel === 'summary' && !walking && !library.hasWalk && (
+              <NoWalk
+                text={text}
+                onLibrary={() => setDialog('library')}
+                onPlan={mapAvailable && library.available ? () => dispatch({ type: 'openPlan' }) : null}
+                onPlaces={() => setDialog('places')}
+              />
+            )}
+            {panel === 'summary' && !walking && library.hasWalk && (
               <WalkSummary
                 walk={walk}
                 text={text}
                 language={language}
                 storyLanguage={storyLanguage}
                 routeProblem={routeProblem}
-                onCalculate={library.isSample ? null : calculateRoute}
+                onCalculate={calculateRoute}
                 onAbout={openOverview}
                 onStart={() => dispatch({ type: 'startWalk' })}
                 onStops={openStops}
                 onLibrary={() => setDialog('library')}
               />
             )}
-            {panel === 'summary' && walking && (
+            {panel === 'summary' && walking && library.hasWalk && (
               <WalkProgress
                 walk={walk}
                 stopIndex={stopIndex}

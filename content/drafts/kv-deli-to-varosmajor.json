@@ -120,12 +120,12 @@
           "en": {
             "title": "Déli Station, the layered terminus",
             "whatToLookFor": "Look at the plain, functional lines and large glazed surfaces of the station building, and compare them with the older houses of Krisztinaváros around it.",
-            "whyItMatters": "The Buda terminus opened in 1861. In the Second World War it was declared a fortress and was largely destroyed. It was rebuilt in stages from the 1960s. From 1970 the work followed the plans of György Kővári; the last parts of the old station building were pulled down, its departure hall blown up (to be checked), and the present station was finished in 1975."
+            "whyItMatters": "The Buda terminus opened in 1861. In the Second World War it was declared a fortress and was largely destroyed. It was rebuilt in stages from the 1960s. From 1970 the work followed the plans of György Kővári; the last parts of the old station building were pulled down, its departure hall blown up, and the present station was finished in 1975."
           },
           "hu": {
             "title": "A Déli pályaudvar, a rétegzett végállomás",
             "whatToLookFor": "Nézd meg az állomásépület letisztult, funkcionális vonalait és a nagy üvegfelületeket, majd hasonlítsd össze a körülötte álló régebbi krisztinavárosi házakkal.",
-            "whyItMatters": "A budai végállomás 1861-ben nyílt meg. A második világháborúban erődnek nyilvánították, és nagyrészt elpusztult. Az 1960-as évektől több szakaszban építették újjá. 1970-től Kővári György tervei szerint folyt a munka; a régi állomásépület utolsó részeit elbontották, induló oldali csarnokát felrobbantották (ellenőrizendő), a mai állomás 1975-ben készült el."
+            "whyItMatters": "A budai végállomás 1861-ben nyílt meg. A második világháborúban erődnek nyilvánították, és nagyrészt elpusztult. Az 1960-as évektől több szakaszban építették újjá. 1970-től Kővári György tervei szerint folyt a munka; a régi állomásépület utolsó részeit elbontották, induló oldali csarnokát felrobbantották, a mai állomás 1975-ben készült el."
           }
         },
         "sources": [
@@ -197,6 +197,16 @@
             "url": "https://epiteszforum.hu/print/buda-modern-kozpontjanak-pusztulasa-a-deli-palyaudvar-tortenete",
             "language": "hu",
             "accessedOn": "2026-12-18",
+            "supports": [
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s8",
+            "title": "Nagy Tamás: Volt egyszer egy Déli... Lesz még egyszer Déli? 3. rész (Indóház Online, 2015)",
+            "url": "https://iho.hu/hirek/volt-egyszer-egy-deli-lesz-meg-egyszer-deli-3-resz-150208",
+            "language": "hu",
+            "accessedOn": "2026-12-19",
             "supports": [
               "whyItMatters"
             ]
@@ -379,12 +389,12 @@
           "en": {
             "title": "Maros utca 10, the colourful Art Deco house",
             "whatToLookFor": "The house is narrow and not very tall, but its bright colour stands out in the row. Find the two plaques on the side: one names the architect, the other the designer József Cserny.",
-            "whyItMatters": "József Holub built it in 1913 (to be checked) for a family that lived in one huge first-floor flat. After nationalisation it was cut into 12 small flats (to be checked). Little else is known about its history, and the residents themselves put up the plaque to Holub (to be checked)."
+            "whyItMatters": "József Holub built it in 1913 (to be checked) for a family that lived in one huge first-floor flat. After nationalisation it was cut into 12 small flats (to be checked). Little else is known about its history; the residents felt that Holub deserved to be remembered, and a plaque on the side now names him (to be checked)."
           },
           "hu": {
             "title": "Maros utca 10., a színes art deco ház",
             "whatToLookFor": "A ház keskeny és nem túl magas, de élénk színe kiugrik a sorból. Keresd az oldalán a két emléktáblát: az egyik a tervezőt, a másik Cserny József iparművészt említi.",
-            "whyItMatters": "Holub József építette 1913-ban (ellenőrizendő) egy család számára, amely az első emelet egész óriási lakásában élt. Az államosítás után 12 (ellenőrizendő) kis lakásra osztották. A ház történetéről kevés adat maradt, és a Holub-emléktáblát a lakók maguk állíttatták (ellenőrizendő)."
+            "whyItMatters": "Holub József építette 1913-ban (ellenőrizendő) egy család számára, amely az első emelet egész óriási lakásában élt. Az államosítás után 12 (ellenőrizendő) kis lakásra osztották. A ház történetéről kevés adat maradt; a lakók úgy érezték, Holub megérdemli az emlékezést, és ma emléktábla őrzi a nevét a ház oldalán (ellenőrizendő)."
           }
         },
         "sources": [

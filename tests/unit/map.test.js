@@ -1,10 +1,10 @@
 import { expect, test, vi } from 'vitest';
 import { validateStyleMin } from '@maplibre/maplibre-gl-style-spec';
-import demo from '../../src/fixtures/demoWalk.json';
+import demo from '../fixtures/sampleWalk.json';
 import { loadBasemapStyles } from '../../src/map/basemap.js';
 import { composeStyle } from '../../src/map/composeStyle.js';
 import { emptyStyle, schematicStyle } from '../../src/map/schematicStyle.js';
-import { lineLengthMeters, walkBounds, walkTotals } from '../../src/map/walkMath.js';
+import { distanceToWalk, lineLengthMeters, walkBounds, walkTotals } from '../../src/map/walkMath.js';
 
 const tokens = {
   route: '#111111',
@@ -88,4 +88,15 @@ test('demo walk totals and bounds cover every stop', () => {
   for (const { location: { coordinates: [lng, lat] } } of demo.walk.stops) {
     expect(lng >= west && lng <= east && lat >= south && lat <= north).toBe(true);
   }
+});
+
+test('with no walk, the map shows Krisztina tér close enough for the stops of the app, and nobody is far', () => {
+  const noWalk = { stops: [] };
+  const [[west, south], [east, north]] = walkBounds(noWalk);
+  expect(west).toBeLessThan(19.0315);
+  expect(east).toBeGreaterThan(19.0315);
+  expect(south).toBeLessThan(47.4983);
+  expect(north).toBeGreaterThan(47.4983);
+  expect(lineLengthMeters([[west, south], [east, south]])).toBeLessThan(1000);
+  expect(distanceToWalk(noWalk, { lng: 20, lat: 48 })).toBe(0);
 });

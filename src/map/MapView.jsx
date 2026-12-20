@@ -1,15 +1,16 @@
-import { AttributionControl, Map as MapLibreMap, Marker, setWorkerUrl } from 'maplibre-gl';
+import { Map as MapLibreMap, Marker, setWorkerUrl } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import StopPin, { FoundPin, OtherPin } from '../components/StopPin.jsx';
 import { pickText } from '../i18n/story.js';
 import { readMapTokens } from '../theme/appearance.js';
+import { addFoldingAttribution } from './attribution.js';
 import { loadBasemapStyles, TILE_SOURCE } from './basemap.js';
 import { composeStyle } from './composeStyle.js';
 import { addLocationMarker } from './locationMarker.js';
 import { emptyStyle, schematicStyle } from './schematicStyle.js';
-import { walkBounds } from './walkMath.js';
+import { HOME, HOME_RADIUS_M, walkBounds } from './walkMath.js';
 
 setWorkerUrl(workerUrl);
 
@@ -67,14 +68,12 @@ export default function MapView({
     let map;
     try {
       const tokens = readMapTokens();
+      const padding = overviewPadding(containerRef.current, sheetRef.current);
       map = new MapLibreMap({
         container: containerRef.current,
         style: composeStyle(emptyStyle(tokens), walk.route?.geometry, tokens),
-        bounds: walkBounds(walk),
-        fitBoundsOptions: {
-          padding: overviewPadding(containerRef.current, sheetRef.current),
-          maxZoom: CLOSEST_OVERVIEW,
-        },
+        bounds: overviewBounds(walk, padding, containerRef.current),
+        fitBoundsOptions: { padding, maxZoom: CLOSEST_OVERVIEW },
         maxZoom: 19,
         dragRotate: false,
         touchPitch: false,
@@ -86,8 +85,8 @@ export default function MapView({
       return undefined;
     }
     map.touchZoomRotate.disableRotation();
-    // Top right, because the sheet covers the usual bottom corner.
-    map.addControl(new AttributionControl({ compact: true }), 'top-right');
+    // Top right, because the sheet covers the usual bottom corner. It folds into its ⓘ after a while.
+    const stopFolding = addFoldingAttribution(map);
     mapRef.current = map;
     walkInView.current = walk;
     showLocation.current = addLocationMarker(map);
@@ -113,6 +112,7 @@ export default function MapView({
     });
 
     return () => {
+      stopFolding();
       map.remove();
       mapRef.current = null;
     };
@@ -173,11 +173,11 @@ export default function MapView({
       maxZoom: CLOSEST_OVERVIEW,
     };
     if (highlightedStopId) {
-      cameraBeforeStop.current = map.cameraForBounds(walkBounds(walk), view) ?? null;
+      cameraBeforeStop.current = map.cameraForBounds(overviewBounds(walk, view.padding, containerRef.current), view) ?? null;
       return;
     }
     cameraBeforeStop.current = null;
-    map.fitBounds(walkBounds(walk), { ...view, linear: true, animate: motionAllowed() });
+    map.fitBounds(overviewBounds(walk, view.padding, containerRef.current), { ...view, linear: true, animate: motionAllowed() });
   }, [walk, highlightedStopId, sheetRef]);
 
   // An area to look at, such as where Discover looked: shown whole, once each time it changes.
@@ -353,6 +353,17 @@ export default function MapView({
 }
 
 const motionAllowed = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/**
+ * What the overview shows: the whole walk, or with no walk a box around Krisztina tér. On a small screen the
+ * box shrinks to what still fits at CLOSE_ZOOM, so the stops of the app show there too.
+ */
+function overviewBounds(walk, padding, container) {
+  const fit = Math.min(container.offsetWidth - padding.left - padding.right, container.offsetHeight - padding.top - padding.bottom);
+  // MapLibre's world is 512 pixels wide at zoom 0.
+  const metersPerPixel = (40075017 * Math.cos((HOME[1] * Math.PI) / 180)) / (512 * 2 ** (CLOSE_ZOOM + 0.25));
+  return walkBounds(walk, Math.min(HOME_RADIUS_M, Math.max(100, (fit / 2) * metersPerPixel)));
+}
 
 function overviewPadding(container, sheet) {
   // Pins stand above their point, and the map credit can take two lines, so the top needs extra room.

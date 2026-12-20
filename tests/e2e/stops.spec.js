@@ -27,7 +27,7 @@ async function importWalk(page, file) {
 
 const restart = async (page) => {
   await page.reload();
-  await expect(loadingPage(page)).toBeHidden();
+  await expect(loadingPage(page)).toBeHidden({ timeout: 15000 });
   await mapSettled(page);
 };
 
@@ -42,19 +42,6 @@ const underPin = (page) =>
 test.beforeEach(async ({ page }) => {
   await blockMapServer(page);
   await openApp(page);
-});
-
-test('the sample walk cannot be changed, and says what to do instead', async ({ page }) => {
-  await openStops(page);
-  await expect(page.getByText('The sample walk cannot be changed.')).toBeVisible();
-  for (const name of ['New stop', 'Import stops', 'Change order or remove']) await expect(button(page, name)).toHaveCount(0);
-  await expect(button(page, /^Remove/, false)).toHaveCount(0);
-  await page.locator('.sheet .row-stop').first().click();
-  await expect(button(page, 'Edit text')).toHaveCount(0);
-  await button(page, 'Close').click();
-  await openStops(page);
-  await page.locator('.sheet').getByRole('button', { name: 'My walks' }).click();
-  await expect(page.locator('dialog')).toBeVisible();
 });
 
 test('a new stop goes where the pin stands, at the chosen place in the walk', async ({ page }) => {

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { z } from 'zod';
-import demo from '../../src/fixtures/demoWalk.json';
+import demo from '../fixtures/sampleWalk.json';
 import { describeProblem } from '../../src/formats/describeProblem.js';
 import { readWalk, walkFile as schema } from '../../src/formats/walk.js';
 import { strings } from '../../src/i18n/strings.js';

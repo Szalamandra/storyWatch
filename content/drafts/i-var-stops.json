@@ -291,13 +291,13 @@
       "story": {
         "en": {
           "title": "The Várkert Bazár, Ybl Miklós tér",
-          "whatToLookFor": "Miklós Ybl's group runs for more than 350 metres (to be checked) below the palace. In the middle, double stairs climb in serpentines between two tall pavilions, with a gloriette on the axis; on each side an arcade of ten bays runs out, closed by blocks of flats.",
-          "whyItMatters": "This bank below the royal palace long belonged to the defences, and in the baroque period cannon were cast here (to be checked). After 1867, when the royal couple came to Buda more often, the palace gardens gained importance, and Elisabeth liked to spend time among their trees. Ybl built the bazaar in 1875–82 (or 1875–83) to give the slope below the garden its final form. After decades of decay it was fully restored in 2014."
+          "whatToLookFor": "Miklós Ybl's group runs for more than 350 metres (or nearly 300 metres) below the palace. In the middle, double stairs climb in serpentines between two tall pavilions, with a gloriette on the axis; on each side an arcade of ten bays runs out, closed by blocks of flats.",
+          "whyItMatters": "This bank below the royal palace long belonged to the defences, and in the baroque period cannon were cast here. After 1867, when the royal couple came to Buda more often, the palace gardens gained importance, and Elisabeth liked to spend time among their trees. Ybl built the bazaar in 1875–82 (or 1875–83) to give the slope below the garden its final form. After decades of decay it was fully restored in 2014."
         },
         "hu": {
           "title": "A Várkert Bazár, Ybl Miklós tér",
-          "whatToLookFor": "Ybl Miklós együttese több mint 350 méter (ellenőrizendő) hosszan fut a palota alatt. Közepén szimmetrikusan kettőzött, szerpentinszerű díszlépcső kapaszkodik fel két magas pavilon között, a tengelyben egy gloriett-épülettel; két oldalt egy-egy tíztengelyes árkádsor fut, végükön lakóházakkal.",
-          "whyItMatters": "A királyi palota alatti partszakasz sokáig a védelmi zónához tartozott, a barokk korban ágyúöntő műhelyek működtek itt (ellenőrizendő). 1867 után, amikor az uralkodópár gyakrabban látogatott Budára, a palotakertek felértékelődtek; Erzsébet királyné különösen szeretett a kert fái között időzni. Ybl 1875–82-ben (vagy 1875–83-ban) építette fel a bazárt, végleges formát adva a kert alatti lejtőnek. Évtizedes pusztulás után 2014-ben teljesen felújították."
+          "whatToLookFor": "Ybl Miklós együttese több mint 350 méter (vagy közel 300 méter) hosszan fut a palota alatt. Közepén szimmetrikusan kettőzött, szerpentinszerű díszlépcső kapaszkodik fel két magas pavilon között, a tengelyben egy gloriett-épülettel; két oldalt egy-egy tíztengelyes árkádsor fut, végükön lakóházakkal.",
+          "whyItMatters": "A királyi palota alatti partszakasz sokáig a védelmi zónához tartozott, a barokk korban ágyúöntő műhelyek működtek itt. 1867 után, amikor az uralkodópár gyakrabban látogatott Budára, a palotakertek felértékelődtek; Erzsébet királyné különösen szeretett a kert fái között időzni. Ybl 1875–82-ben (vagy 1875–83-ban) építette fel a bazárt, végleges formát adva a kert alatti lejtőnek. Évtizedes pusztulás után 2014-ben teljesen felújították."
         }
       },
       "sources": [
@@ -347,6 +347,22 @@
           "url": "https://www.maeponline.hu/epites/atadtak-a-varkert-bazar-felujitasanak-masodik-utemet/",
           "language": "hu",
           "accessedOn": "2026-12-18",
+          "supports": ["whyItMatters"]
+        },
+        {
+          "id": "s7",
+          "title": "Garai Péter: Ybl Miklós nyomdokain – a Várkert Bazár rekonstrukciója I. (Építészfórum)",
+          "url": "https://epiteszforum.hu/ybl-miklos-nyomdokain-a-varkert-bazar-rekonstrukcioja-i",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": ["whatToLookFor"]
+        },
+        {
+          "id": "s8",
+          "title": "Castle Garden (Várkert Bazár)",
+          "url": "https://varkertbazar.hu/en/castle-garden",
+          "language": "en",
+          "accessedOn": "2026-12-19",
           "supports": ["whyItMatters"]
         }
       ]

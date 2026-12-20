@@ -123,3 +123,52 @@ Put the app on the phone as in [Milestone 2](MILESTONE-2.md#phone-checklist). Th
 - [ ] Around Krisztina tér, `Areas around here` under the list: open `Krisztinaváros`. The opening, and the two links of the credit line open in the browser
 - [ ] Plan a walk from Krisztina tér, `Look on Wikipedia`, choose an area, save. `About this walk` → `The area`, in both languages, and Listen reads it
 - [ ] Is the chosen area button easy to tell from the others, in both themes and in daylight?
+
+# After the first phone check
+
+The user tried the app on the phone and asked for five changes. Nothing new is stored, so the backup and file formats stay as they were.
+
+## What changed
+
+1. **Address under a stop's title.** A small line under the title: the street and number, `near …` when the app knows only a house close by, and the distance once the position is known (`Krisztina tér 4, 350 m away`). A stop of the app takes its address from `places.json`. Any other stop gets the nearest house within 60 m from the address list that comes with the app, read once, the first time it is needed. Nothing goes online, and the position is never asked for here.
+2. **Tap to read on.** While Listen reads, a tap on a sentence or a heading starts the reading again from there. A tap on a ! or i sign, or on a link, only opens it, as before. A hint under the button says so while reading. On Android the native reader already ends the old reading when a new one starts, so nothing native changed.
+3. **No sample walk.** With no walk open, a start panel offers `My walks`, `Plan a walk` and `Find a place`, over the stops of the app around Krisztina tér. My walks no longer lists the sample. The made-up sample file is a test file now: `tests/fixtures/sampleWalk.json`.
+4. **The map credit folds.** It shows when the map appears, then folds into its ⓘ 5 seconds after the map is drawn, or at the first touch of the map. After that only the ⓘ opens it. OpenStreetMap's attribution guidelines allow this (1.5.2). Settings keeps the full credits.
+5. **A description of planned walks.** `The walk`, in the planner and under `About this walk` of a saved planned walk: length, time with the stops, climb, districts, start and end, the kinds of stops, the styles named in What to look for, and how many stops are drafts. Only facts the app has. It is worked out when shown, so it follows changes to the stops. `The area` follows it if one was chosen.
+
+## Files
+
+| File | What |
+|---|---|
+| `src/library/stopAddress.js` (new) | The address of a stop, from the places of the app or the nearest house |
+| `src/formats/address.js`, `scripts/places.js` | `nearestHouse()` and `readAllHouses()` moved here from `scripts/places.js`, for the app and `build-catalogue` |
+| `src/library/walkDescription.js` (new) | `describeWalk()` and `useWalkDescription()` |
+| `src/speech/sentences.js`, `src/speech/useReader.js`, `src/components/Listen.jsx` | Sentences of a story, reading from a part, the hint |
+| `src/components/panels.jsx` | `NoWalk`, the address line, `readingOf()` and the tappable passages, `The walk` in About this walk |
+| `src/components/PlannedWalk.jsx` | `The walk` in the planner |
+| `src/map/attribution.js` (new), `src/map/MapView.jsx` | The folding credit |
+| `src/library/useLibrary.js`, `src/app/App.jsx`, `src/components/Library.jsx`, `src/map/walkMath.js` | No sample walk; the map around Krisztina tér with no walk |
+| `src/i18n/strings.js` | The new texts in both languages |
+
+## Checks
+
+- `npm test`: 158 passed. New: sentences joined give the text again and brackets are not cut; descriptions in English and Hungarian, a loop and a one-way walk; the address of a place of the app, of a near house, and none beyond 60 m; the map with no walk.
+- `npm run build-catalogue` after moving the address code: 116 places, 106 with an address, `places.json` unchanged.
+- `npm run test:e2e`: `openApp()` imports the made-up sample through My walks, so the older tests keep their five pins. New tests: the start panel and no sample in My walks; the address line on a stop of the app and on an own stop near a house, and the distance only after the location button; a tap on a sentence or a heading while reading starts the voice there, a tap on a ! sign does not, and the hint shows only while reading; the credit folds after 5 seconds and at the first touch, and the ⓘ opens it again; `The walk` in the planner, following a left-out stop, and in About this walk after saving. All pass.
+- The real map (`LIVE_BASEMAP=1`), with screenshots: the start panel, the folded and the opened credit, a stop with `Krisztina tér 4` in both themes, Hungarian at 360 × 640, and a wide window. At 360 × 640 the first version showed no stops of the app: the box around Krisztina tér was fitted below zoom 14. It now shrinks on a small screen to what fits at zoom 14.
+- The device tests (`tests/android/`) are updated the same way, with a new start-panel test and a tap on a sentence while reading.
+
+## Phone checklist
+
+- [ ] First start, or after deleting every walk: the start panel and the dashed pins of the app around Krisztina tér
+- [ ] My walks has no sample. Open a walk of the app, then delete it: the start panel comes back
+- [ ] Open a stop of the app: its street and number under the title, small. One with `near …`
+- [ ] Turn on the location, then open a stop: the distance after the address. Does it change as you walk?
+- [ ] A stop you made in Discover: `near …` the closest house, or only the distance
+- [ ] Listen, then tap a sentence lower down: the voice starts again from there, and the notification stays. Tap a heading too
+- [ ] While reading, tap a ! sign: its note opens, and the reading goes on
+- [ ] Is a tap on a sentence easy to hit, and does a scroll of the card ever start the reading by mistake?
+- [ ] The map credit: open at the start, folded into the ⓘ after 5 seconds. The ⓘ opens it again. Readable in daylight?
+- [ ] Plan a walk: `The walk` above the stops. Leave out a stop: the description follows
+- [ ] Save it, then `About this walk`: `The walk`, in English and in Hungarian, and Listen reads it
+

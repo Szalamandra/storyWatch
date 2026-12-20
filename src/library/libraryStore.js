@@ -86,7 +86,7 @@ export async function openLibraryStore(name = 'storywatch') {
       });
     },
 
-    /** null opens the sample walk. */
+    /** null leaves no walk open, and the start panel shows. */
     setOpenWalk(id) {
       return change(({ put }) => put('meta', id, 'openWalkId'));
     },

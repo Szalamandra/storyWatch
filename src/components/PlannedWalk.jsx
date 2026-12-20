@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { check, walkContent } from '../formats/walk.js';
 import { pickText } from '../i18n/story.js';
+import { useWalkDescription } from '../library/walkDescription.js';
 import { walkTotals } from '../map/walkMath.js';
 import { AreaText } from './AreaText.jsx';
 import { Pictogram } from './icons.jsx';
@@ -83,6 +84,7 @@ export function PlannedWalk({
         </button>
       </div>
       <div role="status">{problem && !busy && <p className="message">{text.planProblem[problem]}</p>}</div>
+      <WalkDescription walk={walk} text={text} storyLanguage={storyLanguage} />
       <ol className="rows">
         {walk.stops.map((stop, index) => {
           const story = titleOf(stop);
@@ -180,6 +182,19 @@ export function PlannedWalk({
         </button>
       </div>
     </>
+  );
+}
+
+/** `The walk`: what the app can say about the walk from its stops. It shows once it is worked out. */
+function WalkDescription({ walk, text, storyLanguage }) {
+  const description = useWalkDescription(walk, storyLanguage);
+  if (!description) return null;
+  return (
+    <section className="passage">
+      <h3>{text.theWalk}</h3>
+      <p className="made-by-app">{text.madeByApp}</p>
+      <p lang={storyLanguage}>{description}</p>
+    </section>
   );
 }
 

@@ -19,12 +19,12 @@
         "en": {
           "connection": "The Tabán lies east of Naphegy and north of the Elisabeth Bridge. It was crowded and had no sewers, and its final demolition began at the end of May 1933. Nothing was built in its place: a park was laid out instead, and only a few houses and the churches were kept.",
           "styles": "The parish church is Baroque, built in stages between 1728 and 1777, with a front redone in neo-Baroque style in 1880–81. The Szarvas-ház, from the early 18th century, is one of the few houses left from that time.",
-          "people": "In 1810 a fire that began in a cooper's workshop destroyed nearly 500 (or about 600, or about 400) houses here. The park was designed by Dezső Morbitzer, the city's director of horticulture, and about 700 workers built it."
+          "people": "In 1810 a fire that began in a cooper's workshop destroyed 440 (or nearly 500, or about 600, or about 400, or nearly 1,000) houses in the Tabán and the Halászváros. The park was designed by Dezső Morbitzer, the city's director of horticulture, and about 700 workers built it."
         },
         "hu": {
           "connection": "A Tabán a Naphegytől keletre, az Erzsébet hídtól északra fekszik. Zsúfolt volt, csatornázatlan, végleges lebontása 1933 májusának végén kezdődött. A helyére nem épült semmi: park lett belőle, és csak néhány ház meg a templomok maradtak meg.",
           "styles": "A plébániatemplom barokk, 1728 és 1777 között épült több szakaszban, homlokzatát 1880–81-ben neobarokk stílusban alakították át. A 18. század elején épült Szarvas-ház azon kevés épület egyike, amely abból az időből megmaradt.",
-          "people": "1810-ben egy kádárműhelyből induló tűz közel ötszáz (vagy mintegy hatszáz, vagy mintegy négyszáz) házat pusztított el itt. A parkot Morbitzer Dezső fővárosi kertészeti igazgató tervezte, mintegy hétszáz munkás építette."
+          "people": "1810-ben egy kádárműhelyből induló tűz a Tabánban és a Halászvárosban négyszáznegyven (vagy közel ötszáz, vagy mintegy hatszáz, vagy mintegy négyszáz, vagy közel ezer) házat pusztított el. A parkot Morbitzer Dezső fővárosi kertészeti igazgató tervezte, mintegy hétszáz munkás építette."
         }
       },
       "sources": [
@@ -118,6 +118,26 @@
           "supports": [
             "styles"
           ]
+        },
+        {
+          "id": "o10",
+          "title": "Seenger Ervin: Adatok Óbuda XIX. századi helytörténetéhez (Tanulmányok Budapest Múltjából 17, 1966)",
+          "url": "https://epa.hu/02100/02120/00017/pdf/ORSZ_BPTM_TBM_17_273.pdf",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": [
+            "people"
+          ]
+        },
+        {
+          "id": "o11",
+          "title": "A budai Tabán 200 éve égett le (HVG, 2010)",
+          "url": "https://hvg.hu/tudomany/20100903_taban_buda_leegett",
+          "language": "hu",
+          "accessedOn": "2026-12-19",
+          "supports": [
+            "people"
+          ]
         }
       ]
     },
@@ -138,12 +158,12 @@
           "en": {
             "title": "Tabán park and the Tabán cross",
             "whatToLookFor": "Stand by the stone cross and look around: these open slopes were once crowded streets. The cross was put up in 1865 by the Serbian Orthodox believers of the Tabán.",
-            "whyItMatters": "The Tabán had no sewers and suffered epidemics (to be checked), and its demolition was debated for decades. The final work began at the end of May 1933. A spa town and new boulevards were planned instead, but nothing was built, partly because of the Second World War. The park, about 174,000 square metres (to be checked), was finished in 1937 (to be checked)."
+            "whyItMatters": "The Tabán had no sewers and suffered epidemics, and its demolition was debated for decades. The final work began at the end of May 1933. A spa town and new boulevards were planned instead, but nothing was built, partly because of the Second World War. The park covers about 174,000 square metres (or about 21,000 square metres of planted ground) and was finished in 1937 (or 1936)."
           },
           "hu": {
             "title": "A Tabán park és a tabáni kereszt",
             "whatToLookFor": "Állj meg a kőkeresztnél, és nézz körül: ezeken a nyitott lejtőkön egykor zsúfolt utcák álltak. A keresztet 1865-ben a tabáni szerb ortodox hívek állították.",
-            "whyItMatters": "A Tabánban nem volt csatorna, járványok pusztítottak (ellenőrizendő), lebontásáról évtizedekig vitatkoztak. A végleges bontás 1933 májusának végén kezdődött. Fürdővárost és széles utakat terveztek a helyére, de semmi sem épült meg, részben a második világháború miatt. A mintegy 174 ezer négyzetméteres (ellenőrizendő) park 1937-re (ellenőrizendő) készült el."
+            "whyItMatters": "A Tabánban nem volt csatorna, járványok pusztítottak, lebontásáról évtizedekig vitatkoztak. A végleges bontás 1933 májusának végén kezdődött. Fürdővárost és széles utakat terveztek a helyére, de semmi sem épült meg, részben a második világháború miatt. A park mintegy 174 ezer négyzetméter (vagy mintegy 21 ezer négyzetméter beültetett terület), és 1937-re (vagy 1936-ra) készült el."
           }
         },
         "sources": [
@@ -184,6 +204,26 @@
             "url": "https://pestbuda.hu/cikk/20180527_taban_parkja_helyen",
             "language": "hu",
             "accessedOn": "2026-12-18",
+            "supports": [
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s5",
+            "title": "Ajpek Orsi – Fehér János: Gyere, gyere ki a hegyoldalba, ahonnan leradíroztak egy várost (Telex, 2023)",
+            "url": "https://telex.hu/foto/2023/11/25/taban-fenykepek-torteneket-fotoalbum-beliczai-bea",
+            "language": "hu",
+            "accessedOn": "2026-12-19",
+            "supports": [
+              "whyItMatters"
+            ]
+          },
+          {
+            "id": "s6",
+            "title": "Kardos Bálint Ferenc – Schild Beáta Dorottya: Vigalmi negyedből parkrendszer (4D, 2019)",
+            "url": "https://epa.hu/04500/04540/00010/pdf/EPA04540_4D_2019_52_38-63.pdf",
+            "language": "hu",
+            "accessedOn": "2026-12-19",
             "supports": [
               "whyItMatters"
             ]

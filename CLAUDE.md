@@ -6,7 +6,7 @@ Bilingual (English and Hungarian) app for self-guided architecture and history w
 
 React, Vite, plain JavaScript, npm, MapLibre GL JS 6, Capacitor 9 for Android. The full plan, the JSON formats and the milestones are in [docs/PLAN.md](docs/PLAN.md). Milestones 2 to 5 have their own files, [docs/MILESTONE-2.md](docs/MILESTONE-2.md), [docs/MILESTONE-3.md](docs/MILESTONE-3.md), [docs/MILESTONE-4.md](docs/MILESTONE-4.md) and [docs/MILESTONE-5.md](docs/MILESTONE-5.md), which are newer where they differ. Read the relevant section before starting a milestone, and do not build ahead of it.
 
-**Status:** Milestones 1 to 5 are built in the app. Milestone 5 (Discover) is without AI, by the user's choice; AI writing would be a later step. The stops of `content/candidates.md` are written; all are drafts until the user checks them. Milestones 1 to 3 are checked on the emulator only, Milestones 4 and 5 in the browser; the user goes through the phone checklists in the milestone files.
+**Status:** Milestones 1 to 5 are built in the app. Milestone 5 (Discover) is without AI, by the user's choice; AI writing would be a later step. The stops of `content/candidates.md` are written; all are drafts until the user checks them. Milestones 1 to 3 are checked on the emulator only, Milestones 4 and 5 in the browser; the user goes through the phone checklists in the milestone files. The changes after the first phone check are at the end of `docs/MILESTONE-5.md`.
 
 ## Commands
 
@@ -41,7 +41,7 @@ After a map or theme change, use the `verify-app` skill. The fake map server can
 - `MapView` creates one map and keeps it mounted. Panels and settings open over it.
 - Route layers are added only in `composeStyle()`. Do not call `map.addLayer` or `map.addSource`: a theme switch would drop them.
 - The route goes just below the street names. OpenFreeMap's dark style has labels below its roads, so "before the first label" hides the route.
-- Keep the map attribution visible.
+- The map credit (`src/map/attribution.js`) shows when the map first appears, then folds into its ⓘ 5 seconds after the map is drawn or at the first touch of the map, as OpenStreetMap's attribution guidelines allow (1.5.2). After that only the ⓘ opens it. Never remove the credit or its ⓘ. Settings keeps the full credits.
 - A saved map (`offlineMap.js`) is only for the Android app: OpenFreeMap allows downloads only from an app that names itself (`appendUserAgent`), started by the person, at most 3,000 tiles and 50 MB, 4 requests at once.
 
 **Routes and planning**
@@ -50,13 +50,14 @@ After a map or theme change, use the `verify-app` skill. The fake map server can
 - A stop in a file may give `address` instead of `location`. `placeAddresses()` finds the coordinates after `readWalk()` / `readStops()`, from the list that comes with the app; nothing is asked online. Only coordinates are stored.
 - The planner's choices (not the start) are kept in `storywatch.planSettings`, like the theme. Backups do not carry them.
 - The route of a walk file stays in `route`. A calculated one goes to `ownRoute`, with the stop order it was made for; `showWalk()` uses it only while that order fits. Never join stops with a straight line.
-- A planned walk has no overview, so it has no `About this walk` unless the person added `The area`. Its start is a place chosen on the map, never the live position.
+- A planned walk has no overview. Its `About this walk`, and the planner, show `The walk`: a description the app puts together from the stops (`src/library/walkDescription.js`), with only facts the app has: length, time, climb, districts, start and end, kinds of stops, styles named, drafts. It is worked out when shown, never stored. `The area` follows if the person added one. The start is a place chosen on the map, never the live position.
 
 **Library**
 - Only `src/library/libraryStore.js` touches IndexedDB, and each change is one transaction.
 - The import preview and `Save` use the same plan from `planImport()`. Do not work out the changes a second time. Adding, moving, removing and editing stops make such a plan too (`walkStops.js`).
 - A later import of the walk file must keep what was changed in the app: added stops (`addedStopIds`), the order (`ownOrder`) and edited texts (`overrides`). Never write an edit into `base`.
-- The built-in sample walk cannot be changed.
+- There is no built-in sample walk. With no walk open, the start panel (`NoWalk` in `panels.jsx`) offers `My walks`, `Plan a walk` and `Find a place`, over the stops of the app. The made-up sample walk is only a test file, `tests/fixtures/sampleWalk.json`.
+- A stop's card shows its street and number under the title (`src/library/stopAddress.js`): from `places.json` for a stop of the app, otherwise the nearest house within 60 m of `public/addresses/`, as `near …`. It is worked out when shown, never stored. The distance is added only when the position is already known.
 - Removing a stop from a walk keeps it in the library and on the map; deleting a walk keeps its stops unless the person ticks otherwise. Only made-up stops go when no walk has them, and they never show beside a walk.
 - The Places screen (`src/components/Places.jsx`, behind the magnifier in the header) lists every stop of the app by district and street from `public/catalogue/places.json`, and finds typed streets and addresses in `public/addresses/`. It never searches online. Its button hides during the steps that opening a stop would break.
 - Stops of the app (`public/catalogue/`) are not in the library until the person adds one: with `Add to this walk`, `Add for planning`, `Add them for planning` or a walk of the app through the import preview. Adding uses the same plans as an import.
@@ -73,6 +74,7 @@ After a map or theme change, use the `verify-app` skill. The fake map server can
 **Listen**
 - The voice follows the language of the text shown. Never an English voice for Hungarian.
 - Reading goes on in the background and ends when another app makes sound. That needs `ReadingService`, started while the app is visible.
+- While reading, a tap on a sentence or a heading reads on from there. The shown sentences and the spoken parts both come from `readingOf()` in `panels.jsx`, so they stay in step. A tap on a ! or i sign or a link only does what it did before.
 
 **Content**
 - Never invent facts about Budapest. Sample content stays marked as sample and links to `example.org`.

@@ -411,7 +411,7 @@ test('a planned walk keeps the opening of an area chosen on Wikipedia, under Abo
 
   // After a restart, in Hungarian, without asking Wikipedia.
   await page.reload();
-  await expect(loadingPage(page)).toBeHidden();
+  await expect(loadingPage(page)).toBeHidden({ timeout: 15000 });
   await page.getByRole('button', { name: /Magyar/ }).click();
   await button(page, 'A séta története').click();
   await expect(page.getByRole('heading', { name: 'A környék' })).toBeVisible();

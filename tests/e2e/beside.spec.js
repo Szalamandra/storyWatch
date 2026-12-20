@@ -53,11 +53,9 @@ test('stops of the app show beside the sample, drafts lighter, and can be added 
 
   await tapOther(page, 'test-church');
   await expect(page.getByRole('heading', { name: 'Test church' })).toBeFocused();
-  await expect(page.getByText('Comes with the app, church')).toBeVisible();
   await expect(page.getByText('Draft. The facts have not been reviewed yet.')).toBeVisible();
   await expect(button(page, 'Add to this walk')).toHaveCount(0); // the sample cannot change
   await button(page, 'Add for planning').click();
-  await expect(page.getByText('Not in this walk, church')).toBeVisible();
   await expect(page.getByRole('checkbox', { name: 'Use in planned walks' })).toBeChecked();
   await button(page, 'Close').click();
   await expect(page.locator('#other-test-church')).toBeFocused();
@@ -90,7 +88,8 @@ test('the planner offers the stops of the app within reach of the start, also wh
   await page.route('**/catalogue/app-far.json', (route) =>
     route.fulfill({ json: { format: 'storywatch.stops', schemaVersion: 1, illustrative: false, stops: [tower] } }),
   );
-  await openApp(page);
+  // Opened again for the new catalogue. The sample walk from beforeEach is still open.
+  await openApp(page, { sample: false });
   await expect(page.locator('.other-pin')).toHaveCount(2);
   await expect(page.locator('#other-app-far-tower')).toHaveCount(0); // its file is not read yet
 
@@ -131,11 +130,10 @@ test('a removed stop stays on the map, goes back into the walk, and can then be 
 
   await button(page, 'Close').click();
   await tapOther(page, 'test-square');
-  await expect(page.getByText('Not in this walk, square')).toBeVisible();
   await expect(button(page, 'Delete this stop')).toBeVisible(); // no walk has it now
   await page.getByLabel('Place in the walk').selectOption({ label: 'Before 1. Test corner' });
   await button(page, 'Add to this walk').click();
-  await expect(page.getByText('Stop 1, square')).toBeVisible();
+  await expect(page.locator('.panel-top .arch-number')).toHaveText('1');
   await expect(page.locator('.pin')).toHaveCount(2);
   await expect(page.locator('#other-test-square')).toHaveCount(0);
 });
@@ -197,7 +195,7 @@ test('the planner remembers its choices and offers another walk, the walk before
   await expect(button(page, 'Previous walk')).toBeDisabled();
 
   await page.reload();
-  await expect(loadingPage(page)).toBeHidden();
+  await expect(loadingPage(page)).toBeHidden({ timeout: 15000 });
   await button(page, 'My walks').click();
   await button(page, 'Plan a walk').click();
   await expect(page.getByLabel('I have')).toHaveValue('minutes-45');

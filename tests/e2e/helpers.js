@@ -1,4 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { expect } from '@playwright/test';
+
+/** The made-up walk most tests start with: five sample stops in Krisztinaváros, with a route. */
+export const SAMPLE_WALK = readFileSync(new URL('../fixtures/sampleWalk.json', import.meta.url));
 
 const MAP_SERVER = 'https://tiles.openfreemap.org/**';
 
@@ -17,7 +21,12 @@ export const mockMapServer = (page, { tiles = true } = {}) =>
           center: [0, 0],
           zoom: 1,
           sources: {
-            openmaptiles: { type: 'vector', tiles: ['https://tiles.openfreemap.org/t/{z}/{x}/{y}'], maxzoom: 14 },
+            openmaptiles: {
+              type: 'vector',
+              tiles: ['https://tiles.openfreemap.org/t/{z}/{x}/{y}'],
+              maxzoom: 14,
+              attribution: 'Test map credit, OpenStreetMap',
+            },
           },
           layers: [
             { id: 'background', type: 'background', paint: { 'background-color': color } },
@@ -31,12 +40,26 @@ export const mockMapServer = (page, { tiles = true } = {}) =>
 
 export const loadingPage = (page) => page.locator('#loading');
 
-export async function openApp(page) {
+/**
+ * Opens the app, which starts with no walk open. With `sample`, as most tests want, the made-up sample walk
+ * is imported through My walks, so its five pins and route are on the map.
+ */
+export async function openApp(page, { sample = true } = {}) {
   await page.goto('/');
   // The first page of a fresh browser can take 6 seconds to load the app's code on this PC.
-  await expect(page.locator('.pin')).toHaveCount(5, { timeout: 15000 });
-  await expect(loadingPage(page)).toBeHidden();
+  await expect(page.locator('#panel-title')).toBeVisible({ timeout: 15000 });
+  await expect(loadingPage(page)).toBeHidden({ timeout: 15000 });
+  if (sample) await importSample(page);
   await mapSettled(page);
+}
+
+/** Imports the sample walk through My walks; it then opens. Without a map (no WebGL2) there are no pins to count. */
+export async function importSample(page, { pins = true } = {}) {
+  await page.getByRole('button', { name: /^(My walks|Sétáim)$/ }).click();
+  await page.locator('input[type=file]').setInputFiles({ name: 'sample.json', mimeType: 'application/json', buffer: SAMPLE_WALK });
+  await page.getByRole('button', { name: /^(Save|Mentés)$/ }).click();
+  await expect(page.locator('dialog')).toHaveCount(0);
+  if (pins) await expect(page.locator('.pin')).toHaveCount(5);
 }
 
 export const mapSettled = (page) =>
