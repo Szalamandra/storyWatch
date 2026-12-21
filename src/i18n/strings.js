@@ -190,7 +190,11 @@ export const strings = {
     sample: 'Sample',
     draft: 'Draft',
     draftNotice: 'Draft. The facts have not been reviewed yet.',
-    signLabel: { check: 'Only one source', other: 'Sources disagree' },
+    signLabel: { check: 'Only one source', other: 'Sources disagree', guess: 'The place is a guess' },
+    guessNote: {
+      street: (street) => `The exact place is not known, only that it is here: ${street}. The pin is a guess, in the middle of it.`,
+      place: 'The exact place was not found. The pin is a guess: it shows where the place probably is.',
+    },
     styleLabel: (style) => `Style: ${style}`,
     signNote: {
       check: 'Only one source gives this, so it still needs checking.',
@@ -353,6 +357,8 @@ export const strings = {
       coordinates: 'coordinates',
       location: 'location',
       address: 'address',
+      place: 'place in words',
+      guess: 'guess',
       visitMinutes: 'visit minutes',
       reviewStatus: 'review status',
       sources: 'sources',
@@ -415,6 +421,7 @@ export const strings = {
       noAddressList: 'The list of addresses could not be read. Try again, or give coordinates in the file.',
       placedByAddress: ({ label }) =>
         `position found from ${label}. The pin stands in the middle of the building: check it on the map`,
+      placedByStreet: ({ label }) => `house not found, so the pin is a guess, in the middle of ${label}`,
       farFromAddress: ({ meters, label }) => `the coordinates are ${meters} m from ${label}. The coordinates are used`,
     },
     backups: 'Data and backups',
@@ -650,7 +657,11 @@ export const strings = {
     sample: 'Minta',
     draft: 'Vázlat',
     draftNotice: 'Vázlat. A tényeket még senki sem ellenőrizte.',
-    signLabel: { check: 'Csak egy forrás', other: 'A források eltérnek' },
+    signLabel: { check: 'Csak egy forrás', other: 'A források eltérnek', guess: 'A hely becslés' },
+    guessNote: {
+      street: (street) => `A pontos hely nem ismert, csak az, hogy itt van: ${street}. A tű becslés, ennek a közepén áll.`,
+      place: 'A pontos hely nem ismert. A tű becslés: a valószínű helyet mutatja.',
+    },
     styleLabel: (style) => `Stílus: ${style}`,
     signNote: {
       check: 'Ezt csak egy forrás közli, ezért még ellenőrizendő.',
@@ -808,6 +819,8 @@ export const strings = {
       coordinates: 'koordináták',
       location: 'hely',
       address: 'utca és házszám',
+      place: 'hely szavakkal',
+      guess: 'becslés',
       visitMinutes: 'időtartam (visitMinutes)',
       reviewStatus: 'ellenőrzés állapota (reviewStatus)',
       sources: 'források',
@@ -870,6 +883,7 @@ export const strings = {
       noAddressList: 'A címlistát nem sikerült beolvasni. Próbáld újra, vagy adj meg koordinátákat a fájlban.',
       placedByAddress: ({ label }) =>
         `a hely a címből: ${label}. A tű az épület közepén áll, nézd meg a térképen`,
+      placedByStreet: ({ label }) => `a ház nincs meg, ezért a tű becslés, itt áll középen: ${label}`,
       farFromAddress: ({ meters, label }) =>
         `a koordináták ${meters} m-re vannak ettől: ${label}. Az alkalmazás a koordinátákat használja`,
     },

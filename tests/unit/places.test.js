@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import { buildCatalogue } from '../../scripts/catalogue.js';
 import { lookedAtIn, placesList, stopsIn } from '../../scripts/places-list.js';
-import { addressesIn, buildPlaces, districtAround, districtOf, nearestHouse, readAllHouses } from '../../scripts/places.js';
+import { addressesIn, buildPlaces, districtAround, districtOf, nearestHouse, placeWordsIn, readAllHouses } from '../../scripts/places.js';
 import { lastWord, storyPieces, withoutChecks, withoutMarks } from '../../src/components/uncertain.js';
 import { packAddresses } from '../../src/formats/address.js';
 import {
@@ -17,6 +17,8 @@ import {
   sortEntries,
   titleOf,
 } from '../../src/library/places.js';
+import { whereIs } from '../../src/library/stopAddress.js';
+import { strings } from '../../src/i18n/strings.js';
 import { church, corner, square, walkFile } from '../fixtures/walks.js';
 
 // A made-up address list. Every street and house is invented; the points sit near the fixtures.
@@ -117,6 +119,37 @@ test('places get the address of their file, or the nearest house, and a district
   expect(places[0]).toMatchObject({ title: { en: 'Test corner', hu: 'Próba corner' }, category: 'residential', draft: true });
   expect(addressesIn(JSON.stringify(walkFile({ stops: [{ ...corner(), address: 'Próba utca 1' }] })))).toEqual({ 'test-corner': 'Próba utca 1' });
   expect(addressesIn('{ not json')).toEqual({});
+});
+
+test('places carry the place in words, the street alone and the guess', async () => {
+  const words = { en: 'over the made-up river', hu: 'a kitalált folyó fölött' };
+  const { location, ...unplaced } = square();
+  const stops = [{ ...corner(), place: words }, { ...unplaced, address: '1016 Próba utca 99' }, { ...church(), address: 'Teszt tér' }];
+  const text = JSON.stringify(walkFile({ stops }));
+  expect(placeWordsIn(text)).toEqual({ 'test-corner': words });
+  const { places: list, pins, files } = await buildCatalogue([{ name: 'a-walk', text }], readAddresses);
+  const [bridge, guessed, onSquare] = list.places;
+  expect(bridge).toMatchObject({ place: words, street: 'Próba utca', near: true });
+  expect(bridge).not.toHaveProperty('guess');
+  expect(guessed).toMatchObject({ street: 'Próba utca', number: '99', near: false, guess: 'street', district: 1 });
+  expect(onSquare).toMatchObject({ street: 'Teszt tér', number: '', near: false });
+  expect(onSquare).not.toHaveProperty('guess');
+  expect(pins).toEqual(['test-square (a-walk): house not found, so the pin is a guess, in the middle of Próba utca']);
+  expect(JSON.stringify(files)).not.toContain('made-up river');
+
+  // Shown: the own address, then the words, then the house it is near.
+  const show = (place, language) => whereIs(place, strings[language], language);
+  expect([bridge, guessed, onSquare].map((place) => show(place, 'en'))).toEqual(['over the made-up river', 'Próba utca 99', 'Teszt tér']);
+  expect(show(bridge, 'hu')).toBe('a kitalált folyó fölött');
+  expect(show({ street: 'Próba utca', number: '1', near: true }, 'en')).toBe('near Próba utca 1');
+  expect(show({}, 'en')).toBeNull();
+  expect(show(null, 'en')).toBeNull();
+  expect(matchEntries([{ ...bridge, titles: bridge.title }], 'folyo')).toHaveLength(1);
+
+  const table = placesList({ places: list, index: { files: [] }, lookedAt: [], leftOut: [], today: new Date(2026, 11, 21) });
+  expect(table).toContain('| over the made-up river |');
+  expect(table).toContain('| Próba utca 99 (guess) |');
+  expect(table).toContain('| Teszt tér |');
 });
 
 test('the catalogue build writes the places too', async () => {

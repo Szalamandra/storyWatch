@@ -1,0 +1,151 @@
+{
+  "format": "storywatch.stops",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "stops": [
+    {
+      "id": "ii-keleti-9-mailath",
+      "category": "residential",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.029791666666664,
+          47.51213888888889
+        ]
+      },
+      "address": "1024 Budapest, Keleti Károly utca 9",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Keleti Károly utca 9: living with hotel service",
+          "whatToLookFor": "Look at the clipped corner and the loggias stacked up the façade, then follow the entrance surrounds and balustrades along the two streets. The more ordinary-looking upper floors belonged to an unusually serviced way of living.",
+          "whyItMatters": "Károly Rainer designed the Mailáth ensemble in 1928–29. This corner building offered small boarding-house apartments with staff service; the downstairs Rózsadomb restaurant supplied meals, even sending them upstairs by food lift. It combined the independence of a flat with the conveniences of a hotel."
+        },
+        "hu": {
+          "title": "Keleti Károly utca 9.: lakás szállodai kiszolgálással",
+          "whatToLookFor": "Figyeld meg a lecsapott sarkot és az egymás fölé rendezett loggiákat, majd kövesd a két utca bejárati kereteit és balusztrádjait. A hétköznapibbnak látszó emeletek szokatlanul kiszolgált életformának adtak helyet.",
+          "whyItMatters": "Rainer Károly 1928–29-ben tervezte a Mailáth-együttest. A saroképület kisebb, személyzettel kiszolgált szállodabérházi lakásokat kínált; a földszinti Rózsadomb étterem az emeletekre ételfelvonón is küldött fogásokat. A lakás önállóságát a szálloda kényelmével kapcsolta össze."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Mailáth-házak — Budapest100",
+          "url": "https://budapest100.hu/house/keleti-karoly-utca-9/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xii-ugocsa-5-ganz",
+      "category": "residential",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.02167777777778,
+          47.494080555555556
+        ]
+      },
+      "address": "1126 Budapest, Ugocsa utca 5",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Ugocsa utca 5: a company house with a theatrical entrance",
+          "whatToLookFor": "Compare the rich red walls and pale window surrounds, then find the doorway ornament and the oval reliefs near the uppermost floor. Walk around the corner: the two street fronts do not treat the ground floor in the same way.",
+          "whyItMatters": "Gyula Wälder designed this Neo-Baroque apartment house for the Ganz company’s officials in the mid-1920s (first-occupation year uncertain). Shops lined the Hertelendy side, while flats stood above basement windows on Ugocsa utca. The striking corner was not simply an architect’s flourish: its clipped shape followed the plot already laid out on earlier maps."
+        },
+        "hu": {
+          "title": "Ugocsa utca 5.: vállalati bérház színpadias kapuval",
+          "whatToLookFor": "Hasonlítsd össze az élénkvörös falakat a világos ablakkeretekkel, majd keresd a kapudíszeket és a legfelső szint közelében az ovális domborműveket. Fordulj be a sarkon: a két utcai homlokzat földszintje nem ugyanúgy alakult.",
+          "whyItMatters": "Wälder Gyula az 1920-as évek közepén (az első beköltözés éve bizonytalan) tervezte a neobarokk bérházat a Ganz-vállalat tisztviselőinek. A Hertelendy utcai oldalon üzletek sorakoztak, az Ugocsa utcában pedig pinceablakok fölött lakások voltak. A látványos saroklevágás nem pusztán építészi ötlet: a korábban kimért telek formáját követte."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Ugocsa utca 5. — Budapest100",
+          "url": "https://budapest100.hu/house/ugocsa-utca-5/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Tisztviselőknek épült a Ganz-gyár bérháza — PestBuda",
+          "url": "https://pestbuda.hu/cikk/20240827_ahol_jozsef_attila_muzsaja_is_lakott_tisztviseloknek_epult_a_ganz_gyar_szazeves_berhaza_az_ugocsa_utcaban",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xii-marvany-50-shared-garden",
+      "category": "residential",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0206824,
+          47.4947404
+        ]
+      },
+      "address": "1126 Budapest, Márvány utca 50",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Márvány utca 50: the garden you cannot see from the street",
+          "whatToLookFor": "Start with the street-front apartment house and imagine the courtyard enclosed behind it. This stop deliberately distinguishes the visible shell from the residents’ private garden: do not enter the gateway just to see the planting.",
+          "whyItMatters": "The house was built in 1925 as part of a state housing programme, from one of Róbert Fleischl’s last designs. A century later, residents transformed its paved courtyard through Budapest’s Égig érő fű greening scheme. The shared work created more than planting: it helped neighbours build a stronger community."
+        },
+        "hu": {
+          "title": "Márvány utca 50.: a kert, amely az utcáról nem látszik",
+          "whatToLookFor": "Először az utcai bérházat nézd meg, majd képzeld mögé a körülzárt udvart. A megálló tudatosan elválasztja a látható épületet a lakók magánkertjétől: pusztán a növények kedvéért ne lépj be a kapun.",
+          "whyItMatters": "Az 1925-ben, állami lakásépítési programban emelt ház Fleischl Róbert egyik utolsó terve alapján készült. Egy évszázaddal később a lakók a fővárosi Égig érő fű program segítségével alakították át burkolt udvarukat. A közös munka a növényzeten túl szorosabb szomszédsági kapcsolatokat is teremtett."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Márvány utca 50. — Budapest100",
+          "url": "https://budapest100.hu/house/marvany-utca-50/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Amikor a kert építése közösséget is teremt — Én Budapestem / Budapest.hu",
+          "url": "https://enbudapestem.hu/2025/05/22/amikor-a-kert-epitese-kozosseget-is-teremt-a-zoldello-marvany-utca",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    }
+  ]
+}

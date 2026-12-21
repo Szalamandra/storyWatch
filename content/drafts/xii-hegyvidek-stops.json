@@ -62,6 +62,7 @@
       "id": "xii-erzsebet-lookout",
       "category": "public",
       "location": { "type": "Point", "coordinates": [18.95916667, 47.51805556] },
+      "place": { "en": "on top of János-hegy", "hu": "a János-hegy tetején" },
       "visitMinutes": 5,
       "reviewStatus": "draft",
       "story": {
@@ -116,6 +117,7 @@
       "id": "xii-gaudiopolis",
       "category": "public",
       "location": { "type": "Point", "coordinates": [18.97216, 47.51976] },
+      "address": "1121 Budapest, Budakeszi út 48",
       "visitMinutes": 4,
       "reviewStatus": "draft",
       "story": {

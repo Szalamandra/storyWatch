@@ -856,6 +856,7 @@ export default function App({ openedLibrary }) {
         <Places
           library={library.data}
           text={text}
+          language={language}
           storyLanguage={storyLanguage}
           position={location.position}
           locationProblem={location.problem}

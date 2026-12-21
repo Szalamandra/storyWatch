@@ -1,0 +1,138 @@
+{
+  "format": "storywatch.stops",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "stops": [
+    {
+      "id": "xi-albertfalva-oti-abadi",
+      "category": "residential",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.039911,
+          47.446256
+        ]
+      },
+      "address": "Abádi tér",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Abádi tér: the garden suburb without cellars",
+          "whatToLookFor": "Start at the memorial stone in Abádi tér, then look towards the estate’s low houses and arched entrances. The front gardens and repeated doorways create a rhythm very different from a tall apartment block. Stay on public paths: the small gardens are private homes, not an open-air museum.",
+          "whyItMatters": "The first residents moved into this OTI-backed housing estate at the end of 1929 (other sources give different dates and a different architect). High groundwater meant the houses were built without cellars, using storage spaces instead. Although often associated with social housing, its rents were more accessible to clerks and professionals than to the poorest workers; the appealing streetscape had economic limits."
+        },
+        "hu": {
+          "title": "Abádi tér: kertváros pincék nélkül",
+          "whatToLookFor": "Indulj az Abádi téri emlékkőtől, majd nézz a telep alacsony házai és boltíves bejáratai felé. Az előkertek és az ismétlődő kapuk egészen más ritmust teremtenek, mint egy magas bérház. Maradj a közterületen: a kis kertek magánotthonokhoz tartoznak, nem skanzenhez.",
+          "whyItMatters": "Az OTI támogatásával épült telepre 1929 végén (más források eltérő dátumot és eltérő építészt adnak meg) költöztek be az első lakók. A magas talajvíz miatt nem készültek pincék, helyettük tárolókat alakítottak ki. Bár szociális lakásépítéshez kapcsolódott, bérleti díjait inkább tisztviselők és értelmiségiek tudták megfizetni, nem a legszegényebb munkások: a vonzó utcaképnek gazdasági korlátai is voltak."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Albertfalvai OTI-telep — Budapest100",
+          "url": "https://budapest100.hu/house/albertfalva-oti-telep/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xi-albertfalva-szent-mihaly",
+      "category": "church",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.03538,
+          47.4479
+        ]
+      },
+      "address": "1116 Budapest, Albertfalva utca 8",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Albertfalva utca 8: modern walls, pointed arches",
+          "whatToLookFor": "Look at the plain white walls and block-like tower, then find the large pointed opening over the entrance. Small circular windows punctuate the otherwise restrained front. The church combines modern geometric masses with shapes that recall Gothic church architecture.",
+          "whyItMatters": "Jenő Kismarty-Lechner and his son, the younger Jenő Lechner, designed the church, consecrated in 1941. The commission went to the father after Bishop Lajos Shvoy admired his earlier church at Remetekertváros; worsening eyesight led him to involve his son. The tower’s planned pyramidal cap was not built, leaving the strikingly simple silhouette."
+        },
+        "hu": {
+          "title": "Albertfalva utca 8.: modern falak, csúcsívek",
+          "whatToLookFor": "Figyeld meg az egyszerű fehér falakat és a hasábszerű tornyot, majd keresd a bejárat fölötti nagy csúcsíves nyílást. A visszafogott főhomlokzatot apró körablakok törik meg. A templom a modern geometrikus tömegeket a gótikus egyházi építészetre emlékeztető formákkal kapcsolja össze.",
+          "whyItMatters": "Az 1941-ben felszentelt templomot Kismarty-Lechner Jenő és fia, ifjabb Lechner Jenő tervezte. Shvoy Lajos püspök a remetekertvárosi templom után bízta meg az apát, akit romló látása miatt fia segített a munkában. A toronyra tervezett gúlasisak nem épült meg, így megmaradt a feltűnően egyszerű körvonal."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Modern, mégis magyaros — PestBuda",
+          "url": "https://pestbuda.hu/cikk/20210929_modern_megis_magyaros_80_eves_az_albertfalvi_szent_mihaly_templom",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Ikarovics elvtárs az albertfalvi templomban — Lechner Tudásközpont",
+          "url": "https://lechnerkozpont.hu/cikk/ikarovics-elvtars-az-albertfalvi-templomban",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xi-allende-estate-view",
+      "category": "residential",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.032013888888887,
+          47.454566944444444
+        ]
+      },
+      "address": "Allende park",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Allende park: a housing estate that kept its name",
+          "whatToLookFor": "From the eastern side of the park, compare the separate towers with the longer slab blocks. Look at how planted space links the buildings rather than forming private courtyards. The point of this stop is the ensemble and its shared outdoor rooms, not a single architectural façade.",
+          "whyItMatters": "Residents moved into the Csorbai úti KISZ estate’s four towers and three slab blocks in 1972 (or between 1970 and 1974). The park took Salvador Allende’s name in 1973, and residents retained it through later waves of renaming. Theatre, football, table tennis and a winter skating rink made the outdoor space part of the estate’s everyday social life."
+        },
+        "hu": {
+          "title": "Allende park: a lakótelep, amely megtartotta a nevét",
+          "whatToLookFor": "A park keleti oldaláról hasonlítsd össze az önálló tornyokat a hosszabb sávházakkal. Figyeld meg, hogyan kapcsolja össze a növényzet az épületeket magánudvarok kialakítása helyett. A megálló az együttesről és közös szabadtéri tereiről szól, nem egyetlen homlokzatról.",
+          "whyItMatters": "A Csorbai úti KISZ-lakótelep négy tornyába és három sávházába 1972-ben (vagy 1970–74 között) költöztek be a lakók. A park 1973-ban vette fel Salvador Allende nevét, amelyhez a későbbi átnevezési hullámok idején is ragaszkodtak. Színház, foci, pingpong és téli korcsolyapálya tette a szabadtéri területet a telep társas életének részévé."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Allende park — Budapest100",
+          "url": "https://budapest100.hu/house/allende-park/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    }
+  ]
+}

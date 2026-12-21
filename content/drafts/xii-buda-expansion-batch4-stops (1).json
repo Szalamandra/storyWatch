@@ -1,0 +1,138 @@
+{
+  "format": "storywatch.stops",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "stops": [
+    {
+      "id": "xii-rath-15-ratz-villa",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.01785,
+          47.50217222222222
+        ]
+      },
+      "address": "1122 Budapest, Ráth György utca 15",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Ráth György utca 15: from nine rooms to many homes",
+          "whatToLookFor": "View the villa from the public street and compare its domestic scale with the neighbouring houses. Try to imagine one large family residence where later generations created a multi-apartment building; no garden entry is needed.",
+          "whyItMatters": "György Weinréb designed this eclectic villa in the 1920s. Engineer Ferenc Rátz adapted it for his family in 1943; his wife, Margit Sipos, was a prominent Hungarian swimmer. Nationalisation and later subdivision changed the relationship between the elegant exterior and the number of households inside."
+        },
+        "hu": {
+          "title": "Ráth György utca 15.: kilenc szobából sok otthon",
+          "whatToLookFor": "A közterületről nézd meg a villát, és hasonlítsd össze léptékét a környező házakéval. Képzelj ide egyetlen nagy családi otthont oda, ahol később többlakásos ház alakult ki; ehhez nem kell bemenni a kertbe.",
+          "whyItMatters": "Az eklektikus villát Weinréb György tervezte az 1920-as években. Rátz Ferenc mérnök 1943-ban alakította át családjának; felesége, Sipos Margit a magyar úszósport jelentős alakja volt. Az államosítás és a későbbi lakásmegosztások átformálták az elegáns külső és a bent élő háztartások számának kapcsolatát."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Ráth György utca 15. — Budapest100",
+          "url": "https://budapest100.hu/house/rath-gyorgy-utca-15/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xii-judges-prosecutors-estate",
+      "category": "residential",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0180635,
+          47.5011811
+        ]
+      },
+      "address": "Ráth György utca",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Ráth György utca: a planned village for judges",
+          "whatToLookFor": "Compare neighbouring villas rather than hunting for one repeated house type. Rooflines, garden plots and differing architectural references make a planned estate look more varied than a conventional row of identical homes. Keep to public pavements.",
+          "whyItMatters": "Aladár Árkay designed the Judges’ and Prosecutors’ Estate, built in 1911–13. English domestic ideas mingled with Art Nouveau, Transylvanian and Finnish references. The professional association organised a residential district for its members, and street names such as Bíró and Ügyész preserve the memory of that community."
+        },
+        "hu": {
+          "title": "Ráth György utca: tervezett kisváros bíráknak",
+          "whatToLookFor": "Egyetlen ismétlődő háztípus keresése helyett a szomszédos villákat hasonlítsd össze. A tetőformák, kertek és eltérő építészeti utalások változatosabbá teszik a tervezett telepet egy egyforma házakból álló sornál. Maradj a közterületi járdákon.",
+          "whyItMatters": "Árkay Aladár tervezte az 1911–13-ban épült Bírák és Ügyészek Telepét. Angol családiház-elképzelések szecessziós, erdélyi és finn utalásokkal keveredtek. A szakmai egyesület tagjai számára szervezett lakónegyed emlékét a Bíró és az Ügyész utca neve is őrzi."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "A Bírák és Ügyészek Telepe a Kis-Svábhegyen — Ügyészség",
+          "url": "https://ugyeszseg.hu/ugyeszseg-150-a-birak-es-ugyeszek-telepe-a-kis-svabhegyen/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xii-zugliget-horse-tram-terminal",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          18.980719,
+          47.517108
+        ]
+      },
+      "address": "1121 Budapest, Zugligeti út 64",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Zugligeti út 64: the horse-tram waiting hall",
+          "whatToLookFor": "From the nearby Lóvasút stop, locate the restored brick-and-timber station building. Look for the contrast between the masonry pavilions and the long, lighter central section: today’s enclosed space recalls what was once a covered platform.",
+          "whyItMatters": "József Kauser designed the permanent waiting hall, built in 1885–86 for the horse-tram line already serving Zugliget. Electric trams later replaced the horses. Restored and extended in 2017, the building connects the history of suburban excursions with a later cultural use."
+        },
+        "hu": {
+          "title": "Zugligeti út 64.: a lóvasút várócsarnoka",
+          "whatToLookFor": "A közeli Lóvasút megállótól keresd meg a helyreállított tégla-fa szerkezetű indóházat. Figyeld meg a falazott pavilonok és a hosszú, könnyedebb középrész ellentétét: a mai zárt tér az egykori fedett peront idézi.",
+          "whyItMatters": "Kauser József az 1885–86-ban épült állandó várócsarnokot a Zugligetet már korábban kiszolgáló lóvasúthoz tervezte. A lovakat később villamosok váltották fel. A 2017-ben helyreállított és kibővített épület a kirándulóforgalom történetét köti össze későbbi kulturális használatával."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Újraélesztve: a zugligeti lóvasút és végállomásának története — PestBuda",
+          "url": "https://pestbuda.hu/cikk/20170916_ujraelesztve_a_budai_lovasuti_indohaz_es_villamos_vegallomas_tortenete",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Lóvasút — Hegyvidéki Önkormányzat",
+          "url": "https://hegyvidek.hu/kikapcsolodas/intezmenyek/lovasut-kulturalis",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whyItMatters"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -7,6 +7,7 @@
       "id": "xi-gellert-baths",
       "category": "public",
       "location": { "type": "Point", "coordinates": [19.05097222, 47.48370833] },
+      "address": "Szent Gellért tér",
       "visitMinutes": 5,
       "reviewStatus": "draft",
       "story": {
@@ -92,6 +93,7 @@
       "id": "xi-liberty-statue",
       "category": "monument",
       "location": { "type": "Point", "coordinates": [19.04803889, 47.48674722] },
+      "place": { "en": "on top of Gellért-hegy, by the Citadella", "hu": "a Gellért-hegy tetején, a Citadella mellett" },
       "visitMinutes": 5,
       "reviewStatus": "draft",
       "story": {

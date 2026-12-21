@@ -23,6 +23,13 @@ const cell = (text) => String(text ?? '').replace(/\|/g, '\\|');
 const count = (n) => `${n} ${n === 1 ? 'place' : 'places'}`;
 const titleOf = (title) => title.en ?? title.hu ?? '';
 const anchor = (district) => (district ? `district-${district}` : 'no-district');
+/** The address, or the place in words, or the nearest house. */
+function whereOf({ street, number, near, place }) {
+  const address = street && `${street} ${number}`.trim();
+  if (address && !near) return address;
+  if (place) return place.en ?? place.hu;
+  return address ? `near ${address}` : '(none found)';
+}
 const heading = (district) => (district ? `District ${roman(district)} (${roman(district)}. kerület)` : 'No district');
 
 /** The notes under "### Looked at but not written" in content/candidates.md, without bold marks. */
@@ -110,6 +117,8 @@ export function placesList({ places, index, lookedAt, leftOut, today }) {
     '**How to read the tables:**',
     '',
     '- "near Attila út 11" means that the place has no address of its own, such as a park or a monument; the address is the nearest house.',
+    '- Words such as "over the Danube" say where a place without a street is.',
+    '- "(guess)" means that the exact place is not known: the pin stands in the middle of the street or square, or where the place probably is.',
     '- The coordinates are latitude, longitude.',
     '- "Draft" means that the facts of the place are not yet checked by the owner of the app.',
     '- Places that the owner added on the phone are not in this list.',
@@ -120,7 +129,7 @@ export function placesList({ places, index, lookedAt, leftOut, today }) {
     lines.push('', `<a id="${anchor(district)}"></a>`, '', `## ${heading(district)}, ${count(here.length)}`, '');
     lines.push('| Address | English name | Hungarian name | Kind | Coordinates |', '|---|---|---|---|---|');
     for (const place of here) {
-      const address = place.street ? `${place.near ? 'near ' : ''}${place.street} ${place.number}` : '(none found)';
+      const address = whereOf(place) + (place.guess ? ' (guess)' : '');
       const kind = `${KINDS[place.category] ?? place.category}${place.draft ? ', draft' : ''}`;
       const [lng, lat] = place.coordinates;
       lines.push(

@@ -1,0 +1,219 @@
+{
+  "format": "storywatch.stops",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "stops": [
+    {
+      "id": "ix-vamhaz-market-hall",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.058467,
+          47.4866537
+        ]
+      },
+      "address": "1093 Budapest, Vámház körút 1-3",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Vámház körút 1–3: a market dressed as a monument",
+          "whatToLookFor": "From public space, compare the broad brick front, large openings and ceramic roof detailing. The monumental exterior introduces a practical building created for moving food, people and goods through a growing capital.",
+          "whyItMatters": "Samu Pecz designed the Central Market Hall, opened on 15 February 1897. It formed part of a coordinated modernisation of Budapest’s markets, not an isolated ornamental attraction. Later restoration required specially replacing shaped bricks and Zsolnay ceramics, preserving the connection between construction, hygiene and civic display."
+        },
+        "hu": {
+          "title": "Vámház körút 1–3.: emlékműnek öltözött piac",
+          "whatToLookFor": "Közterületről figyeld meg a széles téglahomlokzatot, nagy nyílásokat és a tető kerámiarészleteit. A monumentális külső az élelmiszer, emberek és áruk áramlását szervező gyakorlati épületet vezeti be.",
+          "whyItMatters": "Pecz Samu tervezte az 1897. február 15-én megnyitott Központi Vásárcsarnokot. Budapest piacainak összehangolt korszerűsítéséhez tartozott, nem önálló díszlátványosságnak épült. Későbbi helyreállításakor idomtéglákat és Zsolnay-kerámiákat kellett pótolni, megőrizve a szerkezet, higiénia és városi reprezentáció kapcsolatát."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "120 éve működik a Központi Vásárcsarnok — Lechner Tudásközpont",
+          "url": "https://lechnerkozpont.hu/cikk/120-eve-mukodik-a-kozponti-vasarcsarnok",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ix-bakats-13-ybl-church",
+      "category": "church",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0668127,
+          47.4833546
+        ]
+      },
+      "address": "Bakáts tér",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Bakáts tér: Ybl’s church on a protective terrace",
+          "whatToLookFor": "Step back to see the tower and the church’s raised setting within the square. Compare the clear masses and masonry details with the surrounding apartment houses: the church was designed to organise the space around it.",
+          "whyItMatters": "Miklós Ybl’s Neo-Romanesque church was consecrated in 1879. It replaced an earlier church on the square, with a terrace formed as part of the new building’s flood protection. Ferencváros’s local centre grew around successive religious buildings, rather than receiving a finished square all at once."
+        },
+        "hu": {
+          "title": "Bakáts tér: Ybl temploma védőteraszon",
+          "whatToLookFor": "Lépj hátrébb a torony és a templom megemelt térbeli helyzetének áttekintéséhez. Tiszta tömegeit és falazati részleteit hasonlítsd össze a környező bérházakkal: az épület maga is rendezi a körülötte lévő teret.",
+          "whyItMatters": "Ybl Miklós neoromán templomát 1879-ben szentelték fel. A téren álló korábbi templomot váltotta fel, az új épülethez az árvízvédelem részeként teraszt alakítottak ki. Ferencváros helyi központja egymást követő egyházi épületek körül formálódott, nem egyszerre kapott kész teret."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Templomtörténet — Assisi Szent Ferenc Főplébánia",
+          "url": "https://szentferencplebania.hu/templomtortenet/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Az első templom a Bakáts téren — PestBuda",
+          "url": "https://pestbuda.hu/cikk/20220817_egy_ferencvarosi_regiseg_nyomaban_200_eve_epult_az_elso_templom_a_bakats_teren",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ix-bakats-2-art-nouveau",
+      "category": "residential",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0663224,
+          47.4827552
+        ]
+      },
+      "address": "1092 Budapest, Bakáts tér 2",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Bakáts tér 2: the square’s quieter Art Nouveau",
+          "whatToLookFor": "Compare the four-storey corner house with the church opposite. Instead of one commanding tower, its effect comes from the rhythms of apartment windows and the finer ornament distributed across a residential façade.",
+          "whyItMatters": "Plans by István Báthory and Pál Klenovits were approved in 1909. Later changes added a balcony and subdivided flats, while the protected exterior remained part of the square’s ensemble. A separate 1980s interior-design story belongs to a ground-floor pub; it is background, not something the pavement visitor is promised to see."
+        },
+        "hu": {
+          "title": "Bakáts tér 2.: a tér csendesebb szecessziója",
+          "whatToLookFor": "Hasonlítsd össze a négyemeletes sarokházat a szemközti templommal. Egy uralkodó torony helyett az ablakok ritmusa és a lakóhomlokzaton elosztott finom díszítés adja a hatását.",
+          "whyItMatters": "Báthory István és Klenovits Pál terveit 1909-ben hagyták jóvá. Később erkély épült és lakásokat osztottak meg, miközben a védett külső a tér együttesének része maradt. A földszinti söröző 1980-as évekbeli belsőépítészete külön történet: háttérinformáció, nem a járdáról ígért látvány."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Bakáts tér 2. — Budapest100",
+          "url": "https://budapest100.hu/house/bakats-ter-2/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ix-gonczy-3-university-house",
+      "category": "residential",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.06068611111111,
+          47.4876
+        ]
+      },
+      "address": "1093 Budapest, Gönczy Pál utca 3",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Gönczy Pál utca 3: an apartment house becomes a university",
+          "whatToLookFor": "Find the curved corner balcony and compare it with the long, more restrained Gönczy frontage. The corner supplies the building’s public face, while subtle projections keep the extended street wall from becoming monotonous.",
+          "whyItMatters": "The house began as an early-1870s rental development designed by Lajos Frey and Lipót Kauser. When the Technical University became a tenant, Alajos Hauszmann and the younger János Kauser adapted and extended part of it. The building’s mixed authorship records changing needs, not a single architect working from one unaltered plan."
+        },
+        "hu": {
+          "title": "Gönczy Pál utca 3.: bérházból egyetemi épület",
+          "whatToLookFor": "Keresd az íves sarokerkélyt, és hasonlítsd össze a hosszú, visszafogottabb Gönczy utcai oldallal. A sarok adja a ház arcát, a finom kiugrások pedig oldják a hosszú utcai fal egyhangúságát.",
+          "whyItMatters": "A ház az 1870-es évek elején Frey Lajos és Kauser Lipót bérházi terveként indult. Amikor a Műegyetem bérlő lett benne, Hauszmann Alajos és ifjabb Kauser János részben átalakította és kibővítette. Többes szerzősége változó igényeket őriz, nem egyetlen építész változatlan tervét."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Gönczy Pál utca 3. — Budapest100",
+          "url": "https://budapest100.hu/house/gonczy-pal-utca-3/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ix-kozraktar-10-mai-investment",
+      "category": "residential",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0610774,
+          47.484442
+        ]
+      },
+      "address": "1093 Budapest, Közraktár utca 10",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Közraktár utca 10: the photographer’s other house",
+          "whatToLookFor": "Compare the restrained five-storey frontage with the highly expressive Mai Manó House on Nagymező utca if you know it. Here the photographer’s name is not advertised by camera-holding figures: the building tells a different part of his working life.",
+          "whyItMatters": "Manó Mai commissioned this rental house in 1912 from Rezső Nay and Ödön Strausz, with reinforced-concrete construction. It was an investment property rather than his celebrated photographic studio. The connection reveals how artistic work, family finances and the rental-housing market could intersect."
+        },
+        "hu": {
+          "title": "Közraktár utca 10.: a fényképész másik háza",
+          "whatToLookFor": "Ha ismered a Nagymező utcai Mai Manó Házat, hasonlítsd össze annak beszédes díszeit ezzel a visszafogott ötemeletes homlokzattal. Itt nem fényképezőgépes alakok hirdetik a tulajdonost: életének másik oldala jelenik meg.",
+          "whyItMatters": "Mai Manó 1912-ben rendelte meg a vasbeton szerkezetű bérházat Nay Rezsőtől és Strausz Ödöntől. Befektetési ingatlan volt, nem a híres fotóműterme. A kapcsolat megmutatja, hogyan fonódhatott össze művészi munka, családi gazdálkodás és a bérlakások piaca."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Közraktár utca 10. — Budapest100",
+          "url": "https://budapest100.hu/house/kozraktar-utca-10/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    }
+  ]
+}

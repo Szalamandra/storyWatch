@@ -132,6 +132,7 @@
         "type": "Point",
         "coordinates": [19.0437012, 47.4918759]
       },
+      "address": "Döbrentei tér",
       "visitMinutes": 4,
       "reviewStatus": "draft",
       "story": {
@@ -435,6 +436,7 @@
         "type": "Point",
         "coordinates": [19.035498, 47.495965]
       },
+      "address": "1013 Budapest, Attila út 43",
       "visitMinutes": 4,
       "reviewStatus": "draft",
       "story": {

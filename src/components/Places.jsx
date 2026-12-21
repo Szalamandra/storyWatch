@@ -15,6 +15,7 @@ import {
   STATES,
   titleOf,
 } from '../library/places.js';
+import { whereIs } from '../library/stopAddress.js';
 import Dialog from './Dialog.jsx';
 import { Pictogram } from './icons.jsx';
 
@@ -30,7 +31,7 @@ const toggled = (list, item, all) => all.filter((one) => (one === item ? !list.i
  * - `Filter` hides kinds of place, drafts or checked stops.
  * - `Nearest to me` orders by distance. It turns the position on, which stays in memory in App.
  */
-export default function Places({ library, text, storyLanguage, position, locationProblem, onNearest, onOpen, onClose }) {
+export default function Places({ library, text, language, storyLanguage, position, locationProblem, onNearest, onOpen, onClose }) {
   const [places, setPlaces] = useState(null); // null while the list is read
   const [query, setQuery] = useState('');
   const [typed, setTyped] = useState(null); // { query, found } for the last search looked up
@@ -97,7 +98,7 @@ export default function Places({ library, text, storyLanguage, position, locatio
     field.current?.focus();
   };
   const row = (entry, meters) => (
-    <PlaceRow key={entry.id} entry={entry} meters={meters} text={text} storyLanguage={storyLanguage} onOpen={onOpen} />
+    <PlaceRow key={entry.id} entry={entry} meters={meters} text={text} language={language} storyLanguage={storyLanguage} onOpen={onOpen} />
   );
 
   return (
@@ -236,10 +237,10 @@ export default function Places({ library, text, storyLanguage, position, locatio
   );
 }
 
-function PlaceRow({ entry, meters, text, storyLanguage, onOpen }) {
+function PlaceRow({ entry, meters, text, language, storyLanguage, onOpen }) {
   const title = titleOf(entry, storyLanguage);
-  const address = entry.street ? `${entry.street} ${entry.number}` : null;
-  const details = [address && (entry.near ? text.nearAddress(address) : address), meters !== undefined && text.metresAway(meters)];
+  const where = whereIs(entry, text, language);
+  const away = meters !== undefined && text.metresAway(meters);
   return (
     <li>
       <button type="button" className="row-main row-stop" onClick={() => onOpen(entry)}>
@@ -250,7 +251,15 @@ function PlaceRow({ entry, meters, text, storyLanguage, onOpen }) {
           <span className="row-title" lang={title.language}>
             {title.text}
           </span>
-          {details.some(Boolean) && <span className="row-detail">{details.filter(Boolean).join(', ')}</span>}
+          {(where || away) && (
+            <span className="row-detail">
+              {where}
+              {/* Only a mark: the row is a button already. The note is on the card it opens. */}
+              {entry.guess && <span className="sign sign-guess" role="img" aria-label={text.signLabel.guess} />}
+              {where && away && ', '}
+              {away}
+            </span>
+          )}
         </span>
         {entry.draft && <span className="tag">{text.draft}</span>}
       </button>

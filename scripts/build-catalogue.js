@@ -24,7 +24,7 @@ const entries = readdirSync(source)
   .sort()
   .map((name) => ({ name: name.slice(0, -'.json'.length), text: readFileSync(new URL(name, source), 'utf8') }));
 
-const { index, files, places, skipped } = await buildCatalogue(entries, readAddressFile);
+const { index, files, places, skipped, pins } = await buildCatalogue(entries, readAddressFile);
 
 // The folder stays: on Windows, an editor that watches it can keep a deleted folder from being made again.
 mkdirSync(target, { recursive: true });
@@ -48,8 +48,16 @@ writeFileSync(
 );
 
 for (const { name, kind, stops, reviewed } of index.files) console.log(`In the app: ${name} (${kind}, ${stops} stops, ${reviewed} checked)`);
-const placed = places.places.filter(({ street }) => street);
-console.log(`Places: ${places.places.length} stops, ${placed.length} with an address (${placed.filter(({ near }) => near).length} of them only near one)`);
+const count = (test) => places.places.filter(test).length;
+const own = ({ street, near }) => street && !near;
+console.log(
+  `Places: ${places.places.length} stops: ${count(own)} with an address, ${count((place) => !own(place) && place.place)} with the place in words, ` +
+    `${count((place) => place.near && !place.place)} only near a house; ${count(({ guess }) => guess)} of the pins are a guess`,
+);
+for (const pin of pins) console.log(`  ? ${pin}`);
+for (const { id, file, street, place } of places.places) {
+  if (!street && !place) console.log(`  ? ${id} (${file}): no address and no house close by. Say in \`place\` where it is`);
+}
 console.log('The list for checking: StoryWatch-places.md');
 if (!styles) console.log('No style guide: content/styles.json is missing');
 else if (styles.file) console.log(`Style guide: ${styles.file.styles.length} styles, ${styles.file.styles.filter(({ reviewStatus }) => reviewStatus === 'reviewed').length} checked`);

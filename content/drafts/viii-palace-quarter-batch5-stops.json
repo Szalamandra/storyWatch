@@ -1,0 +1,200 @@
+{
+  "format": "storywatch.stops",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "stops": [
+    {
+      "id": "viii-pollack-3-festetics",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0639286,
+          47.4921532
+        ]
+      },
+      "address": "1088 Budapest, Pollack Mihály tér 3",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Pollack Mihály tér 3: Ybl’s first Pest palace",
+          "whatToLookFor": "Find the broad balcony supported by four Tuscan columns, then compare the more elaborate upper windows with those below. The nine-bay façade balances a city residence’s public display with the rooms and service spaces hidden behind it.",
+          "whyItMatters": "Miklós Ybl designed the palace for Count György Festetics in the 1860s. Its position beside the National Museum connected aristocratic life with political life, while the rear included stables for twelve horses and rooms for staff and guests. The building helped establish this area as a district of urban palaces."
+        },
+        "hu": {
+          "title": "Pollack Mihály tér 3.: Ybl első pesti palotája",
+          "whatToLookFor": "Keresd a négy toszkán oszlop tartotta széles erkélyt, majd hasonlítsd össze a díszesebb emeleti ablakokat az alsókkal. A kilenctengelyes homlokzat a városi rezidencia nyilvános pompáját a mögötte rejtőző lakó- és kiszolgálóterekkel egyezteti össze.",
+          "whyItMatters": "Ybl Miklós az 1860-as években tervezte a palotát Festetics György grófnak. A Nemzeti Múzeum közelsége a főúri és politikai életet kapcsolta össze; hátul tizenkét lovat befogadó istálló, személyzeti és vendégszobák voltak. A ház hozzájárult a környék városi palotanegyeddé alakulásához."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Festetics György gróf palotája — Budapest Főváros Levéltára, Ybl Archívum",
+          "url": "https://ybl.bparchiv.hu/hu/alkotasok/festetics-gyorgy-grof-palotaja",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "viii-szabo-ervin-1-wenckheim",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0644371,
+          47.4893551
+        ]
+      },
+      "address": "1088 Budapest, Szabó Ervin tér 1",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Szabó Ervin tér 1: a ballroom becomes a reading room",
+          "whatToLookFor": "Compare the richly presented narrow front with the longer, calmer side façades. The building fits an awkward trapezoidal plot: its most ceremonial face was placed where people approaching from Kálvin tér would see it.",
+          "whyItMatters": "The Wenckheim family commissioned Artúr Meinig to create their city palace of 1886–1889 (other summaries give different years). In 1931 it reopened as the city’s central library, retaining its ceremonial rooms while changing their use. A ballroom could become a reading room: public knowledge occupied a setting once reserved for aristocratic display."
+        },
+        "hu": {
+          "title": "Szabó Ervin tér 1.: bálteremből olvasóterem",
+          "whatToLookFor": "Hasonlítsd össze a gazdagon kiemelt keskeny főhomlokzatot a hosszabb, nyugodtabb oldalhomlokzatokkal. Az épület szabálytalan trapéztelekhez igazodik: legünnepélyesebb arcát a Kálvin tér felől érkezők irányába fordították.",
+          "whyItMatters": "A Wenckheim család Meinig Artúrt bízta meg 1886–1889-ben épült (más összefoglalók eltérő éveket adnak meg) városi palotája megtervezésével. Az épület 1931-ben a főváros központi könyvtáraként nyílt meg, ünnepi termeit megtartva, használatukat megváltoztatva. A bálteremből olvasóterem lehetett: a közös tudás foglalta el az egykor főúri reprezentációra fenntartott helyet."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Könyvtár a palotában — Fővárosi Szabó Ervin Könyvtár",
+          "url": "https://fszek.hu/kozponti/Events/konyvtar-a-palotaban-ajandekjegy",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Szabó Ervin Könyvtár, Wenckheim-palota — Kitervezte",
+          "url": "https://www.kitervezte.hu/epuletek/kozepulet/szabo-ervin-konyvtar-wenckheim-palota",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Wenckheim-palota — Wikipedia",
+          "url": "https://hu.wikipedia.org/wiki/Wenckheim-palota",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "viii-reviczky-6-karolyi-csekonics",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0655428,
+          47.4897658
+        ]
+      },
+      "address": "1088 Budapest, Reviczky utca 6",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Reviczky utca 6: one palace, two street addresses",
+          "whatToLookFor": "Read the Reviczky frontage first, then compare it with the palace’s Múzeum utca side if your walk continues that way. They belong to one deep, two-street complex, not two unrelated palaces.",
+          "whyItMatters": "Csekonics Margit and István Károlyi commissioned the residence, built in 1881–85 to designs by Ferdinand Fellner and Hermann Helmer. Better known for theatres, the architects also shaped aristocratic domestic spectacle. Later restoration and university use gave the private palace a different institutional life."
+        },
+        "hu": {
+          "title": "Reviczky utca 6.: egy palota két utcai címmel",
+          "whatToLookFor": "Először a Reviczky utcai homlokzatot nézd meg, majd ha arra vezet tovább az utad, hasonlítsd össze a Múzeum utcai oldallal. Egyetlen mély, két utcára nyíló együtteshez tartoznak, nem két külön palotához.",
+          "whyItMatters": "Csekonics Margit és Károlyi István megbízásából 1881–85 között épült a rezidencia Ferdinand Fellner és Hermann Helmer tervei alapján. A főként színházaikról ismert építészek a főúri otthon reprezentációját is formálták. A későbbi helyreállítás és egyetemi használat új intézményi életet adott a magánpalotának."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Károlyi–Csekonics-palota — NOVU, felmérési projekt",
+          "url": "https://www.novu.eu/projektek/karolyi-csekonics-palota",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "A Károlyi–Csekonics-palota funkcióváltása — Octogon",
+          "url": "https://www.octogon.hu/epiteszet/a-barokk-es-a-protestantizmus-a-karolyi-csekonics-palota-funkciovaltasa/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "viii-gutenberg-4-printers",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.069969444444443,
+          47.49319722222222
+        ]
+      },
+      "address": "1088 Budapest, Gutenberg tér 4",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Gutenberg tér 4: a workers’ association builds a palace",
+          "whatToLookFor": "Compare the enormous frontage with the small square in front of it. Follow the gables and curved balconies, but do not search for every figure shown in historic photographs: the original workers’ statues and printing scenes were later lost or covered.",
+          "whyItMatters": "László and József Vágó designed the Gutenberg Home for the printers’ and typefounders’ mutual-aid association; it opened in 1907 (or 1906). Rented flats helped finance offices, a library, meeting rooms and a hall with a stage. The building turned workers’ self-organisation into a substantial piece of the city."
+        },
+        "hu": {
+          "title": "Gutenberg tér 4.: munkásegyesület palotája",
+          "whatToLookFor": "Hasonlítsd össze a hatalmas homlokzatot az előtte fekvő kis térrel. Kövesd az oromzatokat és íves erkélyeket, de ne keresd a régi fényképek minden alakját: az eredeti munkásszobrok és nyomdászjelenetek később elvesztek vagy takarásba kerültek.",
+          "whyItMatters": "Vágó László és Vágó József a könyvnyomdászok és betűöntők segélyező egyesületének tervezte az 1907-ben (vagy 1906-ban) megnyílt Gutenberg-otthont. A bérlakások irodákat, könyvtárat, gyűléstermeket és színpados nagytermet segítettek finanszírozni. Az épület a munkások önszerveződését a város jelentős darabjává tette."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Gutenberg-otthon — Budapest100",
+          "url": "https://budapest100.hu/house/gutenberg-ter-4/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    }
+  ]
+}

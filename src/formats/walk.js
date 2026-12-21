@@ -116,6 +116,9 @@ const fileCategory = z
  * A stop in a file may give its address instead of its coordinates. placeAddresses() then finds
  * the coordinates before the import, so the library only ever stores coordinates.
  * `"location": null` counts as no location, so it gets the same message as a missing one.
+ * `place` says in words where a stop without a street is, such as "over the Danube", and `guess` that
+ * its coordinates are only a guess. Both are for the list of places of the app (scripts/places.js):
+ * placeAddresses() takes them off with the address, so they are never stored.
  */
 const fileStop = z
   .object({
@@ -124,6 +127,8 @@ const fileStop = z
     category: fileCategory,
     location: stopContent.shape.location.nullish().transform((location) => location ?? undefined),
     address: line.optional(),
+    place: inLanguages(line).optional(),
+    guess: z.boolean().optional(),
   })
   .superRefine((stop, context) => {
     if (!stop.location && !stop.address) context.addIssue({ code: 'custom', message: 'noPlace', path: ['location'] });

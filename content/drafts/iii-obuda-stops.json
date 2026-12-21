@@ -498,6 +498,7 @@
       "id": "iii-aquincum",
       "category": "monument",
       "location": { "type": "Point", "coordinates": [19.04981667, 47.56563056] },
+      "address": "1031 Budapest, Szentendrei út 135",
       "visitMinutes": 15,
       "reviewStatus": "draft",
       "externalIds": { "wikidata": "Q722554" },

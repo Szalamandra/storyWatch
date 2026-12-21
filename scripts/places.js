@@ -10,6 +10,7 @@ import {
   nearestHouse,
   readAddress,
   readAllHouses,
+  readStreet,
   streetKey,
 } from '../src/formats/address.js';
 
@@ -37,22 +38,23 @@ export function districtAround(houses, coordinates) {
 
 /** The address a file gives for a stop, as the address list writes the street. */
 function givenAddress(text, byLetter) {
-  const wanted = readAddress(text);
+  const wanted = readAddress(text) ?? readStreet(text);
   if (!wanted) return null;
   const key = streetKey(wanted.street);
   const onStreet = (byLetter.get(fileOf(key)) ?? []).filter((house) => streetKey(house.name) === key);
-  const { found } = findAddress(onStreet, wanted);
+  const { found } = wanted.number ? findAddress(onStreet, wanted) : {};
   const house = found && onStreet.find(({ coordinates }) => coordinates === found.coordinates);
   return {
-    street: house?.name ?? wanted.street,
-    number: wanted.number,
+    street: house?.name ?? onStreet[0]?.name ?? wanted.street,
+    number: wanted.number ?? '', // a street or square alone has none
     postcode: wanted.postcode ?? house?.postcode ?? null,
   };
 }
 
 /**
  * `files`: [{ name, stops, addresses }] as the catalogue lists them; `stops` with coordinates,
- * `addresses` the address text each stop ID had in its draft. `houses` from readAllHouses().
+ * `addresses` the address text each stop ID had in its draft, `words` its `place` from placeWordsIn(),
+ * `guesses` from placeAddresses(). `houses` from readAllHouses().
  * Each stop is listed once, from the first file that has it.
  */
 export function buildPlaces(files, houses) {
@@ -64,7 +66,7 @@ export function buildPlaces(files, houses) {
   }
   const seen = new Set();
   const places = [];
-  for (const { name, stops, addresses } of files) {
+  for (const { name, stops, addresses, words = {}, guesses = {} } of files) {
     for (const stop of stops) {
       if (seen.has(stop.id)) continue;
       seen.add(stop.id);
@@ -86,6 +88,8 @@ export function buildPlaces(files, houses) {
         coordinates,
         draft: stop.reviewStatus !== 'reviewed',
         ...(address && { street: address.street, number: address.number, near }),
+        ...(words[stop.id] && { place: words[stop.id] }),
+        ...(guesses[stop.id] && { guess: guesses[stop.id] }),
         district,
       });
     }
@@ -94,11 +98,16 @@ export function buildPlaces(files, houses) {
 }
 
 /** The address text each stop of a draft gives, by stop ID. Drafts that cannot be read give none. */
-export function addressesIn(text) {
+export const addressesIn = (text) => fieldIn(text, 'address', 'string');
+
+/** The words each stop of a draft gives for its place, { en, hu }, by stop ID. */
+export const placeWordsIn = (text) => fieldIn(text, 'place', 'object');
+
+function fieldIn(text, field, type) {
   try {
     const data = JSON.parse(text.replace(/^\uFEFF/, ''));
     const stops = data.walk?.stops ?? data.stops ?? [];
-    return Object.fromEntries(stops.filter((stop) => typeof stop?.address === 'string').map(({ id, address }) => [id, address]));
+    return Object.fromEntries(stops.filter((stop) => stop?.[field] && typeof stop[field] === type).map((stop) => [stop.id, stop[field]]));
   } catch {
     return {};
   }

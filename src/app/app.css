@@ -560,8 +560,8 @@ a {
   font-weight: 700;
 }
 
-/* The ! sign after a fact that only one source gives, or that sources disagree about, and the i after
-   the name of a style. Each stays on the line of the word before it. */
+/* The ! sign after a fact that only one source gives, or that sources disagree about, the i after the
+   name of a style, and the ? after a place that is a guess. Each stays on the line of the word before it. */
 .signed {
   white-space: nowrap;
 }
@@ -595,6 +595,15 @@ a {
   content: '!';
 }
 
+.sign-guess {
+  border-color: var(--sw-guess);
+  color: var(--sw-guess);
+}
+
+.sign-guess::before {
+  content: '?';
+}
+
 /* An italic last letter leans into the circle without more room. */
 .sign-info {
   margin-left: 0.45em;
@@ -622,6 +631,11 @@ a {
   color: var(--sw-on-warning);
 }
 
+.sign-guess[aria-expanded='true'] {
+  background: var(--sw-guess);
+  color: var(--sw-on-guess);
+}
+
 /* In Light a thin outline is faint on the cream page, so the signs are the other way round: filled
    when closed, outlined when their note is open. */
 :root[data-theme='light'] .sign {
@@ -634,6 +648,11 @@ a {
   color: var(--sw-on-warning);
 }
 
+:root[data-theme='light'] .sign-guess {
+  background: var(--sw-guess);
+  color: var(--sw-on-guess);
+}
+
 :root[data-theme='light'] .sign[aria-expanded='true'] {
   background: none;
   color: var(--sw-action);
@@ -641,6 +660,10 @@ a {
 
 :root[data-theme='light'] .sign-warning[aria-expanded='true'] {
   color: var(--sw-warning);
+}
+
+:root[data-theme='light'] .sign-guess[aria-expanded='true'] {
+  color: var(--sw-guess);
 }
 
 .sign-note:not([hidden]) {
@@ -655,6 +678,11 @@ a {
 
 .sign-note-warning:not([hidden]) {
   border-left-color: var(--sw-warning);
+}
+
+.sign-note-guess:not([hidden]) {
+  border-left-color: var(--sw-guess);
+  color: var(--sw-text);
 }
 
 /* In the note on a style: Draft, the name of the style, its text, then its sources */

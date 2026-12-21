@@ -78,10 +78,28 @@ The user's rule: an uncertain fact goes in, with a sign that it needs checking. 
 - `category`: `residential` (or `house`, read as residential), `church`, `public`, `square`, `park` or `monument`. The app has pictograms only for these. A park, garden or green space is `park`, a paved square is `square`.
 - `coordinates`: `[longitude, latitude]`. Around Krisztinaváros that is about `[19.03, 47.50]`.
 - `address` instead of `location`, such as `"1016 Budapest, Tigris utca 42"`: the app finds it in its address list. Use it when the address is certain and coordinates are not. `npm run check-walk` says which house it found (`Tigris utca 42-46, 1016`): compare that with the source. An old or changed house number gives the wrong house. If a source gives coordinates, keep them in `location` and add the address too: the check then warns if the two are more than 100 m apart.
+- `place`: where a stop without a street is, in both languages. `guess`: `true` when its coordinates are only a guess. See "Where the pin stands".
 - `reviewStatus`: always `draft`. Only the user marks a stop as reviewed.
 - `illustrative`: `false` for real content.
 - `route`: include only geometry that follows real walkable paths. Otherwise leave `route` out; never join stops with straight lines.
 - `accessedOn`: the day the source was opened.
+
+## Where the pin stands
+
+Every stop needs a place that is right. Use the first of these that works:
+
+1. **A house number:** give `address` with the postcode, always, also when the file has coordinates. Leave `location` out unless an opened source gives the exact point.
+2. **Exact coordinates from an opened source:** `location`, and `address` beside it if there is one. `kozterkep.hu` (statues), Wikipedia and `budapest100.hu` (houses) have them on the page. Never round coordinates or estimate them from a map: three decimals are up to 100 m off.
+3. **Only the street or the square is known, or the house is not in the address list:** give `address` with the postcode, with or without the number, such as `"1013 Döbrentei tér"`, and no `location`. The build puts the pin in the middle of the street or square and the app shows a small green ? sign, whose note says that it is a guess. With exact coordinates too, a square alone is a fine address and nothing is a guess.
+4. **No street at all** (bridge, funicular, statue, lookout): find its coordinates as in 2, and say in `place` where it is: `"place": { "en": "over the Danube, between Clark Ádám tér and Széchenyi István tér", "hu": "a Duna fölött, a Clark Ádám tér és a Széchenyi István tér között" }`. If no opened source gives the point, choose it by the kind of place and add `"guess": true`:
+   - a bridge: over the river, the middle of the bridge;
+   - a funicular: on the hillside, at its lower station;
+   - a statue or a monument: the middle of the square or park it stands in;
+   - a lookout: the top of the hill.
+
+Never write about the pin in the story, such as "map pin approximate": the voice would read it. The sign says it.
+
+`npm run build-catalogue` lists the pins that are a guess, those more than 100 m from their address, and the stops with neither an address nor `place`. Look at each one. The Import in the app refuses a stop placed by rule 3, because only the list of places of the app can say that a pin is a guess.
 
 ## Two languages
 

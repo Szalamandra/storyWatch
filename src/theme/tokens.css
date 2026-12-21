@@ -24,6 +24,8 @@
   --sw-danger: #ff9c8f;
   --sw-warning: #e86a8a; /* the ! sign of an uncertain fact: deep rose */
   --sw-on-warning: #181d1c;
+  --sw-guess: #93d35c; /* the ? sign of a place that is a guess: leaf green, not the teal of the actions */
+  --sw-on-guess: #181d1c;
   --sw-location: #8ab4ff;
   --sw-location-edge: #ffffff;
   --sw-location-halo: rgb(138 180 255 / 20%);
@@ -58,6 +60,8 @@
   --sw-danger: #9d2b1d;
   --sw-warning: #a3193f;
   --sw-on-warning: #fffcf6;
+  --sw-guess: #3f7212;
+  --sw-on-guess: #fffcf6;
   --sw-location: #1a66d9;
   --sw-location-edge: #ffffff;
   --sw-location-halo: rgb(26 102 217 / 16%);

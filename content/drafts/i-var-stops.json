@@ -7,6 +7,7 @@
       "id": "i-matyas-church",
       "category": "church",
       "location": { "type": "Point", "coordinates": [19.03416667, 47.50194444] },
+      "address": "Szentháromság tér",
       "visitMinutes": 10,
       "reviewStatus": "draft",
       "story": {
@@ -44,6 +45,7 @@
       "id": "i-trinity-column",
       "category": "monument",
       "location": { "type": "Point", "coordinates": [19.0335125, 47.5016858] },
+      "address": "Szentháromság tér",
       "visitMinutes": 5,
       "reviewStatus": "draft",
       "story": {
@@ -217,6 +219,7 @@
       "id": "i-castle-funicular",
       "category": "public",
       "location": { "type": "Point", "coordinates": [19.03916667, 47.49777778] },
+      "place": { "en": "on the side of Castle Hill, between Clark Ádám tér and Szent György tér", "hu": "a Várhegy oldalában, a Clark Ádám tér és a Szent György tér között" },
       "visitMinutes": 5,
       "reviewStatus": "draft",
       "story": {
@@ -286,6 +289,7 @@
       "id": "i-varkert-bazar",
       "category": "public",
       "location": { "type": "Point", "coordinates": [19.04333333, 47.49333333] },
+      "address": "Ybl Miklós tér",
       "visitMinutes": 10,
       "reviewStatus": "draft",
       "story": {

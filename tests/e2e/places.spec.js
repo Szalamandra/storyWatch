@@ -36,6 +36,13 @@ const styleGuide = () => ({
     },
   ],
 });
+// A made-up stop whose pin is a guess, in the middle of its square.
+const guessed = () => ({
+  ...far(),
+  id: 'app-guess',
+  location: { type: 'Point', coordinates: [19.0612, 47.5212] },
+  story: { en: { title: 'Test guessed fountain', whatToLookFor: 'Made up.', whyItMatters: 'Made up.' }, hu: { title: 'Próba kút', whatToLookFor: 'Kitalált.', whyItMatters: 'Kitalált.' } },
+});
 const stopsFile = (stops) => ({ format: 'storywatch.stops', schemaVersion: 1, illustrative: false, stops });
 const appWalk = () => walkFile({ id: 'app-walk', title: { en: 'Walk of the app', hu: 'Az alkalmazás sétája' }, stops: [church()] });
 
@@ -49,7 +56,7 @@ const place = (stop, file, more) => ({
   ...more,
 });
 
-async function madeUpCatalogue(page) {
+async function madeUpCatalogue(page, more = []) {
   const files = [
     { name: 'app-walk', kind: 'walk', id: 'app-walk', title: appWalk().walk.title, bounds: [19.0345, 47.4958, 19.0345, 47.4958], stops: 1, reviewed: 0 },
     { name: 'far-stops', kind: 'stops', bounds: [19.0602, 47.5208, 19.0602, 47.5208], stops: 1, reviewed: 0 },
@@ -57,13 +64,14 @@ async function madeUpCatalogue(page) {
   const places = [
     place(church(), 'app-walk', { street: 'Próba utca', number: '5', near: true, district: 1 }),
     place(far(), 'far-stops', { street: 'Messze tér', number: '2', near: false, district: 13 }),
+    ...more,
   ];
   // The made-up street of the address search. Its file is the one for streets starting with P.
   const addresses = packAddresses([{ name: 'Próba utca', postcode: '1016', number: '3', coordinates: [19.0343, 47.4959] }]);
   await page.route('**/catalogue/index.json', (route) => route.fulfill({ json: { format: 'storywatch.catalogue', version: 1, files } }));
   await page.route('**/catalogue/places.json', (route) => route.fulfill({ json: { format: 'storywatch.places', version: 1, places } }));
   await page.route('**/catalogue/app-walk.json', (route) => route.fulfill({ json: appWalk() }));
-  await page.route('**/catalogue/far-stops.json', (route) => route.fulfill({ json: stopsFile([far()]) }));
+  await page.route('**/catalogue/far-stops.json', (route) => route.fulfill({ json: stopsFile([far(), guessed()]) }));
   await page.route('**/addresses/p.json', (route) => route.fulfill({ json: addresses.p }));
   await page.route('**/catalogue/styles.json', (route) => route.fulfill({ json: styleGuide() }));
 }
@@ -184,6 +192,36 @@ test('a stop chosen far from the map opens with its pin, and its uncertain facts
   await expect(page.locator('#other-app-far')).toBeVisible();
   const zoom = await page.evaluate(() => window.__storywatchMap.getZoom());
   expect(zoom).toBeGreaterThanOrEqual(15);
+});
+
+test('a place that is a guess has a green ? sign with a note, in both languages', async ({ page }) => {
+  await madeUpCatalogue(page, [place(guessed(), 'far-stops', { street: 'Messze tér', number: '', near: false, district: 13, guess: 'street' })]);
+  await page.reload();
+  await button(page, 'Find a place').click();
+  const dialog = page.locator('dialog');
+  // In the list the sign is only a mark, on the guessed place alone.
+  await expect(dialog.getByRole('img', { name: 'The place is a guess' })).toHaveCount(1);
+  await dialog.getByRole('button', { name: /Test guessed fountain.*Messze tér.*The place is a guess/ }).click();
+  const where = page.locator('.sheet .stop-where');
+  await expect(where).toHaveText('Messze tér', { useInnerText: true });
+  const sign = page.getByRole('button', { name: 'The place is a guess' });
+  await expect(sign).toHaveAttribute('aria-expanded', 'false');
+  await sign.click();
+  await expect(page.getByRole('note')).toHaveText('The exact place is not known, only that it is here: Messze tér. The pin is a guess, in the middle of it.');
+  await sign.click();
+  await expect(page.getByRole('note')).toHaveCount(0);
+
+  await button(page, 'Find a place').click();
+  await dialog.getByRole('button', { name: /Test far statue/ }).click();
+  await expect(where).toHaveText('Messze tér 2');
+  await expect(sign).toHaveCount(0);
+
+  await page.evaluate(() => localStorage.setItem('storywatch.uiLanguage', 'hu'));
+  await page.reload();
+  await button(page, 'Hely keresése').click();
+  await dialog.getByRole('button', { name: /Test guessed fountain|Próba kút/ }).click();
+  await page.getByRole('button', { name: 'A hely becslés' }).click();
+  await expect(page.getByRole('note')).toHaveText('A pontos hely nem ismert, csak az, hogy itt van: Messze tér. A tű becslés, ennek a közepén áll.');
 });
 
 test('a style named in What to look for is in italics, and its sign opens a note on that style', async ({ page }) => {

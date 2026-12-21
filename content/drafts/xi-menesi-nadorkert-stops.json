@@ -1,0 +1,99 @@
+{
+  "format": "storywatch.stops",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "stops": [
+    {
+      "id": "xi-eotvos-collegium",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.046177,
+          47.479789
+        ]
+      },
+      "address": "1118 Budapest, Ménesi út 11-13",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Eötvös József Collegium, Ménesi út 11–13",
+          "whatToLookFor": "From Ménesi út, look at how the large college building sits on the slope. Imagine it without the neighbouring buildings: when it opened, it stood alone on this side of Gellért Hill.",
+          "whyItMatters": "Loránd Eötvös founded the college in 1895 on the model of the École Normale Supérieure. It moved into Ignác Alpár’s building in 1910. The college was closed in 1950, but its programme was revived later that decade."
+        },
+        "hu": {
+          "title": "Eötvös József Collegium, Ménesi út 11–13.",
+          "whatToLookFor": "A Ménesi útról figyeld meg, hogyan ül a nagy épület a hegyoldalban. Képzeld el a környező házak nélkül: átadásakor egyedül állt ezen a lejtőn.",
+          "whyItMatters": "Eötvös Loránd 1895-ben, a párizsi École Normale Supérieure mintájára alapította a Collegiumot. Az intézmény 1910-ben költözött Alpár Ignác épületébe. 1950-ben megszüntették, de az évtized végén újraindult a képzés."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Eötvös József Collegium (Nemzeti Örökség Intézete)",
+          "url": "https://intezet.nori.gov.hu/tortenelmi-emlekhelyek/budapest/eotvos-jozsef-collegium",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xi-kelenfold-power-station",
+      "category": "public",
+      "address": "1117 Budapest, Budafoki út 52",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Kelenföld Power Station, Budafoki út 52",
+          "whatToLookFor": "View the industrial complex from public space and look at the scale of the buildings. The famous Art Deco control room is inside; this stop does not require entering the plant.",
+          "whyItMatters": "The city’s plant started supplying electricity in 1914, using coal-fired boilers and steam turbines. Kálmán Reichl and Virgil Bierbauer shaped the complex as it expanded; by the 1930s it was Budapest’s main source of electricity."
+        },
+        "hu": {
+          "title": "Kelenföldi Erőmű, Budafoki út 52.",
+          "whatToLookFor": "Közterületről nézd meg az ipari épületek léptékét. A híres art deco kapcsolóterem az épületen belül van; ehhez a megállóhoz nem kell bemenni az erőmű területére.",
+          "whyItMatters": "A főváros erőműve 1914-ben kezdett áramot szolgáltatni széntüzelésű kazánokkal és gőzturbinákkal. A bővülő telep kialakításában Reichl Kálmán és Bierbauer Virgil játszott szerepet; az 1930-as évekre innen érkezett Budapest villamos energiájának nagy része."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Kelenföldi Erőmű (Budapest100)",
+          "url": "https://budapest100.hu/house/budafoki-ut-52-kelenfoldi-eromu/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Kelenföld power plant (Veolia)",
+          "url": "https://www.veolia.hu/en/energy/power-plants/kelenfold-power-plant",
+          "language": "en",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Kelenföld Power Station (Atlas Obscura)",
+          "url": "https://www.atlasobscura.com/places/kelenfold-power-station",
+          "language": "en",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor"
+          ]
+        }
+      ]
+    }
+  ]
+}

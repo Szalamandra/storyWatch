@@ -2,7 +2,7 @@ import { Fragment, useId, useMemo, useRef, useState } from 'react';
 import { pickText } from '../i18n/story.js';
 import { LANGUAGES, strings } from '../i18n/strings.js';
 import { MOST_STOPS } from '../library/walkStops.js';
-import { streetAndNumber, useStopAddress } from '../library/stopAddress.js';
+import { useStopAddress, whereIs } from '../library/stopAddress.js';
 import { distanceMeters, routeMissesStops, walkTotals } from '../map/walkMath.js';
 import { findStyles, styleMatcher, useStyles } from '../library/styles.js';
 import { useWalkDescription } from '../library/walkDescription.js';
@@ -276,16 +276,27 @@ export function StopDetail({
 }
 
 /**
- * The street and number of a stop under its title, `near` a house when that is all the app knows, and how
- * far away it is once the person's position is known. Nothing shows while the address is looked up.
+ * The street and number of a stop under its title, or its place in words, or `near` a house when that is all
+ * the app knows, and how far away it is once the person's position is known. A small green ? sign after it
+ * says that the pin is a guess. Nothing shows while the address is looked up.
  */
 function StopWhere({ stop, position, text, language }) {
   const address = useStopAddress(stop);
-  const street = streetAndNumber(address);
+  const where = whereIs(address, text, language);
   const meters = position && distanceMeters([position.lng, position.lat], stop.location.coordinates);
-  const words = [street && (address.near ? text.nearAddress(street) : street), position && text.away(distanceText(meters, language))].filter(Boolean);
-  if (!words.length) return null;
-  return <p className="stop-where">{words.join(', ')}</p>;
+  const away = position && text.away(distanceText(meters, language));
+  if (!where && !away) return null;
+  if (!where || !address.guess) return <p className="stop-where">{[where, away].filter(Boolean).join(', ')}</p>;
+  const [head, word] = lastWord(where);
+  const note = address.guess === 'street' ? text.guessNote.street(address.street) : text.guessNote.place;
+  return (
+    <p className="stop-where">
+      {head}
+      <NoteButton key={stop.id} word={word} after={away ? `, ${away}` : ''} kind="guess" label={text.signLabel.guess} title={note} text={text}>
+        {note}
+      </NoteButton>
+    </p>
+  );
 }
 
 /** "350 m", or from 1 km on "1.2 km". */

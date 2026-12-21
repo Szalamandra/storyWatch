@@ -27,11 +27,21 @@ export async function addressNear(coordinates, houses = loadHouses) {
 /**
  * The address of a stop, { street, number, near, district }: of the place of the app with its ID, or else
  * near its position. `street` is missing for a place of the app that has no house close by; null when
- * nothing is known.
+ * nothing is known. A place of the app may also have `place`, { en, hu }, where it is in words, and
+ * `guess`: its pin stands in the middle of the street ('street') or where it probably is ('place').
  */
 export async function addressOf(stop, { places = loadPlaces, houses = loadHouses } = {}) {
   const place = (await places()).find(({ id }) => id === stop.id);
-  if (place) return { street: place.street, number: place.number, near: Boolean(place.near), district: place.district ?? null };
+  if (place) {
+    return {
+      street: place.street,
+      number: place.number,
+      near: Boolean(place.near),
+      district: place.district ?? null,
+      ...(place.place && { place: place.place }),
+      ...(place.guess && { guess: place.guess }),
+    };
+  }
   return addressNear(stop.location.coordinates, houses);
 }
 
@@ -54,3 +64,14 @@ export function useStopAddress(stop) {
 
 /** "Attila út 11", or null without a street. */
 export const streetAndNumber = (address) => (address?.street ? `${address.street} ${address.number}`.trim() : null);
+
+/**
+ * Where a place is, for showing: its own address, or else its place in words, or else the house it is
+ * near. `address` from addressOf(), or an entry of the Places screen; `text` the texts of `language`.
+ */
+export function whereIs(address, text, language) {
+  const street = streetAndNumber(address);
+  if (street && !address.near) return street;
+  if (address?.place) return address.place[language] ?? Object.values(address.place)[0];
+  return street && text.nearAddress(street);
+}

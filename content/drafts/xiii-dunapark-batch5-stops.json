@@ -1,0 +1,47 @@
+{
+  "format": "storywatch.stops",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "stops": [
+    {
+      "id": "xiii-pozsonyi-dunapark-ensemble",
+      "category": "residential",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0517206,
+          47.5189627
+        ]
+      },
+      "address": "1137 Budapest, Pozsonyi út 38-42",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Pozsonyi út 38–42: modern luxury under strict rules",
+          "whatToLookFor": "From the café end, follow the ensemble’s Pozsonyi út frontage and look for the open forecourts between projecting parts. Compare the street side with the river-facing side only where public routes allow; the two orientations were treated differently.",
+          "whyItMatters": "The Dunapark group belongs to the 1930s transformation of Újlipótváros from industrial fringes to modern housing. Strict municipal rules prescribed height, courtyard arrangements and coherent façades. The result looks effortless, but modern luxury here was shaped by planning constraints as much as by individual architectural freedom."
+        },
+        "hu": {
+          "title": "Pozsonyi út 38–42.: modern luxus szigorú szabályok között",
+          "whatToLookFor": "A kávéház felőli végétől kövesd az együttes Pozsonyi úti homlokzatát, és keresd a kiugró tömegek között megnyíló előudvarokat. A Duna felőli oldallal csak közforgalmú útvonalról hasonlítsd össze: a két irány eltérő kialakítást kapott.",
+          "whyItMatters": "A Dunapark-együttes Újlipótváros 1930-as évekbeli átalakulásához tartozik, amikor az ipari peremterület helyén modern lakónegyed nőtt fel. Szigorú városi előírások szabályozták a magasságot, udvarokat és összefüggő homlokzatokat. A könnyednek ható modern luxust itt a tervezési kötöttségek éppúgy alakították, mint az egyéni építészi szabadság."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Dunapark-ház, Pozsonyi út 42. — Budapest100",
+          "url": "https://budapest100.hu/house/pozsonyi-ut-42/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    }
+  ]
+}

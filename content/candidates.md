@@ -1,6 +1,6 @@
 # Places for new stops
 
-27 places to choose from, in five groups that each make a short walk. I opened and read every page linked here on 14 December 2026. Nothing is written up yet. The four stops of the draft walk (Tunnel, Horváth-kert, parish church, Vérmező) are not repeated here.
+27 places to choose from, in five groups that each make a short walk. I opened and read every page linked here on 14 December 2026. All of them are written now, as drafts (see below). The four stops of the draft walk (Tunnel, Horváth-kert, parish church, Vérmező) are not repeated here.
 
 **Written, 15 December 2026.** You asked for all of them. They are drafts in `content/drafts/`, one walk per group: `kv-attila-ut.json`, `naphegy-villas.json`, `taban.json`, `vizivaros-squares.json`, `castle-medieval-houses.json`. Déli pályaudvar went into your walk `kv-deli-to-varosmajor.json` instead of a separate stop. To offer the stops to the planner, tick `Use these stops in planned walks` when you import.
 

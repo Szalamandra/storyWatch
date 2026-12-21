@@ -1,0 +1,57 @@
+{
+  "format": "storywatch.stops",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "stops": [
+    {
+      "id": "xi-budaors-airport-terminal",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          18.98475,
+          47.4476
+        ]
+      },
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Budaörs Airport: Budapest’s first modern air gateway",
+          "whatToLookFor": "Where public access permits, look towards the terminal’s curved arrival ramp and low entrance canopy. The horizontal approach contrasts with the glazed control structure above. The famous circular hall is inside; do not assume it is open, and never enter an apron, runway or other operational area.",
+          "whyItMatters": "Virgil Bierbauer and László Králik’s terminal opened in 1937, when Budaörs became the capital’s modern civil airport. The design treated arrival by car, luggage handling and the view towards the airfield as parts of one sequence. Despite its name, the historic airport site became part of Budapest in 1942; it is a separate outer-District-XI destination rather than a continuation of the inner-city walk."
+        },
+        "hu": {
+          "title": "Budaörsi repülőtér: Budapest első modern légi kapuja",
+          "whatToLookFor": "Ahol a közforgalmú megközelítés megengedi, nézz a fogadóépület íves felhajtója és alacsony bejárati előtetője felé. A vízszintes megérkezési útvonalat a fölé emelkedő üvegezett irányítófülke ellenpontozza. A híres körcsarnok belül van: nyitvatartását ne feltételezd, az előtérre, futópályára és üzemi területekre ne lépj.",
+          "whyItMatters": "Bierbauer Virgil és Králik László fogadóépülete 1937-ben nyílt meg, amikor Budaörs a főváros modern polgári repülőtere lett. A terv egyetlen folyamattá kapcsolta az autós érkezést, a poggyászkezelést és a repülőtér felé feltáruló látványt. Neve ellenére a repülőtér 1942-ben Budapesthez került; külön külső-XI. kerületi célpont, nem a belső városi séta közvetlen folytatása."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Repülőterünk története — Budaörsi Repülőtér",
+          "url": "https://www.budaorsirepuloter.hu/repuloterunk-tortenete/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "70 éves a Ferihegyi repülőtér — Lechner Tudásközpont",
+          "url": "https://lechnerkozpont.hu/cikk/70-eves-a-ferihegyi-repuloter",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whyItMatters"
+          ]
+        }
+      ]
+    }
+  ]
+}

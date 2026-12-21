@@ -1,0 +1,160 @@
+{
+  "format": "storywatch.stops",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "stops": [
+    {
+      "id": "vi-fasor-12-rath-villa",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0740932,
+          47.508999
+        ]
+      },
+      "address": "1068 Budapest, Városligeti fasor 12",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Városligeti fasor 12: a collector’s home becomes a museum",
+          "whatToLookFor": "From the public frontage, compare the detached villa and its garden setting with the denser houses closer to the centre. The most elaborate collecting story lies indoors; the exterior introduces a private home deliberately turned into a public legacy.",
+          "whyItMatters": "The eclectic villa dates from about 1880 (sources differ on its exact construction date). György Ráth, the Museum of Applied Arts’ first director, bought the villa in 1901 and furnished it with his wife Gizella. After his death she donated the collection on the condition that it remain a public whole bearing his name. The villa’s later museum history shows how an individual household can become an institution."
+        },
+        "hu": {
+          "title": "Városligeti fasor 12.: műgyűjtői otthonból múzeum",
+          "whatToLookFor": "A közterület felől hasonlítsd össze a szabadon álló villát és kertjét a belvároshoz közelebbi, sűrűbb házsorokkal. A műgyűjtés leggazdagabb története belül van; a külső egy tudatosan közkinccsé tett magánotthonhoz vezet el.",
+          "whyItMatters": "Az eklektikus villa 1880 körül épült (pontos építési dátumáról a források eltérnek). Ráth György, az Iparművészeti Múzeum első igazgatója 1901-ben vásárolta meg a villát, amelyet feleségével, Gizellával műtárgyakkal rendezett be. Halála után özvegye azzal a feltétellel adományozta el a gyűjteményt, hogy az nevét viselő nyilvános egészként maradjon fenn. A villa későbbi múzeumi története egy háztartás intézménnyé válását mutatja."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Ráth György-villa — Iparművészeti Múzeum",
+          "url": "https://www.imm.hu/hu/contents/262,R%C3%A1th+Gy%C3%B6rgy-villa",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Ráth György-villa — Wikipedia",
+          "url": "https://hu.wikipedia.org/wiki/R%C3%A1th_Gy%C3%B6rgy-villa",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vii-nefelejcs-26-roth-home",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0811509,
+          47.503454
+        ]
+      },
+      "address": "1078 Budapest, Nefelejcs utca 26",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Nefelejcs utca 26: the glass artist’s home and workshop",
+          "whatToLookFor": "Identify the modest street-front house and picture two kinds of space behind the same address: family rooms above the street, a large workshop at the back. Do not expect a façade made entirely of stained glass.",
+          "whyItMatters": "Miksa Róth bought the property in 1910, and his family moved in in 1911 after alterations. The workshop occupied the rear of the plot while the family lived upstairs in front. Here the city’s celebrated glass artist was also a householder and employer; the surviving museum preserves that domestic side of artistic production."
+        },
+        "hu": {
+          "title": "Nefelejcs utca 26.: az üvegművész otthona és műhelye",
+          "whatToLookFor": "Azonosítsd a visszafogott utcai házat, és képzelj ugyanazon cím mögé kétféle teret: az emeleten családi szobákat, hátul nagy műhelyt. Ne teljes egészében színes üvegből álló homlokzatra számíts.",
+          "whyItMatters": "Róth Miksa 1910-ben vásárolta meg az ingatlant, családja pedig az átépítés után, 1911-ben költözött ide. A műhely a telek hátsó részét foglalta el, a család az utcai épület emeletén lakott. A város híres üvegművésze itt családfő és munkaadó is volt; a múzeum az alkotás mindennapi oldalát őrzi."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Múzeum — Róth Miksa Emlékház és Gyűjtemény",
+          "url": "https://www.rothmuzeum.hu/muzeum/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "About us — Róth Miksa Memorial House",
+          "url": "https://www.rothmuzeum.hu/english/about-us/",
+          "language": "en",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vii-rumbach-11-13-wagner",
+      "category": "church",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0588513,
+          47.4977521
+        ]
+      },
+      "address": "1075 Budapest, Rumbach Sebestyén utca 11-13",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Rumbach Sebestyén utca 11–13: Wagner before Vienna’s modernism",
+          "whatToLookFor": "Look at the paired slender towers and the patterned, Moorish-inspired street front. The façade belongs to an urban building line; the large worship space opens behind it, not directly as a freestanding monument in a square.",
+          "whyItMatters": "Otto Wagner designed the synagogue in 1872 (or 1873), well before the Viennese modernism for which he became famous. Twentieth-century persecution and later abandonment broke its earlier life. The restored building reopened in 2021, recovering a place for religious and cultural use without erasing its difficult history."
+        },
+        "hu": {
+          "title": "Rumbach Sebestyén utca 11–13.: Wagner a bécsi modernség előtt",
+          "whatToLookFor": "Figyeld meg a két karcsú tornyot és a mintás, mór ihletésű utcai homlokzatot. A ház az utcasorba illeszkedik; a nagy imatér mögötte tárul fel, nem tér közepére állított szabadon álló emlékműként.",
+          "whyItMatters": "Otto Wagner 1872-ben (vagy 1873-ban) tervezte a zsinagógát, jóval az őt híressé tevő bécsi modern építészet előtt. A 20. századi üldöztetés és a későbbi elhagyatottság megtörte korábbi életét. A helyreállított épület 2021-ben nyílt újra vallási és kulturális használatra, nehéz történetét sem feledve."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "A zsinagóga — Rumbach zsinagóga",
+          "url": "https://rumbachzsinagoga.hu/a-zsinagoga/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "A felújított Rumbach utcai zsinagóga — PestBuda",
+          "url": "https://pestbuda.hu/cikk/20200523_irta_pestbuda_hu_a_belvaros_gyonyoru_szinfoltja_lett_a_felujitott_rumbach_sebestyen_utcai_zsinagoga_jojjon_velunk_egy_setara",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    }
+  ]
+}

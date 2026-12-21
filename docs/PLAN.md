@@ -217,6 +217,14 @@ For adding stops to a walk you already have. Each stop is the same as in a walk 
 
 In a walk file or a stops file, a stop may give `"address": "1016 Budapest, Tigris utca 42"` instead of `location`. The postcode and the town are optional; `u.`, `krt.` and missing accents are understood. The app finds the address in a list that comes with it (`public/addresses/`, made from OpenStreetMap by `npm run build-paths`), puts the pin in the middle of the building, and says so in the import preview. A house written in OpenStreetMap as `42-46` is found for 42, 44 and 46. If the address is not found, or the street is in several districts and there is no postcode, the preview names the stop and nothing is saved. If a stop has both, the coordinates are used and the address only checks them (a warning above 100 m). Only coordinates are stored, so the library and backups do not change. `npm run check-walk` does the same.
 
+Three more things work only for the stops that come with the app (`npm run build-catalogue`), because they are kept in the list of places, `places.json`, and never in the library or a backup:
+
+- **`address` without a house number**, such as `"1013 Döbrentei tér"`. With `location` it is only shown. Without `location`, or when the house is not in the list, the pin goes to the middle of the street (a house of it) or of the square, and `places.json` marks it `"guess": "street"`. The import in the app refuses such a stop.
+- **`place`**, `{ "en": "…", "hu": "…" }`: where a stop without a street is, such as "over the Danube, between …". Shown when there is no address of its own.
+- **`guess: true`**: the coordinates in the file are a guess (`"guess": "place"` in the list).
+
+A guess shows as a small green ? sign after the address, and its note says so.
+
 A stop's `category` is `residential`, `church`, `public`, `square`, `park` or `monument`. `park` came in M4, with backup version 3; before, parks were `square`. In files, `"category": "house"` is another name for `residential` (shown as Residential building); the app stores `residential`. `"location": null` counts as a missing location.
 
 ### IDs, duplicates, reimport, edits

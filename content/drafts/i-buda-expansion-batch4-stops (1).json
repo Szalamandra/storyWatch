@@ -1,0 +1,99 @@
+{
+  "format": "storywatch.stops",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "stops": [
+    {
+      "id": "i-disz-15-pharmacist-palace",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0357457,
+          47.4991996
+        ]
+      },
+      "address": "1014 Budapest, Dísz tér 15",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Dísz tér 15: the pharmacist’s palace",
+          "whatToLookFor": "Count the eight window axes and follow the horizontal band separating ground floor and upper floor. The restrained Baroque front conceals a much richer interior and traces of earlier houses; do not expect to see the painted rooms from the square.",
+          "whyItMatters": "The present house grew from the rebuilding and joining of medieval properties after the 1686 siege. The de la Motte family reshaped its Baroque appearance, and pharmacist József Kajetán Beer bought it in 1773. His pharmacy and working spaces linked an urban palace with the practical preparation and sale of medicines."
+        },
+        "hu": {
+          "title": "Dísz tér 15.: a patikus palotája",
+          "whatToLookFor": "Számold meg a nyolc ablaktengelyt, és kövesd a földszintet az emelettől elválasztó vízszintes párkányt. A visszafogott barokk külső gazdagabb belsőt és korábbi házak nyomait rejti; a festett szobák a térről nem láthatók.",
+          "whyItMatters": "A mai ház középkori telkek és épületek 1686 utáni újjáépítéséből, egyesítéséből alakult ki. Barokk megjelenését a de la Motte család formálta, 1773-ban pedig Beer József Kajetán gyógyszerész vásárolta meg. Patikája és munkaterei a városi palotát a gyógyszerek készítésének és árusításának gyakorlatával kapcsolták össze."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Dísz tér 15. — BTK Budavár",
+          "url": "https://budavar.abtk.hu/hu/utcak-terek-epuletek/disz-ter/disz-ter-15.html",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Dísz tér 15., De la Motte–Beer-palota — Budapest100",
+          "url": "https://budapest100.hu/house/disz-ter-15/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i-tancsics-9-prison",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.032503,
+          47.5040976
+        ]
+      },
+      "address": "1014 Budapest, Táncsics Mihály utca 9",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Táncsics Mihály utca 9: two portraits and a political prison",
+          "whatToLookFor": "Find the two bronze-portrait memorial tablets on the plain street façade: one commemorates Lajos Kossuth, the other Mihály Táncsics. The modest frontage gives little indication of the plot’s layered military and political history.",
+          "whyItMatters": "The street-facing barracks took its present form in the early nineteenth century, while older military buildings survive farther inside the plot. Kossuth was held here in 1837–40; Táncsics was imprisoned here before his liberation in March 1848 and again in the 1860s. The plaques make that hidden history readable without entering."
+        },
+        "hu": {
+          "title": "Táncsics Mihály utca 9.: két portré és egy politikai börtön",
+          "whatToLookFor": "Keresd a visszafogott utcai homlokzat két bronzportrés emléktábláját: az egyik Kossuth Lajost, a másik Táncsics Mihályt idézi. A szerény külső alig árul el valamit a telek többrétegű katonai és politikai múltjáról.",
+          "whyItMatters": "Az utcai laktanya a 19. század elején nyerte el mai formáját, a telken beljebb régebbi katonai épületek is fennmaradtak. Kossuth 1837–40 között raboskodott itt; Táncsics 1848. márciusi kiszabadításáig, majd az 1860-as években ismét itt volt fogoly. A táblák belépés nélkül is olvashatóvá teszik ezt a rejtett történetet."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Táncsics Mihály utca 9. — BTK Budavár",
+          "url": "https://budavar.abtk.hu/hu/utcak-terek-epuletek/tancsics-mihaly-utca/tancsics-mihaly-utca-9.html",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "format": "storywatch.stops",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "stops": [
+    {
+      "id": "xi-kardhegy-2-kelen-cinema",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0195369,
+          47.4513733
+        ]
+      },
+      "address": "1116 Budapest, Kardhegy utca 2",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Kardhegy utca 2: when electric light brought the cinema",
+          "whatToLookFor": "Identify the former cinema building from the street and compare its scale with the surrounding garden-suburb houses. Think of it as a place where a new technology became a shared local experience, not simply as another community building.",
+          "whyItMatters": "In December 1926, electric lighting reached Kelenvölgy, and local publican István Csimcsik timed the opening of the Kelen cinema to that change. The cinema served residents for decades. After it closed, the building became a community house in 1981 (or 1983), continuing its role as a neighbourhood meeting place."
+        },
+        "hu": {
+          "title": "Kardhegy utca 2.: amikor a villanyfénnyel megérkezett a mozi",
+          "whatToLookFor": "Az utcáról azonosítsd az egykori mozi épületét, és hasonlítsd össze léptékét a környező kertvárosi házakkal. Olyan helyként gondolj rá, ahol az új technológia közös helyi élménnyé vált, ne pusztán egy újabb közösségi házként.",
+          "whyItMatters": "1926 decemberében Kelenvölgybe is eljutott a villanyvilágítás; Csimcsik István helyi kocsmáros ehhez igazította a Kelen mozi megnyitását. A mozi évtizedekig szolgálta a lakókat. Bezárása után 1981-ben (vagy 1983-ban) közösségi ház lett az épületből, továbbvive a környék találkozóhelyének szerepét."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Kelenvölgyi Közösségi Ház — Budapest100",
+          "url": "https://budapest100.hu/house/kardhegy-utca-2/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "A Kelenvölgyi Közösségi Ház története — Újbuda",
+          "url": "https://kkh.ujbuda.hu/magunkrol/a-kelenvolgyi-kozossegi-haz-tortenete",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xi-bartok-17-szent-imre-dorm",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0520523,
+          47.4813507
+        ]
+      },
+      "address": "1114 Budapest, Bartók Béla út 17-19",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Bartók Béla út 17–19: the student residence that sheltered a city",
+          "whatToLookFor": "Compare the Neo-Romanesque dormitory frontage with its adjoining corner house. They form a visually related group, but the history of the first-floor chapel belongs to the neighbouring section, not to an imaginary church standing directly on the pavement.",
+          "whyItMatters": "Sándor Aigner designed the Szent Imre dormitory, inaugurated in 1908 to house students arriving in Budapest. During the Second World War the institution hid French soldiers, and hundreds of people sought shelter in its basement. Nationalisation later brought it into the Technical University’s system; the building is known as the Baross Gábor dormitory."
+        },
+        "hu": {
+          "title": "Bartók Béla út 17–19.: a diákotthon, amely menedéket is adott",
+          "whatToLookFor": "Hasonlítsd össze a neoromán kollégiumi homlokzatot a csatlakozó sarokházzal. Vizuálisan összetartozó együttest alkotnak, de az első emeleti kápolna a szomszédos épületrészhez tartozik, nem egy képzeletbeli, közvetlenül a járdára nyíló templomhoz.",
+          "whyItMatters": "Aigner Sándor tervezte az 1908-ban felavatott Szent Imre Kollégiumot a Budapestre érkező diákok elhelyezésére. A második világháborúban francia katonákat rejtegettek az intézményben, pincéjében pedig több száz ember keresett menedéket. Az államosítás után a Műegyetem rendszerébe került; ma Baross Gábor Kollégiumként ismert."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "110 éves a budai Szent Imre Kollégium — Lechner Tudásközpont",
+          "url": "https://lechnerkozpont.hu/cikk/110-eves-a-budai-szent-imre-kollegium",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xi-oktober-18-okgt-offices",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0518566,
+          47.473907
+        ]
+      },
+      "address": "1117 Budapest, Október huszonharmadika utca 18",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Október huszonharmadika utca 18: the oil company’s former headquarters",
+          "whatToLookFor": "Study the metal façade elements and the curtain wall, then look at how the square frames turn around the corner. Compare this late-modern office block with the older apartment houses nearby: its visual rhythm comes from a different construction system.",
+          "whyItMatters": "Imre Kiss of ÁÉTV and OLAJTERV designers worked on the OKGT headquarters, handed over in 1977. It later served MOL before the company moved away. The building’s aluminium detailing is the public-facing story here; its interior paternoster lift is background information, not a ride offered to passers-by."
+        },
+        "hu": {
+          "title": "Október huszonharmadika utca 18.: az olajvállalat régi székháza",
+          "whatToLookFor": "Figyeld meg a fém homlokzati elemeket és a függönyfalat, majd azt, hogyan fordulnak át a négyzetes keretek a sarkon. Hasonlítsd össze a késő modern irodaházat a környék régebbi bérházaival: más építési rendszer adja a látvány ritmusát.",
+          "whyItMatters": "Az 1977-ben átadott OKGT-székházon Kiss Imre, az ÁÉTV építésze és az OLAJTERV tervezői dolgoztak. Később a MOL használta, mielőtt a vállalat elköltözött. Az utcai történetet itt az alumíniumrészletek adják; a belső páternoszter csak háttérinformáció, nem a járókelőknek kínált utazás."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Az egykori OKGT-székház — Budapest100",
+          "url": "https://budapest100.hu/house/oktober-huszonharmadika-utca-18/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 import { describeProblem } from '../src/formats/describeProblem.js';
 import { strings } from '../src/i18n/strings.js';
 import { sameContent } from '../src/library/importPlan.js';
-import { addressesIn, buildPlaces, readAllHouses } from './places.js';
+import { addressesIn, buildPlaces, placeWordsIn, readAllHouses } from './places.js';
 import { readContent } from './readContent.js';
 
 export const CATALOGUE_FORMAT = 'storywatch.catalogue';
@@ -10,12 +10,15 @@ export const CATALOGUE_VERSION = 1;
 
 // Names the folder already uses for its own files.
 const RESERVED = ['index', 'places'];
+// Warnings about where a pin stands that the build prints.
+const ABOUT_PINS = ['farFromAddress', 'placedByStreet'];
 
 /**
  * `entries`: [{ name, text }] in the order they should be read, `name` without `.json`.
- * Returns { index, files: { name: file }, places, skipped: [{ name, reasons }] }. A file that is not
+ * Returns { index, files: { name: file }, places, skipped: [{ name, reasons }], pins }. A file that is not
  * valid, made up, or has a stop that another file has with other content, is left out and said why.
- * `places` is the list for the Places screen (scripts/places.js).
+ * `places` is the list for the Places screen (scripts/places.js). `pins` are lines about pins that are a
+ * guess or stand far from their address.
  */
 export async function buildCatalogue(entries, readAddresses) {
   const files = {};
@@ -23,6 +26,7 @@ export async function buildCatalogue(entries, readAddresses) {
   const skipped = [];
   const seen = new Map(); // stop ID → { name, stop }
   const forPlaces = [];
+  const pins = [];
 
   for (const { name, text } of entries) {
     if (RESERVED.includes(name)) {
@@ -36,7 +40,7 @@ export async function buildCatalogue(entries, readAddresses) {
       skipped.push({ name, reasons: ['unreadable'] });
       continue;
     }
-    const { file, problems } = result;
+    const { file, problems, warnings, guesses } = result;
     if (!file) {
       skipped.push({ name, reasons: problems.map((problem) => describeProblem(problem, strings.en)) });
       continue;
@@ -56,7 +60,10 @@ export async function buildCatalogue(entries, readAddresses) {
     }
     for (const stop of stops) if (!seen.has(stop.id)) seen.set(stop.id, { name, stop });
     files[name] = file;
-    forPlaces.push({ name, stops, addresses: addressesIn(text) });
+    forPlaces.push({ name, stops, addresses: addressesIn(text), words: placeWordsIn(text), guesses });
+    for (const { path, code, values } of warnings) {
+      if (ABOUT_PINS.includes(code)) pins.push(`${stops[path.at(-2)].id} (${name}): ${describeProblem({ path: [], code, values }, strings.en)}`);
+    }
     listed.push({
       name,
       kind: file.walk ? 'walk' : 'stops',
@@ -68,7 +75,7 @@ export async function buildCatalogue(entries, readAddresses) {
   }
   const houses = forPlaces.length ? await readAllHouses(readAddresses) : [];
   const places = buildPlaces(forPlaces, houses);
-  return { index: { format: CATALOGUE_FORMAT, version: CATALOGUE_VERSION, files: listed }, files, places, skipped };
+  return { index: { format: CATALOGUE_FORMAT, version: CATALOGUE_VERSION, files: listed }, files, places, skipped, pins };
 }
 
 /** [west, south, east, north] */

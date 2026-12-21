@@ -163,14 +163,14 @@ function readDistrict(words) {
 
 /**
  * Entries that fit a search: every word typed starts a word of a title (in any language) or of the
- * address, and a district named must be the entry's.
+ * address or the place in words, and a district named must be the entry's.
  */
 export function matchEntries(entries, query) {
   const { district, words } = readDistrict(typedWords(query));
   if (!district && !words.length) return entries;
   return entries.filter((entry) => {
     if (district && entry.district !== district) return false;
-    const own = wordsOf([...Object.values(entry.titles), entry.street ? `${entry.street} ${entry.number}` : ''].join(' '));
+    const own = wordsOf([...Object.values(entry.titles), ...Object.values(entry.place ?? {}), entry.street ? `${entry.street} ${entry.number}` : ''].join(' '));
     return words.every((word) => own.some((candidate) => candidate.startsWith(word)));
   });
 }

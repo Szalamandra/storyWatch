@@ -2,7 +2,7 @@
 import 'fake-indexeddb/auto';
 import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { findAddress, fits, housesOf, packAddresses, readAddress, streetKey } from '../../src/formats/address.js';
+import { findAddress, fits, housesOf, middleOfStreet, packAddresses, readAddress, readStreet, streetKey } from '../../src/formats/address.js';
 import { placeAddresses } from '../../src/formats/placeAddresses.js';
 import { readStops, readWalk } from '../../src/formats/walk.js';
 import { planImport } from '../../src/library/importPlan.js';
@@ -106,6 +106,61 @@ test('coordinates win over an address, which only checks them', async () => {
   const unknown = await placeAddresses(read([{ ...corner(), address: 'Próba utca 99' }]), load);
   expect(unknown.file).not.toBeNull();
   expect(unknown.warnings).toContainEqual(expect.objectContaining({ code: 'addressNotFound' }));
+});
+
+test('a street or square is read without a house number', () => {
+  expect(readStreet('Tigris utca')).toEqual({ postcode: null, street: 'Tigris utca' });
+  expect(readStreet('1013 Döbrentei tér')).toEqual({ postcode: '1013', street: 'Döbrentei tér' });
+  expect(readStreet('1013 Budapest, Döbrentei tér')).toEqual({ postcode: '1013', street: 'Döbrentei tér' });
+  expect(readStreet('Tigris utca 42')).toBeNull();
+  expect(readStreet('Budapest')).toBeNull();
+});
+
+test('the middle of a street is one of its houses, the middle of a square is not', () => {
+  const house = (name, postcode, number, coordinates) => ({ name, postcode, number, coordinates });
+  const street = [
+    house('Próba utca', '1016', '1', [19.03, 47.49]),
+    house('Próba utca', '1016', '5', [19.0312, 47.4911]),
+    house('Próba utca', '1016', '9', [19.032, 47.492]),
+  ];
+  expect(middleOfStreet(street, { postcode: null })).toEqual({ found: { coordinates: [19.0312, 47.4911], label: 'Próba utca' } });
+  const square = [house('Teszt tér', '1013', '1', [19.04, 47.49]), house('Teszt tér', '1013', '2', [19.042, 47.492])];
+  expect(middleOfStreet(square, { postcode: null }).found.coordinates).toEqual([19.041, 47.491]);
+  // The same name in two districts needs a postcode.
+  const twice = [...street, house('Próba utca', '1118', '7', [19.01, 47.46])];
+  expect(middleOfStreet(twice, { postcode: null })).toEqual({ problem: 'addressInSeveralPlaces', values: { postcodes: '1016, 1118' } });
+  expect(middleOfStreet(twice, { postcode: '1118' }).found.coordinates).toEqual([19.01, 47.46]);
+  expect(middleOfStreet([], { postcode: null })).toEqual({ problem: 'addressNotFound' });
+});
+
+test('only the build puts a stop in the middle of its street, and says that it is a guess', async () => {
+  for (const address of ['1016 Próba utca 99', '1016 Próba utca']) {
+    const file = () => read([corner(), withAddress(address)]);
+    const built = await placeAddresses(file(), load, { guessStreets: true });
+    expect(built.guesses).toEqual({ 'test-square': 'street' });
+    expect(built.file.walk.stops[1].location.coordinates).toEqual([19.031, 47.491]);
+    expect(built.warnings).toContainEqual({ path: ['walk', 'stops', 1, 'address'], code: 'placedByStreet', values: { label: 'Próba utca' } });
+    // The library could not remember the guess, so the import in the app refuses the file.
+    expect((await placeAddresses(file(), load)).file).toBeNull();
+  }
+  // An unknown street, or one in several districts, is still a problem.
+  expect((await placeAddresses(read([withAddress('Nincs utca 1')]), load, { guessStreets: true })).problems[0].code).toBe('addressNotFound');
+  expect((await placeAddresses(read([withAddress('Próba utca')]), load, { guessStreets: true })).problems[0].code).toBe('addressInSeveralPlaces');
+  // With coordinates, a street alone is enough and nothing is a guess.
+  const known = await placeAddresses(read([{ ...corner(), address: 'Próba utca' }]), load, { guessStreets: true });
+  expect(known.guesses).toEqual({});
+  expect(known.warnings.map(({ code }) => code)).toEqual(['noSources']); // of the fixture, nothing about the address
+});
+
+test('the place in words and the guess mark never reach the library', async () => {
+  const file = read([{ ...corner(), place: { en: 'over the made-up river', hu: 'a kitalált folyó fölött' }, guess: true }]);
+  expect(file.warnings.map(({ code }) => code)).not.toContain('unknownField');
+  const result = await placeAddresses(file, load);
+  expect(result.guesses).toEqual({ 'test-corner': 'place' });
+  const { address, place, guess, ...plain } = read([corner()]).file.walk.stops[0];
+  expect(result.file.walk.stops[0]).toEqual(plain);
+  expect(result.file.walk.stops[0]).not.toHaveProperty('place');
+  expect(result.file.walk.stops[0]).not.toHaveProperty('guess');
 });
 
 test('stops files work the same, and a missing address list is said plainly', async () => {

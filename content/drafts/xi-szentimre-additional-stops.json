@@ -1,0 +1,139 @@
+{
+  "format": "storywatch.stops",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "stops": [
+    {
+      "id": "xi-himfy-9-walder",
+      "category": "public",
+      "address": "1114 Budapest, Himfy utca 9",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Himfy utca 9: the architect next to his church",
+          "whatToLookFor": "View the neo-Baroque villa from the street, then compare its architectural language with the nearby Cistercian buildings.",
+          "whyItMatters": "Gyula Wälder built this house for himself in the late 1920s after receiving the commission for the nearby school and church. Nationalised in 1948, the villa became a special home for young children exposed to tuberculosis."
+        },
+        "hu": {
+          "title": "Himfy utca 9.: az építész a temploma mellett",
+          "whatToLookFor": "Nézd meg az utcáról a neobarokk villát, majd hasonlítsd össze formavilágát a közeli ciszterci épületekkel.",
+          "whyItMatters": "Wälder Gyula az 1920-as évek végén építtette magának a villát, miután megbízást kapott a közeli gimnázium és templom tervezésére. Az 1948-as államosítás után tuberkulózissal fertőzött kisgyermekek különleges otthona lett."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Himfy utca 9 — Budapest100",
+          "url": "https://budapest100.hu/house/himfy-utca-9/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xi-eszek-turan-court",
+      "category": "residential",
+      "address": "1114 Budapest, Eszék utca 13-15",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Turán-udvar: Art Deco with two sculptors, Eszék utca 13–15",
+          "whatToLookFor": "Look for the reliefs on the two sides of the U-shaped house. Compare the building’s mass with neighbouring apartment houses before looking at the individual details.",
+          "whyItMatters": "Károly Rainer designed this cooperative apartment house in 1929–31. Béla Ohmann and Lajos Mátrai the younger made the reliefs; the building belongs to a group of five similarly massed houses with different façades."
+        },
+        "hu": {
+          "title": "Turán-udvar: art deco két szobrásszal, Eszék utca 13–15",
+          "whatToLookFor": "Keresd a domborműveket az U alakú ház két oldalán. Először a szomszédos házakkal hasonlítsd össze a tömegét, csak utána figyeld az apró részleteket.",
+          "whyItMatters": "Rainer Károly 1929–31-ben tervezte a szövetkezeti társasházat. A domborműveket Ohmann Béla és ifjabb Mátrai Lajos készítette; a ház öt hasonló tömegű, de eltérő homlokzatú épület egyike."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Eszék utca 13–15 — Budapest100",
+          "url": "https://budapest100.hu/house/eszek-utca-13-15/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xi-villanyi-55-65",
+      "category": "residential",
+      "address": "1118 Budapest, Villányi út 55-65",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Villányi út 55–65: a model estate in a garden",
+          "whatToLookFor": "From public space, compare the separate residential blocks with their planted setting. The landscape is part of the architectural idea, not just space left between buildings.",
+          "whyItMatters": "Built in 1953–55 to designs by József Malomsoki and Ádám Solta, the Socialist Realist estate housed building-sector officials. Tamás Cseh’s early musical practice is also connected with the estate."
+        },
+        "hu": {
+          "title": "Villányi út 55–65.: mintalakótelep kertben",
+          "whatToLookFor": "Közterületről figyeld meg az önálló lakótömbök és a növényzet kapcsolatát. A kert az építészeti elképzelés része, nem pusztán a házak között megmaradt hely.",
+          "whyItMatters": "Az 1953–55-ben Malomsoki József és Solta Ádám tervei alapján épült szocreál együttes építésügyi tisztviselőknek adott otthont. Cseh Tamás korai zenei gyakorlásai is a telephez kötődnek."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Villányi út 55–65 — Budapest100",
+          "url": "https://budapest100.hu/house/villanyi-ut-55-65/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xi-menesi-a-building",
+      "category": "public",
+      "address": "1118 Budapest, Ménesi út 44-48",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Ménesi út 44–48: modernism in several textures",
+          "whatToLookFor": "On the Ménesi út façade, compare natural stone, artificial stone, plaster and washed-pebble surfaces. Notice how the window line stretches along the building without turning into corner windows.",
+          "whyItMatters": "László Lauber and Jenő Szendrői designed the horticultural teaching building in 1949–50. The street façade received richer materials than the simpler garden-facing side, showing how orientation and public appearance shaped the design."
+        },
+        "hu": {
+          "title": "Ménesi út 44–48.: modern építészet többféle felülettel",
+          "whatToLookFor": "A Ménesi úti homlokzaton hasonlítsd össze a terméskövet, műkövet, vakolatot és mosott kavicsburkolatot. Figyeld az épületen végigfutó ablaksort, amely nem fordul át sarokablakokba.",
+          "whyItMatters": "Lauber László és Szendrői Jenő 1949–50-ben tervezte a kertészeti oktatási épületet. Az utcai homlokzat gazdagabb anyaghasználatot kapott az egyszerűbb kerti oldalnál: a tájolás és a közterület felőli megjelenés is alakította a tervet."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Ménesi út 44–48 — Budapest100",
+          "url": "https://budapest100.hu/house/menesi-ut-44-48/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    }
+  ]
+}

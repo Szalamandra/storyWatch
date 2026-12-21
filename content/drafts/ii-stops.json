@@ -248,6 +248,7 @@
       "id": "ii-bem-statue",
       "category": "monument",
       "location": { "type": "Point", "coordinates": [19.03856, 47.51211] },
+      "address": "Bem József tér",
       "visitMinutes": 5,
       "reviewStatus": "draft",
       "story": {

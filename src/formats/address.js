@@ -47,6 +47,24 @@ export const fileOf = (key) => (/^[a-z]/.test(key) ? key[0] : '0');
  * The postcode and the town are optional. Null when there is no street or no house number.
  */
 export function readAddress(text) {
+  const { postcode, words } = readParts(text);
+  const number = words.pop();
+  if (!number || !/^\d/.test(number) || !words.length || !/\p{L}/u.test(words.join(''))) return null;
+  return { postcode, street: words.join(' '), number: number.replace(/\.$/, '') };
+}
+
+/**
+ * A street or square without a house number: "1013 Döbrentei tér" → { postcode: '1013', street: 'Döbrentei tér' }.
+ * Null when there is a number (readAddress() reads that) or only one word.
+ */
+export function readStreet(text) {
+  const { postcode, words } = readParts(text);
+  if (words.length < 2 || /^\d/.test(words.at(-1)) || !/\p{L}/u.test(words.join(''))) return null;
+  return { postcode, street: words.join(' ') };
+}
+
+/** The postcode, and the words of the street and the house number, without the town and the district. */
+function readParts(text) {
   let postcode = null;
   // Parts between commas that only name the town or the district: "1016 Budapest", "Budapest I.",
   // "I. kerület". A street such as "XVI. utca" has its own part, so it keeps its number.
@@ -66,9 +84,7 @@ export function readAddress(text) {
     const [digits, letter] = words.splice(-2, 2);
     words.push(`${digits}/${letter.replace(/[/.]/g, '')}`);
   }
-  const number = words.pop();
-  if (!number || !/^\d/.test(number) || !words.length || !/\p{L}/u.test(words.join(''))) return null;
-  return { postcode, street: words.join(' '), number: number.replace(/\.$/, '') };
+  return { postcode, words };
 }
 
 /**
@@ -121,6 +137,34 @@ export function findAddress(houses, { postcode, number }) {
     return { found: { coordinates: first.coordinates, label } };
   }
   return { problem: 'addressNotFound' };
+}
+
+// A square or a park is open in the middle; the middle of a street has to be on the street.
+const OPEN_PLACES = new Set(['ter', 'korter', 'park', 'liget', 'kert']);
+
+/**
+ * The middle of a street or a square, for a place whose house is not known: a guess, always shown as one.
+ * `houses` as for findAddress(). For a square or a park it is the middle of its houses, for a street the
+ * house nearest to that middle, so the pin stays on the street. A name used in several districts needs a
+ * postcode. Returns { found: { coordinates, label } } or { problem, values }.
+ */
+export function middleOfStreet(houses, { postcode }) {
+  const here = postcode ? houses.filter((house) => !house.postcode || house.postcode === postcode) : houses;
+  if (!here.length) return { problem: 'addressNotFound' };
+  if (new Set(here.map((house) => districtOf(house.postcode)).filter(Boolean)).size > 1) {
+    const postcodes = [...new Set(here.map((house) => house.postcode).filter(Boolean))].sort();
+    return { problem: 'addressInSeveralPlaces', values: { postcodes: postcodes.join(', ') } };
+  }
+  const middle = [0, 1].map((axis) => {
+    const mean = here.reduce((sum, { coordinates }) => sum + coordinates[axis], 0) / here.length;
+    return Math.round(mean * PLACES) / PLACES;
+  });
+  const [{ name }] = here;
+  if (OPEN_PLACES.has(streetKey(name).split(' ').at(-1))) return { found: { coordinates: middle, label: name } };
+  const nearest = here.reduce((best, house) =>
+    metersBetween(house.coordinates, middle) < metersBetween(best.coordinates, middle) ? house : best,
+  );
+  return { found: { coordinates: nearest.coordinates, label: name } };
 }
 
 /**

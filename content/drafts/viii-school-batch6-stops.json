@@ -1,0 +1,47 @@
+{
+  "format": "storywatch.stops",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "stops": [
+    {
+      "id": "viii-vas-9-11-lajta",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.066094444444445,
+          47.494325
+        ]
+      },
+      "address": "1088 Budapest, Vas utca 9-11",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Vas utca 9–11: a school pulls back from the street",
+          "whatToLookFor": "Compare the projecting side blocks with the recessed middle of the frontage. The composition responds directly to the narrow street: pulling the main wall back helped light reach the lower classrooms.",
+          "whyItMatters": "Béla Lajta developed the school as part of the capital’s large housing-and-school programme. Work proceeded in the early 1910s, with permission for use issued in 1913. Behind the forceful façade was an everyday educational concern: how to provide generous, well-lit rooms on a difficult inner-city site."
+        },
+        "hu": {
+          "title": "Vas utca 9–11.: az iskola hátralép az utcától",
+          "whatToLookFor": "Hasonlítsd össze a kiugró szélső tömböket a visszahúzott homlokzatközéppel. A kompozíció a keskeny utcára válaszol: a főfal hátratolása több fényt engedett az alsó tantermekbe.",
+          "whyItMatters": "Lajta Béla a főváros nagyszabású lakás- és iskolaépítési programjában dolgozta ki az épületet. Az 1910-es évek elején épült, használatbavételi engedélyét 1913-ban kapta meg. Az erőteljes külső mögött mindennapi oktatási kérdés állt: hogyan legyenek tágas, világos termek egy nehéz belvárosi telken."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Felső kereskedelmi iskola — Budapest Főváros Levéltára, Lajta Archívum",
+          "url": "https://lajta.bparchiv.hu/hu/node/174",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    }
+  ]
+}
