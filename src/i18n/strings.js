@@ -271,6 +271,7 @@ export const strings = {
       length: (km, climb, time) => `The walk is ${km} km long${climb ? `, with ${climb} m uphill,` : ''} and takes about ${time} with the stops.`,
       atStops: (time) => `About ${time} at the stops.`,
       districts: (numerals, list) => (numerals.length === 1 ? `In District ${numerals[0]}.` : `In Districts ${list(numerals)}.`),
+      areas: (names) => `Areas: ${names}.`,
       start: (place) => `Start: ${place}.`,
       end: (place) => `End: ${place}.`,
       startAndEnd: (place) => `Start and end: ${place}.`,
@@ -336,6 +337,7 @@ export const strings = {
     problemPlace: {
       walk: (n) => `Walk ${n}`,
       style: (n) => `Style ${n}`,
+      area: (n) => `Area ${n}`,
       source: (n) => `Source ${n}`,
       point: (n) => `point ${n}`,
     },
@@ -375,6 +377,9 @@ export const strings = {
       type: 'type',
       wikidata: 'Wikidata ID',
       names: 'names',
+      history: 'history',
+      architecture: 'architecture',
+      lookOutFor: 'look out for',
       schemaVersion: 'version of the format',
     },
     problem: {
@@ -386,6 +391,8 @@ export const strings = {
       notStyles: 'There is no StoryWatch style guide in this file.',
       badStyleName: 'only the end of a name may be *',
       sameStyleName: 'another style has this name too',
+      notAreas: 'There is no StoryWatch area guide in this file.',
+      stopInTwoAreas: 'another area has this stop too',
       sampleStops: 'These are made-up sample stops. They cannot be added to a real walk.',
       notABackup: 'This is not a StoryWatch backup.',
       isWalk: 'This is a single walk, not a backup. Open it with My walks → Import a walk.',
@@ -733,6 +740,7 @@ export const strings = {
       // The dot of the numeral also ends the sentence: "Kerület: XII."
       districts: (numerals, list) =>
         numerals.length === 1 ? `Kerület: ${numerals[0]}.` : `Kerületek: ${list(numerals.map((numeral) => `${numeral}.`))}`,
+      areas: (names) => `Városrészek: ${names}.`,
       start: (place) => `Kezdete: ${place}.`,
       end: (place) => `Vége: ${place}.`,
       startAndEnd: (place) => `Kezdete és vége: ${place}.`,
@@ -798,6 +806,7 @@ export const strings = {
     problemPlace: {
       walk: (n) => `${n}. séta`,
       style: (n) => `${n}. stílus`,
+      area: (n) => `${n}. városrész`,
       source: (n) => `${n}. forrás`,
       point: (n) => `${n}. pont`,
     },
@@ -837,6 +846,9 @@ export const strings = {
       type: 'típus (type)',
       wikidata: 'Wikidata-azonosító',
       names: 'nevek',
+      history: 'történet (history)',
+      architecture: 'építészet (architecture)',
+      lookOutFor: 'mire figyelj (lookOutFor)',
       schemaVersion: 'a formátum verziója',
     },
     problem: {
@@ -848,6 +860,8 @@ export const strings = {
       notStyles: 'Ebben a fájlban nincs StoryWatch-stílusjegyzék.',
       badStyleName: 'csak a név végén állhat *',
       sameStyleName: 'egy másik stílusnak is ez a neve',
+      notAreas: 'Ebben a fájlban nincs StoryWatch-városrészjegyzék.',
+      stopInTwoAreas: 'egy másik városrészben is szerepel ez a megálló',
       sampleStops: 'Ezek kitalált mintamegállók, valódi sétához nem adhatók hozzá.',
       notABackup: 'Ez nem StoryWatch-mentés.',
       isWalk: 'Ez egyetlen séta, nem mentés. Itt nyithatod meg: Sétáim → Séta importálása.',

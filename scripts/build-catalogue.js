@@ -4,12 +4,14 @@
 // screen) and one file per walk or stops file, with coordinates in place of addresses. Never edit that
 // folder by hand. A file that does not pass the import check is left out.
 // Also writes StoryWatch-places.md in the project folder: the same places as tables, for checking.
-// The style guide, content/styles.json, goes to public/catalogue/styles.json when it passes its check.
+// The style guide, content/styles.json, and the area guide, content/areas.json, go to the same folder when they
+// pass their check.
 import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { readAreas } from '../src/formats/areas.js';
 import { describeProblem } from '../src/formats/describeProblem.js';
 import { readStyles } from '../src/formats/styles.js';
 import { strings } from '../src/i18n/strings.js';
-import { buildCatalogue } from './catalogue.js';
+import { buildCatalogue, compareWithPlaces } from './catalogue.js';
 import { lookedAtIn, placesList, stopsIn } from './places-list.js';
 import { readAddressFile } from './readContent.js';
 
@@ -17,7 +19,10 @@ const source = new URL('../content/drafts/', import.meta.url);
 const target = new URL('../public/catalogue/', import.meta.url);
 const candidates = new URL('../content/candidates.md', import.meta.url);
 const list = new URL('../StoryWatch-places.md', import.meta.url);
-const styleGuide = new URL('../content/styles.json', import.meta.url);
+const guides = [
+  { name: 'styles', what: 'Style guide', read: readStyles },
+  { name: 'areas', what: 'Area guide', read: readAreas },
+];
 
 const entries = readdirSync(source)
   .filter((name) => name.endsWith('.json'))
@@ -32,8 +37,11 @@ for (const name of readdirSync(target)) unlinkSync(new URL(name, target));
 writeFileSync(new URL('index.json', target), `${JSON.stringify(index)}\n`);
 writeFileSync(new URL('places.json', target), `${JSON.stringify(places)}\n`);
 for (const [name, file] of Object.entries(files)) writeFileSync(new URL(`${name}.json`, target), `${JSON.stringify(file)}\n`);
-const styles = existsSync(styleGuide) ? readStyles(readFileSync(styleGuide, 'utf8')) : null;
-if (styles?.file) writeFileSync(new URL('styles.json', target), `${JSON.stringify(styles.file)}\n`);
+for (const guide of guides) {
+  const url = new URL(`../content/${guide.name}.json`, import.meta.url);
+  guide.result = existsSync(url) ? guide.read(readFileSync(url, 'utf8')) : null;
+  if (guide.result?.file) writeFileSync(new URL(`${guide.name}.json`, target), `${JSON.stringify(guide.result.file)}\n`);
+}
 
 const texts = Object.fromEntries(entries.map(({ name, text }) => [name, text]));
 writeFileSync(
@@ -59,13 +67,22 @@ for (const { id, file, street, place } of places.places) {
   if (!street && !place) console.log(`  ? ${id} (${file}): no address and no house close by. Say in \`place\` where it is`);
 }
 console.log('The list for checking: StoryWatch-places.md');
-if (!styles) console.log('No style guide: content/styles.json is missing');
-else if (styles.file) console.log(`Style guide: ${styles.file.styles.length} styles, ${styles.file.styles.filter(({ reviewStatus }) => reviewStatus === 'reviewed').length} checked`);
-else {
-  console.log('LEFT OUT: content/styles.json');
-  for (const problem of styles.problems) console.log(`  - ${describeProblem(problem, strings.en)}`);
+for (const { name, what, result } of guides) {
+  const entriesOf = result?.file?.[name];
+  if (!result) console.log(`No ${what.toLowerCase()}: content/${name}.json is missing`);
+  else if (entriesOf) console.log(`${what}: ${entriesOf.length} ${name}, ${entriesOf.filter(({ reviewStatus }) => reviewStatus === 'reviewed').length} checked`);
+  else {
+    console.log(`LEFT OUT: content/${name}.json`);
+    for (const problem of result.problems) console.log(`  - ${describeProblem(problem, strings.en)}`);
+  }
+  for (const warning of result?.warnings ?? []) console.log(`  ? content/${name}.json: ${describeProblem(warning, strings.en)}`);
 }
-for (const warning of styles?.warnings ?? []) console.log(`  ? content/styles.json: ${describeProblem(warning, strings.en)}`);
+const areas = guides.find(({ name }) => name === 'areas').result?.file?.areas;
+if (areas) {
+  const { unknown, without } = compareWithPlaces(areas, places.places);
+  for (const { area, id } of unknown) console.log(`  ? content/areas.json: ${area} lists ${id}, which is not a stop of the app`);
+  if (without.length) console.log(`  ? ${without.length} stops are in no area, so their walks get no text from them: ${without.join(', ')}`);
+}
 for (const { name, reasons } of skipped) {
   console.log(`LEFT OUT: ${name}`);
   for (const reason of reasons) console.log(`  - ${reason}`);

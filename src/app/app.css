@@ -430,6 +430,13 @@ a {
   font-size: 0.875rem;
 }
 
+/* Under the name of an area, while its text is a draft */
+.draft-line {
+  margin-bottom: 4px;
+  color: var(--sw-text-secondary);
+  font-size: 0.875rem;
+}
+
 /* While the voice reads, a tap on a sentence or a heading moves it there */
 .can-jump h3,
 .can-jump .sentence {
@@ -558,6 +565,11 @@ a {
   margin-bottom: 4px;
   font-size: 1rem;
   font-weight: 700;
+}
+
+/* The paragraphs of an area: history, architecture, something to look out for */
+.passage > p[lang] + p[lang] {
+  margin-top: 8px;
 }
 
 /* The ! sign after a fact that only one source gives, or that sources disagree about, the i after the

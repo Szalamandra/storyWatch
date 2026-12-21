@@ -468,8 +468,9 @@ export default function App({ openedLibrary }) {
   };
   const leaveOutArea = () => setAreaSearch((last) => ({ ...last, chosenId: null, opening: null }));
 
-  const savePlanned = async (title) => {
-    const area = areaHere?.opening?.status === 'found' ? areaHere.opening.area : null;
+  // `withArea` is false when the app has its own texts on the areas of the walk, and Wikipedia was not offered.
+  const savePlanned = async (title, withArea) => {
+    const area = withArea && areaHere?.opening?.status === 'found' ? areaHere.opening.area : null;
     await library.saveImport(planSavePlanned(area ? { ...planResult.walk, area } : planResult.walk, title));
     setPlans({ list: [], at: 0 });
     setAreaSearch(null);

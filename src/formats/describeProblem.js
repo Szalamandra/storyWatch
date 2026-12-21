@@ -18,6 +18,7 @@ function describePath(path, text) {
     if (key === 'stops' && isList) parts.push(text.stop(next + 1));
     else if (key === 'walks' && isList) parts.push(text.problemPlace.walk(next + 1));
     else if (key === 'styles' && isList) parts.push(text.problemPlace.style(next + 1));
+    else if (key === 'areas' && isList) parts.push(text.problemPlace.area(next + 1));
     else if (key === 'stopIds' && isList) parts.push(text.stop(next + 1));
     else if (key === 'sources' && isList) parts.push(text.problemPlace.source(next + 1));
     else if (key === 'coordinates' && isList && path.includes('route')) parts.push(text.problemPlace.point(next + 1));

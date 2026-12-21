@@ -9,7 +9,7 @@ export const CATALOGUE_FORMAT = 'storywatch.catalogue';
 export const CATALOGUE_VERSION = 1;
 
 // Names the folder already uses for its own files.
-const RESERVED = ['index', 'places'];
+const RESERVED = ['index', 'places', 'styles', 'areas'];
 // Warnings about where a pin stands that the build prints.
 const ABOUT_PINS = ['farFromAddress', 'placedByStreet'];
 
@@ -76,6 +76,16 @@ export async function buildCatalogue(entries, readAddresses) {
   const houses = forPlaces.length ? await readAllHouses(readAddresses) : [];
   const places = buildPlaces(forPlaces, houses);
   return { index: { format: CATALOGUE_FORMAT, version: CATALOGUE_VERSION, files: listed }, files, places, skipped, pins };
+}
+
+/** Where the area guide and the stops of the app do not fit: listed stops the app has not, and stops in no area. */
+export function compareWithPlaces(areas, places) {
+  const known = new Set(places.map(({ id }) => id));
+  const listed = new Set(areas.flatMap(({ stops }) => stops));
+  return {
+    unknown: areas.flatMap((area) => area.stops.filter((id) => !known.has(id)).map((id) => ({ area: area.id, id }))),
+    without: [...known].filter((id) => !listed.has(id)),
+  };
 }
 
 /** [west, south, east, north] */

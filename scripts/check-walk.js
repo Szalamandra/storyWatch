@@ -1,9 +1,11 @@
-// Checks walk files and stops files with the same code the app uses for import, and the style guide.
+// Checks walk files and stops files with the same code the app uses for import, the style guide and the area guide.
 //   npm run check-walk content/drafts/my-walk.json
 //   npm run check-walk content/styles.json
+//   npm run check-walk content/areas.json
 //   npm run check-walk -- --schema     writes docs/walk.schema.json and docs/stops.schema.json
 import { readFileSync, writeFileSync } from 'node:fs';
 import { z } from 'zod';
+import { AREAS_FORMAT, readAreas } from '../src/formats/areas.js';
 import { describeProblem } from '../src/formats/describeProblem.js';
 import { readStyles, STYLES_FORMAT } from '../src/formats/styles.js';
 import { stopsFile, walkFile } from '../src/formats/walk.js';
@@ -23,13 +25,21 @@ if (args.includes('--schema')) {
   process.exitCode = 1;
 }
 
-const isStyleGuide = (text) => text.includes(`"${STYLES_FORMAT}"`);
+const read = async (text) => {
+  if (text.includes(`"${STYLES_FORMAT}"`)) return readStyles(text);
+  if (text.includes(`"${AREAS_FORMAT}"`)) return readAreas(text);
+  return readContent(text);
+};
+const countOf = (file) => {
+  if (file.styles) return `${file.styles.length} styles`;
+  if (file.areas) return `${file.areas.length} areas`;
+  return `${(file.walk ?? file).stops.length} stops`;
+};
 
 for (const path of args.filter((arg) => !arg.startsWith('--'))) {
   const text = readFileSync(path, 'utf8');
-  const { file, problems, warnings } = isStyleGuide(text) ? readStyles(text) : await readContent(text);
-  const count = file && (file.styles ? `${file.styles.length} styles` : `${(file.walk ?? file).stops.length} stops`);
-  console.log(file ? `OK: ${path}, ${count}` : `NOT VALID: ${path}`);
+  const { file, problems, warnings } = await read(text);
+  console.log(file ? `OK: ${path}, ${countOf(file)}` : `NOT VALID: ${path}`);
   for (const problem of problems) console.log(`  - ${describeProblem(problem, strings.en)}`);
   for (const warning of warnings) console.log(`  ? ${describeProblem(warning, strings.en)}`);
   if (!file) process.exitCode = 1;

@@ -429,15 +429,17 @@ function Marks({ stop, suggested, text, onMark }) {
 }
 
 /**
- * `About this walk`: the overview written for the walk, the opening of the Wikipedia article about
- * its area (`walk.area`, chosen for a planned walk), or both. Listen reads the overview, or the area
- * when there is no overview.
+ * `About this walk`: the overview written for the walk, or else the description of the app with the texts of
+ * the areas it goes through. After it the opening of a Wikipedia article about its area, if the person chose one
+ * (`walk.area`). Listen reads all that is in the language shown.
  */
 export function Overview({ walk, text, storyLanguage, reader, onClose }) {
   const story = walk.overview && pickText(walk.overview.text, storyLanguage);
   const area = walk.area && pickText(walk.area.text, storyLanguage);
   // A walk nobody wrote an overview for, such as a planned one, is described by the app from its stops.
   const description = useWalkDescription(story ? null : walk, storyLanguage);
+  const areas = description?.areas ?? [];
+  const styles = useStyles();
   const language = story?.language ?? storyLanguage;
   const spoken = strings[language];
   const title = pickText(walk.title, storyLanguage);
@@ -447,7 +449,7 @@ export function Overview({ walk, text, storyLanguage, reader, onClose }) {
         { heading: text.styles, spoken: spoken.styles, body: story.text.styles },
         { heading: text.people, spoken: spoken.people, body: story.text.people },
       ]
-    : [{ heading: text.theWalk, spoken: spoken.theWalk, body: description ?? '' }];
+    : [{ heading: text.theWalk, spoken: spoken.theWalk, body: description?.text }, ...areaPassages(areas, language, styles)];
   const reading = readingOf(null, written, language);
   // The opening of an area article is read after the rest, in its own language.
   const parts = area && area.language === language ? [...reading.parts, spoken.theArea, area.text] : reading.parts;
@@ -464,10 +466,10 @@ export function Overview({ walk, text, storyLanguage, reader, onClose }) {
       <Listen key={`${walk.id}-${language}`} reader={reader} {...listen} jumps />
       {reading.passages.map((passage) => (
         <Passage key={passage.at} {...passage} language={language} text={text} onJump={jump}>
-          {!story && <p className="made-by-app">{text.madeByApp}</p>}
+          {!story && !passage.area && <p className="made-by-app">{text.madeByApp}</p>}
         </Passage>
       ))}
-      {story && <Sources sources={walk.overview.sources} text={text} />}
+      <Sources sources={story ? walk.overview.sources : areaSources(areas)} text={text} />
       {area && (
         <section className="passage">
           <h3>{text.theArea}</h3>
@@ -475,6 +477,33 @@ export function Overview({ walk, text, storyLanguage, reader, onClose }) {
           <AreaText area={walk.area} text={text} storyLanguage={storyLanguage} />
         </section>
       )}
+    </>
+  );
+}
+
+/** The texts of the areas a walk goes through, as passages in the order of the walk. */
+const areaPassages = (areas, language, styles) =>
+  areas.map((area) => {
+    const { title, history, architecture, lookOutFor } = area.text[language];
+    return { area, heading: title, spoken: title, body: [history, architecture, lookOutFor], styles };
+  });
+
+/** The sources of the areas as one list. A page that several areas use is in it once. */
+function areaSources(areas) {
+  const byUrl = new Map(areas.flatMap(({ sources }) => sources).map((source) => [source.url, source]));
+  return [...byUrl.values()].map((source) => ({ ...source, id: source.url }));
+}
+
+/** The texts of the areas and their sources, where there is no Listen: in the planner. */
+export function AreaTexts({ areas, text, storyLanguage }) {
+  const styles = useStyles();
+  const { passages } = readingOf(null, areaPassages(areas, storyLanguage, styles), storyLanguage);
+  return (
+    <>
+      {passages.map((passage) => (
+        <Passage key={passage.area.id} {...passage} language={storyLanguage} text={text} />
+      ))}
+      <Sources sources={areaSources(areas)} text={text} />
     </>
   );
 }
@@ -673,16 +702,19 @@ function OnlyIn({ story, wanted, text }) {
 
 /**
  * The parts Listen reads, `title` first if there is one, then each passage's spoken heading and sentences.
- * Each passage gets its `sentences` and `at`, the index of its heading among the parts, so a tap on a
- * sentence can start the voice there. The check marks are not read; the other values of disagreements are.
+ * The `body` of a passage is a text or a list of texts, its paragraphs. Each passage gets `at`, the index of its
+ * heading among the parts, and its `paragraphs`, lists of { sentence, part } with the index of each sentence, so
+ * a tap on one can start the voice there. The check marks are not read; the other values of disagreements are.
  */
 function readingOf(title, passages, language) {
   const parts = title ? [title] : [];
   const placed = passages.map((passage) => {
-    const sentences = storySentences(passage.body, language);
-    const at = parts.length;
-    parts.push(passage.spoken, ...sentences.map(withoutChecks));
-    return { ...passage, sentences, at };
+    const at = parts.push(passage.spoken) - 1;
+    const bodies = [passage.body].flat().filter(Boolean);
+    const paragraphs = bodies.map((body) =>
+      storySentences(body, language).map((sentence) => ({ sentence, part: parts.push(withoutChecks(sentence)) - 1 })),
+    );
+    return { ...passage, paragraphs, at };
   });
   return { parts, passages: placed };
 }
@@ -691,27 +723,31 @@ function readingOf(title, passages, language) {
  * A passage of a story, sentence by sentence. With `styles`, the first mention of each style gets a note
  * on it; the ! signs of uncertain facts are always there. With `onJump`, while the voice reads, a tap on
  * the heading or a sentence moves the voice there; a tap on a sign or a link only does what it always does.
+ * The text of an `area` says so while its facts are not checked.
  */
-function Passage({ heading, sentences, at, language, text, styles = null, onJump = null, children }) {
+function Passage({ heading, paragraphs, at, language, text, styles = null, area = null, onJump = null, children }) {
   const matcher = useMemo(() => styleMatcher(styles, language), [styles, language]);
   const find = matcher && ((segment) => findStyles(segment, matcher));
   const seen = new Set();
   const jump = (event) => {
     if (!onJump || event.target.closest('button, a, [role="note"]')) return;
-    const part = event.target.closest('[data-part]');
-    if (part) onJump(Number(part.dataset.part));
+    const tapped = event.target.closest('[data-part]');
+    if (tapped) onJump(Number(tapped.dataset.part));
   };
   return (
     <section className={onJump ? 'passage can-jump' : 'passage'} onClick={jump}>
       <h3 data-part={at}>{heading}</h3>
+      {area?.reviewStatus === 'draft' && <p className="draft-line">{text.draftNotice}</p>}
       {children}
-      <p lang={language}>
-        {sentences.map((sentence, index) => (
-          <span key={index} className="sentence" data-part={at + 1 + index}>
-            <StoryParts parts={storyParts(sentence, find, seen)} text={text} storyLanguage={language} />
-          </span>
-        ))}
-      </p>
+      {paragraphs.map((sentences, index) => (
+        <p key={index} lang={language}>
+          {sentences.map(({ sentence, part }) => (
+            <span key={part} className="sentence" data-part={part}>
+              <StoryParts parts={storyParts(sentence, find, seen)} text={text} storyLanguage={language} />
+            </span>
+          ))}
+        </p>
+      ))}
     </section>
   );
 }

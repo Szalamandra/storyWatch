@@ -172,3 +172,45 @@ The user tried the app on the phone and asked for five changes. Nothing new is s
 - [ ] Plan a walk: `The walk` above the stops. Leave out a stop: the description follows
 - [ ] Save it, then `About this walk`: `The walk`, in English and in Hungarian, and Listen reads it
 
+# Neighbourhood texts for planned walks
+
+The user asked for useful information in a planned walk's description, such as typical architecture and history, mixed when the walk covers more areas. Chosen by the user: one block per neighbourhood; history, architecture and what to look out for, without people; Wikipedia only where the app has no text of its own.
+
+## What changed
+
+1. **Area texts.** A planned walk shows a block for up to three of its areas, those with the most stops, in walking order: in the planner below the stops, and in `About this walk` after `The walk`, where Listen reads them too. They have the ! and i signs of stops, one list of sources, and a draft line while a text is not checked.
+2. **`Areas:` in `The walk`** names all the areas of the walk, also those without a block.
+3. **Wikipedia in the planner** is offered only when no area of the walk has a text. A walk saved earlier with a Wikipedia text keeps it, after the blocks.
+4. **The guide**, `content/areas.json`: 12 areas of Buda, all drafts. The stops in Pest, in Kelenföld, Őrmező and Albertfalva, the Chain Bridge, the Millenáris and the Pál-völgyi cave are in no area yet.
+
+Nothing new is stored: the texts are chosen when shown. The walk and backup formats are unchanged.
+
+## Files
+
+| File | What |
+|---|---|
+| `content/areas.json` (new) | The guide; the app reads the copy in `public/catalogue/` |
+| `src/formats/areas.js` (new) | Its format and check |
+| `src/library/areas.js` (new) | Reads it, and chooses the areas of a walk |
+| `src/library/walkDescription.js` | `Areas:`; the areas come before the rest of the description, which waits for the address list |
+| `src/components/panels.jsx`, `src/components/PlannedWalk.jsx`, `src/app/App.jsx` | The blocks, Listen, and when Wikipedia is offered |
+| `scripts/build-catalogue.js`, `scripts/catalogue.js`, `scripts/check-walk.js` | Check and copy the guide, list the stops in no area. A draft may not be called `styles` or `areas` |
+| `tests/unit/areas.test.js`, `tests/e2e/areas.spec.js` (new) | Tests |
+
+## Checks
+
+- `npm test`: 168 passed.
+- `npm run test:e2e`: 84 passed, 7 skipped (the real-map ones).
+- The real map (`LIVE_BASEMAP=1`), with screenshots: a walk in one area in Hungarian at 360 × 640 in Dark, and one across three areas in a wide window in Light, in the planner and in About this walk.
+- Not run: the device tests. Nothing native changed.
+
+## Phone checklist
+
+- [ ] Plan a walk around Krisztina tér: below the stops, the text on Krisztinaváros, with its draft line and sources
+- [ ] Plan one across the Castle and Tabán: one block for each area, in walking order. Leave out every stop of one area: its block goes
+- [ ] Is it readable in the street, or too long?
+- [ ] Save it, then `About this walk`, in English and in Hungarian. Listen reads the areas, in the right voice
+- [ ] Tap a ! sign and an i sign in an area text
+- [ ] Airplane mode: the area texts still show
+- [ ] A walk in Pest: no area text, and the planner offers Wikipedia as before
+- [ ] An older saved walk with a Wikipedia text still shows it

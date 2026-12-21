@@ -5,14 +5,15 @@ import { useWalkDescription } from '../library/walkDescription.js';
 import { walkTotals } from '../map/walkMath.js';
 import { AreaText } from './AreaText.jsx';
 import { Pictogram } from './icons.jsx';
-import { PanelTop } from './panels.jsx';
+import { AreaTexts, PanelTop } from './panels.jsx';
 import { Field } from './StoryFields.jsx';
 
 /**
  * The walk the planner found, shown on the map and not saved yet. `result` has `leftOut` and
  * `budget`; `walk` is in the shape of showWalk(). `onAnother` asks for another mix of stops, and
  * `onPrevious` goes back to the walk found before; it is null for the first one. `area` is what
- * Wikipedia was asked about the area of the start, or null (App.jsx, areaSearch).
+ * Wikipedia was asked about the area of the start, or null (App.jsx, areaSearch). Wikipedia is offered only where
+ * the app has no text of its own on the areas of the walk; `onSave(title, withArea)` says if it was.
  */
 export function PlannedWalk({
   walk,
@@ -39,6 +40,8 @@ export function PlannedWalk({
   const totals = walkTotals(walk);
   const total = totals.walkingMinutes + totals.visitMinutes;
   const format = new Intl.NumberFormat(language, { maximumFractionDigits: 1 });
+  const description = useWalkDescription(walk, storyLanguage);
+  const areas = description?.areas ?? [];
   const titleOf = (stop) => pickText(stop.story, storyLanguage);
   const over = result.budget.minutes ? total - result.budget.minutes : Math.round(totals.kilometers * 1000) - result.budget.meters;
   const ids = walk.stops.map(({ id }) => id);
@@ -51,7 +54,7 @@ export function PlannedWalk({
     }
     setState('saving');
     try {
-      await onSave(titles);
+      await onSave(titles, !areas.length);
     } catch (error) {
       console.warn('The walk could not be saved.', error);
       setState('failed');
@@ -84,7 +87,14 @@ export function PlannedWalk({
         </button>
       </div>
       <div role="status">{problem && !busy && <p className="message">{text.planProblem[problem]}</p>}</div>
-      <WalkDescription walk={walk} text={text} storyLanguage={storyLanguage} />
+      {/* `The walk`: what the app can say about the walk from its stops. It shows once it is worked out. */}
+      {description?.text && (
+        <section className="passage">
+          <h3>{text.theWalk}</h3>
+          <p className="made-by-app">{text.madeByApp}</p>
+          <p lang={storyLanguage}>{description.text}</p>
+        </section>
+      )}
       <ol className="rows">
         {walk.stops.map((stop, index) => {
           const story = titleOf(stop);
@@ -158,14 +168,17 @@ export function PlannedWalk({
           </ul>
         </section>
       )}
-      <AboutArea
-        area={area}
-        text={text}
-        storyLanguage={storyLanguage}
-        onLook={onLookForAreas}
-        onChoose={onChooseArea}
-        onLeaveOut={onLeaveOutArea}
-      />
+      <AreaTexts areas={areas} text={text} storyLanguage={storyLanguage} />
+      {description && !areas.length && (
+        <AboutArea
+          area={area}
+          text={text}
+          storyLanguage={storyLanguage}
+          onLook={onLookForAreas}
+          onChoose={onChooseArea}
+          onLeaveOut={onLeaveOutArea}
+        />
+      )}
       <Field id="planned-title" label={text.walkTitle}>
         <input id="planned-title" type="text" maxLength={200} lang={language} value={title} onChange={(event) => setTitle(event.target.value)} />
       </Field>
@@ -182,19 +195,6 @@ export function PlannedWalk({
         </button>
       </div>
     </>
-  );
-}
-
-/** `The walk`: what the app can say about the walk from its stops. It shows once it is worked out. */
-function WalkDescription({ walk, text, storyLanguage }) {
-  const description = useWalkDescription(walk, storyLanguage);
-  if (!description) return null;
-  return (
-    <section className="passage">
-      <h3>{text.theWalk}</h3>
-      <p className="made-by-app">{text.madeByApp}</p>
-      <p lang={storyLanguage}>{description}</p>
-    </section>
   );
 }
 

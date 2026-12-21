@@ -72,6 +72,18 @@ The user's rule: an uncertain fact goes in, with a sign that it needs checking. 
 - `reviewStatus` stays `draft` until the user says in chat that an entry is checked; there is no button for it.
 - Run `npm run check-walk content/styles.json`, then `npm run build-catalogue`.
 
+## Area texts
+
+`content/areas.json` (format `storywatch.areas`, in section 4 of `docs/PLAN.md`) has one entry per neighbourhood. A planned walk shows the texts of up to three of its areas.
+
+- Put every new stop into the `stops` of its area, and into one only. `npm run build-catalogue` lists the stops in no area. If no area fits, leave the stop out and tell the user.
+- `title`: the name as people say it, short: `Areas:` lists several in one sentence.
+- `history`: how the area came to be and what changed it. `architecture`: what most of its houses are like and from when. `lookOutFor`: something to notice from the street; leave it out, in both languages, if no source supports it.
+- Aim for 2 to 3 sentences in each, at most 600 characters. Write about the area, not about one stop: the stop has its own story. No people for their own sake.
+- Sources as for a stop: opened, own words, never Wikipedia alone. Marks and disagreements work the same. Style names get their i sign by themselves.
+- `reviewStatus` stays `draft` until the user says in chat that an entry is checked; there is no button for it.
+- Run `npm run check-walk content/areas.json`, then `npm run build-catalogue`.
+
 ## Fields
 
 - `id`: lower-case words with hyphens, such as `kv-example-house`. Never change the ID of an existing stop.
@@ -109,6 +121,6 @@ Keep each field to two to four short sentences. They will be read on a phone in 
 
 ## Before handing over
 
-1. Run `npm run check-walk content/drafts/<walk-id>.json`. It uses the same check as the app. Fix every error and look at every warning. Then run `npm run build-catalogue`.
+1. Run `npm run check-walk content/drafts/<walk-id>.json`. It uses the same check as the app. Fix every error and look at every warning. Put the new stops into their areas in `content/areas.json`. Then run `npm run build-catalogue`.
 2. Open every link again.
 3. Give the user the file path, the facts marked `(to be checked)`, the claims left out because no opened source gives them, what to check on site, and the disagreements written in brackets.

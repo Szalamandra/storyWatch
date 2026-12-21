@@ -33,6 +33,11 @@ const styles = [
     text: { en: { title: 'Baroque' }, hu: { title: 'Barokk' } },
   },
 ];
+// Made-up areas of the area guide, in the order of the walk.
+const areas = [
+  { text: { en: { title: 'Test quarter' }, hu: { title: 'Próbanegyed' } } },
+  { text: { en: { title: 'Made-up hill' }, hu: { title: 'Kitalált-hegy' } } },
+];
 const baroqueChurch = () => {
   const stop = church();
   stop.story.en.whatToLookFor = 'A made-up baroque door.';
@@ -41,7 +46,7 @@ const baroqueChurch = () => {
 };
 const line = { type: 'LineString', coordinates: [[19.03, 47.498], [19.04, 47.498]] }; // about 750 m
 
-test('a planned loop is described from its route, districts, start, kinds of stop, styles and drafts', () => {
+test('a planned loop is described from its route, districts, areas, start, kinds of stop, styles and drafts', () => {
   const walk = {
     shape: 'loop',
     start: { coordinates: [19.0302, 47.4982] },
@@ -49,16 +54,16 @@ test('a planned loop is described from its route, districts, start, kinds of sto
     stops: [corner(), baroqueChurch(), square()],
   };
   const near = { street: 'Próba utca', number: '1', near: true, district: 1 };
-  const facts = { addresses: [near, null, { street: 'Teszt tér', number: '2', near: false, district: 12 }], startAddress: near, styles };
+  const facts = { addresses: [near, null, { street: 'Teszt tér', number: '2', near: false, district: 12 }], startAddress: near, areas, styles };
 
   expect(describeWalk(walk, facts, 'en')).toBe(
     'The walk is 0.8 km long, with 12 m uphill, and takes about 26 min with the stops. In Districts I and XII. ' +
-      'Start and end: near Próba utca 1. On the way: a residential building, a church and a square. ' +
+      'Areas: Test quarter and Made-up hill. Start and end: near Próba utca 1. On the way: a residential building, a church and a square. ' +
       'Styles named in the stops: Baroque. All the stops are drafts, not checked yet.',
   );
   expect(describeWalk(walk, facts, 'hu')).toBe(
     'A séta 0,8 km hosszú, 12 m emelkedővel; a megállókkal együtt körülbelül 26 perc. Kerületek: I. és XII. ' +
-      'Kezdete és vége: Próba utca 1 közelében. Útközben: egy lakóépület, egy templom és egy tér. ' +
+      'Városrészek: Próbanegyed és Kitalált-hegy. Kezdete és vége: Próba utca 1 közelében. Útközben: egy lakóépület, egy templom és egy tér. ' +
       'A megállók szövegében említett stílusok: barokk. Mindegyik megálló vázlat, még nincs ellenőrizve.',
   );
 });

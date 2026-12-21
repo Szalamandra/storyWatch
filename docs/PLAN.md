@@ -263,6 +263,33 @@ A stop's `category` is `residential`, `church`, `public`, `square`, `park` or `m
 
 A name matches whole words, whatever the capitals; one ending in `*` may go on with letters, for Hungarian endings. Longer names are tried first. The first mention of each style in a stop's `What to look for` is shown in italics with an i sign, whose note gives the style's title, text and sources, and `Draft` while it is one. A name that two styles give is a warning.
 
+### The area guide
+
+`content/areas.json` has a short text on each neighbourhood, for planned walks. `npm run build-catalogue` checks it and writes `public/catalogue/areas.json`; the app reads it once and keeps it. If it is missing or broken, a planned walk shows without area texts. It is not imported, stored or backed up.
+
+```json
+{
+  "format": "storywatch.areas",
+  "schemaVersion": 1,
+  "areas": [
+    {
+      "id": "taban",
+      "reviewStatus": "draft",
+      "stops": ["…"],
+      "text": {
+        "en": { "title": "Tabán", "history": "…", "architecture": "…", "lookOutFor": "…" },
+        "hu": { "title": "Tabán", "history": "…", "architecture": "…", "lookOutFor": "…" }
+      },
+      "sources": [{ "id": "s1", "title": "…", "url": "https://…", "language": "hu", "accessedOn": "2026-12-21", "supports": ["history"] }]
+    }
+  ]
+}
+```
+
+- `stops` are IDs of stops of the app. A stop in two areas is a problem; an unknown ID, and a stop of the app in no area, are only said by `build-catalogue`.
+- Each passage has at most 600 characters. `lookOutFor` may be left out, in both languages or in neither.
+- A walk's areas are named in walking order. The three with the most stops show their text; if equal, the earlier one. A stop the person made counts to the area of the nearest listed stop within 300 m, or to none.
+
 ---
 
 ## 5. Backup and restore (built in M2d, version 2 in M3, version 3 in M4)
