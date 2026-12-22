@@ -5,7 +5,8 @@
 // folder by hand. A file that does not pass the import check is left out.
 // Also writes StoryWatch-places.md in the project folder: the same places as tables, for checking.
 // The style guide, content/styles.json, and the area guide, content/areas.json, go to the same folder when they
-// pass their check.
+// pass their check. StoryWatch-styles.md, also in the project folder, lists the style notes, where the stops
+// name them, and style words with no note yet, for writing the missing ones.
 import { existsSync, mkdirSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import { readAreas } from '../src/formats/areas.js';
 import { describeProblem } from '../src/formats/describeProblem.js';
@@ -14,11 +15,13 @@ import { strings } from '../src/i18n/strings.js';
 import { buildCatalogue, compareWithPlaces } from './catalogue.js';
 import { lookedAtIn, placesList, stopsIn } from './places-list.js';
 import { readAddressFile } from './readContent.js';
+import { stylesList } from './styles-list.js';
 
 const source = new URL('../content/drafts/', import.meta.url);
 const target = new URL('../public/catalogue/', import.meta.url);
 const candidates = new URL('../content/candidates.md', import.meta.url);
 const list = new URL('../StoryWatch-places.md', import.meta.url);
+const styleList = new URL('../StoryWatch-styles.md', import.meta.url);
 const guides = [
   { name: 'styles', what: 'Style guide', read: readStyles },
   { name: 'areas', what: 'Area guide', read: readAreas },
@@ -55,6 +58,25 @@ writeFileSync(
   }),
 );
 
+const guide = (name) => guides.find((each) => each.name === name).result;
+const appStops = new Map();
+for (const file of Object.values(files)) {
+  for (const stop of file.walk?.stops ?? file.stops) if (!appStops.has(stop.id)) appStops.set(stop.id, stop);
+}
+writeFileSync(
+  styleList,
+  stylesList({
+    styles: guide('styles')?.file?.styles ?? null,
+    styleProblems: guide('styles')
+      ? guide('styles').problems.map((problem) => describeProblem(problem, strings.en))
+      : ['content/styles.json is missing'],
+    stops: [...appStops.values()],
+    areas: guide('areas')?.file?.areas ?? [],
+    places: places.places,
+    today: new Date(),
+  }),
+);
+
 for (const { name, kind, stops, reviewed } of index.files) console.log(`In the app: ${name} (${kind}, ${stops} stops, ${reviewed} checked)`);
 const count = (test) => places.places.filter(test).length;
 const own = ({ street, near }) => street && !near;
@@ -67,6 +89,7 @@ for (const { id, file, street, place } of places.places) {
   if (!street && !place) console.log(`  ? ${id} (${file}): no address and no house close by. Say in \`place\` where it is`);
 }
 console.log('The list for checking: StoryWatch-places.md');
+console.log('The style list for checking: StoryWatch-styles.md');
 for (const { name, what, result } of guides) {
   const entriesOf = result?.file?.[name];
   if (!result) console.log(`No ${what.toLowerCase()}: content/${name}.json is missing`);

@@ -1,0 +1,201 @@
+{
+  "format": "storywatch.stops",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "stops": [
+    {
+      "id": "xiii-vigszinhaz",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0514285,
+          47.5126052
+        ]
+      },
+      "address": "1137 Budapest, Szent István körút 14",
+      "visitMinutes": 4,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Comedy Theatre, Szent István körút",
+          "whatToLookFor": "Look at the tripartite, baroquely decorated neo-Baroque front with its rounded centre and the copper-covered roof of the rebuilding, which echoes the former theatre's architecture, colours and decoration (to be checked). József Róna's figures decorated the front, and above the side windows stand his statues of Károly Kisfaludy and Gergely Csiky (to be checked), though some sculptures were lost in the postwar rebuilding.",
+          "whyItMatters": "Ferdinand Fellner and Hermann Helmer designed the theatre, which opened on 1 May 1896 with a prologue and Mór Jókai's play. It was the city's first significant private theatre, built for a bourgeoisie that wanted a house of its own taste. The opening play failed, and Franz Joseph reportedly fell asleep and left at the interval (to be checked). Bombs destroyed the dome and auditorium in 1945, and it reopened on 21 December 1951 as the People's Army Theatre. It regained the Vígszínház name in 1960 (or 1961), and after reconstruction in 1993–1994 it reopened on 22 October 1994."
+        },
+        "hu": {
+          "title": "A Vígszínház, Szent István körút",
+          "whatToLookFor": "Nézd meg a háromrészes, barokkosan díszített neobarokk homlokzatot lekerekített középrészével és az újjáépítés rézborítású tetejét, amely a régi színház építészetét, színeit és díszeit idézi (ellenőrizendő). Róna József alakjai díszítették a homlokzatot, az oldalablakok fölött pedig az ő Kisfaludy Károly- és Csiky Gergely-szobrai állnak (ellenőrizendő), bár néhány szobor a háború utáni újjáépítés során elveszett.",
+          "whyItMatters": "Fellner Ferdinand és Helmer Hermann tervezte a színházat, amely 1896. május 1-jén nyílt meg prológussal és Jókai Mór darabjával. A város első jelentős magánszínháza volt, a polgárság építtette a saját ízlésének megfelelő házat. A nyitódarab megbukott, I. Ferenc József állítólag elaludt, és a szünetben távozott (ellenőrizendő). 1945-ben bombák pusztították el a kupolát és a nézőteret, 1951. december 21-én a Magyar Néphadsereg Színházaként nyílt újra. A Vígszínház nevet 1960-ban (vagy 1961-ben) kapta vissza, az 1993–1994-es rekonstrukció után 1994. október 22-én nyílt újra."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Vígszínház - Wikipedia",
+          "url": "https://hu.wikipedia.org/wiki/Vígszínház",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Vígszínház – Vígszínház",
+          "url": "https://vigszinhaz.hu/hu/a-szinhaz/vigszinhaz",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Vígszínház",
+          "url": "https://www.theatre-architecture.eu/hu/db/?theatreId=55",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Ócskapiacok és lebujok helyén, az arisztokrácia összefogásával épült meg a Vígszínház",
+          "url": "https://mult-kor.hu/ocskapiacok-es-lebujok-helyen-az-arisztokracia-osszefogasaval-epult-meg-a-vigszinhaz-20220501",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xiii-lehel",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0614421,
+          47.5184691
+        ]
+      },
+      "address": "1134 Budapest, Váci út 9-15",
+      "visitMinutes": 4,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Lehel Market Hall, Lehel tér",
+          "whatToLookFor": "Look at the postmodern hall by László Rajk, whose steel frame and glass roof echo market halls of the turn of the century. On the park side round upper windows resemble ship portholes, and an angled flagstaff over the entrance evokes a foremast. The corner at Váci út and Gogol utca is shaped like a ship's stern, hence its nickname Kofahajó, the market-trader ship (to be checked). Inside, the supports are blue, the railings red and the horizontal elements yellow (to be checked).",
+          "whyItMatters": "Traders have worked on this site for more than a hundred years (to be checked). The five-storey hall, built in 2000–2002 and opened on 8 February 2002, replaced the open-air market with a covered market and shopping venue. A report of 1930 about the former open-air Ferdinánd tér market described its poor hygiene and quoted residents who feared that rats from the market might invade nearby homes (to be checked). Today the hall has more than 300 shops and two levels of parking (to be checked)."
+        },
+        "hu": {
+          "title": "A Lehel Csarnok, Lehel tér",
+          "whatToLookFor": "Nézd meg Rajk László posztmodern csarnokát, amelynek acélváza és üvegtetője a századfordulós vásárcsarnokokat idézi. A park felőli oldalon a felső szint kerek ablakai hajóablakokra hasonlítanak, a bejárat fölötti ferde zászlórúd árbocot idéz. A Váci út és a Gogol utca sarka hajófarra emlékeztet, innen a Kofahajó becenév (ellenőrizendő). Bent a tartók kékek, a korlátok pirosak, a vízszintes elemek sárgák (ellenőrizendő).",
+          "whyItMatters": "Kereskedők több mint száz éve dolgoznak ezen a helyen (ellenőrizendő). Az öt szintes csarnok 2000 és 2002 között épült, 2002. február 8-án nyílt meg, és a szabadtéri piacot fedett piaccal és bevásárlóhellyel váltotta fel. A hajdani szabadtéri Ferdinánd téri piacról szóló 1930-as tudósítás rossz higiéniáról írt, és a lakók félelmét idézte, hogy a piac patkányai a közeli házakba is behatolhatnak (ellenőrizendő). Ma a csarnokban több mint 300 üzlet és két parkolószint van (ellenőrizendő)."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Lehel Csarnok - Wikipedia",
+          "url": "https://hu.wikipedia.org/wiki/Lehel_Csarnok",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Lehel Csarnok - XIII. Kerületi Közszolgáltató NZrt.",
+          "url": "https://kozszolgaltato.bp13.hu/tevekenysegeink/ingatlanok/lehel_csarnok/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "A piac, melynek patkányhada kis híján lerohanta a várost",
+          "url": "https://welovebudapest.com/cikk/2025/03/21/budapesti-helyek-regen-es-ma-varostortenet-7-resz/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xiii-szent-istvan-park",
+      "category": "residential",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0496474,
+          47.5167626
+        ]
+      },
+      "place": {
+        "en": "in Szent István park, between Újpesti rakpart and Hollán Ernő utca",
+        "hu": "a Szent István parkban, az Újpesti rakpart és a Hollán Ernő utca között"
+      },
+      "visitMinutes": 6,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Szent István Park, Újpesti rakpart",
+          "whatToLookFor": "Look at the T-shaped park of 33,000 square metres by Béla Rerrich, with a fountain in the middle (to be checked). It is surrounded by five- to six-storey modern-style buildings built to a uniform plan, and it looks over the Danube to Margaret Island. Statues and memorials stand in the park and on nearby walls, including ones for Raoul Wallenberg and Ferenc Fejtő (to be checked).",
+          "whyItMatters": "In a decree of 1928 the Capital Public Works Council decided to make a park on the site of a former parquet factory (to be checked). Rerrich laid it out in 1934–1935 (or 1936). It was first called Lipótvárosi park and later named after King Stephen I. The surrounding houses are protected as an ensemble by a 2017 regulation (to be checked). The park was rebuilt in 1961 and 1974, renovated in 1997–1998, and a rose garden was added in 2010 (to be checked)."
+        },
+        "hu": {
+          "title": "A Szent István park, Újpesti rakpart",
+          "whatToLookFor": "Nézd meg Rerrich Béla T alakú, 33 000 négyzetméteres parkját, közepén szökőkúttal (ellenőrizendő). Körülötte ötszintes és hatszintes, modern stílusú házak állnak egységes terv szerint, a park a Dunára és a Margitszigetre néz. A parkban és a közeli falakon szobrok és emlékművek állnak, köztük Raoul Wallenberg és Fejtő Ferenc emlékműve (ellenőrizendő).",
+          "whyItMatters": "Egy 1928-as rendeletben a Fővárosi Közmunkák Tanácsa elhatározta, hogy egy volt parkettagyár helyén parkot létesít (ellenőrizendő). Rerrich Béla 1934–1935-ben (vagy 1936-ra) alakította ki. Eleinte Lipótvárosi parknak hívták, később Szent István királyról nevezték el. A környező házak együttesét 2017-es fővárosi rendelet védi (ellenőrizendő). A parkot 1961-ben és 1974-ben átépítették, 1997–1998-ban felújították, 2010-ben rózsakertet ültettek bele (ellenőrizendő)."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Szent István park (Budapest) - Wikipedia",
+          "url": "https://hu.wikipedia.org/wiki/Szent_István_park_(Budapest)",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Szent István park 3. - Budapest100",
+          "url": "https://budapest100.hu/house/szent-istvan-park-3/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Ezerarcú Újlipótváros",
+          "url": "https://epiteszforum.hu/ezerarcu-ujlipotvaros",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    }
+  ]
+}

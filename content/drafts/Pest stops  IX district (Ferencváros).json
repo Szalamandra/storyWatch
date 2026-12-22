@@ -1,0 +1,424 @@
+{
+  "format": "storywatch.stops",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "stops": [
+    {
+      "id": "ix-iparmuveszeti",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.068202,
+          47.4859506
+        ]
+      },
+      "address": "1091 Budapest, Üllői út 33-37",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Museum of Applied Arts, Üllői út",
+          "whatToLookFor": "Look at the large colourful dome and the Hungarian motifs on the façade. Zsolnay made the ceramic cladding and the roof. This is Ödön Lechner and Gyula Pártos's Secession palace, and the museum closed it in September 2017 because of its condition and a planned renovation, so you can see it from outside only (to be checked).",
+          "whyItMatters": "Rómer Flóris and Ferenc Pulszky founded the museum in 1872. The 1890 competition gave first prize to Lechner and Pártos's plan, Keletre magyar, meaning Hungarians, go east, as its motto. The palace was built in 1893–1896 and inaugurated on 25 October 1896 with Franz Joseph I and Wilhelm II present (to be checked), and it opened to the public on 20 November 1897. It was once mocked as the Cigánycsászár palace, but is now valued as a prime Secession work (to be checked). The reopening is expected no earlier than autumn 2027, while a full renovation may last until 2035."
+        },
+        "hu": {
+          "title": "Az Iparművészeti Múzeum, Üllői út",
+          "whatToLookFor": "Nézd meg a nagy, színes kupolát és a homlokzat magyaros motívumait. A kerámiaburkolatot és a tetőt a Zsolnay-gyár készítette. Ez Lechner Ödön és Pártos Gyula szecessziós palotája; a múzeum 2017 szeptemberében az épület állapota és a tervezett felújítás miatt bezárt, így kívülről láthatod (ellenőrizendő).",
+          "whyItMatters": "Rómer Flóris és Pulszky Ferenc alapította a múzeumot 1872-ben. Az 1890-es pályázaton Lechner és Pártos Keletre magyar jeligéjű terve nyerte az első díjat. A palota 1893 és 1896 között épült, 1896. október 25-én avatták fel I. Ferenc József és II. Vilmos jelenlétében (ellenőrizendő), a nagyközönség előtt 1897. november 20-án nyílt meg. Egykor Cigánycsászár-palotának gúnyolták, ma a magyar szecesszió egyik legértékesebb alkotása (ellenőrizendő). Az újranyitás legkorábban 2027 őszére várható, a teljes felújítás 2035-ig is eltarthat."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Iparművészeti Múzeum - Wikipedia",
+          "url": "https://hu.wikipedia.org/wiki/Iparművészeti_Múzeum",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Iparművészeti Múzeum Lechner-palota",
+          "url": "https://muzej.hu/muzeum/iparmuveszeti-muzeum-lechner-palota",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "130 éve az iparművészet otthona",
+          "url": "https://nemzetiarchivum.hu/stories/Iparmuveszeti-Muzeum-130-eves-2026",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Iparművészeti Múzeum - Főépület",
+          "url": "https://oroksegnapok.gov.hu/helyszin/3044",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ix-nagycsarnok",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0589936,
+          47.4865753
+        ]
+      },
+      "address": "1093 Budapest, Vámház körút 1-3",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Great Market Hall, Vámház körút",
+          "whatToLookFor": "Look at the red and yellow brick front with Zsolnay pyrogranite, the Zsolnay glazed roof tiles and ceramic roof ornaments, and the neo-Gothic stone entrance gates. Inside, the iron-framed main nave is 150 metres long and 28 metres high. The hall still works as a market, with food stalls and other vendors.",
+          "whyItMatters": "Samu Pecz won an international competition to design the hall, built in 1894–1896 and opened on 15 February 1897. It stands by the Pest end of Liberty Bridge, near the former customs house where goods from the Danube were cleared. Goods once arrived by railway and through a tunnel from the embankment (to be checked). The Second World War damaged the hall, and it was closed from 1991 as unsafe, rebuilt, and reopened in 1994. In 1999 it received the FIABCI Prix d'Excellence (to be checked)."
+        },
+        "hu": {
+          "title": "A Nagycsarnok, Vámház körút",
+          "whatToLookFor": "Nézd meg a vörös és sárga téglás homlokzatot Zsolnay-pirogránittal, a mázas Zsolnay-tetőcserepeket és kerámia tetődíszeket, valamint a neogótikus kő bejárati kapukat. Bent a vasvázas főhajó 150 méter hosszú és 28 méter magas. A csarnok ma is piacként működik, élelmiszerárusokkal és más kereskedőkkel.",
+          "whyItMatters": "Pecz Samu nyerte a csarnok tervezésére kiírt nemzetközi pályázatot, 1894 és 1896 között épült, 1897. február 15-én nyílt meg. A Szabadság híd pesti hídfője mellett áll, a régi vámház közelében, ahol a Dunán érkező árukat vámolták. Az árut egykor vasúton és az alsó rakpartról induló alagúton szállították be (ellenőrizendő). A második világháború megrongálta, 1991-ben életveszélyessé vált, bezárták, átépítették, és 1994-ben nyílt újra. 1999-ben megkapta a FIABCI Prix d'Excellence díjat (ellenőrizendő)."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Központi Vásárcsarnok - Wikipedia",
+          "url": "https://hu.wikipedia.org/wiki/Központi_Vásárcsarnok",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Központi Vásárcsarnok",
+          "url": "https://www.budapestinfo.hu/hu/kozponti-vasarcsarnok",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Vámház körúti Vásárcsarnok (Nagycsarnok)",
+          "url": "https://oroksegnapok.gov.hu/seta/1985",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Great Market Hall",
+          "url": "https://www.erih.net/i-want-to-go-there/site/great-market-hall",
+          "language": "en",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ix-pava",
+      "category": "church",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0735389,
+          47.4833145
+        ]
+      },
+      "address": "1094 Budapest, Páva utca 39",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Páva Street Synagogue, Páva utca",
+          "whatToLookFor": "Look at the façade, which turns away from the street toward the inner courtyard, so the building seems to look inward. Inside, the blue, gold and white decoration has a Star of David on the vault and images of the biblical columns Jachin and Boaz. Maccabean lilies decorate the walls and women's gallery (to be checked). The memorial courtyard's six columns stand for more than 500,000 Hungarian and six million European victims (to be checked).",
+          "whyItMatters": "Lipót Baumhorn designed the eclectic synagogue on land donated to the congregation in 1909 by factory owner Géza Belatini Braun (to be checked). Building began in 1923, and it was consecrated on 6 January 1924, with room for 1,700 people. The inward-facing design was reportedly requested amid growing anti-Jewish feeling after the First World War (to be checked). It served as a place of worship until 1944, then as an internment camp, and occasional services resumed in 1945 (to be checked). Heritage restoration began in 2003, and since 2004 it has been part of the Holocaust Memorial Center."
+        },
+        "hu": {
+          "title": "A Páva utcai zsinagóga, Páva utca",
+          "whatToLookFor": "Nézd meg a homlokzatot, amely az utcától az udvar felé fordul, így az épület befelé tekint. Bent a kék, arany és fehér díszítésen Dávid-csillag látszik a boltozaton, valamint a bibliai Jákin és Boáz oszlop képe. A falakat és a női karzatot makkabeus liliomok díszítik (ellenőrizendő). Az emlékudvar hat oszlopa több mint 500 000 magyar és hatmillió európai áldozatra emlékeztet (ellenőrizendő).",
+          "whyItMatters": "Baumhorn Lipót tervezte az eklektikus zsinagógát arra a telekre, amelyet 1909-ben Belatini Braun Géza gyáros adományozott a hitközségnek (ellenőrizendő). Az építkezés 1923-ban kezdődött, 1924. január 6-án szentelték fel, 1700 ember fér el benne. A befelé forduló kialakítást állítólag az első világháború utáni növekvő zsidóellenes hangulat miatt kérték (ellenőrizendő). 1944-ig imahely volt, majd internálótábor, 1945-től alkalmi istentiszteleteket tartottak benne (ellenőrizendő). Műemléki helyreállítása 2003-ban kezdődött, 2004 óta a Holokauszt Emlékközpont része."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Páva utcai zsinagóga - Wikipedia",
+          "url": "https://hu.wikipedia.org/wiki/Páva_utcai_zsinagóga",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Zsinagóga – Holokauszt Emlékközpont",
+          "url": "https://hdke.hu/rolunk/epulet/zsinagoga/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Tények, Adatok – Holokauszt Emlékközpont - hdke",
+          "url": "https://hdke.hu/rolunk/tenyek-adatok/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Épített örökség / Built heritage",
+          "url": "https://collections.milev.hu/collections/show/251",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ix-bartok-terem",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0716319,
+          47.4696439
+        ]
+      },
+      "address": "1095 Budapest, Komor Marcell utca 1",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Müpa Budapest, Komor Marcell utca",
+          "whatToLookFor": "Look at the simple lines, the near absence of decorative elements and the large, continuous glass surfaces (to be checked). The complex puts the Ludwig Museum on the Danube side, the Bartók Béla National Concert Hall in the middle and the Festival Theatre in the east wing, all joined by a tall entrance hall with glass walls. A monumental organ faces the audience in the concert hall.",
+          "whyItMatters": "Gábor Zoboki's office, Zoboki, Demeter és Társaik, designed the complex, built in 2002–2005, and the Müpa opened on 14 March 2005. It was conceived as one multi-purpose cultural centre bringing music, visual art and theatre together. The concert hall and the theatre were built as separate reinforced-concrete boxes on springs, on a house-within-a-house principle to keep out outside noise (to be checked). The organ was completed in 2006, and the building won the FIABCI Prix d'Excellence in 2006 and the FIABCI public award in 2007."
+        },
+        "hu": {
+          "title": "A Müpa Budapest, Komor Marcell utca",
+          "whatToLookFor": "Nézd meg az egyszerű vonalakat, a díszítőelemek szinte teljes hiányát és a nagy, összefüggő üvegfelületeket (ellenőrizendő). Az épületegyüttesben a Duna felőli oldalon a Ludwig Múzeum, középen a Bartók Béla Nemzeti Hangversenyterem, a keleti szárnyban a Fesztiválszínház áll, mindhármat magas, üvegfalú előcsarnok köti össze. A hangversenyteremben monumentális orgona néz a közönségre.",
+          "whyItMatters": "Zoboki Gábor irodája, a Zoboki, Demeter és Társaik Építésziroda tervezte az épületegyüttest, amely 2002 és 2005 között épült, a Müpa 2005. március 14-én nyílt meg. Többcélú kulturális központnak szánták, amely a zenét, a képzőművészetet és a színházat egy helyen egyesíti. A hangversenytermet és a színházat külön, rugókon álló vasbeton dobozként építették, a ház a házban elv szerint, hogy kiszűrjék a külső zajt (ellenőrizendő). Az orgona 2006-ra készült el, az épület 2006-ban FIABCI Prix d'Excellence, 2007-ben FIABCI közönségdíjat nyert."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Müpa - Wikipedia",
+          "url": "https://hu.wikipedia.org/wiki/Müpa",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Az épületről - Müpa",
+          "url": "https://mupa.hu/rolunk/az-epuletrol",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "„Süket építészek, vak akusztikusok . . . ” – Interjú Zoboki Gáborral a zengő-terek építészetéről",
+          "url": "https://epiteszforum.hu/suket-epiteszek-vak-akusztikusok--interju-zoboki-gaborral-a-zengo-terek-epiteszeterol",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Húszéves a Müpa: így lett a rendhagyó ötletből az egyik ... - Infostart",
+          "url": "https://infostart.hu/kultura/2025/03/14/huszeves-a-mupa-igy-lett-a-rendhagyo-otletbol-az-egyik-legismertebb-magyar-marka",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ix-ferencvarosi-templom",
+      "category": "church",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0671651,
+          47.4833749
+        ]
+      },
+      "address": "1092 Budapest, Bakáts tér 13",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Ferencváros Church, Bakáts tér",
+          "whatToLookFor": "Look at the neo-Romanesque, Lombard-type basilica with a tower of about 67 metres over the main entrance, flanked by two smaller turrets. Over the portal a Christ relief by Leó Feszler (to be checked) sits in the gable, with a statue of Saint Francis by Gyula Szász above it. A Saint Francis statue by Alajos Stróbl is set in the north wall (to be checked). Inside, Mór Than and Károly Lotz painted the murals.",
+          "whyItMatters": "A smaller church of 1822 stood here until the 1838 flood badly damaged it, and it was later demolished. Frigyes Feszl, Imre Steindl and Miklós Ybl were invited to design the new one, and Ybl's neo-Romanesque plan beat Steindl's neo-Gothic proposal. Building began in 1867 and Archbishop János Simor consecrated the church on 24 April 1879, timed for the royal couple's 25th wedding anniversary. The murals were painted in 1879–1881. After war damage the church was restored under László Gerő, and a new renovation began in 2019."
+        },
+        "hu": {
+          "title": "A ferencvárosi templom, Bakáts tér",
+          "whatToLookFor": "Nézd meg a neoromán, lombard típusú bazilikát, amelynek főbejárata fölött mintegy 67 méteres torony emelkedik két kisebb toronysisakkal. A kapu fölötti oromzatban Feszler Leó Krisztus-domborműve áll (ellenőrizendő), fölötte Szász Gyula Szent Ferenc-szobra. Stróbl Alajos Szent Ferenc-szobra az északi falba van építve (ellenőrizendő). Bent Than Mór és Lotz Károly festette a falképeket.",
+          "whyItMatters": "Itt állt egy 1822-es kisebb templom, amelyet az 1838-as árvíz súlyosan megrongált, később lebontották. Az újat Feszl Frigyes, Steindl Imre és Ybl Miklós is meghívást kapott tervezni; Ybl neoromán terve győzött Steindl neogótikus javaslata ellen. Az építés 1867-ben kezdődött, Simor János hercegprímás 1879. április 24-én szentelte fel a templomot, a királyi pár 25. házassági évfordulójára időzítve. A falképek 1879 és 1881 között készültek. A háborús sérülések után Gerő László vezetésével állították helyre, új felújítása 2019-ben kezdődött."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Assisi Szent Ferenc-templom (Ferencváros) - Wikipedia",
+          "url": "https://hu.wikipedia.org/wiki/Assisi_Szent_Ferenc-templom_(Ferencváros)",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Ferencvárosi római katolikus plébániatemplom",
+          "url": "https://ybl.bparchiv.hu/hu/alkotasok/ferencvarosi-romai-katolikus-plebaniatemplom",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "BudapestCity.org | Ferencvárosi plébániatemplom",
+          "url": "https://budapestcity.org/templomok/09/Ferencvarosi-plebaniatemplom/index.html",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Assisi Szent Ferenc-plébániatemplom",
+          "url": "https://www.visitesztergom-budapest.hu/assisi-szent-ferenc-plebaniatemplom",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ix-zwack",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0705083,
+          47.4760796
+        ]
+      },
+      "address": "1095 Budapest, Dandár utca 1",
+      "visitMinutes": 4,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Zwack Unicum House, Dandár utca",
+          "whatToLookFor": "Look at the factory buildings of the old distillery site. The old distillery has been restored to its original form using a period photograph, and a section of the factory has been returned to its original state for the museum (to be checked). The site now joins Unicum production with a museum, a distillery, a tasting cellar and a visitor escape room. Booking ahead for a guided visit to the old distillery and cellar is advised (to be checked).",
+          "whyItMatters": "József Zwack founded the firm in 1840 (to be checked). The family legend says the Zwack court physician made the herbal drink for Emperor Joseph II, who tasted it and said, Das ist ein Unicum (to be checked). The factory moved to the Soroksári út site by the Danube in 1892 (to be checked). Under more than forty years of communism the family lost it, and after returning to Hungary in 1988 Péter Zwack soon bought the factory back with the Underberg family (to be checked). The factory was renovated in 1945 after severe bombing (to be checked)."
+        },
+        "hu": {
+          "title": "A Zwack Unicum Ház, Dandár utca",
+          "whatToLookFor": "Nézd meg a régi szeszfőzde telepének gyárépületeit. A régi szeszfőzdét korabeli fényképpel az eredeti formájára állították vissza, a gyár egy részét is az eredeti állapotába hozták a múzeum számára (ellenőrizendő). A helyszín ma a Unicum gyártását egy múzeummal, főzdével, kóstolópincével és látogatói szabadulószobával kapcsolja össze. Az öreg szeszfőzdébe és a pincébe vezetett látogatáshoz előzetes jelentkezés javasolt (ellenőrizendő).",
+          "whyItMatters": "Zwack József 1840-ben alapította a céget (ellenőrizendő). A családi legenda szerint a Zwack udvari orvos készítette a gyógynövényes italt II. József császárnak, aki megkóstolva azt mondta: Das ist ein Unicum (ellenőrizendő). A gyár 1892-ben költözött a Duna melletti Soroksári úti telephelyre (ellenőrizendő). A család a negyven évnél hosszabb kommunista korszakban elveszítette, Zwack Péter 1988-as hazatérése után hamarosan az Underberg családdal együtt visszavásárolta a gyárat (ellenőrizendő). A gyárat 1945-ben súlyos bombázás után újították fel (ellenőrizendő)."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "A Zwack történet – Az Unicum Ház hivatalos oldala",
+          "url": "https://unicumhaz.hu/a-zwack-tortenet/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Pincék mélyén, titkok és legendák nyomában – Az Unicum Házban ...",
+          "url": "https://welovebudapest.com/cikk/2025/10/06/zwack-unicum-haz-soroksari-ut/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Múzeum - Unicum Ház",
+          "url": "https://www.museum.hu/muzeum/1212/Zwack_Unicum_Muzeum_es_Latogatokozpont?f",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    }
+  ]
+}

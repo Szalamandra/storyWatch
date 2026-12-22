@@ -1,0 +1,692 @@
+{
+  "format": "storywatch.stops",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "stops": [
+    {
+      "id": "v-gresham",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0479092,
+          47.4998167
+        ]
+      },
+      "address": "1051 Budapest, Széchenyi István tér 5-6",
+      "visitMinutes": 4,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "Gresham Palace, Széchenyi István tér",
+          "whatToLookFor": "Look at the ornate façade of this Hungarian Art Nouveau palace, with its reliefs and sculptures, and through the gate at the peacock-patterned wrought-iron grilles of the courtyard (to be checked). The stained glass is by Miksa Róth and the ceramic decoration by the Zsolnay factory; the ironwork is by Gyula Jungfer (to be checked). Guests of the hotel's restaurant or bar can see more of the interior (to be checked).",
+          "whyItMatters": "Zsigmond Quittner and the Vágó brothers designed the palace as the Budapest seat of the London insurance company Gresham; it was built in 1904–1906 (or 1907). On the ground floor the Gresham Café hosted the Gresham Circle, an artists' group of the years between the wars. After war damage and poor repairs the nationalised building was let as flats and decayed. Restored, it reopened in 2004 as a hotel, now the Four Seasons, and it belongs to the World Heritage site. Quittner is said to have hidden small hearts in the lift panel and the tiles as a token of love (to be checked)."
+        },
+        "hu": {
+          "title": "A Gresham-palota, Széchenyi István tér",
+          "whatToLookFor": "Nézd meg ennek a magyar szecessziós palotának a díszes homlokzatát domborműveivel és szobraival, és a kapun át az udvar páva mintás kovácsoltvas rácsait (ellenőrizendő). Az ólomüveg ablakok Róth Miksa, a kerámiadíszek a Zsolnay-gyár munkái; a vasmunkát Jungfer Gyula készítette (ellenőrizendő). A szálloda éttermében vagy bárjában ülve a belső terekből is látni valamit (ellenőrizendő).",
+          "whyItMatters": "Quittner Zsigmond és a Vágó fivérek tervezték a palotát a londoni Gresham biztosítótársaság budapesti székházának; 1904 és 1906 között (vagy 1907-ben) épült. A földszinti Gresham Kávéházban találkozott a Gresham-kör, a két háború közötti művészcsoport. A háborúban megsérült, rosszul helyreállított, államosított épületet lakásnak adták ki, és állapota romlott. A felújítás után 2004-ben szállodaként nyílt meg újra, ma a Four Seasons működik benne, és a világörökségi helyszín része. Quittner állítólag apró szíveket rejtett a liftpanelba és a csempékbe szerelme jeléül (ellenőrizendő)."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Gresham-palota - Wikipedia",
+          "url": "https://hu.wikipedia.org/wiki/Gresham-palota",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Gresham-palota - Budapest Info",
+          "url": "https://www.budapestinfo.hu/hu/gresham-palota",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Gresham-palota",
+          "url": "https://budapestcity.org/muemlekek/05/Gresham/index.html",
+          "language": "en",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v-parisi-udvar",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0549016,
+          47.493436
+        ]
+      },
+      "address": "1053 Budapest, Ferenciek tere 10",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Párisi Udvar arcade, Ferenciek tere",
+          "whatToLookFor": "Look at the ceramic-covered façade, which mixes neo-Gothic and Moorish forms. The architect cut off the corner of the building to give it an extra façade and the main entrance. Only the second-floor balcony and the band below it came from the Zsolnay factory (to be checked); much of the ceramic is from German factories. Stained glass by Miksa Róth and ironwork by Jungfer are inside (to be checked). The passage is part of a hotel, so access may be limited (to be checked).",
+          "whyItMatters": "Henrik Schmahl designed the building for the Belvárosi Savings Bank, with offices below, flats above and a shopping passage called the Párisi Udvar, and Frigyes Spiegel designed its first Secessionist interior. Work began in 1909 and ended in 1912 (or 1913). It stands on the site of the Brudern house, built in 1817 by Mihály Pollack, whose passage was said to follow the Passage des Panoramas in Paris. Nationalised in 1949, it was altered inside; the Jégbüfé café ran on the ground floor from 1952 to 2015. A renovation from 2016 to 2019 made it a hotel."
+        },
+        "hu": {
+          "title": "A Párisi Udvar, Ferenciek tere",
+          "whatToLookFor": "Nézd meg a kerámiaburkolatú homlokzatot, amely neogótikus és mór formákat vegyít. A tervező levágta az épület sarkát, így újabb homlokzat és a főbejárat született. Csak a második emeleti erkély és a alatta futó sáv származik a Zsolnay-gyárból (ellenőrizendő), a kerámia nagy része német gyárakból jött. Bent Róth Miksa ólomüvegei és Jungfer vasmunkái láthatók (ellenőrizendő). Az átjáró egy szálloda része, ezért a bejutás korlátozott lehet (ellenőrizendő).",
+          "whyItMatters": "Schmahl Henrik tervezte a Belvárosi Takarékpénztár számára: lent irodák, fent bérlakások, a földszinten a Párisi Udvar nevű bevásárlóátjáró kapott helyet; eredeti szecessziós belső tereit Spiegel Frigyes tervezte. Az építés 1909-ben kezdődött és 1912-ben (vagy 1913-ban) fejeződött be. Helyén állt a Brudern-ház, amelyet Pollack Mihály épített 1817-ben, és amelynek átjárója a párizsi Passage des Panoramas mintáját követte. 1949-ben államosították, belsejét átalakították; a földszinten 1952 és 2015 között a Jégbüfé működött. A 2016 és 2019 közötti felújítás szállodává alakította."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Párizsi udvar - Wikipedia",
+          "url": "https://hu.wikipedia.org/wiki/Párizsi_udvar",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Textil, hologram, luxusszálló: a Párisi Udvar története | szmo.hu",
+          "url": "https://www.szeretlekmagyarorszag.hu/multunk/textil-hologram-luxusszallo-a-parisi-udvar-tortenete/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "A Párisi udvar visszavétele | Magyar Hang",
+          "url": "https://hang.hu/magyar-hang-plusz/a-parisi-udvar-visszavetele-162934",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v-vigado",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0495693,
+          47.4959699
+        ]
+      },
+      "address": "1051 Budapest, Vigadó tér 2",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Pesti Vigadó, Vigadó tér",
+          "whatToLookFor": "Look at the main façade, where Frigyes Feszl mixed Romantic forms with Eastern and folk motifs in an attempt to create a Hungarian style. Dancing figures by Károly Alexy stand on the columns. The capitals carry moustached male heads, and some ornament is taken from the braiding on hussar uniforms (to be checked). Above runs a frieze of kings by János Marschalkó (to be checked).",
+          "whyItMatters": "The first hall here, the Redoute by Mihály Pollack, opened in 1833 and was destroyed by Austrian cannon fire from Buda Castle on 15 May 1849. Feszl was commissioned in 1859 to design its replacement, built in 1859–1865 as a dance hall that became a venue for concerts, balls and exhibitions. In 1875 Franz Liszt and Richard Wagner gave a joint concert here to raise money for Bayreuth. Badly damaged in the Second World War, the Vigadó reopened in 1980, was renovated again from 2004 to 2014, and now belongs to the Hungarian Academy of Arts."
+        },
+        "hu": {
+          "title": "A Pesti Vigadó, Vigadó tér",
+          "whatToLookFor": "Nézd meg a főhomlokzatot, ahol Feszl Frigyes romantikus formákat keveredett keleti és népi motívumokkal, magyar stílus megteremtésére törekedve. Az oszlopokon táncoló alakok állnak Alexy Károly művei. A fejezeteken bajuszos férfifők láthatók, a díszítés egy része a huszáregyenruha zsinórozásából ered (ellenőrizendő). Fent királyokat ábrázoló dombormű-fríz fut Marschalkó János alkotása (ellenőrizendő).",
+          "whyItMatters": "Az első itteni épületet, Pollack Mihály Redoute-ját 1833-ban nyitották meg, és 1849. május 15-én a budai várból lőtt osztrák ágyúk lerombolták. Feszl Frigyest 1859-ben bízták meg a pótlás tervezésével; az 1859 és 1865 között épült táncteremből a koncertek, bálok és kiállítások színhelye lett. 1875-ben Liszt Ferenc és Richard Wagner itt adott közös hangversenyt a bayreuthi színház javára. A második világháborúban súlyosan megsérült, 1980-ban nyílt meg újra, 2004 és 2014 között ismét felújították, ma a Magyar Művészeti Akadémia tulajdona."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Pesti Vigadó",
+          "url": "https://hu.wikipedia.org/wiki/Pesti_Vigadó",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "150 éves Feszl Táncpalotája",
+          "url": "https://mnl.gov.hu/a_het_dokumentuma/150_eves_feszl_tancpalotaja.html",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "A Pesti Vigadó története dióhéjban",
+          "url": "https://nemzetiarchivum.hu/stories/A-Pesti-Vigado-tortenete-diohejban",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "A VIGADÓRÓL",
+          "url": "https://www.vigado.hu/hu/a-pesti-vigado-tortenete",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v-postatakarek",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0523009,
+          47.5043434
+        ]
+      },
+      "address": "1054 Budapest, Hold utca 4",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Postal Savings Bank, Hold utca",
+          "whatToLookFor": "Look up at the high, richly shaped roof covered in coloured Zsolnay tiles. Golden-yellow ceramic beehives and rows of majolica bees on the façade stand for thrift and hard work. Winged snakes mark the ends of the main front and bull heads sit on the central roof. Octagonal columns mark the corners, and the tower tops recall Indian motifs. The curved parapet carries a flower mosaic taken from folk art (to be checked).",
+          "whyItMatters": "Ödön Lechner and Sándor Baumgarten won the competition for the headquarters of the Postal Savings Bank, founded in 1895 to gather small savings. Building began in 1900 and the house was handed over on 16 December 1901. The glass dome over the cash hall was taken down in the 1930s, after weather damage made it dangerous (to be checked). After the bank ceased, the National Bank owned the house from the early 1950s (to be checked). Today the State Treasury works here, and a restored cash hall, started in 2021 (to be checked), serves its customers."
+        },
+        "hu": {
+          "title": "A Postatakarékpénztár, Hold utca",
+          "whatToLookFor": "Nézz fel a magas, gazdagon tagolt tetőre, amelyet színes Zsolnay-cserepek borítanak. A homlokzat aranysárga kerámia méhkasai és a majolika méhsorok a takarékosság és a szorgalom jelei. A főhomlokzat végein szárnyas kígyók, a középső tetőn bikafejek állnak. Nyolcszögletű oszlopok jelölik a sarkokat, a tornyok teteje indiai mintákat idéz. A hajlított mellvéden népművészeti virágmozaik fut (ellenőrizendő).",
+          "whyItMatters": "Lechner Ödön és Baumgarten Sándor nyerte meg a Postatakarékpénztár székházának tervpályázatát; a pénztárat 1895-ben alapították a kis megtakarítások gyűjtésére. Az építés 1900-ban kezdődött, a házat 1901. december 16-án adták át. A pénztárterem üvegkupoláját az 1930-as években bontották le, miután az időjárás veszélyessé tette (ellenőrizendő). A pénztár megszűnése után az 1950-es évek elejétől a Magyar Nemzeti Bank birtokolta az épületet (ellenőrizendő). Ma a Magyar Államkincstár működik benne, ügyfeleit a 2021-ben megkezdett felújítás után helyreállított pénztárterem fogadja (ellenőrizendő)."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Postatakarékpénztár - Wikipedia",
+          "url": "https://hu.wikipedia.org/wiki/Postatakarékpénztár",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "A Kincstár központi épülete",
+          "url": "https://www.allamkincstar.gov.hu/pfile/file?inline=true&path=/header-tartalmak/rolunk/a-kincstar-tortenete/a-kincstar-kozponti-epulete",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Magyar Királyi Postatakarékpénztár",
+          "url": "https://budapestcity.org/muemlekek/05/Postatakarek-penztar/index.html",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Több százan keresték fel a KÖN hétvégéjén a Kincstár épületeit - Magyar Államkincstár",
+          "url": "https://www.allamkincstar.gov.hu/hirek/tobb-szazan-kerestek-fel-a-kon-hetvegejen-a-kincstar-epuleteit-",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v-torok-bankhaz",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0525801,
+          47.4952866
+        ]
+      },
+      "address": "1052 Budapest, Szervita tér 3",
+      "visitMinutes": 4,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Török Bank House, Szervita tér",
+          "whatToLookFor": "Look at the shop front, a light steel frame with large glass surfaces that works almost like a curtain wall (to be checked). Above, the fourth floor is a wide glazed area ending in three round-arched windows (to be checked). A monumental pediment crowns this Secession house, with a coloured mosaic of Hungaria glorified by Miksa Róth (or by Miksa Róth and Zsigmond Vajda), between two winged-head sculptures (to be checked).",
+          "whyItMatters": "Henrik Böhm and Ármin Hegedűs designed the house for the Török bank, whose plans were chosen although the competition was won by others. The bank, founded in 1897, specialised in the class lottery, with the slogan Török szerencséje örök, meaning Török's luck is eternal. The site was bought in 1905 and the house dates from 1906. On the roof once stood Atlas and a biblical couple carrying a globe that was lit at night (to be checked); it was removed in 1939 (or it fell in the war). After the bank closed in 1950 the upper offices became flats."
+        },
+        "hu": {
+          "title": "A Török Bankház, Szervita tér",
+          "whatToLookFor": "Nézd meg az üzletsor könnyű acélvázas, nagy üvegfelületű homlokzatát, amely szinte függönyfalként hat (ellenőrizendő). Fölötte a negyedik emelet széles, három félköríves ablakban végződő üvegfal (ellenőrizendő). A szecessziós házat monumentális oromzat koronázza, rajta Róth Miksa (vagy Róth Miksa és Vajda Zsigmond) színes mozaikja, Hungária megdicsőülése, két szárnyas fej szobor között (ellenőrizendő).",
+          "whyItMatters": "Böhm Henrik és Hegedűs Ármin tervezte a házat a Török bank számára; terveiket választották, bár a pályázatot mások nyerték. Az 1897-ben alapított bank az osztálysorsjáték szervezésére szakosodott, jelmondata így hangzott: Török szerencséje örök. A telket 1905-ben vásárolták meg, a ház 1906-ból való. A tetején egykor Atlasz és egy bibliai pár tartott egy éjszaka kivilágított földgömböt (ellenőrizendő); 1939-ben szedték le (vagy a háborúban esett le). A bank 1950-es megszűnése után a felső irodákból lakások lettek."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Török Bankház - Wikipedia",
+          "url": "https://hu.wikipedia.org/wiki/Török_Bankház",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Török bankház, Budapest",
+          "url": "https://kitervezte.minerva.hu/epuletek/iroda/torok-bankhaz-budapest/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Török-bankház, Budapest 5",
+          "url": "https://muemlekem.hu/muemlek/show/621",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "GUIDE@HAND - Török Bankház",
+          "url": "https://guideathand.com/hu/sight/torok-bankhaz",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v-tozsdepalota",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0491793,
+          47.5037418
+        ]
+      },
+      "address": "1054 Budapest, Szabadság tér 17",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Stock Exchange Palace, Szabadság tér",
+          "whatToLookFor": "Look at the 145-metre front of Süttő and Sóskút limestone, with an Egyptian-looking air (to be checked). A 20-metre-high entrance portal is framed by two neo-Renaissance towers with lions (to be checked). Find the statues of Mercury, for trade, and Hephaestus, for industry (to be checked), and the wheat motifs at the foot of the columns. The style is late eclectic, with historicist details.",
+          "whyItMatters": "Ignác Alpár won the public competition for the Budapest Commodity and Stock Exchange. Building began in 1902, the exchange moved in during the autumn of 1905 and the palace was finished in 1907; it was then considered the largest exchange building in Europe. The exchange was dissolved in 1948. After the Lenin Institute and the House of Hungarian Technology, Hungarian Television moved in in 1955, and its news opening made the entrance familiar to viewers. The television left in 2009 and the palace has stood empty since; a private fund bought it at the end of 2024 (to be checked)."
+        },
+        "hu": {
+          "title": "A Tőzsdepalota, Szabadság tér",
+          "whatToLookFor": "Nézd meg a süttői és sóskúti mészkőből épült 145 méteres homlokzatot, amelynek kissé egyiptomi a hatása (ellenőrizendő). A 20 méter magas főbejárat két, oroszlános neoreneszánsz torony között áll (ellenőrizendő). Keresd Merkúr, a kereskedelem, és Héphaisztosz, az ipar szobrát (ellenőrizendő), valamint az oszlopok lábán a búzamotívumokat. A stílus késő eklektikus, historizáló részletekkel.",
+          "whyItMatters": "Alpár Ignác nyerte meg a Budapesti Árú- és Értéktőzsde nyilvános tervpályázatát. Az építés 1902-ben kezdődött, a tőzsde 1905 őszén költözött be, a palota 1907-ben készült el; akkor Európa legnagyobb tőzsdeépületének tartották. A tőzsdét 1948-ban megszüntették. A Lenin Intézet és a Magyar Technika Háza után 1955-ben a Magyar Televízió költözött be, híradójának nyitóképe ismertté tette a bejáratot. A televízió 2009-ben kiköltözött, azóta a palota üresen áll; 2024 végén egy magánalap vásárolta meg (ellenőrizendő)."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Tőzsdepalota (Budapest) - Wikipedia",
+          "url": "https://hu.wikipedia.org/wiki/Tőzsdepalota_(Budapest)",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Tőzsdepalota - Tőzsdemúzeum",
+          "url": "https://tozsdemuzeum.hu/tozsdepalota/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "A Tőzsdepalota - a Szabadság tér egyik legmarkánsabb épülete",
+          "url": "https://www.otpedia.hu/lexikon/helyek/tozsdepalota-szabadsag-ter-legmarkansabb-epulete_2/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Úgy maradt… A tévészékházként ismert Tőzsdepalota története",
+          "url": "https://epiteszforum.hu/ugy-maradt--a-teveszekhazkent-ismert-tozsdepalota-tortenete",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v-mta",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0461337,
+          47.5012627
+        ]
+      },
+      "address": "1051 Budapest, Széchenyi István tér 9",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Hungarian Academy of Sciences, Széchenyi István tér",
+          "whatToLookFor": "Look at this neo-Renaissance palace, called Hungary's first public building in that style. Emil Wolff made the façade sculptures. On the main front six allegorical women stand for History, Law, Mathematics, Philology, Philosophy and Physiography (to be checked); at the corners stand scholars such as Newton, Galileo and Descartes (to be checked). Marble tablets above the windows record the Academy's milestones (to be checked).",
+          "whyItMatters": "In 1825 Count István Széchenyi offered a year's income from his estates, 60,000 forints, to found a Hungarian learned society, which first worked in rented rooms. A nationwide collection began in 1859 (or 1860) to pay for a permanent home. Friedrich August Stüler of Berlin designed it, Antal Szkalnitzky directed the building and Miklós Ybl represented the Academy. Work began in 1862, the first meeting was held in 1865 and the grand opening followed on 11 December 1865. The Great Hall has wall paintings by Károly Lotz, and the historic interiors were renovated in 2023–2025 (to be checked)."
+        },
+        "hu": {
+          "title": "A Magyar Tudományos Akadémia, Széchenyi István tér",
+          "whatToLookFor": "Nézd meg ezt a neoreneszánsz palotát, amelyet az első ilyen stílusú magyar középületként tartanak számon. A homlokzati szobrokat Wolff Emil készítette. A főhomlokzaton hat allegorikus nőalak a Történelmet, a Jogtudományt, a Mennyiségtant, a Nyelvtudományt, a Bölcselet és a Természetrajzot jelképezi (ellenőrizendő); a sarkokon olyan tudósok állnak, mint Newton, Galilei és Descartes (ellenőrizendő). Az ablakok fölötti márványtáblák az Akadémia mérföldköveit rögzítik (ellenőrizendő).",
+          "whyItMatters": "Gróf Széchenyi István 1825-ben egyéves birtokjövedelmét, 60 000 forintot ajánlott fel magyar tudós társaság alapítására, amely eleinte bérelt helyiségekben dolgozott. 1859-ben (vagy 1860-ban) országos gyűjtés indult a végleges székházra. A berlini Friedrich August Stüler tervezte, Szkalnitzky Antal vezette az építést, Ybl Miklós az Akadémiát képviselte. A munka 1862-ben kezdődött, az első ülést 1865-ben tartották, a díszes megnyitó 1865. december 11-én volt. A Nagyterem falfestményei Lotz Károly művei, a történeti belső tereket 2023 és 2025 között újították fel (ellenőrizendő)."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Magyar Tudományos Akadémia - Wikipedia",
+          "url": "https://hu.wikipedia.org/wiki/Magyar_Tudományos_Akadémia",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "A Magyar Tudományos Akadémia Székháza",
+          "url": "https://mta.hu/data/dokumentumok/egyeb_dokumentumok/MTA_szekhaztortenet_PRESS_OK.pdf",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Sokáig számkivetett volt az MTA - 24.hu",
+          "url": "https://24.hu/tudomany/2021/09/19/magyar-tudomanyos-akademia-budapest/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "A Magyar Tudományos Akadémia székháza",
+          "url": "https://mi.abtk.hu/hu/digitaliak/digitalis-keptar/a-magyar-tudomanyos-akademia-szekhaza",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v-uveghaz",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0537812,
+          47.5054628
+        ]
+      },
+      "address": "1054 Budapest, Vadász utca 29",
+      "visitMinutes": 4,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Glass House, Vadász utca",
+          "whatToLookFor": "This plain commercial house of the 1930s is called the Glass House because it was built as a showroom and warehouse for glass building products. The Carl Lutz memorial room in the former garage is open to visitors daily from 13:00 to 16:00 (to be checked); other times may be arranged for groups and former residents (to be checked).",
+          "whyItMatters": "The house was built in the 1930s to plans by Lajos Kozma for the Weiss family. The Swiss delegation's Emigration Department opened here on 24 July 1944, and the building became a shelter for Jews and a centre of Jewish resistance. About 3,000 people found refuge here (to be checked), and it was one of 76 Budapest houses under Swiss protection (to be checked). In 2005 the Carl Lutz Foundation opened the memorial room. The house is now a museum about Carl Lutz and his colleagues (to be checked)."
+        },
+        "hu": {
+          "title": "Az Üvegház, Vadász utca",
+          "whatToLookFor": "Ez az 1930-as évekbeli, egyszerű üzletház azért az Üvegház, mert építési üvegtermékek bemutatótermének és raktárának épült. A volt garázsban nyílt Carl Lutz-emlékszoba naponta 13 és 16 óra között látogatható (ellenőrizendő); csoportoknak és egykori lakóknak más időpont is egyeztethető (ellenőrizendő).",
+          "whyItMatters": "A házat az 1930-as években Kozma Lajos tervei szerint építették a Weiss család számára. 1944. július 24-én itt nyílt meg a svájci követség kivándorlási osztálya, az épület pedig a zsidók menedékhelye és a zsidó ellenállás egyik központja lett. Mintegy háromezer ember talált itt menedéket (ellenőrizendő), a ház a svájci védelem alatt álló 76 budapesti épület egyike volt (ellenőrizendő). 2005-ben a Carl Lutz Alapítvány emlékszobát nyitott. Ma múzeum, amely Carl Lutz és munkatársai történetét mutatja be (ellenőrizendő)."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Carl Lutz - Wikipedia",
+          "url": "https://hu.wikipedia.org/wiki/Carl_Lutz",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Emlékszoba - Glass House",
+          "url": "https://www.uveghaz.org/hu/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "A magyarországi zsidók védelme 1944–1945: Carl Lutz és más ...",
+          "url": "https://www.eda.admin.ch/countries/hungary/hu/home/svajc-es-magyarorszag/carl-lutz.html",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Jóval több, mint óra, csoki és semlegesség – Budapesti séta a svájci kultúra nyomában",
+          "url": "https://welovebudapest.com/toplista/gerbeaud-carl-lutz-kalvin-janos-svajci-helyek-budapesten/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v-bedo-haz",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0503988,
+          47.505601
+        ]
+      },
+      "address": "1054 Budapest, Honvéd utca 3",
+      "visitMinutes": 4,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Bedő House, Honvéd utca",
+          "whatToLookFor": "Look at the apple-green, asymmetrical façade decorated with plant motifs. The ceramic flowers came from the Zsolnay factory in Pécs, and the stone carvings are by Rezső Müller (to be checked). The house mixes Belgian and Hungarian Secession with Jugendstil. On the ground floor a café and a museum show Hungarian Secession interiors, with furniture, porcelain, ironwork and paintings.",
+          "whyItMatters": "Béla Bedő and his wife bought the site in 1901, and in 1903 Bedő commissioned Emil Vidor to design the house. Vidor drew not only the façade but also the wall paintings and the leaded stained-glass and cut-glass windows. The Bedő family lived here, and the house also held the offices of the First Pest Spodium and Glue Factory and flats for its workers (to be checked). In the 1960s it was a works canteen. After decay, a full renovation began in 2003, and the museum opened in 2007 (to be checked)."
+        },
+        "hu": {
+          "title": "A Bedő-ház, Honvéd utca",
+          "whatToLookFor": "Nézd meg az almazöld, aszimmetrikus, növényi motívumokkal díszített homlokzatot. A kerámiavirágok a pécsi Zsolnay-gyárból származnak, a kőfaragványok Müller Rezső művei (ellenőrizendő). A ház belga és magyar szecessziót, valamint Jugendstilt vegyít. A földszinten kávéház és múzeum mutatja be a magyar szecessziós enteriőröket bútorokkal, porcelánnal, vasmunkákkal és festményekkel.",
+          "whyItMatters": "Bedő Béla és felesége 1901-ben vásárolta meg a telket, Bedő 1903-ban bízta meg Vidor Emilt a ház megtervezésével. Vidor nemcsak a homlokzatot, hanem a falfestéseket, az ólomüveg és a csiszolt üveg ablakokat is megtervezte. A Bedő család itt lakott, a házban az Első Pesti Spódium- és Enyvgyár központi irodája és a munkások lakásai is helyet kaptak (ellenőrizendő). Az 1960-as években üzemi étkezde működött benne. Az elhanyagolt épület teljes felújítása 2003-ban kezdődött, a múzeum 2007-ben nyílt meg (ellenőrizendő)."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Vidor Emil - Wikipedia",
+          "url": "https://hu.wikipedia.org/wiki/Vidor_Emil",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Minden a szecesszióról szól Budapest egyik legszebb kávéházában | szmo.hu",
+          "url": "https://www.szeretlekmagyarorszag.hu/budapest/szecesszios-kavehaz-bedo-haz-mysecretbudapest-magyar-szecesszio-budapest/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Akik nélkül Budapest biztosan másként festene – Vidor Emil",
+          "url": "https://welovebudapest.com/cikk/2023/04/11/latnivalok-es-kultura-vidor-emil-szecesszio-epiteszet/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Bedő House (House of Hungarian Art Nouveau)",
+          "url": "https://www.lonelyplanet.com/points-of-interest/bedo-house-house-of-hungarian-art-nouveau/1098075",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v-igazsagugyi",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0484401,
+          47.5079497
+        ]
+      },
+      "address": "1055 Budapest, Kossuth Lajos tér 12",
+      "visitMinutes": 5,
+      "reviewStatus": "draft",
+      "story": {
+        "en": {
+          "title": "The Palace of Justice, Kossuth Lajos tér",
+          "whatToLookFor": "Look at the 125-metre main front on Kossuth tér, with its six-column portico and sculpted pediment, a late eclectic design with neo-Renaissance forms and strong Baroque details. Zala György made the pediment group, showing a court hearing. A three-horse chariot by Károly Senyei crowns the roof, and seated figures by János Fadrusz flank the centre. The lower part is grey granite (to be checked).",
+          "whyItMatters": "Alajos Hauszmann designed the palace for the Hungarian Royal Curia, the supreme court, and it was built in 1893–1896. The Curia stayed until 1949. After the Second World War the building was damaged and restored, and from 1950 it held political-history and art institutions, then the Ethnographic Museum from 1973 until 2017. A renovation designed by the Archikon office followed, and Alajos Stróbl's marble statue of Justitia returned to the central hall after decades away. Justice has come back to the palace."
+        },
+        "hu": {
+          "title": "Az Igazságügyi Palota, Kossuth Lajos tér",
+          "whatToLookFor": "Nézd meg a Kossuth téri, 125 méteres főhomlokzatot hatoszlopos timpanonos oszlopcsarnokával. Késő eklektikus terv ez neoreneszánsz formákkal és erős barokk részletekkel. Az oromcsoport Zala György műve, bírósági tárgyalást ábrázol. A tetőt Senyei Károly háromlovas fogata koronázza, a középrész két oldalán Fadrusz János ülő alakjai állnak. Az alsó rész szürke gránit (ellenőrizendő).",
+          "whyItMatters": "Hauszmann Alajos tervezte a palotát a Magyar Királyi Kúria számára, 1893 és 1896 között épült. A Kúria 1949-ig maradt benne. A második világháború után megsérült és helyreállították, 1950-től politikatörténeti és művészeti intézmények, 1973-tól 2017-ig a Néprajzi Múzeum működött benne. Az Archikon építésziroda tervei szerinti felújítás következett, és Stróbl Alajos márvány Justitia-szobra évtizedek után visszatért a központi csarnokba. Az igazságszolgáltatás visszatért a palotába."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Igazságügyi palota (Budapest, Kossuth Lajos tér) - Wikipedia",
+          "url": "https://hu.wikipedia.org/wiki/Igazságügyi_palota_(Budapest,_Kossuth_Lajos_tér)",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Igazságügyi Palota (Magyar Királyi Kúria)",
+          "url": "https://budapestcity.org/muemlekek/05/Igazsagugyi-Palota/index.html",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Iustitia, itthon vagy? – Ilyen lett a felújított Kúria épülete",
+          "url": "https://www.octogon.hu/epiteszet/bejartuk-a-felujitott-kuria-epuletet/",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Justitia visszatért – bejártuk a Kúria megújult épületét és megnéztük, mire költöttek 41 milliárdot",
+          "url": "https://hvg.hu/kultura/20261020_justitia-visszatert-bejartuk-a-kuria-megujult-epuletet-es-leesett-az-allunk",
+          "language": "hu",
+          "accessedOn": "2026-12-21",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
+    }
+  ]
+}

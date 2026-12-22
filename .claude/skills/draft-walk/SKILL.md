@@ -67,6 +67,7 @@ The user's rule: an uncertain fact goes in, with a sign that it needs checking. 
 
 - `names` lists how the style is written, per language. A name ending in `*` may go on with letters, for Hungarian endings: `barokk*` finds "barokkos". A name without `*` must match whole. Never add a short word that also means something else: "román" alone is also "Romanian" and a family name, so the entry has `román kori` and `román stílus*`. Neo- forms belong to the same entry.
 - After changing names, list every match in the drafts with its sentence and look at each one.
+- `StoryWatch-styles.md`, written by `npm run build-catalogue`, lists under "Style words with no note yet" the style words in stops that no entry finds: start there for a new entry. Its search words are a fixed list in `scripts/styles-list.js`; add a word there when a new kind of style turns up.
 - `whatToLookFor`: 2 to 4 sentences: the period, then what to look for from the street (windows, doors, columns, roof, ornament, painting, material), then one sentence on the neo- form if there is one. Never name a building: the text shows beside many.
 - Sources as for a stop: opened, own words, never Wikipedia alone. Marks and disagreements work the same, and show as signs in the note.
 - `reviewStatus` stays `draft` until the user says in chat that an entry is checked; there is no button for it.
