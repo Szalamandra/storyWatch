@@ -1238,6 +1238,50 @@ a {
   color: var(--sw-text-secondary);
 }
 
+/* Time at each stop: a choice with an icon, and the slider of `Set minutes` under it */
+
+.stop-time .choice-block {
+  border-bottom: 1px solid var(--sw-divider);
+}
+
+.stop-time .choice-block:last-child {
+  border-bottom: 0;
+}
+
+.stop-time .choice {
+  border-bottom: 0;
+}
+
+.stop-time .choice input,
+.stop-time .choice .icon {
+  flex: none;
+  color: var(--sw-text-secondary);
+}
+
+.stop-time .choice input:checked ~ .icon {
+  color: var(--sw-action);
+}
+
+.stop-time-slider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 0 12px 38px;
+}
+
+.stop-time-slider input {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  accent-color: var(--sw-action);
+}
+
+.stop-time-slider output {
+  min-width: 4.5em;
+  font-weight: 600;
+  text-align: end;
+}
+
 /* MapLibre's attribution, in our colours */
 
 .stage .map .maplibregl-ctrl-attrib {

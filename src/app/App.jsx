@@ -20,6 +20,7 @@ import { choiceOf, planAddForPlanning, stopsBeside } from '../library/catalogue.
 import { isMadeUp, showStop } from '../library/library.js';
 import { loadPlaces } from '../library/places.js';
 import { budgetOf, loadPlanSettings, savePlanSettings } from '../library/planSettings.js';
+import { loadStopTime, saveStopTime, stopTimer, withStopTime } from '../library/stopTime.js';
 import { planSavePlanned, reachBox, showPlanned } from '../library/plannedWalk.js';
 import { useCatalogue } from '../library/useCatalogue.js';
 import { useLibrary } from '../library/useLibrary.js';
@@ -71,6 +72,7 @@ export default function App({ openedLibrary }) {
   const { preference, choosePreference, theme } = useAppearance();
   const [language, setLanguage] = useState(() => loadLanguage(localStorage, navigator.language));
   const [storyChoice, setStoryChoice] = useState(() => loadStoryLanguage(localStorage));
+  const [stopTime, setStopTime] = useState(() => loadStopTime(localStorage)); // the time at each stop: { kind, minutes }
   const library = useLibrary(openedLibrary);
   const location = useLocation();
   const [state, dispatch] = useReducer(walkReducer, initialWalkState);
@@ -119,6 +121,16 @@ export default function App({ openedLibrary }) {
   // Removing the last stop shortens the walk a moment before the state follows.
   const stopIndex = Math.min(state.stopIndex, walk.stops.length - 1);
   const planned = panel === 'planned' ? planResult?.walk : null;
+  // The time at each stop of the settings, in copies of the stops for the panels that give times. The map and
+  // the saves keep the walk as it is. A planned walk was found with the time chosen then; its figures follow a
+  // new choice, its stops only at the next `Plan`.
+  const timer = useMemo(() => stopTimer(stopTime, storyLanguage), [stopTime, storyLanguage]);
+  const timed = useCallback(
+    (shown) => (shown && stopTime.kind !== 'own' ? { ...shown, stops: withStopTime(shown.stops, timer) } : shown),
+    [stopTime.kind, timer],
+  );
+  const timedWalk = useMemo(() => timed(walk), [timed, walk]);
+  const timedPlanned = useMemo(() => timed(planned), [timed, planned]);
   const highlightedStopId = planned ? null : (stopId ?? (walking ? walk.stops[stopIndex].id : null));
   const choosingStart = useMemo(() => (planDraft.start ? { coordinates: planDraft.start } : NO_PLACE_YET), [planDraft.start]);
   const lookedAt = search?.point;
@@ -306,6 +318,10 @@ export default function App({ openedLibrary }) {
     saveStoryLanguage(localStorage, next);
     setStoryChoice(next);
   };
+  const chooseStopTime = (next) => {
+    saveStopTime(localStorage, next);
+    setStopTime(next);
+  };
 
   // Both end with another walk on the map, from its beginning.
   const openWalk = async (id) => {
@@ -402,7 +418,7 @@ export default function App({ openedLibrary }) {
     try {
       const found = await askPlan({
         start: planDraft.start,
-        stops: candidates.map(({ id, location, visitMinutes }) => ({ id, coordinates: location.coordinates, visitMinutes })),
+        stops: candidates.map((stop) => ({ id: stop.id, coordinates: stop.location.coordinates, visitMinutes: timer(stop) })),
         budget,
         loop: planDraft.loop,
         avoidSteps: planDraft.avoidSteps,
@@ -645,11 +661,11 @@ export default function App({ openedLibrary }) {
               />
             )}
             {panel === 'overview' && library.hasWalk && (
-              <Overview walk={walk} text={text} storyLanguage={storyLanguage} reader={reader} onClose={closePanel} />
+              <Overview walk={timedWalk} text={text} storyLanguage={storyLanguage} reader={reader} onClose={closePanel} />
             )}
             {panel === 'stops' && library.hasWalk && (
               <StopList
-                walk={walk}
+                walk={timedWalk}
                 text={text}
                 language={language}
                 storyLanguage={storyLanguage}
@@ -680,6 +696,7 @@ export default function App({ openedLibrary }) {
                 onDraft={changePlanDraft}
                 library={library.data}
                 appStops={appStops}
+                timer={timer}
                 text={text}
                 language={language}
                 busy={planBusy}
@@ -745,7 +762,7 @@ export default function App({ openedLibrary }) {
             )}
             {planned && (
               <PlannedWalk
-                walk={planned}
+                walk={timedPlanned}
                 result={planResult}
                 candidates={planResult.candidates}
                 text={text}
@@ -782,7 +799,7 @@ export default function App({ openedLibrary }) {
             )}
             {panel === 'summary' && !walking && library.hasWalk && (
               <WalkSummary
-                walk={walk}
+                walk={timedWalk}
                 text={text}
                 language={language}
                 storyLanguage={storyLanguage}
@@ -817,6 +834,8 @@ export default function App({ openedLibrary }) {
           onPreference={choosePreference}
           storyChoice={storyChoice}
           onStoryChoice={chooseStoryLanguage}
+          stopTime={stopTime}
+          onStopTime={chooseStopTime}
           language={language}
           storyLanguage={storyLanguage}
           library={library}

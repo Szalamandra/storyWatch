@@ -319,6 +319,15 @@ export const strings = {
     warnings: 'Worth checking',
     storyLanguage: 'Language of the stories',
     storyLanguageChoice: { 'same-as-ui': 'Same as the app', en: 'English', hu: 'Magyar' },
+    stopTime: 'Time at each stop',
+    stopTimeChoice: { own: 'As the stop says', none: 'No time', reading: 'Reading time', minutes: 'Set minutes' },
+    stopTimeHint: {
+      own: 'The time given with each stop',
+      none: 'Only the walking counts',
+      reading: 'About as long as the voice takes to read it',
+      minutes: (minutes) => `${minutes} min at every stop`,
+    },
+    stopTimeSlider: 'Minutes at each stop',
     onlyIn: {
       en: 'English text. There is no Hungarian version yet.',
       hu: 'Hungarian text. There is no English version yet.',
@@ -788,6 +797,15 @@ export const strings = {
     warnings: 'Érdemes megnézni',
     storyLanguage: 'A történetek nyelve',
     storyLanguageChoice: { 'same-as-ui': 'Mint az alkalmazásé', en: 'English', hu: 'Magyar' },
+    stopTime: 'Idő megállónként',
+    stopTimeChoice: { own: 'A megálló saját ideje', none: 'Nincs idő', reading: 'Felolvasás ideje', minutes: 'Megadott perc' },
+    stopTimeHint: {
+      own: 'Az egyes megállóknál megadott idő',
+      none: 'Csak a gyaloglás számít',
+      reading: 'Nagyjából amennyi ideig a felolvasás tart',
+      minutes: (minutes) => `${minutes} perc minden megállónál`,
+    },
+    stopTimeSlider: 'Perc megállónként',
     onlyIn: {
       en: 'Angol szöveg. Magyar változat még nincs.',
       hu: 'Magyar szöveg. Angol változat még nincs.',

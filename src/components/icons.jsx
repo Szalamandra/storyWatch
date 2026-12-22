@@ -26,6 +26,34 @@ export function ListenIcon() {
   );
 }
 
+/** For the time at each stop: the stop's own time, none, and a timer. Reading time uses ListenIcon. */
+export function StopTimeIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 21s-6-5.4-6-10.5a6 6 0 0 1 12 0C18 15.6 12 21 12 21z" />
+      <circle cx="12" cy="10.5" r="2" />
+    </svg>
+  );
+}
+
+export function NoTimeIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="8" />
+      <path d="M6.5 6.5l11 11" />
+    </svg>
+  );
+}
+
+export function TimerIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="13.5" r="7" />
+      <path d="M10 3h4M12 3v3.5M12 13.5V10M18 7.5l1.5-1.5" />
+    </svg>
+  );
+}
+
 export function StopIcon() {
   return (
     <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">

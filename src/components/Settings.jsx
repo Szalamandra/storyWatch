@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { STORY_LANGUAGES } from '../i18n/story.js';
 import { pathsDate } from '../routing/router.js';
+import { STOP_TIME_KINDS, TIMER } from '../library/stopTime.js';
 import { PREFERENCES } from '../theme/appearance.js';
 import { BackupSection, readBackupFile, RestorePreview } from './Backup.jsx';
 import Dialog from './Dialog.jsx';
+import { ListenIcon, NoTimeIcon, StopTimeIcon, TimerIcon } from './icons.jsx';
 import { ImportProblems } from './Import.jsx';
 
 export default function Settings({ text, language, library, storyLanguage, onRestore, onClose, ...choices }) {
@@ -93,7 +95,7 @@ function MapData({ text, language }) {
   );
 }
 
-function Preferences({ text, preference, onPreference, storyChoice, onStoryChoice }) {
+function Preferences({ text, preference, onPreference, storyChoice, onStoryChoice, stopTime, onStopTime }) {
   return (
     <>
       <Choices
@@ -113,7 +115,60 @@ function Preferences({ text, preference, onPreference, storyChoice, onStoryChoic
         chosen={storyChoice}
         onChoose={onStoryChoice}
       />
+      <StopTime text={text} stopTime={stopTime} onStopTime={onStopTime} />
     </>
+  );
+}
+
+const STOP_TIME_ICONS = { own: StopTimeIcon, none: NoTimeIcon, reading: ListenIcon, minutes: TimerIcon };
+
+/** How long to count at each stop. Choosing `Set minutes` opens a slider under it. */
+function StopTime({ text, stopTime, onStopTime }) {
+  const { kind, minutes } = stopTime;
+  return (
+    <fieldset className="choices stop-time">
+      <legend>{text.stopTime}</legend>
+      {STOP_TIME_KINDS.map((value) => {
+        const Icon = STOP_TIME_ICONS[value];
+        const hint = text.stopTimeHint[value];
+        return (
+          <div key={value} className="choice-block">
+            <label className="choice">
+              <input
+                type="radio"
+                name="stop-time"
+                value={value}
+                checked={value === kind}
+                onChange={() => onStopTime({ kind: value, minutes })}
+              />
+              <Icon />
+              <span>
+                {text.stopTimeChoice[value]}
+                <small>{typeof hint === 'function' ? hint(minutes) : hint}</small>
+              </span>
+            </label>
+            {value === 'minutes' && kind === 'minutes' && (
+              <div className="stop-time-slider">
+                <input
+                  id="stop-time-minutes"
+                  type="range"
+                  min={TIMER.min}
+                  max={TIMER.max}
+                  step={1}
+                  value={minutes}
+                  aria-label={text.stopTimeSlider}
+                  aria-valuetext={`${minutes} ${text.minutes}`}
+                  onChange={(event) => onStopTime({ kind, minutes: Number(event.target.value) })}
+                />
+                <output htmlFor="stop-time-minutes">
+                  {minutes} {text.minutes}
+                </output>
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </fieldset>
   );
 }
 

@@ -1,18 +1,20 @@
 import { useState } from 'react';
 import { AMOUNTS, budgetOf, CATEGORIES } from '../library/planSettings.js';
 import { stopsToPlanWith, withinReach } from '../library/plannedWalk.js';
+import { withStopTime } from '../library/stopTime.js';
 import { PanelTop } from './panels.jsx';
 import { Field } from './StoryFields.jsx';
 
 /**
  * The form of the planner. `problem` is what the last search found wrong, see App.jsx.
  * `onFind` gets the stops to choose from. `appStops` are stops of the app that are not in the library:
- * those within reach of the start can be added with `onAddApp`, which is null without a library.
+ * those within reach of the start can be added with `onAddApp`, which is null without a library. `timer` gives
+ * the minutes at a stop, by the settings.
  */
-export function PlanWalk({ draft, onDraft, library, appStops, text, language, busy, problem, onChooseStart, onAddApp, onFind, onClose }) {
+export function PlanWalk({ draft, onDraft, library, appStops, timer, text, language, busy, problem, onChooseStart, onAddApp, onFind, onClose }) {
   const { stops, draftCount } = stopsToPlanWith(library, draft);
   const wanted = appStops.filter(({ category }) => draft.categories.includes(category));
-  const nearStart = draft.start && onAddApp ? withinReach(draft.start, wanted, budgetOf(draft.budget), draft.loop) : [];
+  const nearStart = draft.start && onAddApp ? withinReach(draft.start, withStopTime(wanted, timer), budgetOf(draft.budget), draft.loop) : [];
   const [addFailed, setAddFailed] = useState(false);
   const addNear = async () => {
     setAddFailed(false);

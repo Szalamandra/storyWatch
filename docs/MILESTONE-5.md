@@ -214,3 +214,31 @@ Nothing new is stored: the texts are chosen when shown. The walk and backup form
 - [ ] Airplane mode: the area texts still show
 - [ ] A walk in Pest: no area text, and the planner offers Wikipedia as before
 - [ ] An older saved walk with a Wikipedia text still shows it
+
+# Time at each stop
+
+The user wanted to choose how long the times count at each stop, instead of each stop's own minutes only.
+
+## What changed
+
+1. **Settings, `Time at each stop`**, with an icon for each: `As the stop says` (the stop's own `visitMinutes`, the default, as before), `No time`, `Reading time` (about as long as the voice takes to read the card: its words at 150 a minute in English, 110 in Hungarian, rounded up) and `Set minutes`, which opens a slider of 1 to 20 minutes under it.
+2. **It changes** `At stops` and the walk's time in the walk summary, the stop list, `The walk` description, and the planner's budget and figures. A planned walk shown when the choice changes keeps its stops until the next `Plan`.
+
+The choice is kept on the device in `storywatch.stopTime`, like the theme. Backups and walk files do not change, and the `Minutes at this stop` fields stay.
+
+## Files
+
+| File | What |
+|---|---|
+| `src/library/stopTime.js` (new) | The choice, the reading time, and copies of stops with the chosen minutes |
+| `src/app/App.jsx`, `src/components/PlanWalk.jsx` | Apply it to the shown walk, the planned walk and the planner's stops |
+| `src/components/Settings.jsx`, `src/components/icons.jsx`, `src/app/app.css`, `src/i18n/strings.js` | The choices, their icons and the slider |
+| `tests/unit/stopTime.test.js`, `tests/e2e/stopTime.spec.js` (new) | Tests |
+
+## Phone checklist
+
+- [ ] Settings, `Time at each stop`: the four choices with their icons, readable in Dark and Light
+- [ ] `Set minutes`: the slider opens under it and is easy to move with a finger; `At stops` of a walk follows
+- [ ] `No time` and `Reading time`: `At stops` changes; is the reading time about right when Listen reads a stop?
+- [ ] Plan a walk with `Set minutes` at 15: fewer stops fit than with `No time`
+- [ ] Close and open the app again: the choice is kept
