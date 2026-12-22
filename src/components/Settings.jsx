@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { STORY_LANGUAGES } from '../i18n/story.js';
+import { LANGUAGES } from '../i18n/strings.js';
 import { pathsDate } from '../routing/router.js';
 import { STOP_TIME_KINDS, TIMER } from '../library/stopTime.js';
 import { PREFERENCES } from '../theme/appearance.js';
@@ -34,7 +35,7 @@ export default function Settings({ text, language, library, storyLanguage, onRes
       />
       {!chosenFile && (
         <>
-          <Preferences text={text} {...choices} />
+          <Preferences text={text} language={language} {...choices} />
           <BackupSection library={library} text={text} onRestore={chooseFile} />
           <MapData text={text} language={language} />
         </>
@@ -95,7 +96,7 @@ function MapData({ text, language }) {
   );
 }
 
-function Preferences({ text, preference, onPreference, storyChoice, onStoryChoice, stopTime, onStopTime }) {
+function Preferences({ text, preference, onPreference, language, onLanguage, storyChoice, onStoryChoice, stopTime, onStopTime }) {
   return (
     <>
       <Choices
@@ -106,6 +107,15 @@ function Preferences({ text, preference, onPreference, storyChoice, onStoryChoic
         hints={{ system: text.systemHint }}
         chosen={preference}
         onChoose={onPreference}
+      />
+      {/* The same choice as the EN and HU buttons of the header. */}
+      <Choices
+        name="app-language"
+        legend={text.appLanguage}
+        values={LANGUAGES}
+        labels={text.appLanguageChoice}
+        chosen={language}
+        onChoose={onLanguage}
       />
       <Choices
         name="story-language"

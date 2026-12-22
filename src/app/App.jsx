@@ -832,6 +832,7 @@ export default function App({ openedLibrary }) {
           text={text}
           preference={preference}
           onPreference={choosePreference}
+          onLanguage={chooseLanguage}
           storyChoice={storyChoice}
           onStoryChoice={chooseStoryLanguage}
           stopTime={stopTime}

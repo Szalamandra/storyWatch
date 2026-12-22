@@ -195,6 +195,16 @@ test('stories can have another language than the app, and missing ones say so', 
   await expect(page.getByRole('heading', { name: 'Próbaséta' })).toBeVisible();
 });
 
+test('the language of the app can be chosen in the settings too', async ({ page }) => {
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await page.getByRole('group', { name: 'Language of the app' }).getByRole('radio', { name: 'Magyar' }).check();
+  // The settings themselves change at once, and the header buttons follow.
+  await expect(page.getByRole('group', { name: 'Az alkalmazás nyelve' }).getByRole('radio', { name: 'Magyar' })).toBeChecked();
+  await expect(page.getByRole('button', { name: 'HU, Magyar' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('group', { name: 'Az alkalmazás nyelve' }).getByRole('radio', { name: 'English' }).check();
+  await expect(page.getByRole('group', { name: 'Language of the app' })).toBeVisible();
+});
+
 test('the app still starts when the device allows no database', async ({ page }) => {
   await page.addInitScript(() => {
     IDBFactory.prototype.open = () => { throw new Error('not allowed'); };

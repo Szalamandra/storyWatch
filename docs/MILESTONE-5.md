@@ -242,3 +242,23 @@ The choice is kept on the device in `storywatch.stopTime`, like the theme. Backu
 - [ ] `No time` and `Reading time`: `At stops` changes; is the reading time about right when Listen reads a stop?
 - [ ] Plan a walk with `Set minutes` at 15: fewer stops fit than with `No time`
 - [ ] Close and open the app again: the choice is kept
+
+# Language of the app in Settings
+
+Settings had only `Language of the stories`, so choosing English there changed the stops but not the menus: the menu language was only in the EN and HU buttons of the header.
+
+## What changed
+
+Settings now has `Language of the app` (`Az alkalmazás nyelve`), English or Magyar, above `Language of the stories`. It is the same choice as the header buttons, kept in `storywatch.uiLanguage` as before; the header buttons stay. Backups do not change: they already carried this choice.
+
+## Files
+
+| File | What |
+|---|---|
+| `src/components/Settings.jsx`, `src/app/App.jsx`, `src/i18n/strings.js` | The choice and its texts |
+| `tests/e2e/library.spec.js` | A test |
+
+## Phone checklist
+
+- [ ] Settings, `Language of the app`: choosing English changes the menus at once, and the EN button of the header is marked
+- [ ] With `Language of the stories` at `Same as the app`, the stops follow too
