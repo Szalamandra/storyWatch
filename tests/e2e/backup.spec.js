@@ -33,7 +33,7 @@ test('restoring shows what is in the file first, then brings back walks and pref
   await expect(page.getByRole('heading', { name: 'Krisztinaváros sample walk' })).toBeVisible();
 
   await restoreSample(page);
-  // The backup says: app in Hungarian, stories in English, appearance like the device, which is light.
+  // The backup says: app in Hungarian (its story language is ignored), appearance like the device, which is light.
   await expect(page.getByRole('button', { name: 'Séta indítása' })).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem('storywatch.appearance'))).toBe('system');
   expect(await theme(page)).toBe('light');
@@ -52,7 +52,8 @@ test('an exported backup holds the same library as the one it came from', async 
   const sample = JSON.parse(readFileSync(SAMPLE, 'utf8'));
   const byId = ({ walks, stops }) => [walks, stops].map((items) => items.toSorted((a, b) => a.id.localeCompare(b.id)));
   expect(byId(saved.library)).toEqual(byId(sample.library));
-  expect(saved.preferences).toEqual(sample.preferences);
+  // The language of the stories is no setting any more: the field stays for older apps, always `same-as-ui`.
+  expect(saved.preferences).toEqual({ ...sample.preferences, storyLanguage: 'same-as-ui' });
 });
 
 test('a damaged backup is refused and changes nothing', async ({ page }) => {

@@ -1,7 +1,7 @@
 // The texts of the neighbourhoods in a planned walk. The area guide and its stops are made up.
 import { expect, test } from '@playwright/test';
 import { church, corner, square, walkFile } from '../fixtures/walks.js';
-import { blockMapServer, loadingPage, mapSettled, openApp } from './helpers.js';
+import { blockMapServer, chooseLanguage, loadingPage, mapSettled, openApp } from './helpers.js';
 
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 const heading = (page, name) => page.getByRole('heading', { name, exact: true });
@@ -101,7 +101,7 @@ test('a planned walk tells about its neighbourhoods, follows a left-out stop, an
   expect(spoken.join(' ')).not.toContain('to be checked');
   await button(page, 'Stop').click();
 
-  await page.getByRole('button', { name: /Magyar/ }).click();
+  await chooseLanguage(page, 'Magyar');
   await expect(heading(page, 'West negyed')).toBeVisible();
   await expect(page.getByText('Kitalált kapu itt: West.')).toBeVisible();
 });

@@ -103,7 +103,7 @@ Stores: `stops`, `walks` (ordered stop IDs, not copies), `meta`.
 
 | Screen | Content | From |
 |---|---|---|
-| Walk preview / map | Header, EN/HU, Settings; map; summary; `About this walk`; `Start walk` | M1 |
+| Walk preview / map | Header, language (a globe since Milestone 5), Settings; map; summary; `About this walk`; `Start walk` | M1 |
 | Stop detail, overview | Bottom sheet over the map | M1 |
 | Settings | Appearance | M1 |
 | Stop list, location and recenter, story language, Listen | Added to the screens above | M2 |
@@ -312,6 +312,7 @@ Separate format: one walk is for sharing, a backup is for moving the whole libra
 - **Version 2** (M3) allows walks without an overview: a walk planned in the app has none. New optional fields: `start` and `ownRoute` on a walk, `reviewStatus` in a stop's `overrides`. A version 1 backup is read as version 2 unchanged. An app that only knows version 1 refuses a version 2 file with "made for a newer version". Walk and stops files are still version 1.
 - **Version 3** (M4) allows the category `park`; parks were `square` before. Nothing else changed, so version 1 and 2 backups are read unchanged. An app that only knows version 2 refuses a version 3 file with "made for a newer version" instead of failing on the unknown category. Walk and stops files stay version 1: an older app refuses one with a park and names the category. Samples of every version are in `tests/fixtures/backup-v*.json`, and the tests restore each.
 - **`area`** (M5, still version 3): a walk may have `area`, the opening of a Wikipedia article about its area, chosen for a planned walk (`areaText` in `walk.js`: the text in one or both languages, one or two sources, the languages that were shortened, and the licence `CC BY-SA 4.0`). It is an optional field, so the version stays 3: every older backup is read unchanged, and an older app restores the walk without it. Walk files cannot carry it.
+- **`storyLanguage`** (still version 3): the app has no separate language for the stories any more; they follow the language of the app. The field stays in `preferences`, because older apps and older backups need it: new backups always write `same-as-ui`, and a restore ignores the value. Nothing else changed, so the version stays 3 and every sample is read as before.
 - **Included:** stops with `base`, `overrides`, review status, suggestion flag and sources; walks with stop order, geometry, calculated route, start, overviews and area; preferences (`system` stays `system`). **Excluded:** secrets, permissions, caches, audio, tiles, the path data of the app, the live position.
 - **Restore order:** read → check format and version → migrate in memory (`v1→v2→…`) → validate fields *and* relationships → preview (date, counts, what is replaced) → confirm → replace everything in one transaction. Failure at any step leaves the library untouched. Preferences are written in the same transaction and applied afterwards.
 - A newer, unsupported version is rejected with a clear message. Merging is deferred.

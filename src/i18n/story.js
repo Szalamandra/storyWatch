@@ -1,25 +1,9 @@
-// The language of the stories, which can differ from the language of the buttons.
+// The stories are shown in the language of the app. A story missing in it shows in the other language.
 import { LANGUAGES } from './strings.js';
 
-export const STORY_LANGUAGE_KEY = 'storywatch.storyLanguage';
+// What a backup may say about the language of the stories. The app has no such setting any more, but older
+// backups carry it and older apps need it.
 export const STORY_LANGUAGES = ['same-as-ui', ...LANGUAGES];
-
-export function loadStoryLanguage(storage) {
-  try {
-    const saved = storage.getItem(STORY_LANGUAGE_KEY);
-    return STORY_LANGUAGES.includes(saved) ? saved : 'same-as-ui';
-  } catch {
-    return 'same-as-ui';
-  }
-}
-
-export function saveStoryLanguage(storage, choice) {
-  try {
-    storage.setItem(STORY_LANGUAGE_KEY, choice);
-  } catch {
-    // Storage can be blocked. The choice still applies until the app closes.
-  }
-}
 
 /**
  * The text in the wanted language, or in the other one if that is missing.

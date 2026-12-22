@@ -317,10 +317,8 @@ export const strings = {
     languageName: { en: 'English', hu: 'Hungarian' },
     sourceCount: 'Sources',
     warnings: 'Worth checking',
-    appLanguage: 'Language of the app',
+    appLanguage: 'Language',
     appLanguageChoice: { en: 'English', hu: 'Magyar' },
-    storyLanguage: 'Language of the stories',
-    storyLanguageChoice: { 'same-as-ui': 'Same as the app', en: 'English', hu: 'Magyar' },
     stopTime: 'Time at each stop',
     stopTimeChoice: { own: 'As the stop says', none: 'No time', reading: 'Reading time', minutes: 'Set minutes' },
     stopTimeHint: {
@@ -797,10 +795,8 @@ export const strings = {
     languageName: { en: 'angol', hu: 'magyar' },
     sourceCount: 'Források',
     warnings: 'Érdemes megnézni',
-    appLanguage: 'Az alkalmazás nyelve',
+    appLanguage: 'Nyelv',
     appLanguageChoice: { en: 'English', hu: 'Magyar' },
-    storyLanguage: 'A történetek nyelve',
-    storyLanguageChoice: { 'same-as-ui': 'Mint az alkalmazásé', en: 'English', hu: 'Magyar' },
     stopTime: 'Idő megállónként',
     stopTimeChoice: { own: 'A megálló saját ideje', none: 'Nincs idő', reading: 'Felolvasás ideje', minutes: 'Megadott perc' },
     stopTimeHint: {

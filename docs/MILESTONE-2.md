@@ -62,7 +62,7 @@ How Milestone 2 is built. The whole project is in [PLAN.md](PLAN.md); where the 
 | `src/library/libraryStore.js` | IndexedDB: `stops`, `walks`, `meta`. A shared stop is stored once. Imported text (`base`) is apart from local edits (`overrides`) |
 | `src/library/importPlan.js` | Works out what an import would change. The preview shows this plan and `Save` stores it, so they cannot differ |
 | `src/components/Library.jsx`, `Import.jsx` | My walks; errors or preview; `Save`, `Update` or `Save as copy`. Nothing is stored before that |
-| `src/i18n/story.js` | Language of the stories, apart from the app's. A missing translation shows the other language and says so |
+| `src/i18n/story.js` | Picks the text of a story. A missing translation shows the other language and says so. (It first had a setting for the language of the stories, apart from the app's; that was removed in M5, see the end of `MILESTONE-5.md`.) |
 | `src/map/useLocation.js`, `locationMarker.js` | Asks on the first tap. The position is never stored or sent by the app, and GPS rests while the app is in the background |
 
 **Worth knowing**

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { chooseAppearance, importSample, loadingPage, mapSettled, mapState, theme } from '../e2e/helpers.js';
+import { chooseAppearance, chooseLanguage, importSample, loadingPage, mapSettled, mapState, theme } from '../e2e/helpers.js';
 import { APP_ID } from '../../scripts/android.js';
 import * as device from './device.js';
 
@@ -33,7 +33,7 @@ async function showStreetMap(page) {
 async function ready(page) {
   await expect(page.locator('#panel-title')).toBeVisible({ timeout: 20_000 });
   await expect(loadingPage(page)).toBeHidden();
-  await page.getByRole('button', { name: 'EN, English' }).click();
+  await chooseLanguage(page, 'English');
   await mapSettled(page);
   return page;
 }
@@ -180,7 +180,7 @@ test('a source opens in the browser, not inside the app', async () => {
 
 test('Hungarian fits the screen', async () => {
   const page = await firstStart();
-  await page.getByRole('button', { name: 'HU, Magyar' }).click();
+  await chooseLanguage(page, 'Magyar');
   await page.locator('.pin').first().click();
   await page.waitForTimeout(300);
   await mapSettled(page);

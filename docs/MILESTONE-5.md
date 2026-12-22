@@ -243,22 +243,52 @@ The choice is kept on the device in `storywatch.stopTime`, like the theme. Backu
 - [ ] Plan a walk with `Set minutes` at 15: fewer stops fit than with `No time`
 - [ ] Close and open the app again: the choice is kept
 
-# Language of the app in Settings
+# Language in Settings
 
-Settings had only `Language of the stories`, so choosing English there changed the stops but not the menus: the menu language was only in the EN and HU buttons of the header.
+Settings had only `Language of the stories`, so choosing English there changed the stops but not the menus: the menu language was only in the EN and HU buttons of the header. The user asked to remove `Language of the stories`, which made no sense.
 
 ## What changed
 
-Settings now has `Language of the app` (`Az alkalmazás nyelve`), English or Magyar, above `Language of the stories`. It is the same choice as the header buttons, kept in `storywatch.uiLanguage` as before; the header buttons stay. Backups do not change: they already carried this choice.
+1. **Settings, `Language`** (`Nyelv`), English or Magyar: the same choice as the header buttons, kept in `storywatch.uiLanguage` as before. The header buttons stay.
+2. **`Language of the stories` is gone.** The stories follow the language of the app. A story that is missing in it still shows in the other language and says so. `storywatch.storyLanguage` is no longer read; a value left on a device is ignored.
+3. **Backups** (still version 3, see section 5 of `PLAN.md`): `preferences.storyLanguage` stays, because older apps and older backups need it. New backups always write `same-as-ui`, and a restore ignores the value. The backup samples are unchanged and restore as before.
 
 ## Files
 
 | File | What |
 |---|---|
-| `src/components/Settings.jsx`, `src/app/App.jsx`, `src/i18n/strings.js` | The choice and its texts |
-| `tests/e2e/library.spec.js` | A test |
+| `src/components/Settings.jsx`, `src/app/App.jsx`, `src/i18n/strings.js` | The `Language` choice; the story choice and its texts removed |
+| `src/i18n/story.js`, `src/library/preferences.js` | No more loading or saving of the story language; backups write `same-as-ui` |
+| `tests/e2e/library.spec.js` | Tests |
 
 ## Phone checklist
 
-- [ ] Settings, `Language of the app`: choosing English changes the menus at once, and the EN button of the header is marked
-- [ ] With `Language of the stories` at `Same as the app`, the stops follow too
+- [ ] Settings, `Language`: choosing English or Magyar changes the menus and the stops at once, and the globe of the header ticks the same one
+- [ ] Settings has no `Language of the stories`
+- [ ] A backup made before this change restores, and the language stays as it was
+
+# Language globe in the header
+
+The user asked for a small language sign in the main window instead of the EN and HU buttons, which opens English or Hungarian.
+
+## What changed
+
+1. **A globe** in the header, before Places and Settings, replaces the EN and HU buttons. Its name for screen readers says the current language (`Language: English`, `Nyelv: Magyar`).
+2. **A tap opens a small menu under it**: `English` and `Magyar`, each in its own language. The chosen one has a tick and is bold. A tap on the other changes the app at once and closes the menu. The choice is the same as in Settings and is kept as before.
+3. **Closing**: a tap outside the menu, Escape or Back closes it, and nothing else. The menu is a non-modal `<dialog>`, so the Back handler of `App.jsx` closes it like any open window.
+4. The header has one button fewer, so the name has more room on narrow phones.
+
+## Files
+
+| File | What |
+|---|---|
+| `src/components/Header.jsx`, `src/components/icons.jsx`, `src/app/app.css` | The globe, its menu and their look |
+| `src/components/Settings.jsx` | A comment |
+| `tests/e2e/helpers.js` (`chooseLanguage`), `tests/e2e/*.spec.js`, `tests/android/*.spec.js` | The tests choose the language through the globe; a new test for the menu |
+
+## Phone checklist
+
+- [ ] The globe is easy to see in Dark and Light, and the header fits in one line
+- [ ] A tap on it opens English and Magyar under it, over the map; the current one is ticked
+- [ ] Choosing the other changes the menus and the stops at once
+- [ ] Back closes the menu and nothing else; a tap on the map closes it too

@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { adb } from '../../scripts/android.js';
-import { loadingPage, mapSettled } from '../e2e/helpers.js';
+import { chooseLanguage, loadingPage, mapSettled } from '../e2e/helpers.js';
 import { church, corner, square, walkFile } from '../fixtures/walks.js';
 import * as device from './device.js';
 
@@ -13,7 +13,7 @@ const SCHEMATIC_MAP = 'Schematic map, not for navigation';
 async function open() {
   const page = await device.openPage();
   await expect(loadingPage(page)).toBeHidden();
-  await button(page, 'EN, English').click();
+  await chooseLanguage(page, 'English');
   await mapSettled(page);
   return page;
 }

@@ -1,7 +1,7 @@
 // Discover, with made-up Wikipedia answers in the shape the real API gives. Every place is invented.
 import { expect, test } from '@playwright/test';
 import { church, corner, square, walkFile } from '../fixtures/walks.js';
-import { blockMapServer, loadingPage, mapSettled, openApp } from './helpers.js';
+import { blockMapServer, chooseLanguage, loadingPage, mapSettled, openApp } from './helpers.js';
 
 const WIKIPEDIA = 'https://*.wikipedia.org/w/api.php**';
 const CORNER = corner().location.coordinates;
@@ -303,7 +303,7 @@ test('Back and Escape go one step back, and Look elsewhere keeps the list to com
 test('in Hungarian', async ({ page }) => {
   await fakeWikipedia(page);
   await importWalk(page);
-  await page.getByRole('button', { name: /Magyar/ }).click();
+  await chooseLanguage(page, 'Magyar');
   await button(page, 'Sétáim').click();
   await button(page, 'Helyek felfedezése').click();
   await expect(page.getByRole('heading', { name: 'Hol keressek?' })).toBeVisible();
@@ -412,7 +412,7 @@ test('a planned walk keeps the opening of an area chosen on Wikipedia, under Abo
   // After a restart, in Hungarian, without asking Wikipedia.
   await page.reload();
   await expect(loadingPage(page)).toBeHidden({ timeout: 15000 });
-  await page.getByRole('button', { name: /Magyar/ }).click();
+  await chooseLanguage(page, 'Magyar');
   await button(page, 'A séta története').click();
   await expect(page.getByRole('heading', { name: 'A környék' })).toBeVisible();
   await expect(page.getByText('A Kitalált negyed a tesztek kitalált városrésze.')).toBeVisible();
@@ -439,7 +439,7 @@ test('the area of a planned walk: Try again without internet, and a new start as
   await button(page, 'Find a walk').click();
   await expect(page.getByRole('heading', { name: 'Your walk' })).toBeVisible();
   await expect(page.locator('.pick')).toHaveCount(0);
-  await page.getByRole('button', { name: /Magyar/ }).click();
+  await chooseLanguage(page, 'Magyar');
   await expect(page.getByRole('heading', { name: 'A környékről' })).toBeVisible();
   await expect(button(page, 'Keresés a Wikipédián')).toBeVisible();
   expect(asked).toHaveLength(6);

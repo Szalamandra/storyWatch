@@ -14,7 +14,7 @@ import { PlannedWalk } from '../components/PlannedWalk.jsx';
 import Settings from '../components/Settings.jsx';
 import { NoWalk, OtherStop, Overview, StopDetail, StopList, WalkProgress, WalkSummary } from '../components/panels.jsx';
 import { areasNear, DEFAULT_RADIUS, knownAs, lookAround, lookUpOpening, SEARCH_RADIUS, within } from '../discover/wikipedia.js';
-import { loadStoryLanguage, pickText, saveStoryLanguage } from '../i18n/story.js';
+import { pickText } from '../i18n/story.js';
 import { loadLanguage, saveLanguage, strings } from '../i18n/strings.js';
 import { choiceOf, planAddForPlanning, stopsBeside } from '../library/catalogue.js';
 import { isMadeUp, showStop } from '../library/library.js';
@@ -71,7 +71,6 @@ const sameSpot = (a, b) => Boolean(a && b) && a.every((value, index) => value.to
 export default function App({ openedLibrary }) {
   const { preference, choosePreference, theme } = useAppearance();
   const [language, setLanguage] = useState(() => loadLanguage(localStorage, navigator.language));
-  const [storyChoice, setStoryChoice] = useState(() => loadStoryLanguage(localStorage));
   const [stopTime, setStopTime] = useState(() => loadStopTime(localStorage)); // the time at each stop: { kind, minutes }
   const library = useLibrary(openedLibrary);
   const location = useLocation();
@@ -105,7 +104,7 @@ export default function App({ openedLibrary }) {
   const placeRef = useRef(null); // returns the coordinates under the pin for a new stop
 
   const text = strings[language];
-  const storyLanguage = storyChoice === 'same-as-ui' ? language : storyChoice;
+  const storyLanguage = language; // the stories are in the language of the app; a missing one shows the other
   const { walk } = library;
   const stopDraft = savedDraft?.walkId === walk.id ? savedDraft : null;
   const routeProblem = savedProblem?.walkId === walk.id ? savedProblem : null;
@@ -313,10 +312,6 @@ export default function App({ openedLibrary }) {
   const chooseLanguage = (next) => {
     saveLanguage(localStorage, next);
     setLanguage(next);
-  };
-  const chooseStoryLanguage = (next) => {
-    saveStoryLanguage(localStorage, next);
-    setStoryChoice(next);
   };
   const chooseStopTime = (next) => {
     saveStopTime(localStorage, next);
@@ -833,8 +828,6 @@ export default function App({ openedLibrary }) {
           preference={preference}
           onPreference={choosePreference}
           onLanguage={chooseLanguage}
-          storyChoice={storyChoice}
-          onStoryChoice={chooseStoryLanguage}
           stopTime={stopTime}
           onStopTime={chooseStopTime}
           language={language}

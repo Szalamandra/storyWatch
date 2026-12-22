@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { adb } from '../../scripts/android.js';
-import { loadingPage } from '../e2e/helpers.js';
+import { chooseLanguage, loadingPage } from '../e2e/helpers.js';
 import { church, walkFile } from '../fixtures/walks.js';
 import * as device from './device.js';
 
@@ -23,7 +23,7 @@ async function open() {
     device.screenshot('stops-loading');
     throw error;
   });
-  await button(page, 'EN, English').click();
+  await chooseLanguage(page, 'English');
   return page;
 }
 
@@ -116,7 +116,7 @@ test('stops are imported and written, and are there after a restart', async () =
   await button(page, 'Edit text').click();
   await button(page, 'Save').click();
   await expect(page.getByRole('heading', { name: 'My doorway' })).toBeVisible();
-  await button(page, 'HU, Magyar').click();
+  await chooseLanguage(page, 'Magyar');
   await expect(page.getByRole('heading', { name: 'Kapu' })).toBeVisible();
-  await button(page, 'EN, English').click();
+  await chooseLanguage(page, 'English');
 });

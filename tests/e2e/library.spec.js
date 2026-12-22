@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { church, corner, square, walkFile } from '../fixtures/walks.js';
-import { blockMapServer, chooseAppearance, loadingPage, mapSettled, mapState, openApp } from './helpers.js';
+import { blockMapServer, chooseAppearance, chooseLanguage, loadingPage, mapSettled, mapState, openApp } from './helpers.js';
 
 const openMyWalks = (page) => page.getByRole('button', { name: 'My walks' }).click();
 
@@ -175,7 +175,7 @@ test('a stop may give its address instead of coordinates, from the list that com
   expect(Math.abs(end[1] - 47.50332)).toBeLessThan(0.001);
 });
 
-test('stories can have another language than the app, and missing ones say so', async ({ page }) => {
+test('stories follow the language of the app, and a missing one says so', async ({ page }) => {
   const onlyHungarian = corner();
   delete onlyHungarian.story.en;
   await importWalk(page, walkFile({ stops: [onlyHungarian, square()] }));
@@ -184,25 +184,24 @@ test('stories can have another language than the app, and missing ones say so', 
   await expect(page.getByText('There is no English version yet.')).toBeVisible();
   await page.getByRole('button', { name: 'Close' }).click();
 
-  await page.getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('group', { name: 'Language of the stories' }).getByRole('radio', { name: 'Magyar' }).check();
-  await page.getByRole('button', { name: 'Close' }).last().click();
+  await chooseLanguage(page, 'Magyar');
   await expect(page.getByRole('heading', { name: 'Próbaséta' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Start walk' })).toBeVisible();
   await page.locator('.pin').first().click();
   await expect(page.getByText('There is no English version yet.')).toHaveCount(0);
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Próbaséta' })).toBeVisible();
 });
 
-test('the language of the app can be chosen in the settings too', async ({ page }) => {
+test('the language is chosen in the settings too, and there is no separate one for the stories', async ({ page }) => {
   await page.getByRole('button', { name: 'Settings' }).click();
-  await page.getByRole('group', { name: 'Language of the app' }).getByRole('radio', { name: 'Magyar' }).check();
-  // The settings themselves change at once, and the header buttons follow.
-  await expect(page.getByRole('group', { name: 'Az alkalmazás nyelve' }).getByRole('radio', { name: 'Magyar' })).toBeChecked();
-  await expect(page.getByRole('button', { name: 'HU, Magyar' })).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('group', { name: 'Az alkalmazás nyelve' }).getByRole('radio', { name: 'English' }).check();
-  await expect(page.getByRole('group', { name: 'Language of the app' })).toBeVisible();
+  const settings = page.locator('dialog');
+  await expect(settings.getByRole('group', { name: 'Language of the stories' })).toHaveCount(0);
+  await settings.getByRole('group', { name: 'Language' }).getByRole('radio', { name: 'Magyar' }).check();
+  // The settings themselves change at once, and the globe of the header follows.
+  await expect(settings.getByRole('group', { name: 'Nyelv' }).getByRole('radio', { name: 'Magyar' })).toBeChecked();
+  await expect(page.getByRole('button', { name: 'Nyelv: Magyar' })).toBeAttached();
+  await settings.getByRole('group', { name: 'Nyelv' }).getByRole('radio', { name: 'English' }).check();
+  await expect(settings.getByRole('group', { name: 'Language' })).toBeVisible();
 });
 
 test('the app still starts when the device allows no database', async ({ page }) => {

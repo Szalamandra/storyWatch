@@ -75,6 +75,13 @@ export async function chooseAppearance(page, name) {
   await expect(page.locator('dialog')).toHaveCount(0);
 }
 
+/** Opens the globe of the header and chooses `English` or `Magyar`. */
+export async function chooseLanguage(page, name) {
+  await page.getByRole('button', { name: /^(Language|Nyelv): / }).click();
+  await page.locator('#language-menu').getByRole('button', { name, exact: true }).click();
+  await expect(page.locator('#language-menu')).toHaveCount(0);
+}
+
 export const theme = (page) => page.evaluate(() => document.documentElement.dataset.theme);
 
 export const mapState = (page) =>

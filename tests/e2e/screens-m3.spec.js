@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { church, corner, square, walkFile } from '../fixtures/walks.js';
-import { chooseAppearance, mapSettled, openApp } from './helpers.js';
+import { chooseAppearance, chooseLanguage, mapSettled, openApp } from './helpers.js';
 
 // Pictures of the Milestone 3 screens on the real map, for a person to look at. Writes to screenshots/.
 //   LIVE_BASEMAP=1 npx playwright test screens-m3
@@ -74,7 +74,7 @@ test.describe('small phone', () => {
   test.use({ viewport: { width: 360, height: 640 } });
   test('planner in Hungarian', async ({ page }) => {
     await openApp(page);
-    await button(page, 'HU, Magyar').click();
+    await chooseLanguage(page, 'Magyar');
     await plan(page, {
       myWalks: 'Sétáim',
       tick: /Ezek a megállók használhatók tervezett sétákban/,

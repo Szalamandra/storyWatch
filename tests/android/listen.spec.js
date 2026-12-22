@@ -1,6 +1,6 @@
 // Listen as a person uses it. native.spec.js tests the notification, which needs a longer text.
 import { expect, test } from '@playwright/test';
-import { importSample, loadingPage, mapSettled } from '../e2e/helpers.js';
+import { chooseLanguage, importSample, loadingPage, mapSettled } from '../e2e/helpers.js';
 import * as device from './device.js';
 
 test.beforeAll(device.forgetCrashes);
@@ -57,7 +57,7 @@ test('Listen reads a stop without internet, and closing the card stops it', asyn
 
 test('a Hungarian story never gets an English voice', async () => {
   const page = await openFirstStop();
-  await page.getByRole('button', { name: /Magyar/ }).click();
+  await chooseLanguage(page, 'Magyar');
   await expect(button(page, 'Meghallgatás')).toBeVisible();
   // The virtual phone has no Hungarian voice of its own, only an online one.
   await expect(page.getByText('Online hangot használ')).toBeVisible();
@@ -74,7 +74,7 @@ test('a Hungarian story never gets an English voice', async () => {
 test('while reading, a tap on a sentence reads on from there, and the notification stays', async () => {
   const page = await openFirstStop();
   // The test before may have left the app in Hungarian.
-  await page.getByRole('button', { name: 'EN, English' }).click();
+  await chooseLanguage(page, 'English');
   await expect(button(page, 'Listen')).toBeEnabled({ timeout: 20_000 });
   await page.waitForTimeout(1500);
   await touch(page, button(page, 'Listen'));

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { corner, walkFile } from '../fixtures/walks.js';
-import { blockMapServer, chooseAppearance, openApp } from './helpers.js';
+import { blockMapServer, chooseAppearance, chooseLanguage, openApp } from './helpers.js';
 
 const EN = { voiceURI: 'en', lang: 'en-GB', localService: true };
 const HU = { voiceURI: 'hu', lang: 'hu-HU', localService: true };
@@ -68,7 +68,7 @@ test('reading goes on when the theme changes, and stops when the card closes or 
   await page.getByRole('button', { name: 'About this walk' }).click();
   await listen(page).click();
   expect((await spoken(page)).length).toBeGreaterThan(0);
-  await page.getByRole('button', { name: /Magyar/ }).click();
+  await chooseLanguage(page, 'Magyar');
   const hungarian = page.getByRole('button', { name: 'Meghallgatás' });
   await expect(hungarian).toBeVisible();
   expect(await spoken(page)).toEqual([]);
@@ -78,7 +78,7 @@ test('reading goes on when the theme changes, and stops when the card closes or 
 
 test('without a Hungarian voice Listen is off and says why, until a voice is installed', async ({ page }) => {
   await openWithVoices(page, [EN]);
-  await page.getByRole('button', { name: /Magyar/ }).click();
+  await chooseLanguage(page, 'Magyar');
   await openFirstStop(page);
   const button = page.getByRole('button', { name: 'Meghallgatás' });
   await expect(page.getByText('nincs magyar hang')).toBeVisible();

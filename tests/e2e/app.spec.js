@@ -1,15 +1,5 @@
 import { expect, test } from '@playwright/test';
-import {
-  blockMapServer,
-  chooseAppearance,
-  importSample,
-  loadingPage,
-  mapSettled,
-  mapState,
-  mockMapServer,
-  openApp,
-  theme,
-} from './helpers.js';
+import { blockMapServer, chooseAppearance, chooseLanguage, importSample, loadingPage, mapSettled, mapState, mockMapServer, openApp, theme } from './helpers.js';
 
 const pin = (page, number) => page.locator('.pin').nth(number - 1);
 
@@ -175,11 +165,41 @@ test('switching language changes the text and not the appearance', async ({ page
   await openApp(page);
   await chooseAppearance(page, 'Light');
   await pin(page, 1).click();
-  await page.getByRole('button', { name: /Magyar/ }).click();
+  await chooseLanguage(page, 'Magyar');
   await expect(page.getByRole('heading', { name: 'Minta sarokház' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Mit nézz meg?' })).toBeVisible();
   expect(await theme(page)).toBe('light');
   expect(await page.evaluate(() => document.documentElement.lang)).toBe('hu');
+});
+
+test('the globe of the header opens the languages, and Escape or a tap outside closes them', async ({ page }) => {
+  await blockMapServer(page);
+  await openApp(page);
+  await pin(page, 1).click();
+  const globe = page.getByRole('button', { name: 'Language: English' });
+  const menu = page.locator('#language-menu');
+
+  await globe.click();
+  await expect(globe).toHaveAttribute('aria-expanded', 'true');
+  // The chosen language has a tick, and the focus is on it.
+  await expect(menu.getByRole('button', { name: 'English', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(menu.getByRole('button', { name: 'English', exact: true })).toContainText('✓');
+  await expect(menu.getByRole('button', { name: 'English', exact: true })).toBeFocused();
+  await expect(menu.getByRole('button', { name: 'Magyar', exact: true })).toHaveAttribute('aria-pressed', 'false');
+
+  // Escape closes only the menu, not the stop below it.
+  await page.keyboard.press('Escape');
+  await expect(menu).toHaveCount(0);
+  await expect(globe).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'Sample corner house' })).toBeVisible();
+
+  await globe.click();
+  await page.locator('.header .brand').click();
+  await expect(menu).toHaveCount(0);
+
+  await chooseLanguage(page, 'Magyar');
+  await expect(page.getByRole('button', { name: 'Nyelv: Magyar' })).toBeFocused();
+  await expect(page.getByRole('heading', { name: 'Minta sarokház' })).toBeVisible();
 });
 
 test('closing a stop restores the view and the focus', async ({ page }) => {

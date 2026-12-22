@@ -2,7 +2,7 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { adb } from '../../scripts/android.js';
-import { loadingPage, theme } from '../e2e/helpers.js';
+import { chooseLanguage, loadingPage, theme } from '../e2e/helpers.js';
 import * as device from './device.js';
 
 const SAMPLE = 'tests/fixtures/backup-v1.json';
@@ -67,7 +67,7 @@ test('export, erase the app, restore, and restart without internet: everything i
   page = await open();
   await expectSampleLibrary(page);
   expect(await theme(page)).toBe('light'); // `system` on a light phone
-  await page.getByRole('button', { name: 'HU, Magyar' }).click();
+  await chooseLanguage(page, 'Magyar');
   const inBackup = JSON.parse(readFileSync(SAMPLE, 'utf8'));
   const stored = await page.evaluate(
     () =>

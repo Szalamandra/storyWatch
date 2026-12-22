@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { adb } from '../../scripts/android.js';
-import { importSample, loadingPage } from '../e2e/helpers.js';
+import { chooseLanguage, importSample, loadingPage } from '../e2e/helpers.js';
 import { walkFile } from '../fixtures/walks.js';
 import * as device from './device.js';
 
@@ -19,7 +19,7 @@ async function open() {
   const page = await device.openPage();
   await expect(page.locator('#panel-title')).toBeVisible({ timeout: 20_000 });
   await expect(loadingPage(page)).toBeHidden();
-  await page.getByRole('button', { name: 'EN, English' }).click();
+  await chooseLanguage(page, 'English');
   return page;
 }
 

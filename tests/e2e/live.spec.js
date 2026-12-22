@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { chooseAppearance, mapSettled, mapState, openApp } from './helpers.js';
+import { chooseAppearance, chooseLanguage, mapSettled, mapState, openApp } from './helpers.js';
 
 // Uses the real OpenFreeMap server and writes to screenshots/. Run it with:
 //   LIVE_BASEMAP=1 npx playwright test live
@@ -72,7 +72,7 @@ test.describe('Hungarian on a small phone', () => {
 
   test('the start panel and a stop with its address', async ({ page }) => {
     await openApp(page, { sample: false });
-    await page.getByRole('button', { name: 'HU, Magyar' }).click();
+    await chooseLanguage(page, 'Magyar');
     await expect(page.getByRole('heading', { name: 'Válassz sétát' })).toBeVisible();
     await shot(page, 'hu-small-start');
     await openFromPlaces(page, 'Szent Gellért');

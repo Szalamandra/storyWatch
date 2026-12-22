@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { STORY_LANGUAGES } from '../i18n/story.js';
 import { LANGUAGES } from '../i18n/strings.js';
 import { pathsDate } from '../routing/router.js';
 import { STOP_TIME_KINDS, TIMER } from '../library/stopTime.js';
@@ -96,7 +95,7 @@ function MapData({ text, language }) {
   );
 }
 
-function Preferences({ text, preference, onPreference, language, onLanguage, storyChoice, onStoryChoice, stopTime, onStopTime }) {
+function Preferences({ text, preference, onPreference, language, onLanguage, stopTime, onStopTime }) {
   return (
     <>
       <Choices
@@ -108,7 +107,7 @@ function Preferences({ text, preference, onPreference, language, onLanguage, sto
         chosen={preference}
         onChoose={onPreference}
       />
-      {/* The same choice as the EN and HU buttons of the header. */}
+      {/* The same choice as the globe of the header. */}
       <Choices
         name="app-language"
         legend={text.appLanguage}
@@ -116,14 +115,6 @@ function Preferences({ text, preference, onPreference, language, onLanguage, sto
         labels={text.appLanguageChoice}
         chosen={language}
         onChoose={onLanguage}
-      />
-      <Choices
-        name="story-language"
-        legend={text.storyLanguage}
-        values={STORY_LANGUAGES}
-        labels={text.storyLanguageChoice}
-        chosen={storyChoice}
-        onChoose={onStoryChoice}
       />
       <StopTime text={text} stopTime={stopTime} onStopTime={onStopTime} />
     </>
