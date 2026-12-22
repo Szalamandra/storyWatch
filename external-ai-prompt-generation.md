@@ -20,7 +20,7 @@ Run `npm run build-catalogue` first, so both lists are up to date.
    - **For everyone who installs the app:** save it as `content/drafts/<name>-stops.json`, run `npm run check-walk "content/drafts/<name>-stops.json"`, then `npm run build-catalogue`, then build the app again (`npm run android`). The stops become stops of the app: on the map, in Places, and in `StoryWatch-places.md`.
    - **Only on your phone:** open a walk, then Stops → Add stops → `Import stops`. The preview shows any problem before anything is saved. The stops go into your library and into your backups, but not into the app's own list.
 2. **The styles file**, if there is one. The app cannot upload styles. Save it as `content/styles-new.json`, not in `drafts/`, where the build would leave it out as the wrong kind of file. Then ask Claude Code to merge it into `content/styles.json`.
-3. **The report.** It gives the area for each stop: ask Claude Code to add the stops to `content/areas.json`. It also lists the facts marked to be checked, and what to look at on site.
+3. **A short report:** how many stops it found, how many places the app already has there, and any gap, discrepancy or bug it noticed. The facts to check are marked `(to be checked)` inside the stops file itself. Ask Claude Code to add the new stops to their areas in `content/areas.json`.
 
 All stops and styles arrive as drafts. You mark a stop as checked in the app (`Mark as checked`). You mark a style as checked by telling Claude Code.
 
@@ -220,11 +220,11 @@ Give exactly these three parts:
 
 1. **The stops file**, in one code block.
 2. **The styles file**, in one code block, or the words "No new styles".
-3. **A report**, in plain words:
-   - for each stop, its area: the name of an area from the "Styles by area" table in `StoryWatch-styles.md` that it lies in, or "none";
-   - every fact marked `(to be checked)`, with its one source;
-   - every disagreement, with both sources;
-   - what you left out because no source you opened says it;
-   - what should be checked on site, such as a detail that may have gone;
-   - links you could not open, and places you looked at but did not write, with the reason;
-   - corrections to existing style notes, if any.
+3. **A short report.** No full description of the stops or of your work: the stops file already holds that. Give only these lines:
+   - **Found:** how many new stops you wrote, and how many new style notes.
+   - **Already in the app:** how many places `StoryWatch-places.md` already lists for the area you worked in (by district, or by street where it helps).
+   - **Problems:** only if there are any, one short line each:
+     - a gap: places that look missing from the list but that you could not write, with the reason (no second source, no exact address, a link that would not open);
+     - a discrepancy: a place or an address in `StoryWatch-places.md` or `StoryWatch-styles.md` that looks wrong, a duplicate, or an existing style note that looks wrong;
+     - a bug: anything in these instructions or the schema that did not work, or contradicted itself.
+   - If there are no problems, write "No problems found."
