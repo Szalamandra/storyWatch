@@ -13,8 +13,13 @@ The tests erase the app's data on the device. They refuse to run while a real ph
 2. If `adb devices` is empty, run `npm run emulator` and wait for `Ready`, then another minute. Do not start the emulator in its automatic graphics mode: it crashed here as soon as the app opened.
 3. Run `npm run test:android`. Set `SKIP_BUILD=1` to repeat it without rebuilding.
 4. Look at every `screenshots/android-*.png`. Check the clock and battery icons against the header, the gesture bar against the panel, and the route against the streets.
+   The tests and `npm run android` use the debug app, `szalamandra.storywatch.dev` (`StoryWatch dev`). The release app, `szalamandra.storywatch`, is never touched by them.
 5. Run `npm run android` to put the normal build back. The test build exposes the map to the tests.
 6. Stop the emulator if you started it: `adb emu kill`.
+
+## A test release
+
+After a change to signing, versions or `scripts/release.js`: make a throw-away key with `makeKey({ folder: <scratchpad>/test-key, password, dname: 'CN=Test' })` from `scripts/release-key.js`, set `STORYWATCH_RELEASE_PROPERTIES` to its `release.properties`, and run `npm run release`. Never use or touch the user's key in `%USERPROFILE%\.storywatch\`. Install the APK on the emulator beside the dev app (`adb install -r`), start it (`am start -n szalamandra.storywatch/.MainActivity`), take a screenshot, check `logcat -b crash`, then uninstall it again: a later release signed with the user's key would not install over it. Delete `release/` afterwards, so no test-signed APK is left to upload.
 
 ## If something fails
 

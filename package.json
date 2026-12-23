@@ -1,6 +1,7 @@
 {
   "name": "storywatch",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "homepage": "https://szalamandra.github.io/storyWatch/",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,6 +10,8 @@
     "preview": "vite preview",
     "emulator": "node scripts/emulator.js",
     "android": "node scripts/android.js",
+    "release": "node scripts/release.js",
+    "release-key": "node scripts/release-key.js",
     "check-walk": "node scripts/check-walk.js",
     "build-catalogue": "node scripts/build-catalogue.js",
     "build-paths": "node --use-system-ca scripts/build-paths.js",

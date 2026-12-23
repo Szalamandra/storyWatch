@@ -37,6 +37,7 @@ export default function Settings({ text, language, library, storyLanguage, onRes
           <Preferences text={text} language={language} {...choices} />
           <BackupSection library={library} text={text} onRestore={chooseFile} />
           <MapData text={text} language={language} />
+          <About text={text} />
         </>
       )}
       {chosenFile && !chosenFile.file && (
@@ -91,6 +92,46 @@ function MapData({ text, language }) {
           </a>
         </li>
       </ul>
+    </section>
+  );
+}
+
+/**
+ * The version, the web page, and the licences of the software inside the app (licences.txt, made by the
+ * build). They open here, not in a browser, because the file is part of the app.
+ */
+function About({ text }) {
+  const [licences, setLicences] = useState(null); // null: closed; '': loading; false: failed
+  const toggle = async () => {
+    if (licences !== null) return setLicences(null);
+    setLicences('');
+    try {
+      const response = await fetch(`${import.meta.env.BASE_URL}licences.txt`);
+      if (!response.ok) throw new Error(`licences.txt returned ${response.status}`);
+      setLicences(await response.text());
+    } catch (error) {
+      console.warn('No licences file.', error);
+      setLicences(false);
+    }
+  };
+  return (
+    <section className="choices">
+      <h3>{text.about}</h3>
+      <p className="subtitle">{text.version(__APP_VERSION__)}</p>
+      <ul className="sources">
+        <li>
+          <a href={__APP_HOMEPAGE__} target="_blank" rel="noreferrer">
+            {text.webPage}
+          </a>
+        </li>
+      </ul>
+      <div className="stack">
+        <button type="button" className="button" aria-expanded={licences !== null} onClick={toggle}>
+          {licences === null ? text.showLicences : text.hideLicences}
+        </button>
+      </div>
+      {licences === false && <p className="message">{text.licencesMissing}</p>}
+      {licences && <pre className="licences">{licences}</pre>}
     </section>
   );
 }

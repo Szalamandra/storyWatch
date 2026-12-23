@@ -1,0 +1,120 @@
+/* The web page. Colours come only from tokens.css, which scripts/site.js copies from the app. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+  background: var(--sw-background);
+  color: var(--sw-text);
+  font: 400 1.0625rem/1.55 system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* The logo is drawn for a dark background, so it keeps one in Light too (tokens.css). */
+.logo {
+  flex: none;
+  border-radius: 16px;
+  background: var(--sw-background);
+}
+
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+nav {
+  display: flex;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+h2,
+h3 {
+  margin: 32px 0 8px;
+  line-height: 1.2;
+}
+
+article > section > h2,
+#hu section > h3 {
+  font-size: 1.375rem;
+}
+
+h3,
+h4 {
+  margin: 20px 0 4px;
+  font-size: 1.0625rem;
+}
+
+.language {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--sw-divider);
+  font-size: 1.75rem;
+}
+
+p,
+ul,
+ol {
+  margin: 8px 0;
+}
+
+ul,
+ol {
+  padding-left: 1.25em;
+}
+
+li + li {
+  margin-top: 6px;
+}
+
+a {
+  color: var(--sw-action);
+  text-underline-offset: 0.15em;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--sw-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.lead {
+  font-size: 1.1875rem;
+}
+
+.button {
+  display: inline-block;
+  min-height: 48px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--sw-action);
+  color: var(--sw-on-action);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.note {
+  padding-left: 12px;
+  border-left: 3px solid var(--sw-selected);
+  color: var(--sw-text);
+}
+
+code {
+  overflow-wrap: anywhere;
+  font-size: 0.9375em;
+}

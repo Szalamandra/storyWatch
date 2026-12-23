@@ -337,6 +337,7 @@ Separate format: one walk is for sharing, a backup is for moving the whole libra
 | **M3 Reusable stops and planning** | Suggestions, real pedestrian legs, time/distance budget, loop or point-to-point | Research, LLM |
 | **M4 Stops on the map** | Stops beside the walk, stops that come with the app (`npm run build-catalogue`), remembered planner choices, Another walk. See [MILESTONE-4.md](MILESTONE-4.md) | Research in the app, a catalogue online |
 | **M5 Discover** | Wikipedia search, Wikidata matching, drafts with sources, without AI. See [MILESTONE-5.md](MILESTONE-5.md) | AI writing (a later M5b), automatic publishing, shared catalogue |
+| **M6 A release** | A signed APK from a GitHub Release, a debug app beside it, version and licences in Settings, a web page with the privacy note. See [MILESTONE-6.md](MILESTONE-6.md) | Google Play, iOS, a checked-only catalogue |
 
 **M2c notes.** Split long text into sentences (Android limits input length). Choose the voice from the language shown. Stop speech on closing the card, changing stop, walk or story language, but not on theme change. Reading goes on when the app is left (changed in M2). The plugin's `localService` flag hints that a voice is offline; only an airplane-mode test proves it.
 

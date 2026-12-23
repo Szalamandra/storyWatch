@@ -5,11 +5,15 @@ import { X509Certificate } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { connect, getCACertificates, rootCertificates } from 'node:tls';
+import { syncUserAgent } from './appInfo.js';
 
 const root = join(import.meta.dirname, '..');
 const APK = 'android/app/build/outputs/apk/debug/app-debug.apk';
 
-export const APP_ID = 'szalamandra.storywatch';
+/** The release app. It never changes. */
+export const RELEASE_APP_ID = 'szalamandra.storywatch';
+/** The debug app, beside the release on the same phone; this script and the device tests use it. */
+export const APP_ID = `${RELEASE_APP_ID}.dev`;
 
 const run = (command, options) => execSync(command, { cwd: root, stdio: 'inherit', ...options });
 
@@ -32,7 +36,8 @@ export function checkSetup() {
   }
 }
 
-export async function buildApp(mode = 'production') {
+export async function buildApp(mode = 'production', task = 'assembleDebug') {
+  if (syncUserAgent()) console.log('capacitor.config.json: the User-Agent now follows the version in package.json.');
   run(`npx vite build --mode ${mode}`);
   run('npx cap sync android');
 
@@ -41,7 +46,7 @@ export async function buildApp(mode = 'production') {
   if (trustStore) env.GRADLE_OPTS = `${env.GRADLE_OPTS ?? ''} -Djavax.net.ssl.trustStore=${trustStore}`;
 
   // Without a daemon the build gives its memory back, which the emulator needs.
-  run(`${process.platform === 'win32' ? '.\\gradlew.bat' : './gradlew'} assembleDebug --no-daemon --console=plain`, {
+  run(`${process.platform === 'win32' ? '.\\gradlew.bat' : './gradlew'} ${task} --no-daemon --console=plain`, {
     cwd: join(root, 'android'),
     env,
   });
@@ -100,7 +105,8 @@ function rootCertificate(host) {
 }
 
 export function startApp() {
-  adb(`shell am start -W -n ${APP_ID}/.MainActivity`);
+  // The activity keeps its class name in both apps.
+  adb(`shell am start -W -n ${APP_ID}/${RELEASE_APP_ID}.MainActivity`);
 }
 
 if (import.meta.main) {

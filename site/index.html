@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StoryWatch: walks through the architecture and history of Buda</title>
+    <meta name="description" content="A free Android app for self-guided architecture and history walks in Budapest, in English and Hungarian. No account, nothing tracked." />
+    <link rel="icon" href="favicon.png" />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="site.css" />
+    <!-- The page follows the device; the colours are the app's own (tokens.css). -->
+    <script>
+      if (matchMedia('(prefers-color-scheme: light)').matches) document.documentElement.dataset.theme = 'light';
+    </script>
+  </head>
+  <body>
+    <header>
+      <img class="logo" src="logo.webp" alt="" width="72" height="72" />
+      <div>
+        <h1>StoryWatch</h1>
+        <nav aria-label="Language / Nyelv">
+          <a href="#en" lang="en">English</a>
+          <a href="#hu" lang="hu">Magyar</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <article id="en" lang="en">
+        <p class="lead">
+          Self-guided walks through the architecture and history of Buda, starting with Krisztinaváros. The stories are in English and Hungarian, on a map, and the
+          phone can read them aloud. Plan your own walk from the stops, or follow one that comes with the app.
+        </p>
+
+        <section>
+          <h2>Download</h2>
+          <p><a class="button" href="https://github.com/szalamandra/storyWatch/releases/latest">StoryWatch {{version}} for Android</a></p>
+          <p>Free, for Android 8 or newer. Not on Google Play: you install the file yourself.</p>
+          <p class="note">
+            The stops are still <strong>drafts</strong>: written from opened sources, but not yet checked again by me. The app marks them with a dashed pin and the word
+            Draft.
+          </p>
+        </section>
+
+        <section>
+          <h2>How to install</h2>
+          <ol>
+            <li>On the phone, open the download link and download <code>StoryWatch-{{version}}.apk</code>.</li>
+            <li>Open the file. Android asks whether the browser may install apps: allow it for this once.</li>
+            <li>Google Play Protect may say that it does not know the app, because it is not from Google Play. You can install it anyway, or let Play Protect scan it first.</li>
+          </ol>
+          <h3>Updates</h3>
+          <p>Download the new file and install it over the old app. Your walks and settings stay.</p>
+          <p class="note">
+            <strong>Uninstalling the app deletes your walks.</strong> Before you uninstall, or change phones, save them: Settings → Export full backup. On the new install,
+            Settings → Restore from backup.
+          </p>
+        </section>
+
+        <section id="privacy">
+          <h2>Privacy</h2>
+          <ul>
+            <li>No account, no analytics, no advertising.</li>
+            <li>Your walks, stops, edits and settings are stored only on your phone.</li>
+            <li>
+              The app asks for your location only when you tap its location button or Nearest to me. The position stays in the phone's memory while the app runs. It is
+              never stored and never sent anywhere.
+            </li>
+            <li>
+              Routes are calculated on the phone, from a copy of OpenStreetMap that comes with the app. No routing service is asked.
+            </li>
+            <li>
+              <strong>Discover places</strong> asks Wikipedia for articles around a point you choose on the map, only after you tap Look here. Wikipedia gets only that point,
+              rounded to about 10 m, and the distance to search. Choosing an area sends only the article's title.
+            </li>
+            <li>
+              The street map comes from OpenFreeMap, and articles from Wikipedia. Like any website, they see your phone's internet address when it loads from them. The app
+              tells them its name and this page's address.
+            </li>
+            <li>Backups are files that you save yourself, where you choose. The app sends them nowhere.</li>
+            <li>Source links open in your browser, which then talks to those websites.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>Credits</h2>
+          <ul>
+            <li>Map: © <a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</li>
+            <li>Paths and addresses: © OpenStreetMap contributors, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>.</li>
+            <li>Heights: produced using Copernicus data and information funded by the European Union, EU-DEM layers, changed for the app.</li>
+            <li>Area texts: from Wikipedia, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, credited where they show.</li>
+            <li>The software inside the app and its licences: in the app, Settings → About StoryWatch → Software licences.</li>
+          </ul>
+          <p>Found a mistake in a story? <a href="https://github.com/szalamandra/storyWatch/issues">Tell me on GitHub</a>.</p>
+        </section>
+      </article>
+
+      <article id="hu" lang="hu">
+        <h2 class="language">Magyarul</h2>
+        <p class="lead">
+          Önálló séták Buda építészetén és történetén át, elsőként Krisztinavárosban. A történetek magyarul és angolul olvashatók a térképen, és a telefon fel is olvassa
+          őket. Megtervezheted a saját sétádat a megállókból, vagy követhetsz egyet azok közül, amelyek az alkalmazással érkeznek.
+        </p>
+
+        <section>
+          <h3>Letöltés</h3>
+          <p><a class="button" href="https://github.com/szalamandra/storyWatch/releases/latest">StoryWatch {{version}} Androidra</a></p>
+          <p>Ingyenes, Android 8-hoz vagy újabbhoz. Nincs a Google Playen: a fájlt magad telepíted.</p>
+          <p class="note">
+            A megállók még <strong>vázlatok</strong>: megnyitott forrásokból készültek, de még nem néztem át őket újra. Az alkalmazás szaggatott tűvel és a Vázlat szóval
+            jelöli őket.
+          </p>
+        </section>
+
+        <section>
+          <h3>Telepítés</h3>
+          <ol>
+            <li>A telefonon nyisd meg a letöltési linket, és töltsd le a <code>StoryWatch-{{version}}.apk</code> fájlt.</li>
+            <li>Nyisd meg a fájlt. Az Android megkérdezi, telepíthet-e alkalmazást a böngésző: ezt egyszer engedélyezd.</li>
+            <li>A Google Play Protect jelezheti, hogy nem ismeri az alkalmazást, mert nem a Google Playről való. Így is telepítheted, vagy előbb átvizsgáltathatod vele.</li>
+          </ol>
+          <h4>Frissítés</h4>
+          <p>Töltsd le az új fájlt, és telepítsd a régi alkalmazásra. A sétáid és a beállításaid megmaradnak.</p>
+          <p class="note">
+            <strong>Az alkalmazás eltávolítása törli a sétáidat.</strong> Eltávolítás vagy telefoncsere előtt mentsd el őket: Beállítások → Teljes mentés készítése. Az új
+            telepítésben: Beállítások → Visszaállítás mentésből.
+          </p>
+        </section>
+
+        <section id="adatvedelem">
+          <h3>Adatvédelem</h3>
+          <ul>
+            <li>Nincs fiók, nincs elemzés, nincs hirdetés.</li>
+            <li>A sétáid, megállóid, módosításaid és beállításaid csak a telefonodon vannak.</li>
+            <li>
+              Az alkalmazás csak akkor kéri a helyzetedet, ha megérinted a helymeghatározás gombját vagy a Legközelebb hozzám gombot. A helyzet a telefon memóriájában marad,
+              amíg az alkalmazás fut. Soha nem tárolja és soha nem küldi el sehova.
+            </li>
+            <li>Az útvonalakat a telefon számolja, az OpenStreetMap egy másolatából, amely az alkalmazással érkezik. Útvonaltervező szolgáltatást nem kérdez.</li>
+            <li>
+              A <strong>Helyek felfedezése</strong> a Wikipédiától kér cikkeket egy általad a térképen választott pont körül, csak miután megérintetted az Itt keress
+              gombot. A Wikipédia csak ezt a pontot kapja meg, nagyjából 10 méterre kerekítve, és a keresés távolságát. Egy városrész választásakor csak a cikk címe megy el.
+            </li>
+            <li>
+              Az utcatérkép az OpenFreeMaptől, a cikkek a Wikipédiától jönnek. Mint minden weboldal, ezek is látják a telefonod internetcímét, amikor tőlük tölt be valami.
+              Az alkalmazás megmondja nekik a nevét és ennek az oldalnak a címét.
+            </li>
+            <li>A mentések fájlok, amelyeket te mentesz el, ahová választod. Az alkalmazás nem küldi el őket sehova.</li>
+            <li>A forráslinkek a böngésződben nyílnak meg, és onnantól az beszél azokkal az oldalakkal.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3>Köszönet és licencek</h3>
+          <ul>
+            <li>Térkép: © <a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright">az OpenStreetMap közreműködői</a>.</li>
+            <li>Utak és címek: © az OpenStreetMap közreműködői, <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>.</li>
+            <li>Magasságok: az Európai Unió által finanszírozott Copernicus-adatok és -információk (EU-DEM) felhasználásával, az alkalmazáshoz átalakítva.</li>
+            <li>Városrészek szövegei: a Wikipédiából, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.hu">CC BY-SA 4.0</a> licenccel, ahol megjelennek, ott a forrással együtt.</li>
+            <li>Az alkalmazásban lévő szoftverek és licenceik: az alkalmazásban, Beállítások → A StoryWatchról → Szoftverlicencek.</li>
+          </ul>
+          <p>Hibát találtál egy történetben? <a href="https://github.com/szalamandra/storyWatch/issues">Írd meg a GitHubon</a>.</p>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>

@@ -10,3 +10,9 @@ screenshots/
 .DS_Store
 .claude/settings.local.json
 dist-e2e/
+
+# The signed releases made by npm run release
+release/
+
+# The web page, put together by node scripts/site.js
+dist-site/

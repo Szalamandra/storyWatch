@@ -1115,6 +1115,20 @@ a {
   content: '';
 }
 
+/* Settings → About: the licences of the software, a long plain text */
+.licences {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--sw-border);
+  border-radius: 8px;
+  color: var(--sw-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: text;
+}
+
 /* The details to copy, when the clipboard refused them */
 .details-text {
   margin-top: 8px;

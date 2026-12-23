@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- The debug build is a separate app beside the release, so its name says so. -->
+<resources>
+    <string name="app_name">StoryWatch dev</string>
+    <string name="title_activity_main">StoryWatch dev</string>
+</resources>

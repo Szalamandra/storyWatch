@@ -3,7 +3,7 @@
   "appName": "StoryWatch",
   "webDir": "dist",
   "backgroundColor": "#181D1C",
-  "appendUserAgent": "StoryWatch",
+  "appendUserAgent": "StoryWatch/1.0.0 (+https://szalamandra.github.io/storyWatch/)",
   "plugins": {
     "SystemBars": {
       "style": "DARK",

@@ -7,14 +7,23 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
+// The version is set only in package.json. versionCode = major * 10000 + minor * 100 + patch.
+def appVersion = new groovy.json.JsonSlurper().parse(rootProject.file('../package.json')).version
+if (!(appVersion ==~ /\d+\.\d+\.\d+/)) throw new GradleException("The version in package.json must look like 1.2.3, not $appVersion")
+def (versionMajor, versionMinor, versionPatch) = appVersion.tokenize('.')*.toInteger()
+if (versionMinor > 99 || versionPatch > 99) throw new GradleException("Minor and patch of the version go up to 99")
+
+// The release key stays outside the repo: npm run release-key makes it. Without it, debug builds still work.
+def releaseProperties = new File(System.getenv('STORYWATCH_RELEASE_PROPERTIES') ?: "${System.getProperty('user.home')}/.storywatch/release.properties")
+
 android {
     namespace = "szalamandra.storywatch"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
         applicationId "szalamandra.storywatch"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
-        versionName "0.1.0"
+        versionCode versionMajor * 10000 + versionMinor * 100 + versionPatch
+        versionName appVersion
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -22,10 +31,28 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        if (releaseProperties.exists()) {
+            release {
+                def key = new Properties()
+                releaseProperties.withInputStream { key.load(it) }
+                storeFile new File(key.getProperty('storeFile'))
+                storePassword key.getProperty('storePassword')
+                keyAlias key.getProperty('keyAlias')
+                keyPassword key.getProperty('keyPassword')
+            }
+        }
+    }
     buildTypes {
+        // The debug app sits beside the release on the same phone, with its own data.
+        debug {
+            applicationIdSuffix ".dev"
+            versionNameSuffix "-dev"
+        }
+        // No shrinking: Capacitor finds the plugins by name, and the native code is small.
         release {
-            minifyEnabled true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            minifyEnabled false
+            if (releaseProperties.exists()) signingConfig signingConfigs.release
         }
     }
 }

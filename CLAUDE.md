@@ -4,9 +4,9 @@ The name is written `StoryWatch` in every text people see. File formats, storage
 
 Bilingual (English and Hungarian) app for self-guided architecture and history walks, starting with Krisztinaváros in Budapest. Local-first: no account, no required server.
 
-React, Vite, plain JavaScript, npm, MapLibre GL JS 6, Capacitor 9 for Android. The full plan, the JSON formats and the milestones are in [docs/PLAN.md](docs/PLAN.md). Milestones 2 to 5 have their own files, [docs/MILESTONE-2.md](docs/MILESTONE-2.md), [docs/MILESTONE-3.md](docs/MILESTONE-3.md), [docs/MILESTONE-4.md](docs/MILESTONE-4.md) and [docs/MILESTONE-5.md](docs/MILESTONE-5.md), which are newer where they differ. Read the relevant section before starting a milestone, and do not build ahead of it.
+React, Vite, plain JavaScript, npm, MapLibre GL JS 6, Capacitor 9 for Android. The full plan, the JSON formats and the milestones are in [docs/PLAN.md](docs/PLAN.md). Milestones 2 to 6 have their own files, [docs/MILESTONE-2.md](docs/MILESTONE-2.md) to [docs/MILESTONE-6.md](docs/MILESTONE-6.md), which are newer where they differ. The user's release steps are in [docs/RELEASE.md](docs/RELEASE.md). Read the relevant section before starting a milestone, and do not build ahead of it.
 
-**Status:** Milestones 1 to 5 are built in the app. Milestone 5 (Discover) is without AI, by the user's choice; AI writing would be a later step. The stops of `content/candidates.md` are written; all are drafts until the user checks them. Milestones 1 to 3 are checked on the emulator only, Milestones 4 and 5 in the browser; the user goes through the phone checklists in the milestone files. The changes after the first phone check are at the end of `docs/MILESTONE-5.md`.
+**Status:** Milestones 1 to 5 are built in the app. Milestone 6 (a release: a signed APK from GitHub, a web page on GitHub Pages) is being built. Milestone 5 (Discover) is without AI, by the user's choice; AI writing would be a later step. The stops of `content/candidates.md` are written; all are drafts until the user checks them. Milestones 1 to 3 are checked on the emulator only, Milestones 4 and 5 in the browser; the user goes through the phone checklists in the milestone files. The changes after the first phone check are at the end of `docs/MILESTONE-5.md`.
 
 ## Commands
 
@@ -17,7 +17,9 @@ React, Vite, plain JavaScript, npm, MapLibre GL JS 6, Capacitor 9 for Android. T
 | `npm run test:e2e` | Browser tests on a production build, in the installed Edge, with a fake map server |
 | `npm run build` | Production build in `dist/` |
 | `npm run emulator` | Starts the virtual phone in the only graphics mode that works on this PC |
-| `npm run android` | Builds, installs and starts the app on the running emulator or phone. Needs `JAVA_HOME` and `ANDROID_HOME` |
+| `npm run android` | Builds, installs and starts the debug app, `StoryWatch dev`, on the running emulator or phone. Needs `JAVA_HOME` and `ANDROID_HOME` |
+| `npm run release` | Builds the signed release into `release/StoryWatch-<version>.apk` and checks it. Needs the user's key |
+| `npm run release-key` | Makes the release key, once, in `%USERPROFILE%\.storywatch\`. Only the user runs it: it asks for a password |
 | `npm run test:android` | Device tests. **Erases the app's data**, so it refuses to run with a real phone connected. Keep it that way |
 | `npm run check-walk <file>` | Checks a walk file or a stops file with the same code as the import |
 | `npm run build-catalogue` | Builds the valid files of `content/drafts/` into `public/catalogue/`, the stops and walks that come with the app, and `places.json`, the list of the Places screen. Also writes `StoryWatch-places.md`, the same places as tables with contents, for the user or another AI to look for missing places, and `StoryWatch-styles.md`, the style notes with the stops and areas that name them and the style words that no note covers yet, for writing missing notes; never edit either by hand. Also checks `content/styles.json` and `content/areas.json` and writes them to `public/catalogue/`, and lists the stops that are in no area. Says which files it left out and why |
@@ -34,7 +36,7 @@ After a map or theme change, use the `verify-app` skill. The fake map server can
 - Dark is the default on first launch, even on a light device. Store the preference (`dark`, `light`, `system`), never the resolved theme.
 - The script in `index.html` repeats the rules in `src/theme/appearance.js` so the first paint is right. Change both together.
 - The loading page is in `index.html`, so it shows before the app code runs. `App.jsx` hides it when the map is drawn, or after 5 seconds, and shows it again for `Load street map`. It and the logo stay dark in Light, because the drawings have cream parts.
-- `src/assets/*.png` are the original drawings. The app uses the small copies: `logo.webp` and `loading.webp` there, `public/favicon.png`, and under `android/app/src/main/res/` `mipmap-xxxhdpi/ic_launcher_foreground.webp` and `drawable-nodpi/launch_logo.webp`. If a drawing changes, make them again. In `loading.webp` the W of the name was made a capital; the original drawing still says Storywatch.
+- `src/assets/*.png` are the original drawings. The app uses the small copies: `logo.webp` and `loading.webp` there, `public/favicon.png` (the web page copies these two with `scripts/site.js`), and under `android/app/src/main/res/` `mipmap-xxxhdpi/ic_launcher_foreground.webp` and `drawable-nodpi/launch_logo.webp`. If a drawing changes, make them again. In `loading.webp` the W of the name was made a capital; the original drawing still says Storywatch.
 - Selected states need shape, size or text as well as colour.
 
 **Map**
@@ -92,7 +94,11 @@ After a map or theme change, use the `verify-app` skill. The fake map server can
 - `external-ai-prompt-generation.md` (new stops and style notes) and `external-ai-prompt-walks.md` (a whole walk, for `Import a walk`) are prompts for an outside AI, used with `StoryWatch-places.md` and `StoryWatch-styles.md`. They repeat the rules of the `draft-walk` skill and the formats of section 4 of `docs/PLAN.md`, and quote app labels: change them together. Their examples stay SAMPLE with `example.org`.
 
 **Android**
-- The app ID is `szalamandra.storywatch` and never changes.
+- The app ID is `szalamandra.storywatch` and never changes. Debug builds add `.dev` (`StoryWatch dev`), so they sit beside the release with their own data. Scripts and device tests use the `.dev` app.
+- The version and web page are set only in `package.json` (`version`, `homepage`). Gradle, the User-Agent in `capacitor.config.json` (`scripts/appInfo.js` writes it), Settings → About and the web page follow them.
+- The release key never enters the repo or a chat, and is never replaced. For a test release use a throw-away key in the scratchpad, through `STORYWATCH_RELEASE_PROPERTIES`.
+- Release builds are not shrunk (R8 off): Capacitor finds the plugins by name.
+- `licences.txt` (Settings → About) is made by the Vite build from the production dependencies (`scripts/licences.js`). A new Android library outside Apache 2.0 needs its own entry there.
 - Only `src/platform/android.js` talks to Capacitor. In a browser its functions do nothing.
 - Back closes the top layer and never ends a walk.
 - Native code is three small classes next to `MainActivity.java`. Read the comments before changing `FilesPlugin`: both the `"wt"` mode and keeping the text out of the call prevent data loss.

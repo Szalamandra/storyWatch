@@ -1,0 +1,46 @@
+# Publishes the web page (site/, put together by scripts/site.js) to GitHub Pages.
+# Turn it on once: the repo's Settings → Pages → Source: GitHub Actions.
+name: Web page
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'site/**'
+      - 'scripts/site.js'
+      - 'scripts/appInfo.js'
+      - 'src/theme/tokens.css'
+      - 'src/assets/logo.webp'
+      - 'public/favicon.png'
+      - 'package.json'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      # Only Node's own modules: no npm install needed.
+      - run: node scripts/site.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist-site
+      - id: deployment
+        uses: actions/deploy-pages@v4
