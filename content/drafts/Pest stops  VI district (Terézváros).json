@@ -515,6 +515,354 @@
           ]
         }
       ]
+    },
+    {
+      "id": "vi-kodaly-korond",
+      "category": "square",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.071,
+          47.508
+        ]
+      },
+      "visitMinutes": 6,
+      "reviewStatus": "draft",
+      "guess": true,
+      "address": "Kodály körönd (Andrássy út 83-89), Budapest VI",
+      "place": {
+        "en": "Kodály Circus (Kodály körönd)",
+        "hu": "A Kodály körönd"
+      },
+      "story": {
+        "en": {
+          "title": "Kodály körönd, four houses around a circle",
+          "whatToLookFor": "Stand in the middle of the circle and look at the four matching houses with curved fronts, set around small gardens with plane trees. Each house has a courtyard that opens to the avenue, and the Andrássy-udvar at no. 87–89 held the flat of Zoltán Kodály.",
+          "whyItMatters": "The circle came with the building of Andrássy út. Gusztáv Petschacher's idea was four tenement groups of symmetrical, curved form, and they were built in 1881–1884 by József Kauser (the Vasutas-ház), Gusztáv Petschacher (the MÁV pension house) and Gyula Bukovics (the Andrássy-udvar and Hübner-udvar). It was simply Körönd until 1938, then named after Hitler until 1945. In 1971 it took the name of Kodály, who lived at no. 1 from 1924 to his death in 1967."
+        },
+        "hu": {
+          "title": "Kodály körönd, négy ház egy kör körül",
+          "whatToLookFor": "Állj a kör közepére, és nézd meg a négy egyforma, ívelt homlokzatú házat, amelyek előtt platánfás kis kertek vannak. Mindegyik háznak udvara nyílik a sugárút felé, a 87–89. szám alatti Andrássy-udvarban Kodály Zoltán lakása volt.",
+          "whyItMatters": "A kör az Andrássy út építésével jött létre. Petschacher Gusztáv ötlete négy, szimmetrikus, ívelt alakú bérházcsoport volt; 1881 és 1884 között épültek: a Vasutas-házat Kauser József, a MÁV nyugdíjintézeti bérházat Petschacher Gusztáv, az Andrássy-udvart és a Hübner-udvart Bukovics Gyula tervezte. 1938-ig egyszerűen Körönd volt, 1945-ig Hitler tér. 1971-ben Kodály Zoltán nevét kapta, aki 1924-től 1967-es haláláig az 1. szám alatt lakott."
+        }
+      },
+      "sources": [
+        {
+          "id": "epiteszforum-kodaly-korond",
+          "title": "Sokoldalú és mégis egységes: a Kodály körönd története (Építészfórum)",
+          "url": "https://epiteszforum.hu/sokoldalu-es-megis-egyseges-a-kodaly-korond-tortenete",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "inaplo-kodaly-korond",
+          "title": "Kodály Körönd (inaplo.hu)",
+          "url": "http://inaplo.hu/gy/hely/kodalykorond.html",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "welovebudapest-kodaly-korond",
+          "title": "A Kodály körönd története (We Love Budapest)",
+          "url": "https://welovebudapest.com/cikk/2022/04/01/latnivalok-es-kultura-a-fuhrer-a-faban-lako-hajlektalan-es-a-halmozott-vilagoroksegek-a-kodaly-korond-tortenete/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "wikipedia-hu-kodaly-korond",
+          "title": "Kodály körönd (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/Kod%C3%A1ly_k%C3%B6r%C3%B6nd",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vi-hopp-ferenc-muzeum",
+      "category": "public",
+      "visitMinutes": 6,
+      "reviewStatus": "draft",
+      "address": "1062 Budapest, Andrássy út 103",
+      "place": {
+        "en": "Ferenc Hopp Museum of Asiatic Arts",
+        "hu": "A Hopp Ferenc Ázsiai Művészeti Múzeum"
+      },
+      "story": {
+        "en": {
+          "title": "The Hopp Ferenc Museum of Asiatic Arts, Andrássy út 103",
+          "whatToLookFor": "Look at the villa on Andrássy út and, behind it, the garden, which was a well-known oriental-style curiosity of Pest in its day.",
+          "whyItMatters": "The villa was built in 1878, and the optician and collector Ferenc Hopp bought it in 1883 as a summer home. In his will of 1919 he left it, with some 4,000 Asian objects, to the state for a museum of Asian art. It has worked as a museum since 1923 and is still Hungary's only museum of Asian art. Its collection has grown to roughly 30,000 objects."
+        },
+        "hu": {
+          "title": "A Hopp Ferenc Ázsiai Művészeti Múzeum, Andrássy út 103.",
+          "whatToLookFor": "Nézd meg az Andrássy úti villát és mögötte a kertet, amely a maga korában ismert, keleties hangulatú pesti látványosság volt.",
+          "whyItMatters": "A villa 1878-ban épült, Hopp Ferenc látszerész és műgyűjtő 1883-ban vásárolta meg nyári lakként. 1919-es végrendeletében mintegy 4000 ázsiai tárggyal együtt az államra hagyta ázsiai művészeti múzeum céljára. 1923 óta működik múzeumként, és ma is Magyarország egyetlen keleti művészeti múzeuma. Gyűjteménye mára nagyjából 30 000 tárgyra nőtt."
+        }
+      },
+      "sources": [
+        {
+          "id": "hopp-muzeum-tortenet",
+          "title": "A Hopp Múzeum története",
+          "url": "https://hoppmuseum.hu/a-muzeumrol-bemutatas",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "wikipedia-hu-hopp-muzeum",
+          "title": "Hopp Ferenc Ázsiai Művészeti Múzeum (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/Hopp_Ferenc_%C3%81zsiai_M%C5%B1v%C3%A9szeti_M%C3%BAzeum",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "muzej-hopp",
+          "title": "Hopp Ferenc Ázsiai Múzeum (Muzej.hu)",
+          "url": "https://muzej.hu/muzeum/hopp-ferenc-azsiai-muveszeti-muzeum",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "nefmi-oroksegbudapest",
+          "title": "Örökség Budapest (Nemzeti Erőforrás Minisztérium)",
+          "url": "https://www.nefmi.gov.hu/letolt/nkom/Egyeb/oroksegbudapest.doc",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vi-uj-szinhaz-parisiana",
+      "category": "public",
+      "visitMinutes": 6,
+      "reviewStatus": "draft",
+      "address": "1061 Budapest, Paulay Ede utca 35",
+      "place": {
+        "en": "New Theatre, the former Parisiana",
+        "hu": "Az Újszínház, a hajdani Parisiana"
+      },
+      "story": {
+        "en": {
+          "title": "The Parisiana, Lajta Béla's cabaret house",
+          "whatToLookFor": "Look at the horizontally divided front by Béla Lajta, with its band of angel figures. The 1987–90 reconstruction brought back the original 1909 front after a curtain wall had been fitted over it.",
+          "whyItMatters": "The house was built in 1908–1909 to designs by Béla Lajta and opened on 13 February 1909 as the Parisiana, the first building in Budapest to house cabaret. In 1921 László Vágó turned it into a theatre. Over a century it has had seventeen names. Since 1994 the Újszínház has played here, next to the Opera."
+        },
+        "hu": {
+          "title": "A Parisiana, Lajta Béla mulatóháza",
+          "whatToLookFor": "Nézd meg Lajta Béla vízszintesen tagolt homlokzatát az angyalfigurák sorával. Az 1987–90-es rekonstrukció visszaállította az eredeti, 1909-es homlokzatot, miután függönyfalat tettek rá.",
+          "whyItMatters": "A házat 1908–1909-ben építették Lajta Béla tervei szerint, és 1909. február 13-án nyílt meg Parisiana néven, Budapest első kabarénak helyet adó épületeként. 1921-ben Vágó László színházzá alakította. Száz év alatt tizenhét neve volt. 1994 óta az Újszínház játszik itt, az Opera szomszédságában."
+        }
+      },
+      "sources": [
+        {
+          "id": "ujszinhaz-epulettortenet",
+          "title": "Épülettörténet (Új Színház)",
+          "url": "https://ujszinhaz.hu/epulettortenet/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "wikipedia-hu-paulay-ede-utca-35",
+          "title": "Paulay Ede utca 35. (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/Paulay_Ede_utca_35.",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "varoskepp-regi-uj-szinhaz",
+          "title": "(Régi) Új Színház (Budapest Városképpen)",
+          "url": "https://varoskepp.blog.hu/2009/05/25/regi_uj_szinhaz",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "lajta-bparchiv-parisiana",
+          "title": "Parisiana mulató (Lajta Béla Virtuális Archívum)",
+          "url": "https://lajta.bparchiv.hu/hu/alkotasok/parisiana-mulato",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vi-regi-zeneakademia-liszt-muzeum",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0643,
+          47.5062
+        ]
+      },
+      "visitMinutes": 6,
+      "reviewStatus": "draft",
+      "guess": true,
+      "address": "Vörösmarty utca 35, Budapest VI",
+      "place": {
+        "en": "Old Music Academy and Liszt Museum",
+        "hu": "A Régi Zeneakadémia és a Liszt Ferenc Emlékmúzeum"
+      },
+      "story": {
+        "en": {
+          "title": "The Old Music Academy, Liszt's last Pest home",
+          "whatToLookFor": "Look at the three-storey neo-Renaissance corner house on Andrássy út, designed by Adolf Láng. Its main front faces the avenue, and the first floor holds Liszt's former flat.",
+          "whyItMatters": "The Academy of Music opened in 1875 and taught here from autumn 1879 to mid-1907, when it moved to the new palace on Liszt Ferenc tér. As founding president Liszt had a service flat in the house, where he lived on his Budapest visits from January 1881 until 1886. The state bought the house back in 1980, and the Liszt Museum opened here in September 1986."
+        },
+        "hu": {
+          "title": "A Régi Zeneakadémia, Liszt utolsó pesti otthona",
+          "whatToLookFor": "Nézd meg az Andrássy úti sarkon álló, háromemeletes neoreneszánsz házat, amelyet Láng Adolf tervezett. Főhomlokzata a sugárútra néz, az első emeleten Liszt egykori lakása található.",
+          "whyItMatters": "A Zeneakadémia 1875-ben nyílt meg, ebben a házban 1879 őszétől 1907 közepéig folyt az oktatás, ekkor költözött át a Liszt Ferenc téri új palotába. Liszt, az alapító elnök itt kapott szolgálati lakást, és 1881 januárjától 1886-ig budapesti tartózkodásai idején ebben élt. A házat 1980-ban vásárolta vissza az állam, a Liszt Múzeum 1986 szeptemberében nyílt meg benne."
+        }
+      },
+      "sources": [
+        {
+          "id": "liszt-muzeum-tortenet",
+          "title": "A múzeum története (Liszt Ferenc Emlékmúzeum és Kutatóközpont)",
+          "url": "https://lisztmuseum.hu/rolunk/rolunk-119390",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "zeneakademia-regi-zeneakademia",
+          "title": "Régi Zeneakadémia (Zeneakadémia)",
+          "url": "https://koncert.zeneakademia.hu/epuletek/epuletekregi-zeneakademia-107259-107259",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "pestbuda-akademia-szolgalati-lakassal",
+          "title": "Akadémia szolgálati lakással (Pestbuda)",
+          "url": "https://pestbuda.hu/cikk/20180403_akademia_szolgalati_lakassal_liszt_ferenc_a_pesti_sugaruton",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "museum-hu-liszt",
+          "title": "Liszt Ferenc Emlékmúzeum és Kutatóközpont (Museum.hu)",
+          "url": "http://www.museum.hu/muzeum/46/Liszt_Ferenc_Emlekmuzeum_es_Kutatokozpont",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vi-kepzomuveszeti-egyetem",
+      "category": "public",
+      "visitMinutes": 6,
+      "reviewStatus": "draft",
+      "address": "1062 Budapest, Andrássy út 69-71",
+      "place": {
+        "en": "Hungarian University of Fine Arts",
+        "hu": "A Magyar Képzőművészeti Egyetem"
+      },
+      "story": {
+        "en": {
+          "title": "The University of Fine Arts, Andrássy út 69–71",
+          "whatToLookFor": "Look at the two neo-Renaissance houses side by side on the corner of Izabella utca. No. 71 is the corner house of the former Model Drawing School, rich in sgraffito, and no. 69 is the former first Műcsarnok (Art Hall), designed by Adolf Láng.",
+          "whyItMatters": "The Model Drawing School, from which the university grew, started in 1871. Its teacher Lajos Rauscher designed its two-storey house in Italian-Renaissance style, and the first term in it was 1876/77. The next-door Art Hall of 1877 was by Adolf Láng, with frescoes by Károly Lotz inside. The Art Hall and the school were closely linked, and the university has been here since 1945."
+        },
+        "hu": {
+          "title": "A Magyar Képzőművészeti Egyetem, Andrássy út 69–71.",
+          "whatToLookFor": "Nézd meg az Izabella utca sarkán egymás mellett álló két neoreneszánsz házat. A 71. szám a hajdani Mintarajztanoda sgrafittókban gazdag saroképülete, a 69. az egykori első Műcsarnok, Láng Adolf műve.",
+          "whyItMatters": "A Mintarajztanoda, amelyből az egyetem kinőtt, 1871-ben indult. Tanára, Rauscher Lajos tervezte a kétemeletes, itáliai reneszánsz stílusú házat, amelyben az 1876/77-es tanévet már megkezdték. A szomszédos, 1877-es Műcsarnokot Láng Adolf tervezte, belül Lotz Károly freskóival. A Műcsarnok és az iskola története szorosan összefonódott, az egyetem 1945 óta működik itt."
+        }
+      },
+      "sources": [
+        {
+          "id": "mke-epuletei",
+          "title": "A Magyar Képzőművészeti Egyetem épületei (MKE)",
+          "url": "https://www.mke.hu/a_magyar_kepzomuveszeti_egyetem_epuletei/index.php",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "mke-egyetem-tortenete",
+          "title": "Az Egyetem története (MKE)",
+          "url": "https://dla.mke.hu/az_egyetem_tortenete/index.php",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "kitervezte-mke",
+          "title": "Magyar Képzőművészeti Egyetem, Budapest (Kitervezte.hu)",
+          "url": "https://www.kitervezte.hu/epuletek/oktatas/magyar-kepzomuveszeti-egyetem-budapest",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "wikipedia-hu-mke",
+          "title": "Magyar Képzőművészeti Egyetem (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/Magyar_K%C3%A9pz%C5%91m%C5%B1v%C3%A9szeti_Egyetem",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
     }
   ]
 }

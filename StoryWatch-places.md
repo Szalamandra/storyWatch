@@ -1,6 +1,6 @@
 # StoryWatch: the places already in the app
 
-Made on 22 December 2026 by `npm run build-catalogue`, from the list the app itself uses (public/catalogue/places.json): 256 places. Do not edit it by hand: the next build writes it again.
+Made on 23 December 2026 by `npm run build-catalogue`, from the list the app itself uses (public/catalogue/places.json): 291 places. Do not edit it by hand: the next build writes it again.
 
 ## Contents
 
@@ -10,18 +10,22 @@ Made on 22 December 2026 by `npm run build-catalogue`, from the list the app its
   - Without an address: 5
 - [District II (II. kerület)](#district-2): 18 places
   - Streets: Bem József tér, Csalán út, Érmelléki utca, Fő utca, Frankel Leó út, Keleti Károly utca, Kitaibel Pál utca, Lövőház utca, Margit körút, Mecset utca, Napraforgó utca, Pasaréti út, Szépvölgyi út
-- [District III (III. kerület)](#district-3): 9 places
-  - Streets: Flórián tér, Fő tér, Kiscelli utca, Lajos utca, Laktanya utca, Meggyfa utca, Szentendrei út, Szőlő utca
-- [District V (V. kerület)](#district-5): 16 places
-  - Streets: Aulich utca, Falk Miksa utca, Ferenciek tere, Hold utca, Honvéd utca, Kossuth Lajos tér, Szabadság tér, Széchenyi István tér, Szervita tér, Vadász utca, Vigadó tér
-- [District VI (VI. kerület)](#district-6): 15 places
-  - Streets: Andrássy út, Liszt Ferenc tér, Nagymező utca, Teréz körút, Városligeti fasor
-- [District VII (VII. kerület)](#district-7): 15 places
-  - Streets: Bajza utca, Dob utca, Dohány utca, Erzsébet körút, Kazinczy utca, Kertész utca, Nefelejcs utca, Rumbach Sebestyén utca, Városligeti fasor
-- [District VIII (VIII. kerület)](#district-8): 11 places
-  - Streets: Fiumei út, Gutenberg tér, Ludovika tér, Múzeum körút, Népszínház utca, Pollack Mihály tér, Reviczky utca, Szabó Ervin tér, Üllői út, Vas utca
-- [District IX (IX. kerület)](#district-9): 11 places
-  - Streets: Bakáts tér, Dandár utca, Gönczy Pál utca, Komor Marcell utca, Közraktár utca, Páva utca, Üllői út, Vámház körút
+- [District III (III. kerület)](#district-3): 14 places
+  - Streets: Flórián tér, Fő tér, Gázgyár utca 1-3 Budapest III, Kálvin köz, Kiscelli utca, Lajos utca, Laktanya utca, Meggyfa utca, Szentendrei út, Szentlélek tér Budapest III, Szőlő utca, Zsófia utca 1 Budapest III
+- [District IV (IV. kerület)](#district-4): 2 places
+  - Streets: Berzeviczy Gergely utca, István út 14 Szent István tér Budapest IV
+- [District V (V. kerület)](#district-5): 24 places
+  - Streets: Apáczai Csere János utca 4 Budapest V, Aulich utca, Deák Ferenc tér, Falk Miksa utca, Ferenciek tere, Ferenciek tere 1 Budapest V, Hold utca, Honvéd utca, Kossuth Lajos tér, Kossuth Lajos tér 1-3 Budapest V, Kossuth Lajos utca, Március 15. tér – Döbrentei tér (Duna fölött), Március 15. tér Budapest V, Szabadság tér, Szabadság tér 8-9 Budapest V, Széchenyi István tér, Szent István tér 1 Budapest V, Szervita tér, Vadász utca, Vigadó tér, Vörösmarty tér Budapest V
+- [District VI (VI. kerület)](#district-6): 19 places
+  - Streets: Andrássy út, Dózsa György út Városliget Budapest XIV, Hősök tere Budapest XIV, Kodály körönd (Andrássy út 83-89) Budapest VI, Liszt Ferenc tér, Nagymező utca, Paulay Ede utca, Teréz körút, Városligeti fasor, Vörösmarty utca 35 Budapest VI
+- [District VII (VII. kerület)](#district-7): 14 places
+  - Streets: Bajza utca, Dob utca, Dohány utca, Erzsébet körút, Kazinczy utca, Kertész utca, Klauzál tér, Nefelejcs utca, Rumbach Sebestyén utca, Városligeti fasor
+- [District VIII (VIII. kerület)](#district-8): 13 places
+  - Streets: Baross tér Budapest VIII, Blaha Lujza tér, Fiumei út, Gutenberg tér, Gyulai Pál utca 2/Rákóczi út Budapest VIII, Ludovika tér, Múzeum körút, Népszínház utca, Pollack Mihály tér, Reviczky utca, Szabó Ervin tér, Üllői út, Vas utca
+- [District IX (IX. kerület)](#district-9): 12 places
+  - Streets: Bajor Gizi park, Bakáts tér, Dandár utca, Fővám tér, Gönczy Pál utca, Kálvin tér, Komor Marcell utca, Közraktár utca, Páva utca, Üllői út, Vámház körút
+- [District X (X. kerület)](#district-10): 2 places
+  - Streets: Szent László tér, Új köztemető 301-es parcella (Nemzeti Gyászpark)
 - [District XI (XI. kerület)](#district-11): 59 places
   - Streets: Abádi tér, Albertfalva utca, Allende park, Balogh Tihamér utca, Bartók Béla út, Bercsényi utca, Bertalan Lajos utca, Budafoki út, Budaörsi út, Cirmos utca, Citadella sétány, Eszék utca, Etele tér, Fadrusz utca, Fehérvári út, Gárdonyi tér, Himfy utca, Kardhegy utca, Karinthy Frigyes út, Kelenhegyi út, Kopaszi gát, Kosztolányi Dezső tér, Kőérberki út, Magyar tudósok körútja, Magyari István utca, Mányoki út, Ménesi út, Móricz Zsigmond körtér, Műegyetem rakpart, Október huszonharmadika utca, Rátz László utca, Somlói út, Szent Gellért rakpart, Szent Gellért tér, Villányi út, Zenta utca
   - Without an address: 1
@@ -30,10 +34,19 @@ Made on 22 December 2026 by `npm run build-catalogue`, from the list the app its
   - Without an address: 1
 - [District XIII (XIII. kerület)](#district-13): 5 places
   - Streets: Pozsonyi út, Szent István körút, Szent István park, Váci út
-- [District XIV (XIV. kerület)](#district-14): 6 places
-  - Streets: Állatkerti körút, Dózsa György út, Stefánia út
+- [District XIV (XIV. kerület)](#district-14): 11 places
+  - Streets: Állatkerti körút, Dózsa György út, Istvánmezei út 3-5 Budapest XIV, Kerepesi út 78/a környéke (Róna utca – Örs vezér tere) Budapest XIV, Olof Palme sétány Városliget Budapest XIV, Stefánia út, Thököly út
   - Without an address: 1
-- [No district](#no-district): 2 places
+- [District XV (XV. kerület)](#district-15): 1 place
+  - Streets: Nyírpalota út
+- [District XIX (XIX. kerület)](#district-19): 1 place
+  - Streets: Kós Károly tér Budapest XIX
+- [District XX (XX. kerület)](#district-20): 2 places
+  - Streets: Mátyás király tér, Téglagyár tér
+- [District XXI (XXI. kerület)](#district-21): 1 place
+  - Streets: Színesfém utca
+- [No district](#no-district): 4 places
+  - Streets: Margit körút – Margit híd (Duna fölött), Margitsziget Budapest XIII
   - Without an address: 2
 - [Walks in the app](#walks)
 - [Already looked at](#looked-at)
@@ -160,68 +173,94 @@ Please also say if an address or a name in the list looks wrong. Leave out the p
 
 <a id="district-3"></a>
 
-## District III (III. kerület), 9 places
+## District III (III. kerület), 14 places
 
 | Address | English name | Hungarian name | Kind | Coordinates |
 |---|---|---|---|---|
 | near Flórián tér 6-9 | The legion's great bath (Thermae Maiores) | A légiótábor nagy fürdője (Thermae Maiores) | Monument, draft | 47.54139, 19.04139 |
 | Fő tér 1 | The Zichy mansion (Zichy-kastély) | A Zichy-kastély | Public building, draft | 47.54115, 19.04628 |
+| Gázgyár utca 1-3 Budapest III (guess) | The Óbuda Gasworks, a historicist-Secession industrial estate | Az Óbudai Gázgyár, historizáló-szecessziós ipartelep | Public building, draft | 47.55350, 19.04750 |
+| Kálvin köz 4 | Óbuda Reformed Church, a Copf church on a royal castle | Az óbudai református templom, copf templom a királyi vár fölött | Church, draft | 47.53952, 19.04198 |
 | Kiscelli utca 108 | Kiscell Museum (Kiscelli Múzeum) | A Kiscelli Múzeum | Public building, draft | 47.53861, 19.02806 |
 | near Lajos utca 131 | Óbuda synagogue (Óbudai zsinagóga) | Az óbudai zsinagóga | Church, draft | 47.53708, 19.04572 |
+| Lajos utca 136-138 | Goldberger: from a blue-dye workshop to a textile empire | Goldberger: a kékfestő műhelytől a textilbirodalomig | Public building, draft | 47.53580, 19.04327 |
 | Lajos utca 168 | Saints Peter and Paul parish church, Óbuda | Az óbudai Szent Péter és Pál-főplébániatemplom | Church, draft | 47.53865, 19.04454 |
 | near Laktanya utca 2 | Imre Varga's Waiting women (Várakozók) | Varga Imre: Várakozók | Monument, draft | 47.54166, 19.04580 |
 | Meggyfa utca 21 | The Hercules villa (Hercules-villa) | A Hercules-villa | Monument, draft | 47.54889, 19.04000 |
 | Szentendrei út 135 | Aquincum Museum and Archaeological Park (Aquincumi Múzeum) | Az Aquincumi Múzeum és Régészeti Park | Monument, draft | 47.56563, 19.04982 |
+| Szentlélek tér Budapest III | Óbuda's plague statue that moved and came back | Óbuda pestisoszlopa, amely elköltözött és visszatért | Monument, draft | 47.54046, 19.04553 |
 | near Szőlő utca 1-5 | The military amphitheatre (Katonai amfiteátrum) | A katonai amfiteátrum | Monument, draft | 47.53278, 19.03889 |
+| Zsófia utca 1 Budapest III (guess) | The smaller arena of Roman Aquincum | A római Aquincum kisebbik arénája | Monument, draft | 47.56450, 19.04550 |
 
-<a id="district-5"></a>
+<a id="district-4"></a>
 
-## District V (V. kerület), 16 places
+## District IV (IV. kerület), 2 places
 
 | Address | English name | Hungarian name | Kind | Coordinates |
 |---|---|---|---|---|
+| Berzeviczy Gergely utca 8 | The Újpest Synagogue, Berzeviczy Gergely utca | Az újpesti zsinagóga, Berzeviczy Gergely utca | Church, draft | 47.56224, 19.08287 |
+| István út 14 Szent István tér Budapest IV (guess) | The Újpest Town Hall, Szent István tér | Az újpesti városháza, Szent István tér | Public building, draft | 47.55880, 19.09000 |
+
+<a id="district-5"></a>
+
+## District V (V. kerület), 24 places
+
+| Address | English name | Hungarian name | Kind | Coordinates |
+|---|---|---|---|---|
+| Apáczai Csere János utca 4 Budapest V (guess) | The Duna Intercontinental, a late modern hotel on the Danube | A Duna Intercontinental, késő modern szálloda a Duna-parton | Public building, draft | 47.49700, 19.04850 |
 | Aulich utca 3 | Aulich utca 3: a small zoo on the Walkó House | Aulich utca 3.: apró állatkert a Walkó-házon | Residential building, draft | 47.50521, 19.05144 |
+| Deák Ferenc tér 4 | The Deák Square Lutheran Church | A Deák téri evangélikus templom | Church, draft | 47.49691, 19.05420 |
 | Falk Miksa utca 4 | Falk Miksa utca 4: a courtyard offered to the street | Falk Miksa utca 4.: udvar az utca felé | Residential building, draft | 47.50897, 19.04799 |
+| Ferenciek tere 6 | The University Library, Ferenciek tere | Az ELTE Egyetemi Könyvtár, Ferenciek tere | Public building, draft | 47.49257, 19.05705 |
 | Ferenciek tere 10 | The Párisi Udvar arcade, Ferenciek tere | A Párisi Udvar, Ferenciek tere | Public building, draft | 47.49344, 19.05490 |
-| Hold utca 4 | Hold utca 4: a savings bank with ceramic bees | Hold utca 4.: takarékpénztár kerámiaméhekkel | Public building, draft | 47.50440, 19.05210 |
+| Ferenciek tere 1 Budapest V (guess) | The Klotild Palaces, Ferenciek tere | A Klotild-paloták, Ferenciek tere | Public building, draft | 47.49320, 19.05350 |
 | Hold utca 4 | The Postal Savings Bank, Hold utca | A Postatakarékpénztár, Hold utca | Public building, draft | 47.50434, 19.05230 |
-| Honvéd utca 3 | Honvéd utca 3: the Bedő House’s recovered peacock | Honvéd utca 3.: a Bedő-ház visszatért pávája | Residential building, draft | 47.50554, 19.05046 |
 | Honvéd utca 3 | The Bedő House, Honvéd utca | A Bedő-ház, Honvéd utca | Public building, draft | 47.50560, 19.05040 |
 | Kossuth Lajos tér 12 | The Palace of Justice, Kossuth Lajos tér | Az Igazságügyi Palota, Kossuth Lajos tér | Public building, draft | 47.50795, 19.04844 |
+| Kossuth Lajos tér 1-3 Budapest V (guess) | The Hungarian Parliament Building, Kossuth Lajos tér | Az Országház, Kossuth Lajos tér | Public building, draft | 47.50710, 19.04560 |
+| Kossuth Lajos utca 19-21 | The Astoria Hotel, the corner that named a junction | Az Astoria Szálló, a kereszteződés névadója | Public building, draft | 47.49406, 19.05945 |
+| Március 15. tér – Döbrentei tér (Duna fölött) (guess) | The Elisabeth Bridge | Az Erzsébet híd | Monument, draft | 47.49300, 19.04800 |
+| Március 15. tér Budapest V (guess) | The Inner City Parish Church, Március 15. tér | A Belvárosi plébániatemplom, Március 15. tér | Church, draft | 47.49480, 19.05360 |
 | Szabadság tér 17 | The Stock Exchange Palace, Szabadság tér | A Tőzsdepalota, Szabadság tér | Public building, draft | 47.50374, 19.04918 |
+| Szabadság tér 8-9 Budapest V (guess) | The National Bank headquarters, Szabadság tér | A Magyar Nemzeti Bank székháza, Szabadság tér | Public building, draft | 47.50350, 19.04970 |
 | Széchenyi István tér 5-6 | Gresham Palace, Széchenyi István tér | A Gresham-palota, Széchenyi István tér | Public building, draft | 47.49982, 19.04791 |
 | Széchenyi István tér 9 | The Hungarian Academy of Sciences, Széchenyi István tér | A Magyar Tudományos Akadémia, Széchenyi István tér | Public building, draft | 47.50126, 19.04613 |
-| Szervita tér 3 | Szervita tér 3: a bank crowned with glass | Szervita tér 3.: üveggel megkoronázott bankház | Public building, draft | 47.49540, 19.05250 |
+| Szent István tér 1 Budapest V (guess) | St Stephen's Basilica, Szent István tér | A Szent István-bazilika, Szent István tér | Church, draft | 47.50090, 19.05390 |
 | Szervita tér 3 | The Török Bank House, Szervita tér | A Török Bankház, Szervita tér | Public building, draft | 47.49529, 19.05258 |
 | Szervita tér 5 | Szervita tér 5: a tailor’s business becomes a modern façade | Szervita tér 5.: szabóságból modern homlokzat | Residential building, draft | 47.49516, 19.05284 |
 | Vadász utca 29 | The Glass House, Vadász utca | Az Üvegház, Vadász utca | Public building, draft | 47.50546, 19.05378 |
 | Vigadó tér 2 | The Pesti Vigadó, Vigadó tér | A Pesti Vigadó, Vigadó tér | Public building, draft | 47.49597, 19.04957 |
+| Vörösmarty tér Budapest V (guess) | Vörösmarty tér, the Gerbeaud House and the poet's monument | Vörösmarty tér, a Gerbeaud-ház és a költő szobra | Square, draft | 47.49650, 19.05050 |
 
 <a id="district-6"></a>
 
-## District VI (VI. kerület), 15 places
+## District VI (VI. kerület), 19 places
 
 | Address | English name | Hungarian name | Kind | Coordinates |
 |---|---|---|---|---|
 | Andrássy út 3 | Andrássy út 3: a palace paid for by bitter water | Andrássy út 3.: keserűvízből épült palota | Residential building, draft | 47.49975, 19.05545 |
 | Andrássy út 22 | The Hungarian State Opera, Andrássy út | A Magyar Állami Operaház, Andrássy út | Public building, draft | 47.50287, 19.05816 |
-| Andrássy út 25 | Andrássy út 25: the railway pension fund’s palace | Andrássy út 25.: a vasúti nyugdíjintézet palotája | Residential building, draft | 47.50211, 19.05914 |
 | Andrássy út 25 | The Drechsler Palace, Andrássy út | A Drechsler-palota, Andrássy út | Public building, draft | 47.50194, 19.05910 |
-| Andrássy út 39 | Andrássy út 39: two centuries in one department store | Andrássy út 39.: két korszak egy nagyáruházban | Public building, draft | 47.50370, 19.06140 |
 | Andrássy út 39 | The Párisi Nagy Áruház, Andrássy út | A Párisi Nagy Áruház, Andrássy út | Public building, draft | 47.50358, 19.06180 |
 | Andrássy út 60 | The House of Terror, Andrássy út 60 | A Terror Háza, Andrássy út 60 | Public building, draft | 47.50690, 19.06502 |
+| Andrássy út 69-71 | The University of Fine Arts, Andrássy út 69–71 | A Magyar Képzőművészeti Egyetem, Andrássy út 69–71. | Public building, draft | 47.50718, 19.06706 |
+| Andrássy út 103 | The Hopp Ferenc Museum of Asiatic Arts, Andrássy út 103 | A Hopp Ferenc Ázsiai Művészeti Múzeum, Andrássy út 103. | Public building, draft | 47.51131, 19.07322 |
+| Dózsa György út Városliget Budapest XIV (guess) | The new Museum of Ethnography, Városliget | Az új Néprajzi Múzeum, Városliget | Public building, draft | 47.51700, 19.07500 |
+| Hősök tere Budapest XIV (guess) | The Millennium Monument, Hősök tere | A Millenniumi emlékmű, Hősök tere | Monument, draft | 47.51480, 19.07710 |
+| Kodály körönd (Andrássy út 83-89) Budapest VI (guess) | Kodály körönd, four houses around a circle | Kodály körönd, négy ház egy kör körül | Square, draft | 47.50800, 19.07100 |
 | Liszt Ferenc tér 8 | The Liszt Academy of Music, Liszt Ferenc tér | A Zeneakadémia, Liszt Ferenc tér | Public building, draft | 47.50325, 19.06440 |
 | Nagymező utca 3 | Nagymező utca 3: the newspaper below the apartments | Nagymező utca 3.: újság a lakások alatt | Residential building, draft | 47.50274, 19.06176 |
 | Nagymező utca 8 | Nagymező utca 8: cinema, museum, flats and studios | Nagymező utca 8.: mozi, múzeum, lakások és műtermek | Public building, draft | 47.50226, 19.06160 |
 | Nagymező utca 17 | The Operetta Theatre, Nagymező utca | Az Operettszínház, Nagymező utca | Public building, draft | 47.50420, 19.06056 |
-| Nagymező utca 20 | Nagymező utca 20: cameras in the façade | Nagymező utca 20.: fényképezőgépek a homlokzaton | Public building, draft | 47.50357, 19.05999 |
 | Nagymező utca 20 | The Mai Manó House, Nagymező utca | A Mai Manó-ház, Nagymező utca | Residential building, draft | 47.50350, 19.05980 |
+| Paulay Ede utca 35 | The Parisiana, Lajta Béla's cabaret house | A Parisiana, Lajta Béla mulatóháza | Public building, draft | 47.50145, 19.05935 |
 | Teréz körút 55 | The Nyugati Railway Station, Teréz körút | A Nyugati pályaudvar, Teréz körút | Public building, draft | 47.51051, 19.05722 |
 | Városligeti fasor 12 | Városligeti fasor 12: a collector’s home becomes a museum | Városligeti fasor 12.: műgyűjtői otthonból múzeum | Public building, draft | 47.50900, 19.07409 |
+| Vörösmarty utca 35 Budapest VI (guess) | The Old Music Academy, Liszt's last Pest home | A Régi Zeneakadémia, Liszt utolsó pesti otthona | Public building, draft | 47.50620, 19.06430 |
 
 <a id="district-7"></a>
 
-## District VII (VII. kerület), 15 places
+## District VII (VII. kerület), 14 places
 
 | Address | English name | Hungarian name | Kind | Coordinates |
 |---|---|---|---|---|
@@ -231,11 +270,10 @@ Please also say if an address or a name in the list looks wrong. Leave out the p
 | Dob utca 85 | Dob utca 85: a school that had to find its light | Dob utca 85.: iskola, amelynek meg kellett találnia a fényt | Public building, draft | 47.50307, 19.07030 |
 | Dohány utca 2 | The Dohány Street Synagogue, Dohány utca | A Dohány utcai zsinagóga, Dohány utca | Church, draft | 47.49610, 19.06087 |
 | Erzsébet körút 9-11 | The New York Palace, Erzsébet körút | A New York-palota, Erzsébet körút | Public building, draft | 47.49861, 19.07070 |
-| Kazinczy utca 29-31 | Kazinczy utca 29–31: a synagogue in a bend of the street | Kazinczy utca 29–31.: zsinagóga az utca kanyarulatában | Church, draft | 47.49863, 19.06247 |
 | Kazinczy utca 29-31 | The Kazinczy Street Synagogue, Kazinczy utca | A Kazinczy utcai zsinagóga, Kazinczy utca | Church, draft | 47.49860, 19.06283 |
 | Kertész utca 36 | The Fészek Artists' Club, Kertész utca | A Fészek Művészklub, Kertész utca | Public building, draft | 47.50109, 19.06582 |
+| Klauzál tér 11 | The Klauzál Square Market Hall | A Klauzál téri vásárcsarnok | Public building, draft | 47.50007, 19.06437 |
 | Nefelejcs utca 26 | Nefelejcs utca 26: the glass artist’s home and workshop | Nefelejcs utca 26.: az üvegművész otthona és műhelye | Public building, draft | 47.50345, 19.08115 |
-| Rumbach Sebestyén utca 11-13 | Rumbach Sebestyén utca 11–13: Wagner before Vienna’s modernism | Rumbach Sebestyén utca 11–13.: Wagner a bécsi modernség előtt | Church, draft | 47.49775, 19.05885 |
 | Rumbach Sebestyén utca 11-13 | The Rumbach Street Synagogue, Rumbach Sebestyén utca | A Rumbach utcai zsinagóga, Rumbach Sebestyén utca | Church, draft | 47.49787, 19.05889 |
 | Városligeti fasor 5-7 | Városligeti fasor 5–7: folk patterns become architecture | Városligeti fasor 5–7.: népi mintákból építészet | Church, draft | 47.50757, 19.07368 |
 | Városligeti fasor 17 | The Fasor Lutheran Church, Városligeti fasor | A fasori evangélikus templom, Városligeti fasor | Church, draft | 47.50856, 19.07589 |
@@ -243,39 +281,51 @@ Please also say if an address or a name in the list looks wrong. Leave out the p
 
 <a id="district-8"></a>
 
-## District VIII (VIII. kerület), 11 places
+## District VIII (VIII. kerület), 13 places
 
 | Address | English name | Hungarian name | Kind | Coordinates |
 |---|---|---|---|---|
+| Baross tér Budapest VIII (guess) | The Keleti Railway Station, Baross tér | A Keleti pályaudvar, Baross tér | Public building, draft | 47.50020, 19.08400 |
+| Blaha Lujza tér 1-2 | The Corvin Department Store, Blaha Lujza tér | A Corvin Áruház, Blaha Lujza tér | Public building, draft | 47.49612, 19.06908 |
 | Fiumei út 16-18 | The Fiumei Road Graveyard, Fiumei út | A Fiumei úti sírkert, Fiumei út | Public building, draft | 47.49404, 19.09272 |
 | Gutenberg tér 4 | Gutenberg tér 4: a workers’ association builds a palace | Gutenberg tér 4.: munkásegyesület palotája | Public building, draft | 47.49320, 19.06997 |
+| Gyulai Pál utca 2/Rákóczi út Budapest VIII (guess) | The Saint Roch Chapel and Hospital, Rákóczi út | A Szent Rókus-kápolna és -kórház, Rákóczi út | Church, draft | 47.49350, 19.07550 |
 | Ludovika tér 2 | The Ludovika Academy, Ludovika tér | A Ludovika, Ludovika tér | Public building, draft | 47.48186, 19.08537 |
 | Múzeum körút 14-16 | The Hungarian National Museum, Múzeum körút | A Magyar Nemzeti Múzeum, Múzeum körút | Public building, draft | 47.49118, 19.06288 |
 | Népszínház utca 19 | Népszínház utca 19: a rounded corner with embroidered details | Népszínház utca 19.: lekerekített sarok hímzéses részletekkel | Residential building, draft | 47.49553, 19.07297 |
 | Pollack Mihály tér 3 | Pollack Mihály tér 3: Ybl’s first Pest palace | Pollack Mihály tér 3.: Ybl első pesti palotája | Public building, draft | 47.49215, 19.06393 |
 | Reviczky utca 6 | Reviczky utca 6: one palace, two street addresses | Reviczky utca 6.: egy palota két utcai címmel | Public building, draft | 47.48977, 19.06554 |
-| Szabó Ervin tér 1 | Szabó Ervin tér 1: a ballroom becomes a reading room | Szabó Ervin tér 1.: bálteremből olvasóterem | Public building, draft | 47.48936, 19.06444 |
 | Szabó Ervin tér 1 | The Wenckheim Palace, Szabó Ervin tér | A Wenckheim-palota, Szabó Ervin tér | Public building, draft | 47.48945, 19.06490 |
 | Üllői út 14 | Üllői út 14: the Golden Eagle’s two street faces | Üllői út 14.: az Aranysas két utcai arca | Residential building, draft | 47.48869, 19.06440 |
 | Vas utca 9-11 | Vas utca 9–11: a school pulls back from the street | Vas utca 9–11.: az iskola hátralép az utcától | Public building, draft | 47.49433, 19.06609 |
 
 <a id="district-9"></a>
 
-## District IX (IX. kerület), 11 places
+## District IX (IX. kerület), 12 places
 
 | Address | English name | Hungarian name | Kind | Coordinates |
 |---|---|---|---|---|
-| Bakáts tér | Bakáts tér: Ybl’s church on a protective terrace | Bakáts tér: Ybl temploma védőteraszon | Church, draft | 47.48335, 19.06681 |
+| Bajor Gizi park 1 | The National Theatre, Bajor Gizi park | A Nemzeti Színház, Bajor Gizi park | Public building, draft | 47.47011, 19.07040 |
 | Bakáts tér 2 | Bakáts tér 2: the square’s quieter Art Nouveau | Bakáts tér 2.: a tér csendesebb szecessziója | Residential building, draft | 47.48276, 19.06632 |
 | Bakáts tér 13 | The Ferencváros Church, Bakáts tér | A ferencvárosi templom, Bakáts tér | Church, draft | 47.48337, 19.06717 |
 | Dandár utca 1 | The Zwack Unicum House, Dandár utca | A Zwack Unicum Ház, Dandár utca | Public building, draft | 47.47608, 19.07051 |
+| Fővám tér 8 | The Main Customs House, Fővám tér | A Fővámház, Fővám tér | Public building, draft | 47.48612, 19.05823 |
 | Gönczy Pál utca 3 | Gönczy Pál utca 3: an apartment house becomes a university | Gönczy Pál utca 3.: bérházból egyetemi épület | Residential building, draft | 47.48760, 19.06069 |
+| Kálvin tér 7 | The Kálvin Square Reformed Church | A Kálvin téri református templom | Church, draft | 47.48832, 19.06085 |
 | Komor Marcell utca 1 | Müpa Budapest, Komor Marcell utca | A Müpa Budapest, Komor Marcell utca | Public building, draft | 47.46964, 19.07163 |
 | Közraktár utca 10 | Közraktár utca 10: the photographer’s other house | Közraktár utca 10.: a fényképész másik háza | Residential building, draft | 47.48444, 19.06108 |
 | Páva utca 39 | The Páva Street Synagogue, Páva utca | A Páva utcai zsinagóga, Páva utca | Church, draft | 47.48331, 19.07354 |
 | Üllői út 33-37 | The Museum of Applied Arts, Üllői út | Az Iparművészeti Múzeum, Üllői út | Public building, draft | 47.48595, 19.06820 |
 | Vámház körút 1-3 | The Great Market Hall, Vámház körút | A Nagycsarnok, Vámház körút | Public building, draft | 47.48658, 19.05899 |
-| Vámház körút 1-3 | Vámház körút 1–3: a market dressed as a monument | Vámház körút 1–3.: emlékműnek öltözött piac | Public building, draft | 47.48665, 19.05847 |
+
+<a id="district-10"></a>
+
+## District X (X. kerület), 2 places
+
+| Address | English name | Hungarian name | Kind | Coordinates |
+|---|---|---|---|---|
+| Szent László tér 25 | The Saint Ladislaus Church, Kőbánya | A kőbányai Szent László-templom | Church, draft | 47.48753, 19.13063 |
+| Új köztemető 301-es parcella (Nemzeti Gyászpark) | Plot 301, the National Mourning Park | A 301-es parcella, Nemzeti Gyászpark | Monument, draft | 47.47583, 19.20333 |
 
 <a id="district-11"></a>
 
@@ -391,23 +441,63 @@ Please also say if an address or a name in the list looks wrong. Leave out the p
 
 <a id="district-14"></a>
 
-## District XIV (XIV. kerület), 6 places
+## District XIV (XIV. kerület), 11 places
 
 | Address | English name | Hungarian name | Kind | Coordinates |
 |---|---|---|---|---|
 | Állatkerti körút 6-12 | The Budapest Zoo, Állatkerti körút | A Fővárosi Állatkert, Állatkerti körút | Public building, draft | 47.51910, 19.08018 |
 | Állatkerti körút 9-11 | The Széchenyi Bath, Állatkerti körút | A Széchenyi fürdő, Állatkerti körút | Public building, draft | 47.51844, 19.08252 |
+| Állatkerti körút 12/a | The Budapest Circus, Hungary's stone circus | A Fővárosi Nagycirkusz | Public building, draft | 47.51950, 19.08099 |
 | Dózsa György út 37 | The Műcsarnok, Dózsa György út | A Műcsarnok, Dózsa György út | Public building, draft | 47.51391, 19.07890 |
 | Dózsa György út 41 | The Museum of Fine Arts, Dózsa György út | A Szépművészeti Múzeum, Dózsa György út | Public building, draft | 47.51622, 19.07636 |
+| Istvánmezei út 3-5 Budapest XIV (guess) | The Puskás Aréna, a contemporary stadium on the Népstadion site | A Puskás Aréna, kortárs stadion a Népstadion helyén | Public building, draft | 47.50300, 19.09850 |
+| Kerepesi út 78/a környéke (Róna utca – Örs vezér tere) Budapest XIV (guess) | The Kerepesi út estate, a Socialist Realist housing estate | A Kerepesi úti lakótelep, szocreál lakónegyed | Residential building, draft | 47.51000, 19.11800 |
+| Olof Palme sétány Városliget Budapest XIV (guess) | The House of Music Hungary, Városliget | A Magyar Zene Háza, Városliget | Public building, draft | 47.51550, 19.08330 |
 | Stefánia út 14 | The Geological Institute, Stefánia út | A Földtani Intézet, Stefánia út | Public building, draft | 47.50548, 19.09759 |
+| Thököly út 58-60 | The OKISZ headquarters, a Brutalist concrete block | Az OKISZ-székház, brutalista betonépület | Public building, draft | 47.50629, 19.09127 |
 | in Városliget, on the island of the lake | Vajdahunyad Castle, Városliget | A Vajdahunyad vára, Városliget | Public building, draft | 47.51535, 19.08188 |
 
-<a id="no-district"></a>
+<a id="district-15"></a>
 
-## No district, 2 places
+## District XV (XV. kerület), 1 place
 
 | Address | English name | Hungarian name | Kind | Coordinates |
 |---|---|---|---|---|
+| Nyírpalota út 71 | The Water Tower House, a Brutalist landmark of Újpalota | A Víztoronyház, Újpalota brutalista nevezetessége | Residential building, draft | 47.54442, 19.14065 |
+
+<a id="district-19"></a>
+
+## District XIX (XIX. kerület), 1 place
+
+| Address | English name | Hungarian name | Kind | Coordinates |
+|---|---|---|---|---|
+| Kós Károly tér Budapest XIX (guess) | The Wekerle Estate, a state garden suburb | A Wekerle-telep, állami kertváros | Residential building, draft | 47.45560, 19.12610 |
+
+<a id="district-20"></a>
+
+## District XX (XX. kerület), 2 places
+
+| Address | English name | Hungarian name | Kind | Coordinates |
+|---|---|---|---|---|
+| Mátyás király tér 23 | The Összetartozás Church, Makovecz's first Budapest church | Az Összetartozás-templom, Makovecz első budapesti temploma | Church, draft | 47.43294, 19.13311 |
+| Téglagyár tér (guess) | The Gubacsi estate, a Socialist Realist small town | A Gubacsi lakótelep, szocreál kisváros | Residential building, draft | 47.43487, 19.09255 |
+
+<a id="district-21"></a>
+
+## District XXI (XXI. kerület), 1 place
+
+| Address | English name | Hungarian name | Kind | Coordinates |
+|---|---|---|---|---|
+| Színesfém utca (guess) | The Csepel Works, once Hungary's largest factory | A Csepel Művek, egykor az ország legnagyobb gyára | Public building, draft | 47.43100, 19.06183 |
+
+<a id="no-district"></a>
+
+## No district, 4 places
+
+| Address | English name | Hungarian name | Kind | Coordinates |
+|---|---|---|---|---|
+| Margit körút – Margit híd (Duna fölött) (guess) | The Margaret Bridge | A Margit híd | Monument, draft | 47.51450, 19.04150 |
+| Margitsziget Budapest XIII (guess) | The Margaret Island Water Tower | A Margitszigeti víztorony | Monument, draft | 47.52560, 19.04670 |
 | over the Danube, between Szent Gellért tér and Fővám tér | Liberty Bridge (Szabadság híd) | A Szabadság híd | Monument, draft | 47.48556, 19.05500 |
 | over the Danube, between Clark Ádám tér and Széchenyi István tér | The Chain Bridge (Széchenyi lánchíd) | A Lánchíd (Széchenyi lánchíd) | Monument, draft | 47.49889, 19.04361 |
 

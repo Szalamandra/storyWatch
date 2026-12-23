@@ -6,11 +6,19 @@
     {
       "id": "iii-zichy-mansion",
       "category": "public",
-      "location": { "type": "Point", "coordinates": [19.046275, 47.54115] },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.046275,
+          47.54115
+        ]
+      },
       "address": "1033 Budapest, Fő tér 1",
       "visitMinutes": 10,
       "reviewStatus": "draft",
-      "externalIds": { "wikidata": "Q683863" },
+      "externalIds": {
+        "wikidata": "Q683863"
+      },
       "story": {
         "en": {
           "title": "The Zichy mansion (Zichy-kastély)",
@@ -30,7 +38,11 @@
           "url": "https://kassakmuzeum.hu/en/zichy-castle",
           "language": "en",
           "accessedOn": "2026-12-17",
-          "supports": ["title", "whatToLookFor", "whyItMatters"]
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
         },
         {
           "id": "s2",
@@ -38,14 +50,24 @@
           "url": "https://visitobuda.hu/zichy-kastely/",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["title", "whatToLookFor", "whyItMatters"]
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
         }
       ]
     },
     {
       "id": "iii-varakozok",
       "category": "monument",
-      "location": { "type": "Point", "coordinates": [19.045797586, 47.541657227] },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.045797586,
+          47.541657227
+        ]
+      },
       "visitMinutes": 5,
       "reviewStatus": "draft",
       "story": {
@@ -67,7 +89,11 @@
           "url": "https://www.kozterkep.hu/208/varakozok-szobra",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["title", "whatToLookFor", "whyItMatters"]
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
         },
         {
           "id": "s2",
@@ -75,7 +101,11 @@
           "url": "https://obudaimuzeum.hu/karantema-varakozok-szoborcsoport/",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["title", "whatToLookFor", "whyItMatters"]
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
         },
         {
           "id": "s3",
@@ -83,18 +113,28 @@
           "url": "https://budapestgaleria.hu/_/varga-imre-100/",
           "language": "hu",
           "accessedOn": "2026-12-19",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         }
       ]
     },
     {
       "id": "iii-peter-paul-church",
       "category": "church",
-      "location": { "type": "Point", "coordinates": [19.044544, 47.538646] },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.044544,
+          47.538646
+        ]
+      },
       "address": "1036 Budapest, Lajos utca 168",
       "visitMinutes": 10,
       "reviewStatus": "draft",
-      "externalIds": { "wikidata": "Q17394252" },
+      "externalIds": {
+        "wikidata": "Q17394252"
+      },
       "story": {
         "en": {
           "title": "Saints Peter and Paul parish church, Óbuda",
@@ -114,7 +154,11 @@
           "url": "https://lexikon.katolikus.hu/O/%C3%93budai%20Szent%20P%C3%A9ter%20%C3%A9s%20P%C3%A1l%20f%C5%91pl%C3%A9b%C3%A1nia.html",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["title", "whatToLookFor", "whyItMatters"]
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
         },
         {
           "id": "s2",
@@ -122,7 +166,11 @@
           "url": "https://visitobuda.hu/szent-peter-pal-plebaniatemplom/",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["title", "whatToLookFor", "whyItMatters"]
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
         },
         {
           "id": "s3",
@@ -130,7 +178,9 @@
           "url": "http://kiscellimuzeum.hu/muzeumtortenet",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         },
         {
           "id": "s4",
@@ -138,7 +188,9 @@
           "url": "https://pestbuda.hu/cikk/20220718_a_magyar_regeszet_bolcsoje_mult_es_jovo_talalkozasa_az_obudai_florian_teren",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         },
         {
           "id": "s5",
@@ -146,7 +198,9 @@
           "url": "https://peterpalplebania.hu/templomunk.htm",
           "language": "hu",
           "accessedOn": "2026-12-19",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         },
         {
           "id": "s6",
@@ -154,17 +208,27 @@
           "url": "https://www.magyarkurir.hu/hirek/millenniumat-unnepli-az-obudai-szent-peter-es-pal-foplebania",
           "language": "hu",
           "accessedOn": "2026-12-19",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         }
       ]
     },
     {
       "id": "iii-obuda-synagogue",
       "category": "church",
-      "location": { "type": "Point", "coordinates": [19.04572222, 47.53708333] },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.04572222,
+          47.53708333
+        ]
+      },
       "visitMinutes": 10,
       "reviewStatus": "draft",
-      "externalIds": { "wikidata": "Q686855" },
+      "externalIds": {
+        "wikidata": "Q686855"
+      },
       "story": {
         "en": {
           "title": "Óbuda synagogue (Óbudai zsinagóga)",
@@ -184,7 +248,11 @@
           "url": "https://obudaizsinagoga.hu/eng/",
           "language": "en",
           "accessedOn": "2026-12-17",
-          "supports": ["title", "whatToLookFor", "whyItMatters"]
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
         },
         {
           "id": "s2",
@@ -192,7 +260,11 @@
           "url": "https://emih.org/zsinagoga/obudai-zsinagoga",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["title", "whatToLookFor", "whyItMatters"]
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
         },
         {
           "id": "s3",
@@ -200,7 +272,9 @@
           "url": "https://visitobuda.hu/obudai-zsinagoga/",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         },
         {
           "id": "s4",
@@ -208,7 +282,9 @@
           "url": "https://pestbuda.hu/cikk/20201215_a_magyarorszagi_klasszicizmus_kiemelkedo_epulete_a_200_eves_obudai_zsinagoga",
           "language": "hu",
           "accessedOn": "2026-12-19",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         },
         {
           "id": "s5",
@@ -216,7 +292,9 @@
           "url": "https://budapestcity.org/templomok/03/Obudai-zsinagoga/index.html",
           "language": "hu",
           "accessedOn": "2026-12-19",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         },
         {
           "id": "s6",
@@ -224,7 +302,9 @@
           "url": "https://nepszava.hu/1091034_regi-fenyeben-az-obudai-zsinagoga",
           "language": "hu",
           "accessedOn": "2026-12-19",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         },
         {
           "id": "s7",
@@ -232,18 +312,28 @@
           "url": "https://obudaianziksz.hu/ofen-jasan-az-obudai-zsido-kozosseg-ujkori-tortenete/",
           "language": "hu",
           "accessedOn": "2026-12-19",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         }
       ]
     },
     {
       "id": "iii-kiscell-museum",
       "category": "public",
-      "location": { "type": "Point", "coordinates": [19.02805556, 47.53861111] },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.02805556,
+          47.53861111
+        ]
+      },
       "address": "1037 Budapest, Kiscelli utca 108",
       "visitMinutes": 15,
       "reviewStatus": "draft",
-      "externalIds": { "wikidata": "Q1110575" },
+      "externalIds": {
+        "wikidata": "Q1110575"
+      },
       "story": {
         "en": {
           "title": "Kiscell Museum (Kiscelli Múzeum)",
@@ -263,7 +353,11 @@
           "url": "http://kiscellimuzeum.hu/muzeumtortenet",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["title", "whatToLookFor", "whyItMatters"]
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
         },
         {
           "id": "s2",
@@ -271,7 +365,11 @@
           "url": "https://pestbuda.hu/cikk/20200825_zarandokhelybol_kiallitoter_a_kiscelli_muzeumban_jartunk",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["title", "whatToLookFor", "whyItMatters"]
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
         },
         {
           "id": "s3",
@@ -279,7 +377,9 @@
           "url": "https://visitobuda.hu/kiscelli-schmidt-kastely/",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         },
         {
           "id": "s4",
@@ -287,7 +387,9 @@
           "url": "http://budapestcity.org/muemlekek/03/Kiscelli-Muzeum/index.html",
           "language": "hu",
           "accessedOn": "2026-12-19",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         },
         {
           "id": "s5",
@@ -295,7 +397,9 @@
           "url": "https://welovebudapest.com/cikk/2026/01/23/kiscelli-muzeum-tortenete-zichy-csalad-schmidt-miksa/",
           "language": "hu",
           "accessedOn": "2026-12-19",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         },
         {
           "id": "s6",
@@ -303,17 +407,27 @@
           "url": "https://epa.hu/02100/02120/00032/pdf/ORSZ_BPTM_TBM_32_067.pdf",
           "language": "hu",
           "accessedOn": "2026-12-19",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         }
       ]
     },
     {
       "id": "iii-military-amphitheatre",
       "category": "monument",
-      "location": { "type": "Point", "coordinates": [19.038889, 47.532778] },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.038889,
+          47.532778
+        ]
+      },
       "visitMinutes": 10,
       "reviewStatus": "draft",
-      "externalIds": { "wikidata": "Q774580" },
+      "externalIds": {
+        "wikidata": "Q774580"
+      },
       "story": {
         "en": {
           "title": "The military amphitheatre (Katonai amfiteátrum)",
@@ -333,7 +447,11 @@
           "url": "https://visitobuda.hu/katonai-amfiteatrum/",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["title", "whatToLookFor", "whyItMatters"]
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
         },
         {
           "id": "s2",
@@ -341,7 +459,11 @@
           "url": "https://hu.wikipedia.org/wiki/Aquincumi_katonai_amfite%C3%A1trum",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["title", "whatToLookFor", "whyItMatters"]
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
         },
         {
           "id": "s3",
@@ -349,7 +471,10 @@
           "url": "https://amiamfink.weebly.com/tortenet.html",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["whatToLookFor", "whyItMatters"]
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
         },
         {
           "id": "s4",
@@ -357,7 +482,10 @@
           "url": "https://obudaianziksz.hu/csak-igy-becezik-amfi/",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["whatToLookFor", "whyItMatters"]
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
         },
         {
           "id": "s5",
@@ -365,7 +493,9 @@
           "url": "https://www.budapestcity.org/muemlekek/03/Romai-emlekek/index.html",
           "language": "hu",
           "accessedOn": "2026-12-19",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         },
         {
           "id": "s6",
@@ -373,7 +503,9 @@
           "url": "https://welovebudapest.com/cikk/2015/05/06/szentjanosbogarak-az-amfiteatrumban-ilyen-az-arpad-gimnazium-ballagasa/",
           "language": "hu",
           "accessedOn": "2026-12-19",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         },
         {
           "id": "s7",
@@ -381,17 +513,27 @@
           "url": "https://civil.obuda.hu/jubileumi-buzoganyos-ballagas/",
           "language": "hu",
           "accessedOn": "2026-12-19",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         }
       ]
     },
     {
       "id": "iii-thermae-maiores",
       "category": "monument",
-      "location": { "type": "Point", "coordinates": [19.04138889, 47.54138889] },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.04138889,
+          47.54138889
+        ]
+      },
       "visitMinutes": 10,
       "reviewStatus": "draft",
-      "externalIds": { "wikidata": "Q1006584" },
+      "externalIds": {
+        "wikidata": "Q1006584"
+      },
       "story": {
         "en": {
           "title": "The legion's great bath (Thermae Maiores)",
@@ -411,7 +553,11 @@
           "url": "https://www.aquincum.hu/a-muzeumrol/budapest-romai-emlekei/furdo-muzeum/",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["title", "whatToLookFor", "whyItMatters"]
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
         },
         {
           "id": "s2",
@@ -419,7 +565,11 @@
           "url": "https://pestbuda.hu/cikk/20220718_a_magyar_regeszet_bolcsoje_mult_es_jovo_talalkozasa_az_obudai_florian_teren",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["title", "whatToLookFor", "whyItMatters"]
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
         },
         {
           "id": "s3",
@@ -427,7 +577,10 @@
           "url": "https://www.aquincum.hu/a-muzeumrol/budapest-romai-emlekei/rejtozkodo-romai-oroksegunk-2/",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["whatToLookFor", "whyItMatters"]
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
         },
         {
           "id": "s4",
@@ -435,7 +588,9 @@
           "url": "https://www.budapestcity.org/muemlekek/03/Romai-emlekek/index.html",
           "language": "hu",
           "accessedOn": "2026-12-19",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         },
         {
           "id": "s5",
@@ -443,18 +598,28 @@
           "url": "https://www.mek.oszk.hu/09100/09177/09177.pdf",
           "language": "hu",
           "accessedOn": "2026-12-19",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         }
       ]
     },
     {
       "id": "iii-hercules-villa",
       "category": "monument",
-      "location": { "type": "Point", "coordinates": [19.04, 47.54888889] },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.04,
+          47.54888889
+        ]
+      },
       "address": "1033 Budapest, Meggyfa utca 21",
       "visitMinutes": 10,
       "reviewStatus": "draft",
-      "externalIds": { "wikidata": "Q1035447" },
+      "externalIds": {
+        "wikidata": "Q1035447"
+      },
       "story": {
         "en": {
           "title": "The Hercules villa (Hercules-villa)",
@@ -474,7 +639,11 @@
           "url": "https://www.aquincum.hu/a-muzeumrol/budapest-romai-emlekei/hercules-villa/",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["title", "whatToLookFor", "whyItMatters"]
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
         },
         {
           "id": "s2",
@@ -482,7 +651,11 @@
           "url": "https://visitobuda.hu/hercules-villa-budapesti-torteneti-muzeum-aquincumi-muzeum/",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["title", "whatToLookFor", "whyItMatters"]
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
         },
         {
           "id": "s3",
@@ -490,18 +663,28 @@
           "url": "https://pestbuda.hu/cikk/20190515_ime_itt_a_magyar_pompeji_125_eves_az_aquincumi_muzeum",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         }
       ]
     },
     {
       "id": "iii-aquincum",
       "category": "monument",
-      "location": { "type": "Point", "coordinates": [19.04981667, 47.56563056] },
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.04981667,
+          47.56563056
+        ]
+      },
       "address": "1031 Budapest, Szentendrei út 135",
       "visitMinutes": 15,
       "reviewStatus": "draft",
-      "externalIds": { "wikidata": "Q722554" },
+      "externalIds": {
+        "wikidata": "Q722554"
+      },
       "story": {
         "en": {
           "title": "Aquincum Museum and Archaeological Park (Aquincumi Múzeum)",
@@ -521,7 +704,11 @@
           "url": "https://pestbuda.hu/cikk/20190515_ime_itt_a_magyar_pompeji_125_eves_az_aquincumi_muzeum",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["title", "whatToLookFor", "whyItMatters"]
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
         },
         {
           "id": "s2",
@@ -529,7 +716,10 @@
           "url": "https://www.aquincum.hu/a-muzeumrol/rolunk/muzeumtortenet/",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["title", "whyItMatters"]
+          "supports": [
+            "title",
+            "whyItMatters"
+          ]
         },
         {
           "id": "s3",
@@ -537,7 +727,9 @@
           "url": "https://www.aquincum.hu/a-muzeumrol/budapest-romai-emlekei/hercules-villa/",
           "language": "hu",
           "accessedOn": "2026-12-17",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         },
         {
           "id": "s4",
@@ -545,7 +737,9 @@
           "url": "https://hetedhetorszag.hu/magyarorszag/aquincum/",
           "language": "hu",
           "accessedOn": "2026-12-19",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         },
         {
           "id": "s5",
@@ -553,7 +747,9 @@
           "url": "https://www.budapestcity.org/muemlekek/03/Romai-emlekek/index.html",
           "language": "hu",
           "accessedOn": "2026-12-19",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         },
         {
           "id": "s6",
@@ -561,7 +757,9 @@
           "url": "https://real-eod.mtak.hu/5892/1/Tanulmanyok_1998_33_Minarovics_Az_aquinkumi_romai_kori_orgona.pdf",
           "language": "hu",
           "accessedOn": "2026-12-19",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         },
         {
           "id": "s7",
@@ -569,7 +767,9 @@
           "url": "https://muzeum.katasztrofavedelem.hu/32758/a-vilag-egyetlen-romai-kori-viziorgonaja",
           "language": "hu",
           "accessedOn": "2026-12-19",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
         },
         {
           "id": "s8",
@@ -577,7 +777,329 @@
           "url": "https://tte.hu/feny-derul-tobb-rejtelyre-is/",
           "language": "hu",
           "accessedOn": "2026-12-19",
-          "supports": ["whyItMatters"]
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "obuda-gasworks-gazgyar-utca",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0475,
+          47.5535
+        ]
+      },
+      "visitMinutes": 20,
+      "reviewStatus": "draft",
+      "guess": true,
+      "address": "Gázgyár utca 1-3, Budapest III",
+      "place": {
+        "en": "Óbuda Gasworks",
+        "hu": "Óbudai Gázgyár"
+      },
+      "story": {
+        "en": {
+          "title": "The Óbuda Gasworks, a historicist-Secession industrial estate",
+          "whatToLookFor": "Walk along Gázgyár utca and look at the brick works buildings, designed in a historicist-Secession style, and at the symmetrical workers' housing estate beside them. Part of the former site is closed, so keep to the street and the edge of the park.",
+          "whyItMatters": "The city decided in 1908 to build a new gasworks in Óbuda; building began in 1910 and production started in 1913. It made town gas from coal until 1984. Karl Reichl and Albert Weisz designed it (Reichl Károly and Weisz Albert), and the main buildings are listed monuments. Part of the site now holds offices and housing."
+        },
+        "hu": {
+          "title": "Az Óbudai Gázgyár, historizáló-szecessziós ipartelep",
+          "whatToLookFor": "Sétálj végig a Gázgyár utcán, és nézd meg a historizáló-szecessziós stílusban tervezett téglaépületeket, valamint mellettük a szimmetrikus munkáslakótelepet. A volt terület egy része zárt, ezért maradj az utcán és a park szélén.",
+          "whyItMatters": "A főváros 1908-ban döntött arról, hogy Óbudán új gázgyárat létesít; az építés 1910-ben kezdődött, a termelés 1913-ban indult. A gyár szénből városi gázt állított elő 1984-ig. Reichl Károly és Weisz Albert tervezte, a fő épületei műemlékek. A terület egy részén ma irodák és lakóparkok állnak."
+        }
+      },
+      "sources": [
+        {
+          "id": "e-oroekseg-obudai-gazgyar",
+          "title": "Óbudai Gázgyár épületegyüttese (E-Örökség)",
+          "url": "https://www.oeny.hu/oeny/eorok/public/monument/11506",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "wikipedia-hu-obudai-gazgyar",
+          "title": "Óbudai Gázgyár (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/%C3%93budai_G%C3%A1zgy%C3%A1r",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "title",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "hosszulepes-obudai-gazgyar",
+          "title": "Az Óbudai Gázgyár (Hosszúlépés)",
+          "url": "https://hosszulepes.hu/setak/budapest-jelzotornya-gazgyari-utopia-obudan",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goldberger-textile-works-lajos-utca",
+      "category": "public",
+      "visitMinutes": 20,
+      "reviewStatus": "draft",
+      "address": "1036 Budapest, Lajos utca 136-138",
+      "place": {
+        "en": "Goldberger Textile Works and Collection",
+        "hu": "Goldberger Textilgyár és Textilipari Gyűjtemény"
+      },
+      "story": {
+        "en": {
+          "title": "Goldberger: from a blue-dye workshop to a textile empire",
+          "whatToLookFor": "Stand at the corner of Lajos utca and Perc utca and look at the old Baroque listed buildings of the first workshop, now the Goldberger Textile Collection. The later factory blocks stood on the area between Pacsirtamező utca, Perc utca, Lajos utca and Tímár utca.",
+          "whyItMatters": "Ferenc Goldberger founded his blue-dye workshop here in 1784. It grew into a large textile factory that opened branches abroad. The state took it over in 1948, and the firm closed in 1997. The old workshop building now houses the museum collection, run by the Óbuda Museum."
+        },
+        "hu": {
+          "title": "Goldberger: a kékfestő műhelytől a textilbirodalomig",
+          "whatToLookFor": "Állj a Lajos utca és a Perc utca sarkára, és nézd meg az első műhely régi, barokk, műemlék épületeit, amelyekben ma a Goldberger Textilipari Gyűjtemény működik. A későbbi gyárépületek a Pacsirtamező utca, a Perc utca, a Lajos utca és a Tímár utca közötti területen álltak.",
+          "whyItMatters": "Goldberger Ferenc itt alapította kékfestő műhelyét 1784-ben. Ebből nagy textilgyár lett, amely külföldön is nyitott leányvállalatokat. 1948-ban államosították, a cég 1997-ben szűnt meg. A régi műhelyépületben ma az Óbudai Múzeum gyűjteménye látható."
+        }
+      },
+      "sources": [
+        {
+          "id": "wikipedia-hu-goldberger-textilgyar",
+          "title": "Goldberger Textilgyár (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/Goldberger_Textilgy%C3%A1r",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "egykor-goldberger-gyar",
+          "title": "Goldberger gyár Óbudán (Egykor.hu)",
+          "url": "https://egykor.hu/budapest-iii--kerulet/goldberger-gyar-obudan/2998",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "goldberger-muzeum-tortenet",
+          "title": "A múzeum története (Goldberger Textilipari Gyűjtemény)",
+          "url": "https://goldbergermuzeum.hu/a-muzeum-tortenete/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aquincum-civil-amphitheatre-zsofia-utca",
+      "category": "monument",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0455,
+          47.5645
+        ]
+      },
+      "visitMinutes": 15,
+      "reviewStatus": "draft",
+      "guess": true,
+      "address": "Zsófia utca 1, Budapest III",
+      "place": {
+        "en": "Aquincum civil town amphitheatre",
+        "hu": "Aquincumi polgárvárosi amfiteátrum"
+      },
+      "story": {
+        "en": {
+          "title": "The smaller arena of Roman Aquincum",
+          "whatToLookFor": "At the corner of Szentendrei út and Zsófia utca, look at the oval earth bank of the arena and the remains of its walls, outside the line of the civil town's north wall. Compare its modest size with the military amphitheatre in Szőlő utca.",
+          "whyItMatters": "Aquincum had two amphitheatres, and this is the smaller one. It stood outside the north wall of the civil town and was already in use by the middle of the 2nd century. It was an earth amphitheatre for roughly 6,000 to 7,000 spectators."
+        },
+        "hu": {
+          "title": "A római Aquincum kisebbik arénája",
+          "whatToLookFor": "A Szentendrei út és a Zsófia utca sarkán nézd meg az aréna ovális földbástyáját és falmaradványait, a polgárváros északi falán kívül. Hasonlítsd össze szerény méretét a Szőlő utcai katonai amfiteátruméval.",
+          "whyItMatters": "Aquincumnak két amfiteátruma volt, ez a kisebbik. A polgárváros északi falán kívül állt, és már a 2. század közepén működött. Földamfiteátrum volt, nagyjából 6–7000 néző befért."
+        }
+      },
+      "sources": [
+        {
+          "id": "aquincum-polgarvarosi-amfiteatrum",
+          "title": "Polgárvárosi amfiteátrum (Aquincumi Múzeum)",
+          "url": "https://www.aquincum.hu/romaiorokseg/polgarvarosi-amfiteatrum/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "wikipedia-hu-polgarvarosi-amfiteatrum",
+          "title": "Aquincumi polgárvárosi amfiteátrum (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/Aquincumi_polg%C3%A1rv%C3%A1rosi_amfite%C3%A1trum",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "mapy-polgarvarosi-amfiteatrum",
+          "title": "Aquincumi polgárvárosi amfiteátrum (Mapy.com)",
+          "url": "https://mapy.com/hu/?source=osm&id=94514701",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "obuda-reformed-church-kalvin-koz",
+      "category": "church",
+      "visitMinutes": 15,
+      "reviewStatus": "draft",
+      "address": "1033 Budapest, Kálvin köz 4",
+      "place": {
+        "en": "Óbuda Reformed Church",
+        "hu": "Óbudai református templom"
+      },
+      "story": {
+        "en": {
+          "title": "Óbuda Reformed Church, a Copf church on a royal castle",
+          "whatToLookFor": "Look at the plain, single-nave church in the Copf style, with its tower added in front of the façade in 1788. Next to it stands the parsonage that Károly Kós and Dezső Zrumeczky designed in 1908, rebuilt between the wars.",
+          "whyItMatters": "The church was built in 1785–86 and consecrated on 27 August 1786, after the Edict of Toleration. It is the oldest surviving Calvinist church in Budapest. The builders reused medieval wall remains of the royal and queens' castle of Óbuda, and the architect is unknown."
+        },
+        "hu": {
+          "title": "Az óbudai református templom, copf templom a királyi vár fölött",
+          "whatToLookFor": "Nézd meg az egyszerű, egyhajós, copf stílusú templomot, amelynek tornyát 1788-ban húzták fel a homlokzat elé. Mellette áll a parókia, amelyet Kós Károly és Zrumeczky Dezső tervezett 1908-ban, a két világháború között átépítették.",
+          "whyItMatters": "A templom 1785–86-ban épült, és 1786. augusztus 27-én szentelték fel a türelmi rendelet után. Budapest legrégibb ma is álló református temploma. Az építők felhasználták az óbudai királyi, majd királynéi vár középkori falmaradványait; a tervezője nem ismert."
+        }
+      },
+      "sources": [
+        {
+          "id": "bparchiv-obudai-reformatus-templom",
+          "title": "Levéltári egypercesek: Az óbudai református templom (Budapest Főváros Levéltára)",
+          "url": "https://bparchiv.hu/leveltari-egypercesek-2025-37-az-obudai-reformatus-templom/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "title",
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "wikipedia-hu-obudai-reformatus-templom",
+          "title": "Óbudai református templom (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/%C3%93budai_reform%C3%A1tus_templom",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "oroksegtar-obudai-reformatus-templom",
+          "title": "Budapest-Óbudai Református Templom (Református Örökségtár)",
+          "url": "https://oroksegtar.reformatus.hu/budapest-obudai-reformatus-templom",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "obuda-holy-trinity-statue-szentlelek-ter",
+      "category": "monument",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.04553,
+          47.54046
+        ]
+      },
+      "visitMinutes": 10,
+      "reviewStatus": "draft",
+      "guess": false,
+      "address": "Szentlélek tér, Budapest III",
+      "place": {
+        "en": "Holy Trinity statue, Szentlélek tér",
+        "hu": "Szentháromság-szobor, Szentlélek tér"
+      },
+      "story": {
+        "en": {
+          "title": "Óbuda's plague statue that moved and came back",
+          "whatToLookFor": "Find the Baroque limestone group on the small space between the Óbuda Gymnasium and the entrance of the Óbuda Museum. Look at the sculpted figures on the column, among them Saint Sebastian, the plague saint, shot with arrows.",
+          "whyItMatters": "The plague of 1738–39 killed nearly half of Óbuda's population. The survivors raised the statue in 1740, with support from the judge Tamás Segetha, the widow of Count Péter Zichy and local donations. It was taken down around 1950 because of the Árpád Bridge ramp, and it was re-erected on its original site in 1998."
+        },
+        "hu": {
+          "title": "Óbuda pestisoszlopa, amely elköltözött és visszatért",
+          "whatToLookFor": "Keresd meg a barokk mészkőszoborcsoportot az Óbudai Gimnázium és az Óbudai Múzeum bejárata közötti terecskén. Nézd meg az oszlop alakjait, köztük a nyilakkal átlőtt Szent Sebestyént, a pestis védőszentjét.",
+          "whyItMatters": "Az 1738–39-es pestisjárvány Óbuda lakosságának közel felét elpusztította. A túlélők 1740-ben állították a szobrot Segetha Tamás bíró, gróf Zichy Péterné és a helyiek adományaiból. Az Árpád-híd lehajtója miatt 1950 körül lebontották, és 1998-ban állították fel újra az eredeti helyén."
+        }
+      },
+      "sources": [
+        {
+          "id": "kozterkep-obudai-szentharomsag-szobor",
+          "title": "Szentháromság-szobor (Köztérkép)",
+          "url": "https://www.kozterkep.hu/1913/szentharomsag-szobor",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "egykor-obudai-szentharomsag-szobor",
+          "title": "Óbudai Szentháromság-szobor (Egykor.hu)",
+          "url": "https://egykor.hu/budapest-iii--kerulet/obudai-szentharomsag-szobor/2469",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "helyivilaga-obudai-szobrok",
+          "title": "Óbudai szobrok – szobortúra (HelyiVilága)",
+          "url": "https://3kerulet.helyivilaga.hu/adatlap/Obudai_szobrok___szobortura/15870",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "blog-obuda-kapuja",
+          "title": "Óbuda kapuja (blog)",
+          "url": "https://nora-bora-nora.blogspot.com/2026/12/obuda-kapuja.html",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
         }
       ]
     }

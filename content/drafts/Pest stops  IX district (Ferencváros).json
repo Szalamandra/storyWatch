@@ -419,6 +419,205 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ix-fovamhaz-corvinus",
+      "category": "public",
+      "visitMinutes": 6,
+      "reviewStatus": "draft",
+      "address": "1093 Budapest, Fővám tér 8",
+      "place": {
+        "en": "Main Customs House (Corvinus University)",
+        "hu": "A Fővámház (Corvinus Egyetem)"
+      },
+      "story": {
+        "en": {
+          "title": "The Main Customs House, Fővám tér",
+          "whatToLookFor": "Look at the 170-metre-long neo-Renaissance palace by the Danube. Ybl gave it three main entrances and three main fronts so that traffic could flow in from every side.",
+          "whyItMatters": "Miklós Ybl designed the customs house, built from 4 July 1870 and opened on 1 May 1874. It was first planned for what is now Kossuth tér, but Pest objected, and it went to a spot reachable by both ship and railway. It burned for three weeks in the siege of 1945 and was rebuilt from 1946, now as a university. The economics university moved in for 1950–51, and the Corvinus University has been here since 2004."
+        },
+        "hu": {
+          "title": "A Fővámház, Fővám tér",
+          "whatToLookFor": "Nézd meg a Duna-parti, 170 méter hosszú neoreneszánsz palotát. Ybl három főbejáratot és három főhomlokzatot tervezett, hogy a forgalom minden oldalról be tudjon áramlani.",
+          "whyItMatters": "Ybl Miklós tervezte a vámházat, építése 1870. július 4-én kezdődött, 1874. május 1-jén adták át. Először a mai Kossuth tér helyére tervezték, de Pest tiltakozott, ezért olyan helyre került, amelyet hajóval és vasúton is meg lehetett közelíteni. Az 1945-ös ostromban három hétig égett, 1946-tól építették újjá, már egyetemnek. A közgazdasági egyetem az 1950/51-es tanévben költözött be, 2004 óta a Corvinus Egyetem működik benne."
+        }
+      },
+      "sources": [
+        {
+          "id": "wikipedia-hu-fovamhaz",
+          "title": "Fővámház (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/F%C5%91v%C3%A1mh%C3%A1z",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "lechnerkozpont-fovamhaz",
+          "title": "Mozdony a Fővámpalotában (Lechner Tudásközpont)",
+          "url": "https://lechnerkozpont.hu/cikk/mozdony-a-fovampalotaban",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "ybl-bparchiv-fovamhaz",
+          "title": "Fővámház (Ybl Miklós Virtuális Archívum)",
+          "url": "https://ybl.bparchiv.hu/hu/alkotasok/fovamhaz",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "corvinus-fovamhaz-epuletdiszei",
+          "title": "A Fővámház neoreneszánsz palotájának különleges épületdíszei (Corvinus)",
+          "url": "https://www.uni-corvinus.hu/post/a-fovamhaz-neoreneszansz-palotajanak-kulonleges-epuletdiszei/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ix-kalvin-teri-templom",
+      "category": "church",
+      "visitMinutes": 6,
+      "reviewStatus": "draft",
+      "address": "1091 Budapest, Kálvin tér 7",
+      "place": {
+        "en": "Kálvin Square Reformed Church",
+        "hu": "A Kálvin téri református templom"
+      },
+      "story": {
+        "en": {
+          "title": "The Kálvin Square Reformed Church",
+          "whatToLookFor": "Look at the neoclassical church with its columned portico under a pediment, and the dome on the tower. The portico was added after the 1838 flood.",
+          "whyItMatters": "The church was built in 1816–1830 to plans by József Hofrichter (some sources add Vince Hild), and the first service was on 29 August 1830. The flood of 1838 damaged it, and József Hild rebuilt it with the Corinthian portico. The side galleries came in 1854–55 and the tower dome in 1859. It is the largest Reformed church in Budapest, and the reformer-era politician András Fáy lies in its crypt."
+        },
+        "hu": {
+          "title": "A Kálvin téri református templom",
+          "whatToLookFor": "Nézd meg a klasszicista templomot oszlopos, timpanonos előcsarnokával és a torony kupolasisakjával. Az előcsarnok az 1838-as árvíz után épült.",
+          "whyItMatters": "A templom 1816 és 1830 között épült Hofrichter József (egyes források szerint Hild Vince) tervei alapján, az első istentisztelet 1830. augusztus 29-én volt. Az 1838-as árvíz megrongálta, Hild József építette újjá a korinthoszi oszlopos előcsarnokkal. Az oldalkarzatok 1854–55-ben, a toronysisak 1859-ben készült. Budapest legnagyobb református temploma, kriptájában nyugszik a reformkori politikus, Fáy András."
+        }
+      },
+      "sources": [
+        {
+          "id": "budapestcity-kalvin-teri-templom",
+          "title": "Kálvin téri református templom (BudapestCity.org)",
+          "url": "https://budapestcity.org/templomok/09/templom-Kalvin-ter/index.html",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "nori-kalvin-teri-templom",
+          "title": "Kálvin téri református templom és Ráday Gyűjtemény (Nemzeti Örökség Intézete)",
+          "url": "https://intezet.nori.gov.hu/tortenelmi-emlekhelyek/budapest/kalvin-teri-reformatus-templom-es-raday-gyujtemeny",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "wikipedia-en-kalvin-ter-church",
+          "title": "Kálvin Square Reformed Church (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/K%C3%A1lvin_t%C3%A9r_Reformed_Church",
+          "language": "en",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "oroksegtar-kalvin-teri-templom",
+          "title": "Budapest-Kálvin téri Református Templom (Magyar Református Épített Örökségtár)",
+          "url": "https://oroksegtar.reformatus.hu/budapest-kalvin-teri-reformatus-templom",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ix-nemzeti-szinhaz",
+      "category": "public",
+      "visitMinutes": 6,
+      "reviewStatus": "draft",
+      "address": "1095 Budapest, Bajor Gizi park 1",
+      "place": {
+        "en": "National Theatre",
+        "hu": "A Nemzeti Színház"
+      },
+      "story": {
+        "en": {
+          "title": "The National Theatre, Bajor Gizi park",
+          "whatToLookFor": "Look at the Danube-side theatre by Mária Siklós, beside the Palace of Arts at the Pest end of Rákóczi Bridge. A sculpture park surrounds the building.",
+          "whyItMatters": "Construction began on 14 September 2000 and was finished in a record 15 months. Mária Siklós, the architect, had first been asked to design it for the Városliget before the site moved to the Danube. Rehearsals of the opening play began on 2 January 2002, and the theatre opened on 15 March 2002 with Madách's The Tragedy of Man, directed by János Szikora."
+        },
+        "hu": {
+          "title": "A Nemzeti Színház, Bajor Gizi park",
+          "whatToLookFor": "Nézd meg Siklós Mária Duna-parti színházát, amely a Rákóczi híd pesti hídfőjénél, a Művészetek Palotája mellett áll. Az épületet szoborpark övezi.",
+          "whyItMatters": "Az építés 2000. szeptember 14-én kezdődött, és rekordgyorsasággal, 15 hónap alatt készült el. Siklós Mária építészt először a Városligetbe kérték fel tervezésre, mielőtt a helyszín a Duna-partra került. A nyitó előadás próbái 2002. január 2-án kezdődtek, a színház 2002. március 15-én nyílt meg Madách Az ember tragédiája című művével, Szikora János rendezésében."
+        }
+      },
+      "sources": [
+        {
+          "id": "nemzetiszinhaz-latogatas-epulet",
+          "title": "Látogatás, épület (Nemzeti Színház)",
+          "url": "https://nemzetiszinhaz.hu/latogatas-epulet",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "nemzetiszinhaz-torteneti-attekintes",
+          "title": "Történeti áttekintés (Nemzeti Színház)",
+          "url": "https://nemzetiszinhaz.hu/torteneti-attekintes",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "funiq-nemzeti-szinhaz",
+          "title": "Nemzeti Színház (Funiq.hu)",
+          "url": "https://funiq.hu/3534-nemzeti-sz%C3%ADnh%C3%A1z?layout=headless",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "theatre-architecture-nemzeti",
+          "title": "Nemzeti Színház (Theatre Architecture)",
+          "url": "https://www.theatre-architecture.eu/hu/db/?theatreId=185",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
     }
   ]
 }

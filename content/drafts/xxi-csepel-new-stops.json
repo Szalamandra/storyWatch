@@ -1,0 +1,73 @@
+{
+  "format": "storywatch.stops",
+  "schemaVersion": 1,
+  "illustrative": false,
+  "stops": [
+    {
+      "id": "xxi-csepel-muvek-fokapu",
+      "category": "public",
+      "visitMinutes": 10,
+      "reviewStatus": "draft",
+      "address": "1211 Budapest, Színesfém utca",
+      "place": {
+        "en": "Csepel Works (Weiss Manfréd Works) main gate",
+        "hu": "A Csepel Művek főbejárata"
+      },
+      "story": {
+        "en": {
+          "title": "The Csepel Works, once Hungary's largest factory",
+          "whatToLookFor": "Look at the main gate where Színesfém utca meets Teller Ede utca, with the old works behind it on the island's northern tip. A guided walk through the site leaves from the car park in front of main gate no. I on Szent Imre tér.",
+          "whyItMatters": "The brothers Berthold and Manfréd Weiss started a canning factory in Pest in 1882 and moved to Csepel in December 1892, where production began in early 1893. The works grew to about 33,000 workers by 1965. It was nationalised in 1948, named after Mátyás Rákosi from 1950, and called Csepel Vas- és Fémművek from 1956. Much of it was destroyed in the Second World War."
+        },
+        "hu": {
+          "title": "A Csepel Művek, egykor az ország legnagyobb gyára",
+          "whatToLookFor": "Nézd meg a főbejáratot, ahol a Színesfém utca a Teller Ede utcával találkozik, mögötte a sziget északi csúcsán a régi gyárat. A telepen vezetett séta a Szent Imre téri I. számú főkapu előtti parkolóból indul.",
+          "whyItMatters": "Weiss Berthold és Manfréd 1882-ben konzervgyárat alapított Pesten, majd 1892 decemberében Csepelre költözött, ahol 1893 elején indult a termelés. A gyár 1965-re mintegy 33 ezer főt foglalkoztatott. 1948-ban államosították, 1950-től Rákosi Mátyásról nevezték el, 1956-tól Csepel Vas- és Fémművek volt a neve. A második világháborúban nagy része megsemmisült."
+        }
+      },
+      "sources": [
+        {
+          "id": "wikipedia-hu-csepel-muvek",
+          "title": "Csepel Művek (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/Csepel_M%C5%B1vek",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "funzine-csepel-muvek",
+          "title": "Az ország valaha volt legnagyobb gyára: A Csepel Művek kalandos története (Funzine)",
+          "url": "https://funzine.hu/2023/01/24/kult/az-orszag-valaha-volt-legnagyobb-gyara-a-csepel-muvek-kalandos-tortenete/?amp",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "csepelmuvek-hu",
+          "title": "Csepel Művek",
+          "url": "https://www.csepelmuvek.hu/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "wm-iskola-weiss-tortenet",
+          "title": "Weiss Manfréd és Csepel története röviden (WM Iskola)",
+          "url": "https://wm-iskola.hu/iskola/weisstortenet",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
+    }
+  ]
+}

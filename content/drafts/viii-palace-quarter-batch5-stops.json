@@ -44,68 +44,6 @@
       ]
     },
     {
-      "id": "viii-szabo-ervin-1-wenckheim",
-      "category": "public",
-      "location": {
-        "type": "Point",
-        "coordinates": [
-          19.0644371,
-          47.4893551
-        ]
-      },
-      "address": "1088 Budapest, Szabó Ervin tér 1",
-      "visitMinutes": 5,
-      "reviewStatus": "draft",
-      "story": {
-        "en": {
-          "title": "Szabó Ervin tér 1: a ballroom becomes a reading room",
-          "whatToLookFor": "Compare the richly presented narrow front with the longer, calmer side façades. The building fits an awkward trapezoidal plot: its most ceremonial face was placed where people approaching from Kálvin tér would see it.",
-          "whyItMatters": "The Wenckheim family commissioned Artúr Meinig to create their city palace of 1886–1889 (other summaries give different years). In 1931 it reopened as the city’s central library, retaining its ceremonial rooms while changing their use. A ballroom could become a reading room: public knowledge occupied a setting once reserved for aristocratic display."
-        },
-        "hu": {
-          "title": "Szabó Ervin tér 1.: bálteremből olvasóterem",
-          "whatToLookFor": "Hasonlítsd össze a gazdagon kiemelt keskeny főhomlokzatot a hosszabb, nyugodtabb oldalhomlokzatokkal. Az épület szabálytalan trapéztelekhez igazodik: legünnepélyesebb arcát a Kálvin tér felől érkezők irányába fordították.",
-          "whyItMatters": "A Wenckheim család Meinig Artúrt bízta meg 1886–1889-ben épült (más összefoglalók eltérő éveket adnak meg) városi palotája megtervezésével. Az épület 1931-ben a főváros központi könyvtáraként nyílt meg, ünnepi termeit megtartva, használatukat megváltoztatva. A bálteremből olvasóterem lehetett: a közös tudás foglalta el az egykor főúri reprezentációra fenntartott helyet."
-        }
-      },
-      "sources": [
-        {
-          "id": "s1",
-          "title": "Könyvtár a palotában — Fővárosi Szabó Ervin Könyvtár",
-          "url": "https://fszek.hu/kozponti/Events/konyvtar-a-palotaban-ajandekjegy",
-          "language": "hu",
-          "accessedOn": "2026-12-21",
-          "supports": [
-            "title",
-            "whatToLookFor",
-            "whyItMatters"
-          ]
-        },
-        {
-          "id": "s2",
-          "title": "Szabó Ervin Könyvtár, Wenckheim-palota — Kitervezte",
-          "url": "https://www.kitervezte.hu/epuletek/kozepulet/szabo-ervin-konyvtar-wenckheim-palota",
-          "language": "hu",
-          "accessedOn": "2026-12-21",
-          "supports": [
-            "title",
-            "whatToLookFor",
-            "whyItMatters"
-          ]
-        },
-        {
-          "id": "s3",
-          "title": "Wenckheim-palota — Wikipedia",
-          "url": "https://hu.wikipedia.org/wiki/Wenckheim-palota",
-          "language": "hu",
-          "accessedOn": "2026-12-21",
-          "supports": [
-            "whyItMatters"
-          ]
-        }
-      ]
-    },
-    {
       "id": "viii-reviczky-6-karolyi-csekonics",
       "category": "public",
       "location": {

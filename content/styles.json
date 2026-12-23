@@ -801,6 +801,613 @@
           ]
         }
       ]
+    },
+    {
+      "id": "moorish",
+      "reviewStatus": "draft",
+      "names": {
+        "en": [
+          "Moorish",
+          "Moorish Revival",
+          "neo-Moorish",
+          "Moorish-inspired"
+        ],
+        "hu": [
+          "mór stílus*",
+          "neomór*",
+          "mórizáló*",
+          "mór ihlet*"
+        ]
+      },
+      "text": {
+        "en": {
+          "title": "Moorish Revival",
+          "whatToLookFor": "A 19th-century revival of the medieval Arab architecture of southern Spain; in Hungary it was used from the middle of the century, above all for synagogues. Look for horseshoe arches, bands of red and yellow brick, onion-shaped domes on small towers and window frames with lace-like tracery. Geometric and plant patterns often cover the walls."
+        },
+        "hu": {
+          "title": "Neomór stílus",
+          "whatToLookFor": "A középkori dél-spanyolországi arab építészet 19. századi feléledése; Magyarországon a század közepétől használták, elsősorban zsinagógákon. Keresd a patkóíveket, a vörös és sárga téglasávokat, a kis tornyokon ülő hagymakupolákat és a csipkeszerű kőrácsos ablakkereteket. A falakat gyakran geometrikus és növényi minták borítják."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Mór stílusú zsinagógák (ZSIMA, Zsinagógaépítészet Magyarországon 5. rész)",
+          "url": "https://zsima.hu/2021/08/04/mor-stilusu-zsinagogak/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Narráció: Dohány utcai zsinagóga (Vakok és Gyengénlátók Közép-Magyarországi Regionális Egyesülete)",
+          "url": "https://vgyke.com/narracio-33/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Nagy Zsinagóga (GUIDE@HAND)",
+          "url": "https://guideathand.com/hu/sight/great-synagogue",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Zsinagóga Budapest (CsodalatosBudapest.hu)",
+          "url": "https://csodalatosbudapest.hu/latnivalok/templomok/zsinagoga-budapest/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "art-deco",
+      "reviewStatus": "draft",
+      "names": {
+        "en": [
+          "Art Deco"
+        ],
+        "hu": [
+          "art deco*",
+          "art déco*"
+        ]
+      },
+      "text": {
+        "en": {
+          "title": "Art Deco",
+          "whatToLookFor": "The style of the 1920s and 1930s, which in Budapest often mixed geometric ornament with folk and Baroque touches. Look for zigzag cornices, balcony railings and window grilles, closed bays with a triangular or segment-shaped plan, round windows and tubular railings. Flat wall surfaces contrast with sharply cut but shallow ornament, and around 1930 horizontal banding took over the façade."
+        },
+        "hu": {
+          "title": "Art deco",
+          "whatToLookFor": "Az 1920-as és 1930-as évek stílusa, amely Budapesten gyakran keverte a geometrikus díszítést népies és barokkos elemekkel. Keresd a cikkcakk vonalú párkányokat, erkélykorlátokat és ablakrácsokat, a háromszög vagy körszelet alaprajzú zárterkélyeket, a körablakokat és a csőkorlátokat. A sík falfelületekkel éles, de lapos díszítés áll szemben, és 1930 körül a homlokzatokat vízszintes sávozás vette át."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "A korai modern kibontakozása: Art deco lakóépületek (Budapest Főváros)",
+          "url": "https://archiv.budapest.hu/kiallitas/PDF_2.pdf",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Budapest folyóirat, 2016. október (Art deco épületei)",
+          "url": "https://epa.oszk.hu/03000/03058/00022/pdf/EPA03058_budapest_2016_10_025-027.pdf",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Az art deco Budapesten (Index)",
+          "url": "https://index.hu/bcs/2018/03/27/art_deco_budapest_marko_utca_irodahaz/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Az art deco nyomában Budán (Turista Magazin)",
+          "url": "https://www.turistamagazin.hu/hir/az-art-deco-nyomaban-budan",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "socialist-realism",
+      "reviewStatus": "draft",
+      "names": {
+        "en": [
+          "Socialist Realism",
+          "socialist realist",
+          "Stalinist"
+        ],
+        "hu": [
+          "szocreál*",
+          "szocialista realista*",
+          "szocialista realizmus*",
+          "sztálinista*"
+        ]
+      },
+      "text": {
+        "en": {
+          "title": "Socialist Realism",
+          "whatToLookFor": "The official style of about 1949 to 1953–56, 'socialist in content, national in form', which in Hungary borrowed the classicism of the reform era. Look for strictly symmetrical fronts organised around a central axis, with columns, pediments and strong cornices. Reliefs and statues of workers, farmers and pioneers often decorate the façade."
+        },
+        "hu": {
+          "title": "Szocreál",
+          "whatToLookFor": "Az 1949 körüli évektől 1953–56-ig tartó hivatalos stílus, amely tartalmában szocialista, formájában nemzeti volt, és Magyarországon a reformkor klasszicizmusát vette kölcsön. Keresd a szigorúan szimmetrikus, középtengelyre szervezett homlokzatokat oszlopokkal, timpanonokkal és erős párkányokkal. A homlokzatokat gyakran munkásokat, parasztokat és úttörőket ábrázoló domborművek és szobrok díszítik."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Mi az a szocreál? (Architextura)",
+          "url": "https://architextura.hu/mi_az_a_szocreal.html",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Azok a bizonyos szocreál épületek (We Love Budapest)",
+          "url": "https://welovebudapest.com/cikk/2023/05/07/latnivalok-es-kultura-kidolgozott-testu-ferfiak-szorgosan-dolgozo-nok-azok-a-bizonyos-szocreal-epuletek/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "A valódi szocreál építészet jellegzetes alkotásai, második rész (Építészfórum)",
+          "url": "https://epiteszforum.hu/a-valodi-szocreal-epiteszet-jellegzetes-alkotasai-masodik-resz-",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Betonba öntött álmok: séták a szocreál Magyarországon (Múltidéző Építészet)",
+          "url": "https://multidezoepiteszet.eu/betonba-ontott-almok-setak-a-szocreal-magyarorszagon/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "late-modern",
+      "reviewStatus": "draft",
+      "names": {
+        "en": [
+          "late modern",
+          "late modernist",
+          "socialist modern"
+        ],
+        "hu": [
+          "késő modern*",
+          "későmodern*",
+          "szocmodern*"
+        ]
+      },
+      "text": {
+        "en": {
+          "title": "Late Modern (socialist modern)",
+          "whatToLookFor": "The architecture of about 1957 to 1989, when plain functional design returned after Socialist Realism. Look for façades without historical ornament, a curtain wall of aluminium and glass hung on a separate load-bearing frame, and office blocks made of a tower on a low podium. Housing estates built from panels or large blocks belong to the same period."
+        },
+        "hu": {
+          "title": "Késő modern (szocmodern)",
+          "whatToLookFor": "Az 1957 és 1989 körüli évek építészete, amikor a szocreál után visszatért az egyszerű, funkcionális tervezés. Keresd a történeti díszektől mentes homlokzatokat, a teherhordó vázra függesztett alumínium-üveg függönyfalat, valamint a toronyból és alacsony lepényépületből álló irodaházakat. A panelekből vagy nagyblokkokból épült lakótelepek is ehhez a korszakhoz tartoznak."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "A '60-as, '70-es évek magyar építészete (Tervlap)",
+          "url": "https://tervlap.hu/cikk-nezet/a-60-as-70-es-evek-magyar-epiteszete",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Építészi szerepek és a szocmodern (Építészfórum)",
+          "url": "https://epiteszforum.hu/epiteszi-szerepek-es-a-szocmodern-a-60-70-es-evek-epuleteinek-vedelmerol--keller-markus-irasa",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Földre szállt űrállomás és atomreaktor is épült Budapesten (We Love Budapest)",
+          "url": "https://welovebudapest.com/cikk/2024/06/10/latnivalok-es-kultura-szocreal-keso-modern-epiteszet-budapesten-kovacs-daniel-konyv/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Építészeti alkotások 1945 után (Budapest Főváros)",
+          "url": "https://archiv.budapest.hu/kiallitas/PDF_3.pdf",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brutalism",
+      "reviewStatus": "draft",
+      "names": {
+        "en": [
+          "Brutalism",
+          "Brutalist"
+        ],
+        "hu": [
+          "brutalizmus*",
+          "brutalista*"
+        ]
+      },
+      "text": {
+        "en": {
+          "title": "Brutalism",
+          "whatToLookFor": "A branch of late modern architecture from the 1950s, popular in Hungary in the 1960s and 70s. Look for massive, block-like forms in raw or exposed concrete, with the structure and technical parts shown openly as the main feature. In Hungary, brick and ceramic also appear next to the concrete, and later buildings turn to sculptural shapes."
+        },
+        "hu": {
+          "title": "Brutalizmus",
+          "whatToLookFor": "A késő modern építészet egyik irányzata az 1950-es évektől, Magyarországon az 1960–70-es években vált népszerűvé. Keresd a nyers vagy látszóbetonból készült, masszív, tömbszerű formákat, amelyeken a szerkezet és a műszaki részletek nyíltan, fő látványelemként jelennek meg. Hazánkban a beton mellett tégla és kerámia is előfordul, a későbbi épületek pedig szobrászi formák felé fordulnak."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Budapest legrondább épületei, amiket meg kell mentenünk (Index)",
+          "url": "https://index.hu/kultur/epiteszet/2020/06/25/brutalizmus_epiteszet_tehereloszto/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Brutalista építészet Magyarországon – könyvbemutató (Építészfórum)",
+          "url": "https://epiteszforum.hu/brutalista-epiteszet-magyarorszagon--konyvbemutato",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Építészeti alkotások 1945 után (Budapest Főváros)",
+          "url": "https://archiv.budapest.hu/kiallitas/PDF_3.pdf",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Szépséges magyar betonszörnyek (Heti Fortepan)",
+          "url": "https://hetifortepan.capacenter.hu/brutalizmus/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organic",
+      "reviewStatus": "draft",
+      "names": {
+        "en": [
+          "organic architecture",
+          "organic style",
+          "Makovecz-style"
+        ],
+        "hu": [
+          "organikus építész*",
+          "szerves építész*",
+          "makovecz-stílus*"
+        ]
+      },
+      "text": {
+        "en": {
+          "title": "Organic architecture",
+          "whatToLookFor": "A movement that began in Hungary in the mid-1960s, with Imre Makovecz as its leading figure, and grew out of a protest against uniform mass building. Look for timber used as visible structure, curved and bent forms, symmetry and 'speaking' shapes, white walls and red tile roofs. The buildings try to grow out of their place and often take their forms from folk traditions."
+        },
+        "hu": {
+          "title": "Organikus építészet",
+          "whatToLookFor": "Az 1960-as évek közepén induló magyar mozgalom, amelynek vezető alakja Makovecz Imre volt, és amely az egyforma tömegépítés elleni tiltakozásból nőtt ki. Keresd a látható szerkezetként használt fát, a hajlított, ívelt formákat, a szimmetriát és a beszélő formákat, a fehér falakat és a piros cseréptetőket. Az épületek a helyből próbálnak kinőni, és gyakran népi hagyományokból merítik formáikat."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Magyar organikus építészet (Építészfórum)",
+          "url": "https://epiteszforum.hu/magyar-organikus-epiteszet",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Makovecz (Építészettörténet, BME)",
+          "url": "http://arch.et.bme.hu/arch_old/korabbi_folyam/13/13olbert.html",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Az emberi lélekre reflektált (Országút)",
+          "url": "https://orszagut.com/kornyezet/epiteszet-muemlekvedelem-makovecz-imre-kilencven-salamin-ferenc-az-emberi-lelekre-reflektalt-8660",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Ég és föld közötti építészet: Makovecz Imre (Magyar Nemzeti Múzeum)",
+          "url": "https://mnm.hu/kiallitasok/idoszaki/eg-es-fold-kozotti-epiteszet-makovecz-imre-1935-2011",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "postmodern",
+      "reviewStatus": "draft",
+      "names": {
+        "en": [
+          "postmodern",
+          "postmodernism"
+        ],
+        "hu": [
+          "posztmodern*"
+        ]
+      },
+      "text": {
+        "en": {
+          "title": "Postmodernism",
+          "whatToLookFor": "The style that answered strict modernism from the 1960s, and reached Hungary in the 1980s. Look for historical quotations used with irony and play, strong colours, small mosaic cladding and eclectic forms mixed with plain modern ones. The best Hungarian examples tend to reinterpret older forms and avoid extreme eclecticism."
+        },
+        "hu": {
+          "title": "Posztmodern",
+          "whatToLookFor": "A szigorú modernizmusra válaszoló stílus, amely az 1960-as évektől jelent meg, és az 1980-as években ért el Magyarországra. Keresd az iróniával és játékkal használt történeti idézeteket, az erős színeket, a kismozaik burkolatot és az egyszerű modern formákkal vegyített eklektikus elemeket. A legjobb magyar példák inkább újraértelmezik a régebbi formákat, és kerülik a szélsőséges eklekticizmust."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "A 20. század magyar építészete 1957–2002 (MTA)",
+          "url": "https://real.mtak.hu/70946/1/%C3%B6r%C3%B6ks%C3%A9g%C3%BCnk-%C3%A9rt%C3%A9kei-2-ebook.pdf",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Kortárs építészet (Architectura Hungariae, BME)",
+          "url": "http://arch.et.bme.hu/arch_old/kortars2.html",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Kortárs építészet (BME)",
+          "url": "http://arch.et.bme.hu/arch_old/kortars6.html",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "A kevesebb több vagy unalmas? 10 posztmodern épület (Octogon)",
+          "url": "https://www.octogon.hu/epiteszet/a-kevesebb-tobb-vagy-unalmas-10-posztmodern-epulet/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "byzantine",
+      "reviewStatus": "draft",
+      "names": {
+        "en": [
+          "Byzantine",
+          "neo-Byzantine",
+          "Byzantine-inspired"
+        ],
+        "hu": [
+          "bizánci*",
+          "neobizánci*"
+        ]
+      },
+      "text": {
+        "en": {
+          "title": "Byzantine",
+          "whatToLookFor": "The architecture of the Eastern Roman Empire from the 4th to the 15th century. Look for churches with a central plan and one or more domes, round arches and arcades, brick walls, and inside, glass mosaics and coloured marble. Neo-Byzantine revived it in the 19th century, but it was rare in Hungary."
+        },
+        "hu": {
+          "title": "Bizánci stílus",
+          "whatToLookFor": "A Kelet-római Birodalom építészete a 4. századtól a 15. századig. Keresd a központi alaprajzú, egy vagy több kupolával fedett templomokat, a félköríves íveket és árkádokat, a téglafalakat, belül pedig az üvegmozaikot és a színes márványt. A neobizánci stílus a 19. században élesztette újra, Magyarországon azonban ritka volt."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "bizánci művészet (Magyar Katolikus Lexikon)",
+          "url": "https://lexikon.katolikus.hu/B/biz%C3%A1nci%20m%C5%B1v%C3%A9szet.html",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "bizánci művészet (Kislexikon)",
+          "url": "https://www.kislexikon.hu/bizanci_muveszet.html",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Balkán Füzetek 8. (2010)",
+          "url": "http://epa.oszk.hu/02100/02108/00009/pdf/EPA02108_Balkan_Fuzetek_2010_08_024-045.pdf",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Neobizánci építészet (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/Neobiz%C3%A1nci_%C3%A9p%C3%ADt%C3%A9szet",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contemporary",
+      "reviewStatus": "draft",
+      "names": {
+        "en": [
+          "contemporary architecture",
+          "contemporary style",
+          "high-tech",
+          "21st-century architecture"
+        ],
+        "hu": [
+          "kortárs építészet*",
+          "kortárs stílus*",
+          "high-tech*"
+        ]
+      },
+      "text": {
+        "en": {
+          "title": "Contemporary",
+          "whatToLookFor": "The architecture of the 21st century, which often builds new on the footprint or memory of an older building. Look for glass, steel and other high-tech materials, plain façades without extra ornament, and large spans or striking roof shapes. Many new buildings keep a few elements of what stood there before."
+        },
+        "hu": {
+          "title": "Kortárs",
+          "whatToLookFor": "A 21. század építészete, amely gyakran egy régebbi épület helyén vagy emlékére épít újat. Keresd az üveget, az acélt és más high-tech anyagokat, a díszítés nélküli, egyszerű homlokzatokat, valamint a nagy fesztávokat és a feltűnő tetőformákat. Sok új épület megtart néhány elemet abból, ami korábban a helyén állt."
+        }
+      },
+      "sources": [
+        {
+          "id": "s1",
+          "title": "Európa legrangosabb kortárs épületei között a Puskás Aréna (Építészfórum)",
+          "url": "https://epiteszforum.hu/europa-legrangosabb-kortars-epuletei-kozott-a-puskas-arena-1",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Zárójelentés 2020 (Építészfórum)",
+          "url": "https://epiteszforum.hu/uploads/files/2020/11/2020-11-16-0-zarojelentes-2020.pdf",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Puskás Aréna (Mai Magyar Építészet)",
+          "url": "https://maimagyarepiteszet.hu/gyujtemeny/puskas-arena/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "s4",
+          "title": "Építész évkönyv 2022 (MEK)",
+          "url": "https://mek.hu/media/files/2022/kiadvanyok/epitesz_evkonyv_web.pdf",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        }
+      ]
     }
   ]
 }

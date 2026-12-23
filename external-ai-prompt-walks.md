@@ -35,7 +35,9 @@ StoryWatch is a phone app for self-guided walks about architecture and history i
 
 **Your task:** write one walk in **[district or area, such as District VI, around Andrássy út]**, about **[theme, such as "Art Nouveau apartment houses"]**, with **[5 to 12]** stops and about **[length, such as 2 to 3 km]**. It **[ends where it started / ends somewhere else]**.
 
-You must open the web pages you use. If you cannot open web pages in this chat, stop here and say so. Never write a stop from memory: memory is not a source.
+You must open the web pages you use. Never write a stop from memory: memory is not a source.
+
+**Your main task is to produce the walk file of section 9:** one complete JSON file that I can use as it is. Answer with the file and the short report, and keep any extra talk to a minimum. If something in the brackets above is empty, choose a sensible default (8 stops, about 2 to 3 km, a district with few places in `StoryWatch-places.md`) and go on.
 
 ## 2. The attached files
 

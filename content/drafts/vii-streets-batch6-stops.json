@@ -4,46 +4,6 @@
   "illustrative": false,
   "stops": [
     {
-      "id": "vii-kazinczy-29-31-synagogue",
-      "category": "church",
-      "location": {
-        "type": "Point",
-        "coordinates": [
-          19.0624688,
-          47.4986325
-        ]
-      },
-      "address": "1075 Budapest, Kazinczy utca 29-31",
-      "visitMinutes": 5,
-      "reviewStatus": "draft",
-      "story": {
-        "en": {
-          "title": "Kazinczy utca 29–31: a synagogue in a bend of the street",
-          "whatToLookFor": "Follow the red-brick frontage as the narrow street bends. The building’s placement allows it to appear before you stand directly in front of it; compare its monumental scale with the small street around it.",
-          "whyItMatters": "Béla and Sándor Löffler designed the Orthodox synagogue, built in 1912–13. Plans were simplified during construction, but the result still combined contemporary architecture with religious tradition. It is one part of a larger community complex, not an isolated monument detached from everyday Jewish life."
-        },
-        "hu": {
-          "title": "Kazinczy utca 29–31.: zsinagóga az utca kanyarulatában",
-          "whatToLookFor": "Kövesd a vörös téglahomlokzatot a keskeny utca hajlatában. Az elhelyezés miatt már azelőtt feltűnik, hogy közvetlenül elé érnél; monumentális léptékét hasonlítsd össze a környező kis utcával.",
-          "whyItMatters": "Löffler Béla és Sándor tervezte az 1912–13-ban épült ortodox zsinagógát. A terveket építés közben egyszerűsítették, a megvalósult ház mégis összekapcsolta a korszerű építészetet a vallási hagyománnyal. Nagyobb közösségi együttes része, nem a mindennapi zsidó élettől elszakított emlékmű."
-        }
-      },
-      "sources": [
-        {
-          "id": "s1",
-          "title": "Kazinczy utcai zsinagóga — GUIDE@HAND",
-          "url": "https://guideathand.com/hu/sight/kazinczy-zsinagoga",
-          "language": "hu",
-          "accessedOn": "2026-12-21",
-          "supports": [
-            "title",
-            "whatToLookFor",
-            "whyItMatters"
-          ]
-        }
-      ]
-    },
-    {
       "id": "vii-dob-85-school",
       "category": "public",
       "location": {

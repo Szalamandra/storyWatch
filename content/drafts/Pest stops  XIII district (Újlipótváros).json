@@ -85,18 +85,18 @@
         ]
       },
       "address": "1134 Budapest, Váci út 9-15",
-      "visitMinutes": 4,
+      "visitMinutes": 6,
       "reviewStatus": "draft",
       "story": {
         "en": {
           "title": "The Lehel Market Hall, Lehel tér",
-          "whatToLookFor": "Look at the postmodern hall by László Rajk, whose steel frame and glass roof echo market halls of the turn of the century. On the park side round upper windows resemble ship portholes, and an angled flagstaff over the entrance evokes a foremast. The corner at Váci út and Gogol utca is shaped like a ship's stern, hence its nickname Kofahajó, the market-trader ship (to be checked). Inside, the supports are blue, the railings red and the horizontal elements yellow (to be checked).",
-          "whyItMatters": "Traders have worked on this site for more than a hundred years (to be checked). The five-storey hall, built in 2000–2002 and opened on 8 February 2002, replaced the open-air market with a covered market and shopping venue. A report of 1930 about the former open-air Ferdinánd tér market described its poor hygiene and quoted residents who feared that rats from the market might invade nearby homes (to be checked). Today the hall has more than 300 shops and two levels of parking (to be checked)."
+          "whatToLookFor": "Look at the postmodern hall by László Rajk. Its outer layer is a crown on columns that recalls the plane trees once standing here, with constructivist and deconstructivist steel parts hung between them, and the whole building is colourful, playful and deliberately eclectic. Its steel frame and glass roof echo market halls of the turn of the century. On the park side round upper windows resemble ship portholes, and an angled flagstaff over the entrance evokes a foremast. The corner at Váci út and Gogol utca is shaped like a ship's stern, hence its nickname Kofahajó, the market-trader ship (to be checked). Inside, the supports are blue, the railings red and the horizontal elements yellow (to be checked).",
+          "whyItMatters": "Traders have worked on this site for more than a hundred years (to be checked). The five-storey hall, built in 2000–2002 and opened on 8 February 2002, replaced the open-air market with a covered market and shopping venue. It keeps the market's earlier layers: a 1960s pavilion at its core, a steel-frame hall around it and a reinforced-concrete frame outside. Stallholders shaped the small-scale details themselves, which added one more layer. A report of 1930 about the former open-air Ferdinánd tér market described its poor hygiene and quoted residents who feared that rats from the market might invade nearby homes (to be checked). Today the hall has more than 300 shops and two levels of parking (to be checked)."
         },
         "hu": {
           "title": "A Lehel Csarnok, Lehel tér",
-          "whatToLookFor": "Nézd meg Rajk László posztmodern csarnokát, amelynek acélváza és üvegtetője a századfordulós vásárcsarnokokat idézi. A park felőli oldalon a felső szint kerek ablakai hajóablakokra hasonlítanak, a bejárat fölötti ferde zászlórúd árbocot idéz. A Váci út és a Gogol utca sarka hajófarra emlékeztet, innen a Kofahajó becenév (ellenőrizendő). Bent a tartók kékek, a korlátok pirosak, a vízszintes elemek sárgák (ellenőrizendő).",
-          "whyItMatters": "Kereskedők több mint száz éve dolgoznak ezen a helyen (ellenőrizendő). Az öt szintes csarnok 2000 és 2002 között épült, 2002. február 8-án nyílt meg, és a szabadtéri piacot fedett piaccal és bevásárlóhellyel váltotta fel. A hajdani szabadtéri Ferdinánd téri piacról szóló 1930-as tudósítás rossz higiéniáról írt, és a lakók félelmét idézte, hogy a piac patkányai a közeli házakba is behatolhatnak (ellenőrizendő). Ma a csarnokban több mint 300 üzlet és két parkolószint van (ellenőrizendő)."
+          "whatToLookFor": "Nézd meg Rajk László posztmodern csarnokát. A külső réteg oszlopokra állított korona, amely az egykor itt álló platánfákat idézi, köztük konstruktivista és dekonstruktivista acélelemekkel; az egész épület színes, játékos és szándékosan eklektikus. Acélváza és üvegtetője a századfordulós vásárcsarnokokat idézi. A park felőli oldalon a felső szint kerek ablakai hajóablakokra hasonlítanak, a bejárat fölötti ferde zászlórúd árbocot idéz. A Váci út és a Gogol utca sarka hajófarra emlékeztet, innen a Kofahajó becenév (ellenőrizendő). Bent a tartók kékek, a korlátok pirosak, a vízszintes elemek sárgák (ellenőrizendő).",
+          "whyItMatters": "Kereskedők több mint száz éve dolgoznak ezen a helyen (ellenőrizendő). Az öt szintes csarnok 2000 és 2002 között épült, 2002. február 8-án nyílt meg, és a szabadtéri piacot fedett piaccal és bevásárlóhellyel váltotta fel. Megtartotta a piac korábbi rétegeit: a közepén egy hatvanas évekbeli pavilon áll, körülötte acélvázas csarnok, kívül vasbetonvázas épület. A kisléptékű részleteket a bérlők maguk alakították, ami újabb réteget adott hozzá. A hajdani szabadtéri Ferdinánd téri piacról szóló 1930-as tudósítás rossz higiéniáról írt, és a lakók félelmét idézte, hogy a piac patkányai a közeli házakba is behatolhatnak (ellenőrizendő). Ma a csarnokban több mint 300 üzlet és két parkolószint van (ellenőrizendő)."
         }
       },
       "sources": [
@@ -129,6 +129,17 @@
           "language": "hu",
           "accessedOn": "2026-12-21",
           "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "maimagyarepiteszet-lehel-teri-csarnok",
+          "title": "Lehel téri csarnok (Mai Magyar Építészet)",
+          "url": "https://maimagyarepiteszet.hu/gyujtemeny/lehel-teri-csarnok/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
             "whyItMatters"
           ]
         }
@@ -193,6 +204,155 @@
           "supports": [
             "whatToLookFor",
             "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xiii-margitszigeti-viztorony",
+      "category": "monument",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0467,
+          47.5256
+        ]
+      },
+      "visitMinutes": 6,
+      "reviewStatus": "draft",
+      "guess": true,
+      "address": "Margitsziget, Budapest XIII",
+      "place": {
+        "en": "Margaret Island Water Tower",
+        "hu": "A Margitszigeti víztorony"
+      },
+      "story": {
+        "en": {
+          "title": "The Margaret Island Water Tower",
+          "whatToLookFor": "Look at the tall tower beside the Open-Air Stage, an early landmark of reinforced concrete. It was built both as a water tower and as a lookout. The tower is closed to visitors from October 2026 to April 2027, so you can see it only from outside for now.",
+          "whyItMatters": "The tower was finished in 1911 to a design by engineer Szilárd Zielinski with architect Rezső Vilmos Ray, and it replaced a 22-metre tower by Ybl from 1869. Zielinski was among Europe's first to use reinforced concrete and brought it into Hungary. It was damaged in 1944 and restored from 1947, and it was declared a monument in 1977. The waterworks stopped using it in the mid-1950s."
+        },
+        "hu": {
+          "title": "A Margitszigeti víztorony",
+          "whatToLookFor": "Nézd meg a Szabadtéri Színpad mellett álló magas tornyot, a vasbeton építészet korai nevezetességét. Víztoronynak és kilátónak is épült. A torony 2026 októberétől 2027 áprilisáig zárva tart, így egyelőre csak kívülről látható.",
+          "whyItMatters": "A tornyot 1911-re építették Zielinski Szilárd mérnök és Ray Rezső Vilmos építész terve szerint, Ybl 1869-es, 22 méter magas tornyának helyére. Zielinski Európában az elsők között használt vasbetont, és ő honosította meg Magyarországon. 1944-ben megsérült, 1947-től állították helyre, 1977-ben védetté nyilvánították. A vízművek az 1950-es évek közepétől nem használta."
+        }
+      },
+      "sources": [
+        {
+          "id": "wikipedia-hu-margit-szigeti-viztorony",
+          "title": "Margit-szigeti víztorony (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/Margit-szigeti_v%C3%ADztorony",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "margitszigeti-szinhaz-viztorony",
+          "title": "Margitszigeti Víztorony (Margitszigeti Színház)",
+          "url": "https://margitszigetiszinhaz.hu/margitszigeti-viztorony/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "budapest100-margitszigeti-viztorony",
+          "title": "Margitszigeti Víztorony (Budapest100)",
+          "url": "https://budapest100.hu/house/margitszigeti-viztorony/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "viztorony-hu-margitsziget",
+          "title": "Margitszigeti víztoronytól (viztorony.hu)",
+          "url": "https://viztorony.hu/h/budapest/02.html",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xiii-margit-hid",
+      "category": "monument",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0415,
+          47.5145
+        ]
+      },
+      "visitMinutes": 6,
+      "reviewStatus": "draft",
+      "guess": true,
+      "address": "Margit körút – Margit híd (Duna fölött)",
+      "place": {
+        "en": "Margaret Bridge",
+        "hu": "A Margit híd"
+      },
+      "story": {
+        "en": {
+          "title": "The Margaret Bridge",
+          "whatToLookFor": "Look at the bridge's bend, the only one on a Budapest bridge, near the middle. A branch bridge leaves from the central pier to Margaret Island.",
+          "whyItMatters": "The second permanent bridge of the capital was built in 1872–1876 to the design of French engineer Ernest Goüin, with the Batignolles company, and opened on 30 April 1876. On 4 November 1944, in midday traffic, charges under the Pest side exploded and brought down that part, and the rest was blown up on 18 January 1945. A pontoon bridge nicknamed Manci served until 1948. The rebuilt bridge opened fully on 1 August 1948."
+        },
+        "hu": {
+          "title": "A Margit híd",
+          "whatToLookFor": "Nézd meg a híd közepe táján lévő törést, amely a budapesti hidak közül csak ezen van meg. A középső pillérből szárnyhíd ágazik le a Margitszigetre.",
+          "whyItMatters": "A főváros második állandó hídja 1872 és 1876 között épült Ernest Goüin francia mérnök tervei szerint, a Batignolles céggel, és 1876. április 30-án adták át. 1944. november 4-én, a déli csúcsforgalomban a pesti oldal alatti töltetek felrobbantak, és ez a rész összedőlt, a többit 1945. január 18-án robbantották fel. A Manci nevű pontonhíd 1948-ig szolgált. Az újjáépített hidat 1948. augusztus 1-jén adták át teljesen."
+        }
+      },
+      "sources": [
+        {
+          "id": "wikipedia-hu-margit-hid",
+          "title": "Margit híd (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/Margit_h%C3%ADd",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "budapestcity-margit-hid",
+          "title": "Margit híd, 1876 (BudapestCity.org)",
+          "url": "https://budapestcity.org/hidak/Margit-hid/index.html",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "nemzetiarchivum-margit-hid-75",
+          "title": "Égető hiányt enyhített a megújult híd (Nemzeti Archívum)",
+          "url": "https://nemzetiarchivum.hu/stories/Margit-hid-75",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "welovebudapest-margit-hid-150",
+          "title": "15 érdekesség a 150 éves Margit hídról (We Love Budapest)",
+          "url": "https://welovebudapest.com/toplista/margit-hid-tortenete-erdekessegek/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
           ]
         }
       ]

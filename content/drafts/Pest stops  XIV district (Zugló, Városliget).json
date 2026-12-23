@@ -410,6 +410,492 @@
           ]
         }
       ]
+    },
+    {
+      "id": "xiv-millenniumi-emlekmu",
+      "category": "monument",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0771,
+          47.5148
+        ]
+      },
+      "visitMinutes": 8,
+      "reviewStatus": "draft",
+      "guess": true,
+      "address": "Hősök tere, Budapest XIV",
+      "place": {
+        "en": "Millennium Monument, Heroes' Square",
+        "hu": "A Millenniumi emlékmű, Hősök tere"
+      },
+      "story": {
+        "en": {
+          "title": "The Millennium Monument, Hősök tere",
+          "whatToLookFor": "Look at the 85-metre curved colonnade with its bronze figures, and the allegorical groups on top: War, Peace, Work and Welfare, and Knowledge and Glory. The Archangel Gabriel stands on the tall column in the centre.",
+          "whyItMatters": "The monument was built for the thousandth anniversary of the Hungarian conquest, to a design by Albert Schickedanz with sculptures mostly by György Zala. It stands over an artesian well that Vilmos Zsigmondy drilled in 1868. The colonnade was ready in 1905–1906, but the war delayed the work, and the last statues were set in place in 1929. Zala's Gabriel won a grand prize at the Paris world fair of 1900, and the whole monument was reconstructed in 2000–2001."
+        },
+        "hu": {
+          "title": "A Millenniumi emlékmű, Hősök tere",
+          "whatToLookFor": "Nézd meg a 85 méter széles, íves oszlopcsarnokot bronz alakjaival, és a tetején álló allegorikus szoborcsoportokat: Háború, Béke, Munka és Jólét, Tudás és Dicsőség. A központi magas oszlopon Gábriel arkangyal áll.",
+          "whyItMatters": "Az emlékmű a honfoglalás ezeréves évfordulójára készült, Schickedanz Albert tervei szerint, a szobrok többsége Zala György műve. Zsigmondy Vilmos 1868-ban fúrt artézi kútja fölött áll. Az oszlopcsarnok 1905–1906-ra elkészült, de a háború lassította a munkát, az utolsó szobrok 1929-ben kerültek a helyükre. Zala Gábriel-szobra 1900-ban nagydíjat nyert a párizsi világkiállításon, az egész emlékművet 2000–2001-ben újították fel."
+        }
+      },
+      "sources": [
+        {
+          "id": "wikipedia-hu-millenniumi-emlekmu",
+          "title": "Millenniumi emlékmű (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/Millenniumi_eml%C3%A9km%C5%B1",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "budapestcity-millenniumi-emlekmu",
+          "title": "Millenniumi Emlékmű (BudapestCity.org)",
+          "url": "https://budapestcity.org/muemlekek/14/Millenniumi-Emlekmu/index.html",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "bparchiv-zala-gyorgy",
+          "title": "Levéltári egyperces: Zala György (Budapest Főváros Levéltára)",
+          "url": "https://bparchiv.hu/leveltari-egyperces-20258-16-zala-gyorgy/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "kozterkep-millenniumi-emlekmu",
+          "title": "Millenniumi emlékmű (Köztérkép)",
+          "url": "https://www.kozterkep.hu/265/millenniumi-emlekmu",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xiv-zene-haza",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0833,
+          47.5155
+        ]
+      },
+      "visitMinutes": 6,
+      "reviewStatus": "draft",
+      "guess": true,
+      "address": "Olof Palme sétány, Városliget, Budapest XIV",
+      "place": {
+        "en": "House of Music Hungary",
+        "hu": "A Magyar Zene Háza"
+      },
+      "story": {
+        "en": {
+          "title": "The House of Music Hungary, Városliget",
+          "whatToLookFor": "Look at the building by Sou Fujimoto, with its perforated roof that recalls a tree canopy over large undivided glass walls. It stands by the lake, close to Vajdahunyad Castle and the ice rink building.",
+          "whyItMatters": "Japanese architect Sou Fujimoto's design won an open competition in 2014 among 168 entries, and the building opened on 22 January 2022 (to the public the next day). It belongs to the Liget Budapest project and was meant to blur the line between building and park. It houses concert halls, an exhibition of music history and a 360-degree projection space."
+        },
+        "hu": {
+          "title": "A Magyar Zene Háza, Városliget",
+          "whatToLookFor": "Nézd meg Sou Fujimoto épületét lombkoronára emlékeztető, lyukacsos tetejével és hatalmas, osztatlan üvegfalaival. A tó partján áll, a Vajdahunyad vára és a Műjégpálya épülete közelében.",
+          "whyItMatters": "Sou Fujimoto japán építész terve 2014-ben 168 pályamű közül nyert egy nyílt pályázaton, az épület 2022. január 22-én nyílt meg (a nagyközönségnek másnap). A Liget Budapest projekt része, amely az épület és a park határát akarta feloldani. Koncerttermeket, zenetörténeti kiállítást és 360 fokos vetítőteret rejt."
+        }
+      },
+      "sources": [
+        {
+          "id": "zenehaza-elkeszult-epulete",
+          "title": "Elkészült a Magyar Zene Háza látványos épülete (Magyar Zene Háza)",
+          "url": "https://zenehaza.hu/sajtokozlemenyek/elkeszult-a-magyar-zene-haza-latvanyos-epulete",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "ligetbudapest-fujimoto",
+          "title": "Sou Fujimoto szenzációs előadása az Oszakai Világkiállításon (Liget Budapest)",
+          "url": "https://ligetbudapest.hu/magazin/sou-fujimoto-a-magyar-zene-haza-vilaghiru-tervezoje-tartott-nagy-sikeru-eloadast-az-oszakai-vilagkiallitason",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "portfolio-zenehaza-megnyilt",
+          "title": "Megnyílt a Magyar Zene Háza a budapesti Városligetben (Portfolio)",
+          "url": "https://www.portfolio.hu/ingatlan/20220122/megnyilt-a-magyar-zene-haza-a-budapesti-varosligetben-522459",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "utazzitthon-zene-haza",
+          "title": "Magyar Zene Háza (utazzitthon.hu)",
+          "url": "https://utazzitthon.hu/latnivalo/budapest/a-magyar-zene-haza-koncertterem-magyar-zene-haza-koncertterem-51241",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xiv-neprajzi-muzeum",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.075,
+          47.517
+        ]
+      },
+      "visitMinutes": 6,
+      "reviewStatus": "draft",
+      "guess": true,
+      "address": "Dózsa György út, Városliget, Budapest XIV",
+      "place": {
+        "en": "Museum of Ethnography",
+        "hu": "A Néprajzi Múzeum új épülete"
+      },
+      "story": {
+        "en": {
+          "title": "The new Museum of Ethnography, Városliget",
+          "whatToLookFor": "Look at the two curved wings that rise like hillsides around a planted roof garden, and the glass curtain wall printed with 20 Hungarian and 20 international ethnographic motifs. The roof is open to visitors, with a panorama of the park and the city.",
+          "whyItMatters": "Marcel Ferencz of NAPUR Architect designed the museum, which opened on 23 May 2022 on the site of the former Felvonulási tér. It is the first home of the museum, which turned 150 in 2022, built specifically for ethnography. The roof carries 7,300 square metres of parkland on top of the building."
+        },
+        "hu": {
+          "title": "Az új Néprajzi Múzeum, Városliget",
+          "whatToLookFor": "Nézd meg a tetőkertet körülölelő, domboldalként emelkedő két ívelt szárnyat és az üvegfüggönyt, amelyre 20 magyar és 20 nemzetközi néprajzi motívumot nyomtattak. A tető látogatható, a parkra és a városra nyíló panorámával.",
+          "whyItMatters": "Ferencz Marcel (NAPUR Architect) tervezte a múzeumot, amely 2022. május 23-án nyílt meg az egykori Felvonulási tér helyén. A 2022-ben 150 éves intézmény első olyan otthona, amelyet kifejezetten néprajzi célra építettek. A tetőn 7300 négyzetméternyi parkfelület van."
+        }
+      },
+      "sources": [
+        {
+          "id": "neprajz-megnyilt-2022",
+          "title": "Május 23-án nyitotta meg kapuit a Néprajzi Múzeum új épülete (Néprajzi Múzeum)",
+          "url": "https://www.neprajz.hu/hirek/2022/liget-budapest-majus-23-an-nyitja-meg-kapuit-a-neprajzi-muzeum-uj-epulete-a-varosligetben.html",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "neprajz-foepulet",
+          "title": "A Néprajzi Múzeum új épülete (Néprajzi Múzeum)",
+          "url": "https://www.neprajz.hu/muzeumrol/foepulet.html",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "ligetbudapest-megnyilt-neprajzi",
+          "title": "Megnyílt a Néprajzi Múzeum új épülete! (Liget Budapest)",
+          "url": "https://ligetbudapest.hu/magazin/megnyilt-a-neprajzi-muzeum-uj-epulete",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "epiteszforum-neprajzi-seta",
+          "title": "A Városligettel összhangban – Séta a Néprajzi Múzeumban (Építészfórum)",
+          "url": "https://epiteszforum.hu/a-varosligettel-osszhangban--seta-a-neprajzi-muzeumban",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xiv-fovarosi-nagycirkusz",
+      "category": "public",
+      "visitMinutes": 6,
+      "reviewStatus": "draft",
+      "address": "1146 Budapest, Állatkerti körút 12/a",
+      "place": {
+        "en": "Budapest Circus",
+        "hu": "A Fővárosi Nagycirkusz"
+      },
+      "story": {
+        "en": {
+          "title": "The Budapest Circus, Hungary's stone circus",
+          "whatToLookFor": "Look at the round building with its modern glass front beside the Zoo. Its reinforced-concrete pillars and a roof slab 46 metres across with no middle support make it look like a circus tent.",
+          "whyItMatters": "A circus has stood on this part of the Városliget since the 1890s. The old building was pulled down in 1966, and the new one, designed by István Fazekas and Ferenc Barbier, opened on 14 January 1971. It is Central Europe's only stone circus, seating about 1,850, so it can run year-round. Its first director was Mrs Gábor Eötvös, the only woman to head it so far."
+        },
+        "hu": {
+          "title": "A Fővárosi Nagycirkusz",
+          "whatToLookFor": "Nézd meg az Állatkert melletti kerek épületet modern üveghomlokzatával. Vasbeton pillérei és a közbülső alátámasztás nélküli, 46 méter átmérőjű födém miatt cirkuszsátorra hasonlít.",
+          "whyItMatters": "A Városliget ezen részén az 1890-es évek óta áll cirkusz. A régi épületet 1966-ban lebontották, az újat, amelyet Fazekas István és Barbier Ferenc tervezett, 1971. január 14-én nyitották meg. Közép-Európa egyetlen kőcirkusza, mintegy 1850 férőhellyel, ezért egész évben működhet. Első igazgatója Eötvös Gáborné volt, az eddigi egyetlen női vezető."
+        }
+      },
+      "sources": [
+        {
+          "id": "nagycirkusz-tortenetunk",
+          "title": "Történetünk (Fővárosi Nagycirkusz)",
+          "url": "https://fovarosinagycirkusz.hu/rolunk/tortenetunk/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "wikipedia-hu-nagycirkusz",
+          "title": "Fővárosi Nagycirkusz (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/F%C5%91v%C3%A1rosi_Nagycirkusz",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "zoobudapest-nagycirkusz-terulet",
+          "title": "Hogyan került félhektárnyi állatkerti terület a mai Fővárosi Nagycirkuszhoz (Fővárosi Állatkert)",
+          "url": "https://zoobudapest.com/aktualis/hogyan-kerult-felhektarnyi-allatkerti-terulet-a-mai-fovarosi-nagycirkuszhoz/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "egykor-nagycirkusz",
+          "title": "Fővárosi Nagycirkusz (Egykor.hu)",
+          "url": "https://egykor.hu/budapest-xiv--kerulet/fovarosi-nagycirkusz/2087",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xiv-kerepesi-uti-lakotelep",
+      "category": "residential",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.118,
+          47.51
+        ]
+      },
+      "visitMinutes": 12,
+      "reviewStatus": "draft",
+      "guess": true,
+      "address": "Kerepesi út 78/a környéke (Róna utca – Örs vezér tere), Budapest XIV",
+      "place": {
+        "en": "Kerepesi út housing estate",
+        "hu": "A Kerepesi úti lakótelep"
+      },
+      "story": {
+        "en": {
+          "title": "The Kerepesi út estate, a Socialist Realist housing estate",
+          "whatToLookFor": "Walk along the blocks between Róna utca and Örs vezér tere, set back from Kerepesi út behind a wide green strip. These are Socialist Realism at residential scale: courtyards of honour (cour d'honneur), reliefs, mosaics and allusions to antiquity such as columns, arcades and pediments, though the designers kept the façades restrained.",
+          "whyItMatters": "The estate was planned in 1953 and built from 1954, with the first phase between Kerepesi út and Bolgárkertész utca in 1954–56. It held roughly 1,600 flats and was one of the largest housing projects in Budapest of the 1950s. The building style, 'socialist in content, national in form', was already out of date when it was finished, because Socialist Realism ended soon after Stalin's death."
+        },
+        "hu": {
+          "title": "A Kerepesi úti lakótelep, szocreál lakónegyed",
+          "whatToLookFor": "Sétálj végig a Róna utca és az Örs vezér tere között álló házakon, amelyeket széles zöld sáv választ el a Kerepesi úttól. Ez a szocreál lakóléptékben: díszudvarok (cour d'honneur), domborművek, mozaikok és antik utalások, például oszlopok, árkádok és timpanonok, bár a tervezők visszafogottan kezelték a homlokzatokat.",
+          "whyItMatters": "A lakótelepet 1953-ban tervezték, és 1954-től építették, az első ütem a Kerepesi út és a Bolgárkertész utca között 1954–56-ban készült. Mintegy 1600 lakása volt, az 1950-es évek egyik legnagyobb budapesti lakásépítése. A tartalmában szocialista, formájában nemzeti stílus már az átadáskor idejétmúlt volt, mert a szocreál Sztálin halála után hamar véget ért."
+        }
+      },
+      "sources": [
+        {
+          "id": "egykor-kerepesi-uti-lakotelep",
+          "title": "Kerepesi úti lakótelep (Egykor.hu)",
+          "url": "https://egykor.hu/budapest-xiv--kerulet/kerepesi-uti-lakotelep/3417",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "zugloonline-kerepesi-uti-lakotelep",
+          "title": "A Kerepesi úti lakótelep (Zuglói Lapok Online)",
+          "url": "https://zugloonline.hu/a-kerepesi-uti-lakotelep/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "kek-kerepesi-uti-szocreal",
+          "title": "Kerepesi úti szocreál (KÉK Városi Séták)",
+          "url": "https://varosisetak.kek.org.hu/portfolio/kerepesi-uti-szocreal-ltp/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        },
+        {
+          "id": "welovebudapest-szocreal-lakotelepek",
+          "title": "5+1 budapesti lakótelep a szocializmusból (We Love Budapest)",
+          "url": "https://welovebudapest.com/toplista/szocialista-szocreal-lakotelepek-budapest/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xiv-okisz-szekhaz",
+      "category": "public",
+      "visitMinutes": 6,
+      "reviewStatus": "draft",
+      "address": "1146 Budapest, Thököly út 58-60",
+      "place": {
+        "en": "OKISZ headquarters",
+        "hu": "Az OKISZ-székház"
+      },
+      "story": {
+        "en": {
+          "title": "The OKISZ headquarters, a Brutalist concrete block",
+          "whatToLookFor": "Look at the long raw-concrete façade of this Brutalist office building on Thököly út. Its monolithic reinforced-concrete frame is shown openly, with no cladding.",
+          "whyItMatters": "János Mónus designed the headquarters of the national small-industry co-operatives, built in 1971–1973 and handed over in 1973. It is one of Budapest's Brutalist buildings. Its owner, a foundation of the Hungarian Industry Association, decided in 2018 to sell it."
+        },
+        "hu": {
+          "title": "Az OKISZ-székház, brutalista betonépület",
+          "whatToLookFor": "Nézd meg a Thököly úti brutalista irodaház hosszan elnyúló, nyersbeton homlokzatát. A monolit vasbeton váz burkolat nélkül, nyíltan látszik.",
+          "whyItMatters": "Mónus János tervezte az országos kisipari szövetkezetek székházát, amely 1971 és 1973 között épült, és 1973-ban adták át. Budapest brutalista épületeinek egyike. Tulajdonosa, a Magyar Iparszövetség egyik alapítványa 2018-ban az értékesítéséről döntött."
+        }
+      },
+      "sources": [
+        {
+          "id": "epiteszforum-okisz-szekhaz",
+          "title": "Betonba foglalt álom: az OKISZ-székház (Építészfórum)",
+          "url": "https://epiteszforum.hu/betonba-foglalt-alom--az-okisz-szekhaz",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "budapest-hu-eklektikatol-brutalizmusig",
+          "title": "Eklektikától a brutalizmusig (Budapest Főváros)",
+          "url": "https://archiv.budapest.hu/kiallitas/EKLEKTIK%C3%81T%C3%93L%20A%20BRUTALIZMUSIG_HUN.pdf",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "24hu-betonszornyek",
+          "title": "Szépséges magyar betonszörnyek (24.hu / Heti Fortepan)",
+          "url": "https://24.hu/fn/gazdasag/2026/03/21/szepseges-magyar-betonszornyek-heti-fortepan/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xiv-puskas-arena",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0985,
+          47.503
+        ]
+      },
+      "visitMinutes": 8,
+      "reviewStatus": "draft",
+      "guess": true,
+      "address": "Istvánmezei út 3-5, Budapest XIV",
+      "place": {
+        "en": "Puskás Aréna",
+        "hu": "A Puskás Aréna"
+      },
+      "story": {
+        "en": {
+          "title": "The Puskás Aréna, a contemporary stadium on the Népstadion site",
+          "whatToLookFor": "Look at the 52-metre stadium, built in exactly the place of the old Népstadion. It combines contemporary high-tech materials with elements carried over from the past: the pylons were rebuilt to bear the structure, and the new stair towers resemble the old ones.",
+          "whyItMatters": "KÖZTI designed it, after three years of planning and three of building, and it opened in 2019. The old Népstadion, by Károly Dávid, was demolished because its structure had deteriorated. The restored tower building is meant for a Puskás Museum, and the stadium was nominated for the EU Mies van der Rohe Award."
+        },
+        "hu": {
+          "title": "A Puskás Aréna, kortárs stadion a Népstadion helyén",
+          "whatToLookFor": "Nézd meg az 52 méter magas stadiont, amely pontosan a régi Népstadion helyén áll. A kortárs, high-tech anyagokat a múltból átvett elemekkel ötvözi: a pilonokat újjáépítették, hogy hordják a szerkezetet, az új lépcsőtornyok pedig a régiekhez hasonlítanak.",
+          "whyItMatters": "A KÖZTI tervezte három év tervezés és három év építés után, 2019-ben adták át. A régi Népstadiont, Dávid Károly művét, a szerkezet leromlása miatt lebontották. A felújított toronyépületben a tervek szerint a Puskás Múzeum kap helyet, a stadiont az EU Mies van der Rohe-díjára is jelölték."
+        }
+      },
+      "sources": [
+        {
+          "id": "epiteszforum-puskas-arena",
+          "title": "Európa legrangosabb kortárs épületei között a Puskás Aréna (Építészfórum)",
+          "url": "https://epiteszforum.hu/europa-legrangosabb-kortars-epuletei-kozott-a-puskas-arena-1",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "maimagyarepiteszet-puskas-arena",
+          "title": "Puskás Aréna (Mai Magyar Építészet)",
+          "url": "https://maimagyarepiteszet.hu/gyujtemeny/puskas-arena/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "epiteszforum-zarojelentes-2020",
+          "title": "Zárójelentés 2020 (Építészfórum)",
+          "url": "https://epiteszforum.hu/uploads/files/2020/11/2020-11-16-0-zarojelentes-2020.pdf",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor"
+          ]
+        }
+      ]
     }
   ]
 }

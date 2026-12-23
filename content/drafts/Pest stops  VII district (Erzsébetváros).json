@@ -474,6 +474,72 @@
           ]
         }
       ]
+    },
+    {
+      "id": "vii-klauzal-teri-vasarcsarnok",
+      "category": "public",
+      "visitMinutes": 6,
+      "reviewStatus": "draft",
+      "address": "1072 Budapest, Klauzál tér 11",
+      "place": {
+        "en": "Klauzál Square Market Hall",
+        "hu": "A Klauzál téri vásárcsarnok"
+      },
+      "story": {
+        "en": {
+          "title": "The Klauzál Square Market Hall",
+          "whatToLookFor": "Look at the hall wedged between Akácfa utca and Klauzál tér, with a railway-station-like hall behind a front that joins a tenement block. It is still a market, restored in 2014–15.",
+          "whyItMatters": "The city engineers Kommer József and Pál Klunzinger designed Market Hall no. 3, one of five halls that opened together in February 1897. It stands on the site of a theatre that burned down in 1874, and a tenement house was built with it so the stalls could be let cheaper. It had a separate kosher section, being in the Jewish quarter. After a long decline it was restored in 2014–15, and the square itself was named after Gábor Klauzál in 1907."
+        },
+        "hu": {
+          "title": "A Klauzál téri vásárcsarnok",
+          "whatToLookFor": "Nézd meg az Akácfa utca és a Klauzál tér közé ékelődő csarnokot, amelynek pályaudvarszerű csarnoka egy bérházhoz kapcsolódó homlokzat mögött áll. Ma is piac, 2014–15-ben újították fel.",
+          "whyItMatters": "Kommer József és Klunzinger Pál, a fővárosi mérnöki hivatal építészei tervezték a III. számú vásárcsarnokot, amely 1897 februárjában egyszerre öt csarnokkal nyílt meg. Az 1874-ben leégett színház helyén áll, hozzá bérház is épült, hogy az árusítóhelyeket olcsóbban lehessen kiadni. A zsidónegyedben lévén külön kóser részleg is működött benne. Hosszú hanyatlás után 2014–15-ben állították helyre; a teret 1907-ben nevezték el Klauzál Gáborról."
+        }
+      },
+      "sources": [
+        {
+          "id": "wikipedia-hu-klauzal-teri-csarnok",
+          "title": "Klauzál téri vásárcsarnok (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/Klauz%C3%A1l_t%C3%A9ri_v%C3%A1s%C3%A1rcsarnok",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "octogon-klauzal-teri-csarnok",
+          "title": "123 éve nyitott meg a Klauzál téri vásárcsarnok (Octogon)",
+          "url": "https://www.octogon.hu/epiteszet/123-eve-nyitott-meg-a-klauzal-teri-vasarcsarnok/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "funzine-torteneti-piacok",
+          "title": "Mindet ismered? Budapest történelmi piacai (Funzine)",
+          "url": "https://funzine.hu/2017/01/03/goodapest/budapest-tortenelmi-piacai/?amp",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "arter-klauzal-ter",
+          "title": "Ha a Klauzál tér mesélni tudna (ÁRTÉR)",
+          "url": "https://arter.media.hu/2025/03/20/ha-a-klauzal-ter-meselni-tudna/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
     }
   ]
 }

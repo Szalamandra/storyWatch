@@ -38,7 +38,9 @@ StoryWatch is a phone app for self-guided walks about architecture and history i
 
 **Your task:** find and write **[how many, such as 5] new stops** in **[district or area, such as District VII, Erzsébetváros]**, about **[theme, or "any place worth stopping for"]**. Also write a style note for each architectural style that your stops name and that the app has no note on yet (section 7).
 
-You must open the web pages you use. If you cannot open web pages in this chat, stop here and say so. Never write a stop from memory: memory is not a source.
+You must open the web pages you use. Never write a stop from memory: memory is not a source.
+
+**Your main task is to produce the files of section 8:** the stops file and, if needed, the styles file, as complete JSON that I can use as it is. Answer with the files and the short report, and keep any extra talk to a minimum. If something in the brackets above is empty, choose a sensible default (5 stops, a district with few places in `StoryWatch-places.md`) and go on.
 
 ## 2. The attached files
 

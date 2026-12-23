@@ -267,6 +267,220 @@
           ]
         }
       ]
+    },
+    {
+      "id": "viii-keleti-palyaudvar",
+      "category": "public",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.084,
+          47.5002
+        ]
+      },
+      "visitMinutes": 6,
+      "reviewStatus": "draft",
+      "guess": true,
+      "address": "Baross tér, Budapest VIII",
+      "place": {
+        "en": "Keleti Railway Station",
+        "hu": "A Keleti pályaudvar"
+      },
+      "story": {
+        "en": {
+          "title": "The Keleti Railway Station, Baross tér",
+          "whatToLookFor": "Look at the eclectic, late Renaissance-style station building on Baross tér and, behind it, the 43-metre-wide iron train shed. Its steel structure is still the 1884 original apart from repairs of Second World War damage.",
+          "whyItMatters": "The station opened on 16 August 1884. Gyula Rochlitz, chief supervisor of the state railways, led the design of the main building, and the bridge engineer János Feketeházy designed the shed. Feketeházy used solid-web arched girders with tie rods, a break from the lattice girders that other designers favoured. Inside, Károly Lotz and Mór Than painted frescoes, and it got the name Keleti in 1892."
+        },
+        "hu": {
+          "title": "A Keleti pályaudvar, Baross tér",
+          "whatToLookFor": "Nézd meg a Baross téri, eklektikus, késő reneszánsz stílusú fogadóépületet, mögötte a 43 méter széles vas vágánycsarnokot. Acélszerkezete a második világháborús károk kijavítását leszámítva ma is az eredeti, 1884-es.",
+          "whyItMatters": "A pályaudvart 1884. augusztus 16-án nyitották meg. A főépület tervezését Rochlitz Gyula, az államvasutak főfelügyelője vezette, a csarnokot Feketeházy János hídépítő mérnök tervezte. Feketeházy tömör gerincű, vonóvasas íveket használt a más tervezők által kedvelt rácsos tartók helyett. Belül Lotz Károly és Than Mór festett freskókat; a Keleti nevet 1892-ben kapta."
+        }
+      },
+      "sources": [
+        {
+          "id": "platthy-feketehazy-janos",
+          "title": "Platthy Pál: Feketeházy János élete és munkássága",
+          "url": "https://real-eod.mtak.hu/4613/1/Tanulmanyok_1996_12_Platthy_Feketehazy_Janos_elete_es_munkassaga.pdf",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "lechnerkozpont-keleti",
+          "title": "135 éve nyitott meg a Keleti pályaudvar (Lechner Tudásközpont)",
+          "url": "https://lechnerkozpont.hu/cikk/135-eve-nyitott-meg-a-keleti-palyaudvar",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "mierzsebetvarosunk-keleti",
+          "title": "140 éves a Keleti pályaudvar (A mi Erzsébetvárosunk)",
+          "url": "https://mierzsebetvarosunk.blog.hu/2024/08/12/140_eves_a_keleti_palyaudvar_177",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "ng24-keleti-atadasa",
+          "title": "A Keleti pályaudvar átadása (National Geographic)",
+          "url": "https://ng.24.hu/kultura/2006/08/17/a_keleti_palyaudvar_atadasa/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "viii-corvin-aruhaz",
+      "category": "public",
+      "visitMinutes": 6,
+      "reviewStatus": "draft",
+      "address": "1085 Budapest, Blaha Lujza tér 1-2",
+      "place": {
+        "en": "Corvin Department Store",
+        "hu": "A Corvin Áruház"
+      },
+      "story": {
+        "en": {
+          "title": "The Corvin Department Store, Blaha Lujza tér",
+          "whatToLookFor": "Look at the large corner building by Zoltán Reiss at the junction of Rákóczi út and the Grand Boulevard. Its original front was hidden under a modernisation of 1966–71, and a restoration of the facade has been planned.",
+          "whyItMatters": "The store opened on 1 March 1926 on the site of the Apolló cinema and cabaret, built by German and Dutch capital for about two million gold korona. It was the first foreign-financed department store in Budapest. The first traffic light in Hungary was placed at this corner in 1926. The store burned out in the siege, was nationalised and was badly damaged in 1956."
+        },
+        "hu": {
+          "title": "A Corvin Áruház, Blaha Lujza tér",
+          "whatToLookFor": "Nézd meg Reiss Zoltán nagy saroképületét a Rákóczi út és a Nagykörút kereszteződésében. Eredeti homlokzatát az 1966–71-es korszerűsítés takarta el, a homlokzat helyreállítását tervezik.",
+          "whyItMatters": "Az áruház 1926. március 1-jén nyílt meg az Apolló mozi és kabaré helyén, német és holland tőkével, mintegy kétmillió aranykoronáért épült. Ez volt Budapest első külföldi tőkéből létesült áruháza. Az ország első közlekedési lámpáját 1926-ban ezen a sarkon helyezték el. Az ostromban kiégett, államosították, 1956-ban súlyosan megrongálódott."
+        }
+      },
+      "sources": [
+        {
+          "id": "nemzetiarchivum-corvin",
+          "title": "100 éve nyílt meg a Corvin Áruház (Nemzeti Archívum)",
+          "url": "https://nemzetiarchivum.hu/stories/Corvin-Aruhaz",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "pestbuda-corvin-csodai",
+          "title": "A Corvin Áruház csodái (Pestbuda)",
+          "url": "https://pestbuda.hu/cikk/20210305_a_corvin_aruhaz_csodai_kivul_es_belul_is_gyonyoru_disziteseket_rejtett_a_varos_egykori_buszkesege",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "budapest100-blaha-lujza-ter-1-2",
+          "title": "Blaha Lujza tér 1-2. (Budapest100)",
+          "url": "https://budapest100.hu/house/blaha-lujza-ter-1-2/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "nekednyolc-corvin",
+          "title": "Retro pláza: a nagy múltú Corvin Áruház története (Neked nyolc?)",
+          "url": "https://nekednyolc.blog.hu/2017/04/10/retro_plaza_a_nagy_multu_corvin_aruhaz_tortenete",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "viii-szent-rokus-kapolna-korhaz",
+      "category": "church",
+      "location": {
+        "type": "Point",
+        "coordinates": [
+          19.0755,
+          47.4935
+        ]
+      },
+      "visitMinutes": 6,
+      "reviewStatus": "draft",
+      "guess": true,
+      "address": "Gyulai Pál utca 2 / Rákóczi út, Budapest VIII",
+      "place": {
+        "en": "Saint Roch Chapel and Hospital",
+        "hu": "A Szent Rókus-kápolna és -kórház"
+      },
+      "story": {
+        "en": {
+          "title": "The Saint Roch Chapel and Hospital, Rákóczi út",
+          "whatToLookFor": "Look at the small Baroque chapel with its bell tower beside the large neoclassical hospital. The chapel is the oldest building on Rákóczi út, and its front and tower took their final form in 1765.",
+          "whyItMatters": "After the plague of 1710 the people of Pest built a votive chapel outside the town walls, consecrated on 4 September 1711, Pest's first outside the walls. The hospital grew from a plague barracks, building started on 30 August 1795 and it opened on 28 May 1798. Pollack Mihály's plan enlarged it in 1832. Semmelweis led the maternity ward here from 1851, and the first central X-ray laboratory in Europe opened here in 1898."
+        },
+        "hu": {
+          "title": "A Szent Rókus-kápolna és -kórház, Rákóczi út",
+          "whatToLookFor": "Nézd meg a kis barokk kápolnát harangtornyával a nagy klasszicista kórház mellett. A kápolna a Rákóczi út legrégebbi épülete, homlokzata és tornya 1765-re kapta végleges alakját.",
+          "whyItMatters": "Az 1710-es pestis után a pestiek a városfalakon kívül fogadalmi kápolnát emeltek, amelyet 1711. szeptember 4-én szenteltek fel; ez volt Pest első városfalon kívüli kápolnája. A kórház pestisbarakkból nőtt ki, építése 1795. augusztus 30-án kezdődött, 1798. május 28-án nyílt meg. Pollack Mihály terve szerint 1832-ben bővítették. Semmelweis 1851-től vezette itt a szülészeti osztályt, 1898-ban itt nyílt Európa első központi röntgenlaboratóriuma."
+        }
+      },
+      "sources": [
+        {
+          "id": "wikipedia-hu-szent-rokus-kapolna",
+          "title": "Szent Rókus-kápolna (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/Szent_R%C3%B3kus-k%C3%A1polna_(Budapest)",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whatToLookFor",
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "wikipedia-hu-szent-rokus-korhaz",
+          "title": "Szent Rókus Kórház (Wikipédia)",
+          "url": "https://hu.wikipedia.org/wiki/Szent_R%C3%B3kus_K%C3%B3rh%C3%A1z",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "semmelweis-rokus-korhaz-tortenete",
+          "title": "A Szent Rókus Kórház története (Semmelweis Egyetem)",
+          "url": "https://semmelweis.hu/rokus/a-szent-rokus-klinikai-tombigazgatosag-bemutatasa/a-szent-rokus-korhaz-tortenete/",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        },
+        {
+          "id": "budapestcity-korhazak-tortenete",
+          "title": "Budapest kórházainak története (BudapestCity.org)",
+          "url": "https://www.budapestcity.org/tortenelem/Budapest-korhazainak-tortenete/index.html",
+          "language": "hu",
+          "accessedOn": "2026-12-22",
+          "supports": [
+            "whyItMatters"
+          ]
+        }
+      ]
     }
   ]
 }
